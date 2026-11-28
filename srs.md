@@ -608,3 +608,7 @@ The Sochi 2014 ranking displays the ten highest-placed National Paralympic Commi
 - 내부 검색은 `noindex, follow`, JSON API는 `X-Robots-Tag: noindex`를 반환한다. 검증 공개 기준을 충족하는 랭킹과 컬럼을 사이트맵과 RSS에 제공한다.
 - 랭킹은 전체 지표 이름과 범위를 검색 제목에 포함한다. 표의 수집일과 기준 기간을 구분하고, 출처 링크와 해설 작성 주체를 표시한다. 가이드의 출처 검토일과 컬럼의 발행일은 별도 의미로 노출한다.
 - 지도를 사용할 수 없는 환경에서도 국가 탐색을 제공한다. 키보드로 본문에 바로 접근할 수 있고, 국가 페이지에서는 지역 랭킹도 일반 링크로 열 수 있다. 연도별 추이 기능은 순위표 뒤에 배치하고 도입부에서 바로 이동할 수 있게 한다.
+
+## 2026-11-29 accommodation and interdisciplinary research
+
+The accommodation ranking covers all 27 EU members in 2025 and labels the measure as guest nights at covered establishments. The interdisciplinary science ranking displays the published top ten for the 2027 edition, including the shared seventh place, and documents the reporting and publication windows. The two daily columns explain how accommodation type and research-score weighting affect the comparisons.

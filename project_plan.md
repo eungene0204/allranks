@@ -735,3 +735,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - 프로덕션 빌드, 타입 검사, HTTP·XML·JSON-LD 회귀 검사와 브라우저 검증 범위는 [SEO·AEO·GEO 보고서](SEO-AEO-GEO-REPORT.md)를 참조한다.
 - 2026-11-28 사용자의 승인에 따라 최신 main으로 배포를 진행한다. 배포 후보의 빌드·타입·단위 테스트 및 HTTP 회귀 검사를 통과했고 운영 사이트맵의 공개 URL 3,730개를 모두 보존했다. 운영 반영 직후 URL 검사·방화벽 로그·캐시를 확인하고, 14일 뒤 검색·인용 표본, 28일 이후 가능한 실사용 Core Web Vitals를 기준선과 비교한다.
 - 2026-11-28 운영 반영 완료. 커밋 `c129d80`과 Vercel 배포 `dpl_3xAuXqfrzq9Wr3WUfHdbLvwxmasU`의 운영 도메인 연결을 확인했다. 공개 주소 3,730개를 보존했고 HTTP 회귀 352개, Googlebot·Yeti 등 크롤러 요청 표본 18개, GitHub SEO CI를 통과했다.
+
+## 2026-11-29 daily collection
+
+- Matched 27 EU member-state accommodation totals to Eurostat’s annual report and reconciled them to the published EU total. Checked 10 universities, their scores and their places against the Times Higher Education white paper and results announcement. The annual report and the official white paper supplied the complete figures after the filtered tourism API request and the university landing page did not yield usable tables.
+- Filled both open Korean-date column slots with calculations from the original sources. The accommodation column covers the share of nights recorded in the four largest markets. The interdisciplinary science column compares the pillar scores of the two universities tied for seventh.
+- Data validation covered 3,464 ranking files and the columns with zero errors or warnings. Editorial checks reported zero private drafts. Type checking and the production build passed. The local production server confirmed all 37 ranking rows, both verified column tables and source links, homepage placement before the FAQ, archive, RSS, sitemap and 404 responses for unknown ranking and column URLs.

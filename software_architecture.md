@@ -671,3 +671,7 @@ Rolling Stone 록 곡 200위 목록을 검증된 수동 랭킹으로 main에 포
 - 홈 국가 목록과 국가별 지역 랭킹 목록을 서버 HTML 링크로 제공한다. 유효한 페이지 별칭은 한 번의 308로 정규화한다. 존재하지 않는 국가·목록 페이지는 렌더를 시작하기 전에 404로 처리한다.
 - 사이트맵 날짜는 랭킹 내용 해시와 컬럼 발행일을 기준으로 한다. 가이드의 출처 검토일은 본문에 표시한다. 검색 페이지와 보조 JSON API의 색인은 각각 메타 및 응답 헤더로 제외한다.
 - 공개 응답 회귀 검사는 기존 GitHub Actions에서 실행한다. 전체 canonical URL의 HTTP·제목·설명을 확인할 때는 `SEO_CHECK_ALL=1 npm run seo:check -- <base-url>`을 사용한다. 운영 지표와 검증 범위는 [SEO·AEO·GEO 보고서](SEO-AEO-GEO-REPORT.md)에 기록한다.
+
+## 2026-11-29 daily ranking snapshots
+
+The Eurostat snapshot stores exact guest-night counts from the October 2026 annual accommodation report. The Times Higher Education snapshot stores the white paper’s one-decimal scores and uses the ranking table’s competition ranking to render both seventh-place institutions. Both use the verified manual data format and record accessibility for the official reports. The two verified column records use the existing Korean-date publication slots and link to the matching snapshots.
