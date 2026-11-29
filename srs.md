@@ -612,3 +612,7 @@ The Sochi 2014 ranking displays the ten highest-placed National Paralympic Commi
 ## 2026-11-29 accommodation and interdisciplinary research
 
 The accommodation ranking covers all 27 EU members in 2025 and labels the measure as guest nights at covered establishments. The interdisciplinary science ranking displays the published top ten for the 2027 edition, including the shared seventh place, and documents the reporting and publication windows. The two daily columns explain how accommodation type and research-score weighting affect the comparisons.
+
+## 2026-11-30 renewable electricity and online shopping
+
+The rankings cover all 27 EU members in the 2025 reference year. The energy ranking labels the provisional share of gross electricity consumption. The purchase ranking uses people aged 16 to 74 who accessed the internet in the previous 12 months. The daily columns compare electricity with total energy and online buying among internet users with online buying across the survey population.

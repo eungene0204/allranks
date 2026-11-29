@@ -1,0 +1,77 @@
+{
+  "id": "how-eu-renewable-electricity-compares-with-total-energy-2025",
+  "title": "Austria’s Renewable Share Was 90.8% for Electricity and 44.2% for Energy Overall",
+  "summary": "In Eurostat’s provisional 2025 figures, Austria led the EU for renewable electricity share. Its overall renewable energy share was 46.6 percentage points lower, while Estonia’s overall share slightly exceeded its electricity share.",
+  "publishedOn": "2026-11-30",
+  "edition": "Eurostat renewable energy statistics, provisional 2025 data",
+  "sourceReview": "On 2026-11-30 the AllRanks assistant checked the 2025 REN_ELC and REN observations in Eurostat’s nrg_ind_ren dataset, confirmed the provisional flags and reviewed the definitions and reporting scope. Differences use the source’s one-decimal percentages.",
+  "verified": true,
+  "rankingIds": [
+    "eu-renewable-electricity-consumption-share-2025"
+  ],
+  "table": {
+    "caption": "Selected EU countries and the EU aggregate. Shares are provisional and shown to one decimal. The last column subtracts the overall share from the electricity share.",
+    "headers": [
+      "Area",
+      "Renewable electricity",
+      "Renewable energy overall",
+      "Difference (percentage points)"
+    ],
+    "rows": [
+      [
+        "Austria",
+        "90.8%",
+        "44.2%",
+        "+46.6"
+      ],
+      [
+        "Sweden",
+        "89.2%",
+        "65.4%",
+        "+23.8"
+      ],
+      [
+        "Estonia",
+        "41.1%",
+        "42.3%",
+        "−1.2"
+      ],
+      [
+        "EU aggregate",
+        "49.9%",
+        "26.2%",
+        "+23.7"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A narrow lead in electricity opens into a wider gap across energy uses",
+      "paragraphs": [
+        "Austria and Sweden were the top two EU countries in Eurostat’s renewable electricity measure in 2025. Austria led by 1.6 percentage points. Sweden’s overall renewable energy share exceeded Austria’s by 21.2 points.",
+        "Across the EU as a whole, renewables accounted for 49.9% of gross electricity consumption and 26.2% of gross final energy consumption. Estonia shows that the difference can run in either direction. Its overall share was 1.2 points higher than its electricity share."
+      ]
+    },
+    {
+      "title": "The overall indicator includes heating and transport",
+      "paragraphs": [
+        "The electricity indicator compares eligible renewable electricity generation with gross electricity consumption. That denominator accounts for electricity imports and exports. The overall indicator covers a broader set of end uses, including heating, cooling and transport.",
+        "The gap compares two percentage shares with different denominators. Quantifying the contribution of any individual sector would require its energy volumes and renewable share. The 2025 observations are provisional and use Eurostat’s updated Renewable Energy Directive accounting."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat 2025 renewable energy dataset",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025"
+    },
+    {
+      "title": "Eurostat renewable energy statistics and methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics"
+    },
+    {
+      "title": "Eurostat definition of gross national electricity consumption",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Gross_electricity_consumption"
+    }
+  ]
+}

@@ -675,3 +675,7 @@ Rolling Stone 록 곡 200위 목록을 검증된 수동 랭킹으로 main에 포
 ## 2026-11-29 daily ranking snapshots
 
 The Eurostat snapshot stores exact guest-night counts from the October 2026 annual accommodation report. The Times Higher Education snapshot stores the white paper’s one-decimal scores and uses the ranking table’s competition ranking to render both seventh-place institutions. Both use the verified manual data format and record accessibility for the official reports. The two verified column records use the existing Korean-date publication slots and link to the matching snapshots.
+
+## 2026-11-30 daily ranking snapshots
+
+The two verified manual Eurostat snapshots store the published precision and source-access observations for the 2025 renewable electricity and online shopping series. The two Korean-date column records link to those rankings and compare the original source measures with different denominators.
