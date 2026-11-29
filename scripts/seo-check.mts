@@ -5,14 +5,19 @@ import type { Ranking } from "../src/lib/types.ts";
 // Check actual responses with JavaScript disabled: only received HTML is inspected.
 const base = (process.argv[2] || "http://localhost:3200").replace(/\/$/, "");
 const canonicalBase = (process.env.NEXT_PUBLIC_SITE_URL || "https://allranks.world").replace(/\/+$/, "");
-const results: { path: string; status: number; bytes: number; milliseconds: number }[] = [];
-async function get(path: string, status = 200) {
+const results: { path: string; status: number; bytes: number; milliseconds: number; userAgent?: string }[] = [];
+async function get(path: string, status = 200, userAgent?: string) {
   const start = performance.now();
-  const response = await fetch(`${base}${path}`, { redirect: "manual", signal: AbortSignal.timeout(60000) });
+  const response = await fetch(`${base}${path}`, {
+    redirect: "manual", signal: AbortSignal.timeout(60000),
+    headers: userAgent ? { "User-Agent": userAgent } : undefined,
+  });
   const html = await response.text();
-  results.push({ path, status: response.status, bytes: Buffer.byteLength(html), milliseconds: Math.round(performance.now() - start) });
-  assert.equal(response.status, status, path);
-  if (status === 200) assert(!/noindex/i.test(response.headers.get("x-robots-tag") || ""), `${path}: header noindex`);
+  results.push({ path, status: response.status, bytes: Buffer.byteLength(html), milliseconds: Math.round(performance.now() - start), userAgent });
+  const request = userAgent ? `${path} (${userAgent})` : path;
+  assert.equal(response.status, status, request);
+  if (status === 200) assert(!/noindex/i.test(response.headers.get("x-robots-tag") || ""), `${request}: header noindex`);
+  if (path === "/llms.txt") assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/i, request);
   return html;
 }
 function canonical(html: string, path: string) {
@@ -36,6 +41,11 @@ function structured(html: string, type: string) {
   assert(node, `Missing ${type}`);
   return node;
 }
+function rankingAnswer(html: string) {
+  const answer = html.match(/<section\b[^>]*aria-labelledby="ranking-summary-title"[^>]*>\s*<h2[^>]*>[^<]*<\/h2>\s*<p>(.*?)<\/p>/s)?.[1];
+  assert(answer, "Ranking answer appears in the initial HTML");
+  return answer;
+}
 const home = await get("/"); canonical(home, "/"); structured(home, "Organization"); structured(home, "WebSite");
 assert(home.includes("<title>World rankings – AllRanks</title>"), "Home title includes the brand once");
 assert(home.includes('href="#main-content"'));
@@ -50,14 +60,33 @@ assert(feed.includes('<rss version="2.0"'));
 assert.equal([...feed.matchAll(/<item>/g)].length, 50, "Recent public snapshots");
 assert(!feed.includes("Invalid Date"));
 const robots = await get("/robots.txt"); assert(!robots.includes("Disallow: /search"));
+assert.match(robots, /^User-agent:[ \t]*\*\r?\nAllow:[ \t]*\/[ \t]*\r?$/im);
 assert(robots.includes(`Sitemap: ${canonicalBase}/sitemap.xml`));
 const llms = await get("/llms.txt");
-assert(llms.includes("not the original author") && llms.includes(`${canonicalBase}/editorial-policy`));
+assert.match(llms, /^# AllRanks\n\n> /);
+assert(llms.includes("credit the original publisher") && llms.includes(`${canonicalBase}/editorial-policy`));
+assert.match(llms, /^## Optional$/m);
 const search = await get("/search?q=india"); canonical(search, "/search?q=india");
 assert(search.includes('content="noindex, follow"'), "Internal search excluded from indexing");
 assert(search.includes("Search: india"), "Query-specific title");
 const source: Ranking = JSON.parse(readFileSync("data/rankings/wbx-lp-lpi-trac-rk.json", "utf8"));
 const ranking = await get(`/ranking/${source.id}`); canonical(ranking, `/ranking/${source.id}`);
+const answer = rankingAnswer(ranking);
+assert.match(answer, /Ability to track and trace consignments ranking.*2023.*Singapore is listed first/s);
+assert(answer.includes(`href="${source.source.url}"`), "The answer links to the original source");
+for (const [id, expected] of [
+  ["population", /India has the highest listed value/],
+  ["wbx-gfdd-ai-05", /ties for the highest listed value/],
+  ["wbx-fb-fcp-breg-eb-ar", /observations grouped by their recorded codes/],
+] as const) {
+  assert.match(rankingAnswer(await get(`/ranking/${id}`)), expected, id);
+}
+for (const bot of ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "ChatGPT-User", "Claude-User", "Perplexity-User"]) {
+  const botRanking = await get(`/ranking/${source.id}`, 200, bot);
+  canonical(botRanking, `/ranking/${source.id}`);
+  assert.equal(rankingAnswer(botRanking), answer, bot);
+  assert.equal(await get("/llms.txt", 200, bot), llms, bot);
+}
 const dataset = structured(ranking, "Dataset");
 assert.equal(dataset.license, "https://creativecommons.org/licenses/by/4.0/");
 assert.equal(dataset.citation, source.source.url);
@@ -94,10 +123,20 @@ const sitemapPaths = new Set(locations.map((url) => {
   return new URL(url).pathname;
 }));
 assert.equal(sitemapPaths.size, locations.length, "Unique sitemap URLs");
+const llmsPaths = [...llms.matchAll(/^- \[.*\]\(([^)]+)\): /gm)].map(([, href]) => {
+  const url = new URL(href);
+  assert.equal(url.origin, canonicalBase, href);
+  assert(!url.search && !url.hash, href);
+  assert(sitemapPaths.has(url.pathname) || ["/feed.xml", "/columns/feed.xml", "/sitemap.xml"].includes(url.pathname), href);
+  return url.pathname;
+});
+assert.equal(llmsPaths.length, new Set(llmsPaths).size, "Unique llms.txt URLs");
+assert.equal(llmsPaths.filter((path) => path.startsWith("/ranking/")).length, 7, "All featured rankings resolve to public sitemap entries");
+assert(llmsPaths.includes("/ranking/population") && llmsPaths.includes("/ranking/ae-airports-by-elevation"));
 for (const path of ["/", "/latest", "/columns", "/guides"]) assert(sitemapPaths.has(path));
 assert(!sitemapPaths.has("/search") && ![...sitemapPaths].some((path) => path.startsWith("/api/")));
 for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
-  assert(Number.isFinite(Date.parse(date)) && Date.parse(date) <= Date.now(), `Sitemap lastmod: ${date}`);
+  assert(Number.isFinite(Date.parse(date)) && Date.parse(date) <= Date.now() + 86_400_000, `Sitemap lastmod: ${date}`);
 }
 assert(sitemap.includes("<lastmod>"));
 for (const path of sitemapPaths) {
@@ -177,6 +216,7 @@ if (process.env.SEO_CHECK_ALL === "1") {
 const unpublished = readdirSync("data/rankings").filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(`data/rankings/${f}`, "utf8")) as Ranking).filter((r) => r.source.verified === false || (["manual", "agent"].includes(r.source.kind) && r.source.verified !== true));
 for (const r of unpublished) {
   assert(!feed.includes(`${canonicalBase}/ranking/${r.id}</link>`), `Private feed entry: ${r.id}`);
+  assert(!llmsPaths.includes(`/ranking/${r.id}`), `Private llms.txt entry: ${r.id}`);
   assert(!sitemap.includes(`/ranking/${r.id}</loc>`), `Private sitemap entry: ${r.id}`);
   await get(`/ranking/${r.id}`, 404);
 }

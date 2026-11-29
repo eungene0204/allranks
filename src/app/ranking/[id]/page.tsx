@@ -80,7 +80,10 @@ export default async function RankingPage({ params }: Props) {
       </div>}
       <section className="ranking-summary" aria-labelledby="ranking-summary-title">
         <h2 id="ranking-summary-title">At a glance</h2>
-        <p>{rankingSummary(r)}</p>
+        <p>
+          {rankingSummary(r)} The data come from{" "}
+          {r.source.url ? <a href={r.source.url}>{r.source.name}</a> : r.source.name}.
+        </p>
       </section>
       <p className="muted">Reference: {r.asOf ?? r.year} · Unit: {r.unit} · {r.items.length} listed entries.
         {hasHistory && <>{" "}<a className="history-jump" href="#ranking-history-title">See year-by-year change ↓</a></>}
@@ -91,12 +94,10 @@ export default async function RankingPage({ params }: Props) {
       <RankingTable ranking={r} />
       {hasHistory && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
 
-      {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && (
-        <section className="ranking-summary" aria-labelledby="rock-reading-title">
-          <h2 id="rock-reading-title">How to read this list</h2>
-          <p>The positions follow Rolling Stone’s editorial selections across rock styles. The list includes tracks the publisher dates to 2000, and the table retains its release-year labels.</p>
-        </section>
-      )}
+      {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <section className="ranking-summary" aria-labelledby="rock-reading-title">
+        <h2 id="rock-reading-title">How to read this list</h2>
+        <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>
+      </section>}
       <RankingCoverage ranking={r} />
       <RankingReading ranking={r} />
       <RankingContext ranking={r} />

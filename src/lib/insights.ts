@@ -112,23 +112,34 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
   return out;
 }
 
-/** Full answer for the page introduction; the linked source is displayed separately. */
-export function rankingSummary(r: Ranking): string {
-  const first = ranked(r)[0];
-  if (!first) return `${period(r)}: ${r.desc}`;
+function rankingFinding(r: Ranking): string {
+  const entries = ranked(r);
+  const first = entries[0];
+  if (!first) return "the table has no entries.";
   const profile = editorialProfile(r).id;
-  if (profile === "local-currency") return `${period(r)}: ${r.items.length} recorded local-currency amounts. Raw amounts in different currencies do not establish a comparable international ranking.`;
-  if (profile === "binary") return `${period(r)}: ${r.items.length} coded observations. Equal codes are groups, not different measured performance levels.`;
-  if (profile === "p-value") return `${period(r)}: ${r.items.length} statistical test results. P-values are not effect sizes or country performance scores.`;
-  if (profile === "projection") return `${period(r)}: ${r.items.length} scenario-based projections. Read the horizon, assumptions and population group before interpreting the ordering.`;
-  if (r.entityType === "sector") return `${period(r)}: ${first.name} had the largest net employment change at ${formatValue(r, first.value)}. ${r.items.length} U.S. industry sectors.`;
-  if (r.entityType === "bank") return `${r.editionYear ?? period(r)}: ${first.name} ranks first by total assets at ${formatValue(r, first.value)}. ${r.items.length} banks.`;
-  return `${period(r)}: ${first.name} ${r.entityType === "product" ? "is listed first in the source" : `has the ${r.order === "asc" ? "lowest" : "highest"} value among the listed entries`}${r.entityType ? "" : ` at ${formatValue(r, first.value)}`}. ${r.items.length} entries${r.entityType ? "." : `; unit: ${r.unit}.`}`;
+  if (profile === "local-currency") return `the table contains ${entries.length} amounts in local currencies. International comparisons require conversion to a common currency.`;
+  if (profile === "binary") return `the table contains ${entries.length} observations grouped by their recorded codes.`;
+  if (profile === "p-value") return `the table contains ${entries.length} p-values for statistical tests. Use effect sizes to compare the size of the differences.`;
+  if (profile === "projection") return `the table contains ${entries.length} projections. The estimates depend on the scenario assumptions, time horizon and populations covered.`;
+
+  const tied = entries[1]?.value === first.value;
+  if (profile === "ordinal" || /^(rank( position)?|chart position)$/i.test(r.unit)) {
+    return `${first.name} ${tied ? "shares the first position" : "is listed first"} in a table of ${entries.length} entries.`;
+  }
+
+  const direction = r.order === "asc" ? "lowest" : "highest";
+  return `${first.name} ${tied ? "ties for" : "has"} the ${direction} listed value at ${formatValue(r, first.value)}. The table covers ${entries.length} entries and reports values in ${r.unit}.`;
+}
+
+/** A complete answer that retains the metric and period when quoted on its own. */
+export function rankingSummary(r: Ranking): string {
+  const reference = r.editionYear ? `${r.editionYear} edition, ${period(r)} data` : period(r);
+  return `In “${rankingSearchTitle(r)}” (${reference}), ${rankingFinding(r)}`;
 }
 
 /** A concise, topic-specific search snippet without repeating a long source definition. */
 export function rankingSnippet(r: Ranking): string {
-  const text = `${rankingSearchTitle(r)}. ${rankingSummary(r)}`;
+  const text = `${rankingSearchTitle(r)}. In the ${period(r)} data, ${rankingFinding(r)}`;
   if (text.length <= 200) return text;
   return `${text.slice(0, 197).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "")}…`;
 }
