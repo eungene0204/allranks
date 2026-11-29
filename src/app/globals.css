@@ -601,7 +601,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .globe-canvas { position: absolute; inset: 0; }
 .globe-canvas canvas { width: 100%; height: 100%; display: block; }
 
-/* Clickable hit areas positioned each frame over the canvas dots; hidden (scale 0) when the country faces away. */
+/* Clickable hit areas translate with the canvas flags and scale out when hidden. */
 .marker-hit {
   position: absolute; left: 0; top: 0;
   width: var(--hit, 28px); height: var(--hit, 28px); translate: -50% -50%; scale: var(--vis, 0);
