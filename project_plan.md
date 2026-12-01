@@ -753,3 +753,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Verified all 54 member-state observations against Eurostat’s 2025 data, checked units, reference year, coverage and provisional flags, and sorted the published values. The original APIs supplied complete observations for both indicators.
 - Filled both open Korean-date column slots. Recomputed the energy and online purchasing gaps from the published values and linked both columns to the data and definitions.
 - Data validation covered 3,466 ranking files and the columns with zero errors or warnings. The editorial check found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks covered all 54 rendered ranking rows, both column tables, homepage placement before the FAQ, archives, RSS, sitemap, search and unknown-page 404 responses.
+
+## 2026-12-02 daily collection
+
+- Matched 22 maritime passenger throughput rows and 27 part-time employment rows to Eurostat’s original APIs. Verified the measures and their scope against the accompanying methodology. The employment ranking pins the October API snapshot because the November article reports a different Netherlands estimate.
+- Filled both open Korean-date column slots. Recomputed the EU shares for the highest-throughput countries and the part-time employment gaps from the published values. Switched from the circular material use candidate after the source request timed out.
+- Data validation covered 3,468 ranking files and the columns with zero errors or warnings. Editorial coverage reported zero private drafts. Type checking and the production build passed. The local production server confirmed all 49 ranking rows, both columns and source links, homepage placement before the FAQ, archive, RSS, sitemap and unknown-page 404 behavior.

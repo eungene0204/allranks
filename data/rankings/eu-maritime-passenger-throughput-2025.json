@@ -1,0 +1,136 @@
+{
+  "id": "eu-maritime-passenger-throughput-2025",
+  "title": "Maritime Passenger Throughput by EU Country (2025)",
+  "category": "economy",
+  "icon": "⛴️",
+  "desc": "Passengers embarking and disembarking at covered seaports in the 22 maritime EU member states in 2025. Throughput counts port movements, so a trip between EU ports can contribute at both ends. Romania reported zero.",
+  "unit": "thousand passenger movements",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Country level - passengers embarked and disembarked in all ports (mar_mp_aa_cph)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_mp_aa_cph?lang=en&time=2025",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Maritime_passenger_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-02 (Korea time), the AllRanks assistant (Codex) matched all 22 maritime EU member names and annual THS_PAS values to Eurostat’s November 2026 release and sorted the reported values descending. The five EU members without maritime ports, aggregates and non-members are outside the ranking. Covered ports are primarily main ports. Counts are published in thousands and may count a passenger at both departure and arrival."
+  },
+  "updatedAt": "2026-12-01T17:06:46.150042+00:00",
+  "items": [
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 96536
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 81219
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 42115
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 37344
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 34581
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 28304
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 24643
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 22957
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 16807
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 14647
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 13728
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 2736
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 2356
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 1882
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 1725
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 903
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 383
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 369
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 118
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 29
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 10
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 0
+    }
+  ]
+}

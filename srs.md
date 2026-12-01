@@ -616,3 +616,7 @@ The accommodation ranking covers all 27 EU members in 2025 and labels the measur
 ## 2026-11-30 renewable electricity and online shopping
 
 The rankings cover all 27 EU members in the 2025 reference year. The energy ranking labels the provisional share of gross electricity consumption. The purchase ranking uses people aged 16 to 74 who accessed the internet in the previous 12 months. The daily columns compare electricity with total energy and online buying among internet users with online buying across the survey population.
+
+## 2026-12-02 maritime passengers and part-time employment
+
+The maritime ranking covers the 22 EU members with maritime ports and counts embarkations and disembarkations. The employment ranking covers all 27 EU members and measures the part-time share of employed people aged 20 to 64. The two columns explain port traffic concentration and differences in part-time employment shares between women and men.

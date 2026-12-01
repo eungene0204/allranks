@@ -3256,6 +3256,24 @@
       "contentType": "application/json",
       "title": "Individuals using the internet for buying goods or services",
       "bytesRead": 6674
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_mp_aa_cph?lang=en&time=2025",
+      "checkedAt": "2026-12-01T17:06:46.150042+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_mp_aa_cph?lang=en&time=2025",
+      "contentType": "application/json",
+      "title": "Country level - passengers embarked and disembarked in all ports",
+      "bytesRead": 4582
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_eppga?lang=en&time=2025",
+      "checkedAt": "2026-12-01T17:06:46.150042+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_eppga?lang=en&time=2025",
+      "contentType": "application/json",
+      "title": "Persons in part-time employment by age - % of total employment",
+      "bytesRead": 36706
     }
   ]
 }

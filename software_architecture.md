@@ -679,3 +679,7 @@ The Eurostat snapshot stores exact guest-night counts from the October 2026 annu
 ## 2026-11-30 daily ranking snapshots
 
 The two verified manual Eurostat snapshots store the published precision and source-access observations for the 2025 renewable electricity and online shopping series. The two Korean-date column records link to those rankings and compare the original source measures with different denominators.
+
+## 2026-12-02 daily ranking snapshots
+
+Two verified manual Eurostat snapshots store maritime passenger throughput in published thousands and part-time employment shares to one decimal. Their API access observations accompany the data. Both dated column records link to their source ranking and reuse the existing publication flow.

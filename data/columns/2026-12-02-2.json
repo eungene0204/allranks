@@ -1,0 +1,77 @@
+{
+  "id": "part-time-employment-gaps-netherlands-austria-germany-2025",
+  "title": "The Netherlands Led EU Part-Time Employment, With a 41.8-Point Gap",
+  "summary": "Among employed people aged 20 to 64, the Netherlands had the highest part-time share in the EU in this 2025 Eurostat snapshot. The rate was 60.8% for women and 19.0% for men, a gap of 41.8 percentage points.",
+  "publishedOn": "2026-12-02",
+  "edition": "EU Labour Force Survey, 2025 annual data, Eurostat API snapshot dated 30 October 2026",
+  "sourceReview": "On 2026-12-02 the AllRanks assistant checked the total, female and male estimates in lfsa_eppga for the displayed geographies and recomputed gaps from the published one-decimal values. The November methodology article’s Netherlands chart uses different figures. The table and calculations consistently use the dated API snapshot.",
+  "verified": true,
+  "rankingIds": [
+    "eu-part-time-employment-share-2025"
+  ],
+  "table": {
+    "caption": "Share of employed people aged 20 to 64 whose main job was part-time. The gap subtracts the men’s share from the women’s share.",
+    "headers": [
+      "Area",
+      "All workers",
+      "Women",
+      "Men",
+      "Gap"
+    ],
+    "rows": [
+      [
+        "Netherlands",
+        "38.9%",
+        "60.8%",
+        "19.0%",
+        "41.8 pp"
+      ],
+      [
+        "Austria",
+        "30.2%",
+        "49.6%",
+        "12.5%",
+        "37.1 pp"
+      ],
+      [
+        "Germany",
+        "29.2%",
+        "48.7%",
+        "11.6%",
+        "37.1 pp"
+      ],
+      [
+        "EU aggregate",
+        "17.0%",
+        "27.5%",
+        "7.8%",
+        "19.7 pp"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Austria and Germany had the same gap",
+      "paragraphs": [
+        "Austria and Germany were second and third in the all-worker ranking, at 30.2% and 29.2%. Their gaps between women and men were both 37.1 percentage points at the published precision. Across the EU, the gap was 19.7 points."
+      ]
+    },
+    {
+      "title": "Definitions matter when comparing countries",
+      "paragraphs": [
+        "The survey covers residents of private households and classifies a worker’s main job. Most countries use respondents’ own classification, while the Netherlands applies a 35-hour limit. Eurostat also flags definition differences for France and Spain in the series.",
+        "Each rate uses employed people in the specified group as its denominator. The table shows how common part-time work is among employed women and men. It gives no estimate of how many hours each group worked or why workers chose those arrangements."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat 2025 data (lfsa_eppga)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_eppga?lang=en&time=2025"
+    },
+    {
+      "title": "Eurostat part-time employment definitions and survey methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Part-time_and_full-time_employment_-_statistics"
+    }
+  ]
+}
