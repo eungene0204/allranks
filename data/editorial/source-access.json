@@ -3274,6 +3274,42 @@
       "contentType": "application/json",
       "title": "Persons in part-time employment by age - % of total employment",
       "bytesRead": 36706
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_ac_cur?lang=en&time=2025",
+      "checkedAt": "2026-12-02T15:02:24.267477+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_ac_cur?lang=en&time=2025",
+      "contentType": "application/json",
+      "title": "Eurostat circular material use rate API",
+      "bytesRead": 3625
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2025&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+      "checkedAt": "2026-12-02T15:02:24.267477+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2025&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+      "contentType": "application/json",
+      "title": "Eurostat e-government activities API",
+      "bytesRead": 4555
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_ac_cur_esms.htm",
+      "checkedAt": "2026-12-02T15:02:24.267477+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/env_ac_cur_esms.htm",
+      "contentType": "text/html",
+      "title": "Eurostat circular material use rate methodology",
+      "bytesRead": 188556
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-government_and_electronic_identification",
+      "checkedAt": "2026-12-02T15:02:24.267477+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-government_and_electronic_identification",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Eurostat e-government and electronic identification",
+      "bytesRead": 100000
     }
   ]
 }

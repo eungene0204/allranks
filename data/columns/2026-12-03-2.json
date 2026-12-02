@@ -1,0 +1,65 @@
+{
+  "id": "denmark-romania-egovernment-use-gap-2025",
+  "title": "Denmark and Romania Were 73.87 Points Apart in Online Public Service Use",
+  "summary": "In Eurostat’s 2025 household ICT survey, 97.99% of people aged 16 to 74 in Denmark reported using a public authority website or app in the previous year. In Romania, the share was 24.12%.",
+  "publishedOn": "2026-12-03",
+  "edition": "Eurostat household ICT survey, 17 April 2026 API snapshot for 2025",
+  "sourceReview": "On 2026-12-03, the AllRanks assistant checked all 27 national estimates and the EU aggregate in the filtered and complete isoc_ciegi_ac responses, recomputed the gap at the published precision and reviewed the survey definition. The April API snapshot takes precedence over the March-extracted article where their figures differ.",
+  "verified": true,
+  "rankingIds": [
+    "eu-egovernment-use-2025"
+  ],
+  "table": {
+    "caption": "Share of people aged 16 to 74 who reported using a public authority website or app within the previous 12 months.",
+    "headers": [
+      "Area",
+      "Share of people"
+    ],
+    "rows": [
+      [
+        "Denmark",
+        "97.99%"
+      ],
+      [
+        "Netherlands",
+        "96.21%"
+      ],
+      [
+        "EU aggregate",
+        "71.88%"
+      ],
+      [
+        "Bulgaria",
+        "35.95%"
+      ],
+      [
+        "Romania",
+        "24.12%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Nineteen members were above the EU estimate",
+      "paragraphs": [
+        "Denmark and the Netherlands led the ranking. Bulgaria and Romania had the lowest reported shares. The difference between Denmark and Romania was 73.87 percentage points using the published two-decimal estimates. Nineteen member states exceeded the EU aggregate of 71.88%."
+      ]
+    },
+    {
+      "title": "A website visit can count as use",
+      "paragraphs": [
+        "The survey asks about personal use over the preceding 12 months. Activities range from looking up information to submitting a tax return. The indicator measures the reach of public websites and apps among people in the age group, including people who had never been online. It cannot show which transactions were completed or how easy they were."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat 2025 public authority website and app use",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2025&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL"
+    },
+    {
+      "title": "Eurostat household ICT survey and e-government methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-government_and_electronic_identification"
+    }
+  ]
+}

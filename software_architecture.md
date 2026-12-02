@@ -683,3 +683,7 @@ The two verified manual Eurostat snapshots store the published precision and sou
 ## 2026-12-02 daily ranking snapshots
 
 Two verified manual Eurostat snapshots store maritime passenger throughput in published thousands and part-time employment shares to one decimal. Their API access observations accompany the data. Both dated column records link to their source ranking and reuse the existing publication flow.
+
+## 2026-12-03 daily ranking snapshots
+
+Two verified manual Eurostat snapshots preserve the published one-decimal circular material use rates and two-decimal e-government use estimates. The source records pin the API selections and list the methodology separately. Both Korean-date column records link to the corresponding ranking through the existing publication flow.

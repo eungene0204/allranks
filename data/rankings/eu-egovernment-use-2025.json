@@ -1,0 +1,161 @@
+{
+  "id": "eu-egovernment-use-2025",
+  "title": "Use of Public Authority Websites and Apps in EU Countries (2025)",
+  "category": "tech",
+  "icon": "💻",
+  "desc": "Share of people aged 16 to 74 who reported using a public authority website or app in the previous 12 months. Covers all 27 EU member states in the 2025 household ICT survey.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, E-government activities of individuals via websites or apps (isoc_ciegi_ac)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2025&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-government_and_electronic_identification"
+    ],
+    "verified": true,
+    "note": "On 2026-12-03 (Korea time), the AllRanks assistant (Codex) verified the names, published values, flags and descending order for all 27 EU member states. Annual I_IGOVANYS, PC_IND, IND_TOTAL series from the 17 April 2026 API snapshot. No flags appear on these national values. Aggregates and non-members are excluded. The March-extracted methodology article gives a different result for France. This ranking uses the API snapshot consistently."
+  },
+  "updatedAt": "2026-12-02T15:02:24.267477+00:00",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 97.99
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 96.21
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 96.06
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 96.0
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 91.0
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 88.63
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 87.71
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 87.33
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 84.88
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 80.72
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 80.11
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 78.26
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 77.86
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 76.54
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 76.38
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 74.3
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 74.25
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 72.12
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 71.99
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 70.06
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 66.5
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 65.68
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 62.87
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 61.13
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 57.73
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 35.95
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 24.12
+    }
+  ]
+}

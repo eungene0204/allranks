@@ -1,0 +1,161 @@
+{
+  "id": "eu-circular-material-use-rate-2025",
+  "title": "Circular Material Use Rates in EU Countries (2025)",
+  "category": "energy",
+  "icon": "♻️",
+  "desc": "Estimated share of overall material use supplied by materials recovered and fed back into the economy. Covers all 27 EU member states. Eurostat imputes missing waste-treatment data for odd years. The 2025 API marks 26 national rates and the EU aggregate as imputed.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Circular material use rate (env_ac_cur)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_ac_cur?lang=en&time=2025",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/env_ac_cur_esms.htm"
+    ],
+    "verified": true,
+    "note": "On 2026-12-03 (Korea time), the AllRanks assistant (Codex) verified the names, published values, flags and descending order for all 27 EU member states. Annual percentage series for 2025 from the 30 November 2026 API snapshot. Luxembourg is the only national observation without an imputation flag. The EU aggregate is excluded and equal published values are listed alphabetically. Eurostat adjusts recovered waste for trade in waste destined for recycling."
+  },
+  "updatedAt": "2026-12-02T15:02:24.267477+00:00",
+  "items": [
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 29.5
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 23.5
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 21.8
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 21.5
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 21.4
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 18.1
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 15.2
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 13.5
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 13.4
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 13.0
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 11.8
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 9.2
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 9.1
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 8.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 8.7
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 6.8
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 6.8
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 6.7
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 6.7
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 6.2
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 6.0
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 4.8
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 4.5
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 3.6
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 3.4
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 2.2
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 1.4
+    }
+  ]
+}

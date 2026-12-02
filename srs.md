@@ -620,3 +620,7 @@ The rankings cover all 27 EU members in the 2025 reference year. The energy rank
 ## 2026-12-02 maritime passengers and part-time employment
 
 The maritime ranking covers the 22 EU members with maritime ports and counts embarkations and disembarkations. The employment ranking covers all 27 EU members and measures the part-time share of employed people aged 20 to 64. The two columns explain port traffic concentration and differences in part-time employment shares between women and men.
+
+## 2026-12-03 circular material use and e-government
+
+Both 2025 rankings cover all 27 EU member states. Circular material use is measured as a share of overall material use and carries an imputation caveat. E-government use is measured among people aged 16 to 74 over the preceding 12 months. The daily columns compare national estimates and the EU aggregates at the precision published by Eurostat.

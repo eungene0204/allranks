@@ -1,0 +1,66 @@
+{
+  "id": "netherlands-eu-circular-material-use-gap-2025",
+  "title": "The Netherlands Led the EU in Circular Material Use",
+  "summary": "Recycled materials supplied an estimated 29.5% of overall material use in the Netherlands in 2025. That was 6.0 percentage points above Belgium and 17.7 points above the EU aggregate.",
+  "publishedOn": "2026-12-03",
+  "edition": "Eurostat circular material use data, 30 November 2026 snapshot for 2025",
+  "sourceReview": "On 2026-12-03, the AllRanks assistant checked all 27 national rates and the EU aggregate in env_ac_cur, verified the imputation flags and compared the published one-decimal percentages and definitions.",
+  "verified": true,
+  "rankingIds": [
+    "eu-circular-material-use-rate-2025"
+  ],
+  "table": {
+    "caption": "Share of overall material use supplied by recovered materials. Eurostat flags every figure in this table as imputed.",
+    "headers": [
+      "Area",
+      "Circular material use"
+    ],
+    "rows": [
+      [
+        "Netherlands",
+        "29.5%"
+      ],
+      [
+        "Belgium",
+        "23.5%"
+      ],
+      [
+        "Malta",
+        "21.8%"
+      ],
+      [
+        "Slovakia",
+        "11.8%"
+      ],
+      [
+        "EU aggregate",
+        "11.8%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Ten countries exceeded the EU rate",
+      "paragraphs": [
+        "The Netherlands, Belgium and Malta were the top three. Ten countries were above the EU aggregate of 11.8%, and Slovakia matched it at the published precision. The EU rate reflects the bloc’s overall material use, so countries with larger material flows have more influence on the aggregate."
+      ]
+    },
+    {
+      "title": "The denominator includes primary materials",
+      "paragraphs": [
+        "Eurostat divides estimated circular material use by the sum of domestic material consumption and circular material use. It adjusts the quantity recycled domestically for imports and exports of waste destined for recycling. A higher share can come from more recovered materials or lower primary material consumption.",
+        "Eurostat fills gaps in waste-treatment data for odd years. In the 2025 snapshot, 26 of the 27 national rates carry an imputation flag. Differences in this column use the one-decimal rates as published."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat 2025 circular material use rates",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_ac_cur?lang=en&time=2025"
+    },
+    {
+      "title": "Eurostat circular material use methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_ac_cur_esms.htm"
+    }
+  ]
+}
