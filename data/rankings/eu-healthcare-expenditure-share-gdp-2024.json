@@ -1,0 +1,162 @@
+{
+  "id": "eu-healthcare-expenditure-share-gdp-2024",
+  "title": "Current Healthcare Expenditure as a Share of GDP in EU Countries (2024)",
+  "category": "society",
+  "icon": "🏥",
+  "desc": "Current expenditure on healthcare goods and services consumed by residents, across all financing schemes, as a share of GDP for the 27 EU member states in 2024.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2024,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat healthcare expenditure as a share of GDP API",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=en&time=2024&unit=PC_GDP&icha11_hf=TOT_HF",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/hlth_sha11_esms.htm",
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Healthcare_expenditure_statistics_-_overview"
+    ],
+    "verified": true,
+    "note": "On 2026-12-04 (Korea time), the AllRanks assistant (Codex) matched all 27 EU member-state names, values and flags in the filtered API against the full annual dataset and checked the descending order. The 4 November 2026 API snapshot reports percentages of GDP and excludes capital investment. Finland and Malta are provisional. The EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-03T15:02:12.501121+00:00",
+  "items": [
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 12.21
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 11.71
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 11.33
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 11.16
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 11.07
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 10.64
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 10.2
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 10.1
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 9.59
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 9.29
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 9.25
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 8.67
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 8.65
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 8.54
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 8.46
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 8.39
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 8.35
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 8.0
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 7.98
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 7.96
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 7.84
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 7.62
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 7.55
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 6.45
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 6.45
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 6.16
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 5.74
+    }
+  ]
+}

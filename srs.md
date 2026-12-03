@@ -624,3 +624,9 @@ The maritime ranking covers the 22 EU members with maritime ports and counts emb
 ## 2026-12-03 circular material use and e-government
 
 Both 2025 rankings cover all 27 EU member states. Circular material use is measured as a share of overall material use and carries an imputation caveat. E-government use is measured among people aged 16 to 74 over the preceding 12 months. The daily columns compare national estimates and the EU aggregates at the precision published by Eurostat.
+
+## 2026-12-04 heating affordability and healthcare expenditure
+
+Both rankings cover the 27 EU member states. The heating ranking reports the share of people in private households that could not afford adequate warmth in 2025. The healthcare ranking reports current expenditure across all financing schemes as a share of GDP in 2024. The linked column also compares nominal euros per inhabitant.
+
+The RSS feed lists recent verified columns alongside ranking updates. Column timestamps use the start of the editorial date in Korea.

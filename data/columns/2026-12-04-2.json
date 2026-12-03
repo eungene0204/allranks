@@ -1,0 +1,75 @@
+{
+  "id": "luxembourg-healthcare-spending-two-denominators-2024",
+  "title": "Why Luxembourg Tops One EU Healthcare Spending Measure and Trails Another",
+  "summary": "Luxembourg recorded the EU’s highest current healthcare spending per inhabitant in 2024 (€7,305.47) and the lowest share of GDP (5.74%). Germany led by share of GDP at 12.21%.",
+  "publishedOn": "2026-12-04",
+  "edition": "Eurostat System of Health Accounts, 4 November 2026 API snapshot for 2024",
+  "sourceReview": "On 2026-12-04, the AllRanks assistant checked both units, all 27 national observations and the EU aggregate in each series, financing coverage, reference year and flags against the full Eurostat data and methodology.",
+  "verified": true,
+  "rankingIds": [
+    "eu-healthcare-expenditure-share-gdp-2024"
+  ],
+  "table": {
+    "caption": "Current healthcare expenditure across all financing schemes, at Eurostat’s published precision.",
+    "headers": [
+      "Area",
+      "Share of GDP",
+      "Euros per inhabitant"
+    ],
+    "rows": [
+      [
+        "Luxembourg",
+        "5.74%",
+        "€7,305.47"
+      ],
+      [
+        "Germany",
+        "12.21%",
+        "€6,327.98"
+      ],
+      [
+        "Ireland",
+        "6.45%",
+        "€6,727.60"
+      ],
+      [
+        "EU aggregate",
+        "10.16%",
+        "€4,074.88"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Changing the denominator changes the comparison",
+      "paragraphs": [
+        "Luxembourg spent €977.49 more per inhabitant than Germany, while Germany devoted a share of GDP 6.47 percentage points higher. Both ratios start with current healthcare spending across all financing schemes. One divides it by the resident population and the other by domestic economic output.",
+        "Eurostat points to Luxembourg’s cross-border workforce. Commuters who live abroad contribute to domestic GDP, while Luxembourg’s resident-based health accounts exclude healthcare consumed by non-residents."
+      ]
+    },
+    {
+      "title": "What the two measures cover",
+      "paragraphs": [
+        "The figures include current consumption of healthcare goods and services by residents and exclude capital investment. The euro amounts reflect national price levels. Comparisons of service volumes or access need additional evidence."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat healthcare expenditure as a share of GDP API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=en&time=2024&unit=PC_GDP&icha11_hf=TOT_HF"
+    },
+    {
+      "title": "Eurostat healthcare expenditure in euros per inhabitant API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?lang=en&time=2024&unit=EUR_HAB&icha11_hf=TOT_HF"
+    },
+    {
+      "title": "Eurostat System of Health Accounts methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/hlth_sha11_esms.htm"
+    },
+    {
+      "title": "Eurostat December 2026 healthcare expenditure overview",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Healthcare_expenditure_statistics_-_overview"
+    }
+  ]
+}

@@ -765,3 +765,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Verified all 54 member-state observations and both EU aggregates, including source flags, units, reference period and coverage. The filtered and full e-government API responses agreed, and the April snapshot supplies the ranking and column values where the March-extracted article differs.
 - Filled both open Korean-date column slots. Recomputed the Netherlands’ circular material use lead and the Denmark–Romania gap in use of public authority websites and apps.
 - Data validation covered 3,470 ranking files and columns with zero errors or warnings. Editorial checks found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks verified all 54 rendered rows, both columns and source links, home placement before the FAQ, archive, RSS, sitemap, search suggestions and unknown-page 404 responses.
+
+## 2026-12-04 daily collection
+
+- Verified both national rankings, all 54 displayed values and the EU aggregates against the original Eurostat tables. Verified the separate healthcare euros-per-inhabitant series and recorded source flags and access observations.
+- Filled both open Korea-date column slots with analyses of heating affordability and the effect of changing the healthcare spending denominator.
+- Data validation covered 3,472 ranking files and the columns with zero errors or warnings. Editorial checks found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks matched all 54 visible rows and verified both columns, their source links, home placement above the FAQ, archive, RSS, sitemap and unknown-route 404s. The feed contained 50 ranking snapshots and all 14 published columns with unique GUIDs in descending date order.

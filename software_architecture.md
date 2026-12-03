@@ -687,3 +687,9 @@ Two verified manual Eurostat snapshots store maritime passenger throughput in pu
 ## 2026-12-03 daily ranking snapshots
 
 Two verified manual Eurostat snapshots preserve the published one-decimal circular material use rates and two-decimal e-government use estimates. The source records pin the API selections and list the methodology separately. Both Korean-date column records link to the corresponding ranking through the existing publication flow.
+
+## 2026-12-04 daily ranking snapshots
+
+Two verified manual snapshots store Eurostat’s heating affordability and current healthcare expenditure estimates. Source records capture the filtered API reads and methodology. The two daily columns link to the snapshots through the existing publication flow.
+
+The static RSS feed combines up to 50 ranking snapshots with up to 20 columns from the same verified, Korea-date-filtered list used by the site. Ranking GUIDs retain their snapshot hashes. Column GUIDs use their public URLs.
