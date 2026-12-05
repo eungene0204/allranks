@@ -3373,6 +3373,60 @@
       "contentType": "text/html; charset=UTF-8",
       "title": "Eurostat December 2026 healthcare expenditure overview",
       "bytesRead": 109406
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ttr00015?lang=en&time=2025",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ttr00015?lang=en&time=2025",
+      "contentType": "application/json",
+      "bytesRead": 5797,
+      "checkedAt": "2026-12-05T15:02:42.050Z",
+      "title": "Eurostat rail passenger transport API (ttr00015)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_waspb?lang=en&time=2024&wst_oper=COL&waste=W1606B&unit=PC",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_waspb?lang=en&time=2024&wst_oper=COL&waste=W1606B&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 3881,
+      "checkedAt": "2026-12-05T15:02:42.050Z",
+      "title": "Eurostat portable battery collection API (env_waspb)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_passenger_transport_statistics_-_quarterly_and_annual_data",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_passenger_transport_statistics_-_quarterly_and_annual_data",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 100634,
+      "checkedAt": "2026-12-05T15:02:42.050Z",
+      "title": "Eurostat railway passenger transport statistics and methodology"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics_-_recycling_of_batteries_and_accumulators",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics_-_recycling_of_batteries_and_accumulators",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 123141,
+      "checkedAt": "2026-12-05T15:02:42.050Z",
+      "title": "Eurostat December 2026 battery waste statistics"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_waspb_esms.htm",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/env_waspb_esms.htm",
+      "contentType": "text/html",
+      "bytesRead": 188269,
+      "checkedAt": "2026-12-05T15:02:42.050Z",
+      "title": "Eurostat portable battery collection methodology"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_pa_typepas?lang=en&time=2025",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_pa_typepas?lang=en&time=2025",
+      "contentType": "application/json",
+      "bytesRead": 6937,
+      "checkedAt": "2026-12-05T15:02:42.050Z",
+      "title": "Eurostat detailed rail passenger transport API (rail_pa_typepas)"
     }
   ]
 }

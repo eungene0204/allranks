@@ -630,3 +630,9 @@ Both 2025 rankings cover all 27 EU member states. Circular material use is measu
 Both rankings cover the 27 EU member states. The heating ranking reports the share of people in private households that could not afford adequate warmth in 2025. The healthcare ranking reports current expenditure across all financing schemes as a share of GDP in 2024. The linked column also compares nominal euros per inhabitant.
 
 The RSS feed lists recent verified columns alongside ranking updates. Column timestamps use the start of the editorial date in Korea.
+
+## 2026-12-06 rail passenger distance and portable battery collection
+
+- Rank 24 EU members by their published 2025 passenger-kilometres in descending order. Belgium’s data are confidential, and Cyprus and Malta have no railways.
+- Rank 25 EU members by their published 2024 portable battery collection rates in descending order. Eurostat publishes the rates to one decimal. Romania and Sweden have no published rate in the release.
+- Publish two verified December 6 columns on the concentration of rail passenger distance and national results against the portable battery collection target.

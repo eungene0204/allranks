@@ -1,0 +1,152 @@
+{
+  "id": "eu-portable-battery-collection-rate-2024",
+  "title": "Portable Battery Collection Rates in EU Countries (2024)",
+  "category": "energy",
+  "icon": "🔋",
+  "desc": "Weight of portable waste batteries and accumulators collected in 2024 as a share of average annual sales by weight in 2022–2024. The ranking covers the 25 reporting EU member states. Romania and Sweden had no published rate in this release.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2024,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat portable battery collection API (env_waspb)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_waspb?lang=en&time=2024&wst_oper=COL&waste=W1606B&unit=PC",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics_-_recycling_of_batteries_and_accumulators",
+      "https://ec.europa.eu/eurostat/cache/metadata/en/env_waspb_esms.htm"
+    ],
+    "verified": true,
+    "note": "On 2026-12-06 (Korea time), the AllRanks assistant (Codex) matched all 25 member-state names, values and flags, and the estimated EU aggregate, in the 3 December 2026 API snapshot against the broader source extract. Rates use the published one-decimal precision and are sorted descending. Romania and Sweden lack published rates. The aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-05T15:02:42.050Z",
+  "items": [
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 66.8
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 60.3
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 58.1
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 56.4
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 54.8
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 53.9
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 53.8
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 53
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 52.8
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 51.5
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 50.8
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 49.9
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 49.8
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 47.4
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 47.4
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 46.5
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 45.6
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 45.5
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 45.1
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 40.1
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 40.1
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 37.3
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 37.2
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 24.8
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 23.7
+    }
+  ]
+}

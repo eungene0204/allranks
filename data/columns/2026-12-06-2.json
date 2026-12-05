@@ -1,0 +1,71 @@
+{
+  "id": "eu-portable-batteries-collection-target-2024",
+  "title": "Nineteen EU Countries Reached the Portable Battery Collection Target",
+  "summary": "Nineteen of the 25 EU countries with published 2024 rates met the 45% collection target. Latvia cleared it by just 0.1 percentage points, while the estimated EU aggregate was 50.4%.",
+  "edition": "Eurostat portable battery collection, December 2026 release for 2024",
+  "sourceReview": "On 2026-12-06 the AllRanks assistant checked all 25 published EU country values, the estimated EU aggregate, the 45% target, source precision and the three-year sales denominator against Eurostat’s data and methodology.",
+  "rankingIds": [
+    "eu-portable-battery-collection-rate-2024"
+  ],
+  "table": {
+    "caption": "Selected 2024 portable battery collection rates at Eurostat’s published one-decimal precision.",
+    "headers": [
+      "Area",
+      "Collection rate"
+    ],
+    "rows": [
+      [
+        "Luxembourg",
+        "66.8%"
+      ],
+      [
+        "EU aggregate (estimated)",
+        "50.4%"
+      ],
+      [
+        "Latvia",
+        "45.1%"
+      ],
+      [
+        "Cyprus and Malta",
+        "40.1% each"
+      ],
+      [
+        "Hungary",
+        "23.7%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The national results spanned 43.1 percentage points",
+      "paragraphs": [
+        "Luxembourg reported 66.8%, the highest published rate among EU members, and Hungary reported 23.7%, the lowest. Six reporting countries fell below 45%. Romania and Sweden had no published rate in this release.",
+        "The estimated EU aggregate is 5.4 percentage points above the collection target. The aggregate and the count of countries reaching the target answer different questions because national markets vary in size."
+      ]
+    },
+    {
+      "title": "The denominator uses three years of sales",
+      "paragraphs": [
+        "The numerator is the weight of waste portable batteries and accumulators collected in 2024. The denominator is their average annual sales weight across 2022, 2023 and 2024. Changes in those sales can affect the rate even if collection tonnage stays steady.",
+        "Recycling efficiency is measured separately at the processing stage. The collection figures also exclude industrial and automotive batteries."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-06",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat portable battery collection API (env_waspb)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_waspb?lang=en&time=2024&wst_oper=COL&waste=W1606B&unit=PC"
+    },
+    {
+      "title": "Eurostat December 2026 battery waste statistics",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics_-_recycling_of_batteries_and_accumulators"
+    },
+    {
+      "title": "Eurostat portable battery collection methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_waspb_esms.htm"
+    }
+  ]
+}

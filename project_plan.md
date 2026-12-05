@@ -771,3 +771,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Verified both national rankings, all 54 displayed values and the EU aggregates against the original Eurostat tables. Verified the separate healthcare euros-per-inhabitant series and recorded source flags and access observations.
 - Filled both open Korea-date column slots with analyses of heating affordability and the effect of changing the healthcare spending denominator.
 - Data validation covered 3,472 ranking files and the columns with zero errors or warnings. Editorial checks found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks matched all 54 visible rows and verified both columns, their source links, home placement above the FAQ, archive, RSS, sitemap and unknown-route 404s. The feed contained 50 ranking snapshots and all 14 published columns with unique GUIDs in descending date order.
+
+## 2026-12-06 daily collection
+
+- Matched 24 rail and 25 portable battery observations, including missing-data flags and the battery EU estimate, against the Eurostat source extracts. Recorded six original source URLs and access observations.
+- Filled both open Korea-date column slots. Recomputed the share of rail passenger-kilometres attributed to Germany and France and the number of national battery collection rates meeting the 45% target.
+- Data validation covered 3,474 rankings and the columns with zero errors or warnings. Editorial coverage reported zero private ranking drafts. Type checking and the production build passed. Local HTTP checks matched all 49 rendered ranking rows and verified both column URLs, citations, homepage placement before the FAQ, archive, both RSS feeds, sitemap and unknown-route 404s.

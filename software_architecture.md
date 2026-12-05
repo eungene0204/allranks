@@ -693,3 +693,7 @@ Two verified manual Eurostat snapshots preserve the published one-decimal circul
 Two verified manual snapshots store Eurostat’s heating affordability and current healthcare expenditure estimates. Source records capture the filtered API reads and methodology. The two daily columns link to the snapshots through the existing publication flow.
 
 The static RSS feed combines up to 50 ranking snapshots with up to 20 columns from the same verified, Korea-date-filtered list used by the site. Ranking GUIDs retain their snapshot hashes. Column GUIDs use their public URLs.
+
+## 2026-12-06 daily ranking snapshots
+
+The rail passenger-kilometres and portable battery collection rankings use the verified manual JSON schema and record six source-access observations. The two daily columns reference these snapshots and explain the coverage and denominators behind the comparisons.
