@@ -3427,6 +3427,51 @@
       "bytesRead": 6937,
       "checkedAt": "2026-12-05T15:02:42.050Z",
       "title": "Eurostat detailed rail passenger transport API (rail_pa_typepas)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_sk_dskl_i21?lang=en&time=2025&freq=A&ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_sk_dskl_i21?lang=en&time=2025&freq=A&ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND",
+      "contentType": "application/json",
+      "bytesRead": 4366,
+      "checkedAt": "2026-12-06T15:35:01.029Z",
+      "title": "Eurostat digital skills API (isoc_sk_dskl_i21)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 100880,
+      "checkedAt": "2026-12-06T15:35:01.029Z",
+      "title": "Eurostat digital skills definitions and survey methodology"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasgen?lang=en&time=2024&freq=A&unit=KG_HAB&hazard=HAZ_NHAZ&nace_r2=TOTAL_HH&waste=TOT_X_MIN",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasgen?lang=en&time=2024&freq=A&unit=KG_HAB&hazard=HAZ_NHAZ&nace_r2=TOTAL_HH&waste=TOT_X_MIN",
+      "contentType": "application/json",
+      "bytesRead": 4649,
+      "checkedAt": "2026-12-06T15:35:01.029Z",
+      "title": "Eurostat waste generation API (env_wasgen)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261029-2?ecmid=61584",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261029-2?ecmid=61584",
+      "contentType": "text/html;charset=UTF-8",
+      "bytesRead": 189348,
+      "checkedAt": "2026-12-06T15:35:01.029Z",
+      "title": "Eurostat October 2026 waste generation release"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 100544,
+      "checkedAt": "2026-12-06T15:35:01.029Z",
+      "title": "Eurostat waste statistics and methodology"
     }
   ]
 }

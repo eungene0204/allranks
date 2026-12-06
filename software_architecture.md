@@ -697,3 +697,7 @@ The static RSS feed combines up to 50 ranking snapshots with up to 20 columns fr
 ## 2026-12-06 daily ranking snapshots
 
 The rail passenger-kilometres and portable battery collection rankings use the verified manual JSON schema and record six source-access observations. The two daily columns reference these snapshots and explain the coverage and denominators behind the comparisons.
+
+## 2026-12-07 daily ranking snapshots
+
+The verified digital skills and waste generation snapshots use manual JSON with parameterized Eurostat source URLs and five source-access records. Both daily columns link to their corresponding snapshots through the existing Korea-date publication flow.

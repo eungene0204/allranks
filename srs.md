@@ -636,3 +636,9 @@ The RSS feed lists recent verified columns alongside ranking updates. Column tim
 - Rank 24 EU members by their published 2025 passenger-kilometres in descending order. Belgium’s data are confidential, and Cyprus and Malta have no railways.
 - Rank 25 EU members by their published 2024 portable battery collection rates in descending order. Eurostat publishes the rates to one decimal. Romania and Sweden have no published rate in the release.
 - Publish two verified December 6 columns on the concentration of rail passenger distance and national results against the portable battery collection target.
+
+## 2026-12-07 digital skills and waste generation
+
+- Rank all 27 EU members by the share of people aged 16–74 with at least basic digital skills in 2025, using Eurostat’s published two-decimal precision.
+- Rank 25 EU members with published 2024 waste generation per inhabitant excluding major mineral waste. Identify the missing Romanian value, confidential Swedish value and provisional Greek value.
+- Publish two verified December 7 columns covering progress toward the digital skills target and the effect of excluding major mineral waste.

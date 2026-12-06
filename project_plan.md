@@ -777,3 +777,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Matched 24 rail and 25 portable battery observations, including missing-data flags and the battery EU estimate, against the Eurostat source extracts. Recorded six original source URLs and access observations.
 - Filled both open Korea-date column slots. Recomputed the share of rail passenger-kilometres attributed to Germany and France and the number of national battery collection rates meeting the 45% target.
 - Data validation covered 3,474 rankings and the columns with zero errors or warnings. Editorial coverage reported zero private ranking drafts. Type checking and the production build passed. Local HTTP checks matched all 49 rendered ranking rows and verified both column URLs, citations, homepage placement before the FAQ, archive, both RSS feeds, sitemap and unknown-route 404s.
+
+## 2026-12-07 daily collection
+
+- Verified 52 national observations and both EU aggregates against filtered and full Eurostat API extracts. Checked the waste coverage and flags and compared selected values against the total-waste series.
+- Filled both open Korea-date column slots. Recomputed the gaps to the 80% digital skills target and between the published waste generation figures.
+- Data validation passed for 3,476 rankings and the columns with zero errors or warnings. Editorial checks reported zero private drafts. Type checking and the production build passed. Local HTTP checks matched all 52 rendered rows and verified both columns, their source links, homepage placement before the FAQ, archive, both RSS feeds, sitemap and unknown-route 404s.

@@ -1,0 +1,71 @@
+{
+  "id": "eu-basic-digital-skills-2030-target-gap-2025",
+  "title": "Four EU Countries Reached the Digital Skills Target Five Years Early",
+  "summary": "Four member states had at least 80% of people aged 16–74 at basic digital skill level or higher in 2025. The EU-wide rate was 60.40%, some 19.60 percentage points below the 2030 target.",
+  "edition": "Eurostat 2025 digital skills survey, 17 April 2026 dataset update",
+  "sourceReview": "On 2026-12-07 the AllRanks assistant matched all 27 country observations and the EU aggregate against the API, checked the target and indicator definition, and recalculated the gaps at published precision.",
+  "rankingIds": [
+    "eu-basic-digital-skills-2025"
+  ],
+  "table": {
+    "caption": "Share of people aged 16–74 with at least basic overall digital skills, shown to two decimal places.",
+    "headers": [
+      "Area",
+      "2025 share"
+    ],
+    "rows": [
+      [
+        "Netherlands",
+        "83.61%"
+      ],
+      [
+        "Ireland",
+        "82.82%"
+      ],
+      [
+        "Denmark",
+        "81.45%"
+      ],
+      [
+        "Finland",
+        "80.98%"
+      ],
+      [
+        "European Union",
+        "60.40%"
+      ],
+      [
+        "Romania",
+        "31.84%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The country figures span 51.77 percentage points",
+      "paragraphs": [
+        "The Netherlands led at 83.61%, followed by Ireland at 82.82%, Denmark at 81.45% and Finland at 80.98%. These were the four countries above the EU’s 80% benchmark. Romania recorded 31.84%, putting it 51.77 percentage points below the Netherlands.",
+        "The 60.40% EU figure is Eurostat’s aggregate for individuals aged 16–74. A count of countries reaching the benchmark answers a different question from how many people across the EU have reached the threshold."
+      ]
+    },
+    {
+      "title": "The survey covers five kinds of activity",
+      "paragraphs": [
+        "The indicator draws on reported activities in information and data literacy, communication, content creation, problem solving and safety. Reaching at least the basic level requires qualifying activity in every area.",
+        "Because the indicator uses activities as a proxy for skills, the comparison reflects what people reported doing within the survey’s scope. It can help track progress toward the common benchmark over time."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-07",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat digital skills API (isoc_sk_dskl_i21)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_sk_dskl_i21?lang=en&time=2025&freq=A&ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND"
+    },
+    {
+      "title": "Eurostat digital skills definitions and survey methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age"
+    }
+  ]
+}

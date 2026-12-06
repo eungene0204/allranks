@@ -1,0 +1,161 @@
+{
+  "id": "eu-basic-digital-skills-2025",
+  "title": "Basic or Above-Basic Digital Skills in EU Countries (2025)",
+  "category": "tech",
+  "icon": "💻",
+  "desc": "Share of individuals aged 16–74 with at least basic overall digital skills in all 27 EU countries in 2025. The survey uses reported activities in five areas as a proxy for skills.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat digital skills API (isoc_sk_dskl_i21)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_sk_dskl_i21?lang=en&time=2025&freq=A&ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age"
+    ],
+    "verified": true,
+    "note": "On 2026-12-07 (Korea time), the AllRanks assistant (Codex) verified all 27 names and values and sorted published observations in descending order. Checked the 17 April 2026 dataset for the all-individuals, at-least-basic indicator and matched the filtered API with the full 2025 extract, including flags. EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-06T15:35:01.029Z",
+  "items": [
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 83.61
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 82.82
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 81.45
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 80.98
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 70.45
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 69.99
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 69.77
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 66.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 66.5
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 65.74
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 63.38
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 62.52
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 62.4
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 61.22
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 59.55
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 59.15
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 57.32
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 55.75
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 54.27
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 53.8
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 53.56
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 50.96
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 50.42
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 48.43
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 46.5
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 38.26
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 31.84
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "eu-waste-excluding-major-minerals-per-capita-2024",
+  "title": "Waste Generated per Person Excluding Major Mineral Waste in EU Countries (2024)",
+  "category": "energy",
+  "icon": "♻️",
+  "desc": "Kilograms of waste generated per inhabitant by all economic activities and households in 2024, excluding major mineral waste. The ranking covers 25 EU countries with published values. Romania has no value and Sweden’s value is confidential. Greece’s figure is provisional.",
+  "unit": "kg per inhabitant",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2024,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat waste generation API (env_wasgen)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasgen?lang=en&time=2024&freq=A&unit=KG_HAB&hazard=HAZ_NHAZ&nace_r2=TOTAL_HH&waste=TOT_X_MIN",
+    "urls": [
+      "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261029-2?ecmid=61584",
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-07 (Korea time), the AllRanks assistant (Codex) verified all 25 names and values and sorted published observations in descending order. Matched the October 2026 filtered API to the full 2024 extract, including flags, for hazardous and non-hazardous waste from all activities and households. Romania is missing, Sweden is confidential and Greece is provisional. EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-06T15:35:01.029Z",
+  "items": [
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 4703
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 3157
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 2881
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 2232
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 2150
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 2138
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 1931
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 1899
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 1793
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 1776
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 1726
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 1644
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 1578
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 1515
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 1496
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 1398
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 1362
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1356
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 1356
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 1340
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 1331
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 1269
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 1254
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 1199
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 1092
+    }
+  ]
+}
