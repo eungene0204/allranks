@@ -181,6 +181,7 @@ src/
     treemap.ts / scale.ts  squarified 트리맵 배치 / 선형·로그 눈금과 틱
     insights.ts         랭킹 값으로 해설 문장·meta description 생성 (순수 함수, 외부 지식/LLM 없음)
 .claude/skills/ranking-viz/  시각화 선택·검증 절차 프로젝트 스킬 (랭킹 추가·변경 시마다 사용)
+.claude/skills/visual-storytelling/  비주얼 스토리텔링 점검·수정(결론형 헤드라인, 강조색+회색, 직접 주석)과 이상값 원출처 대조 절차 (전역 스킬 사본)
 public/logos/           항목 로고 (<domain>.png)
 ```
 
