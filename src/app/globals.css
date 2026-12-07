@@ -240,11 +240,16 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .ranking-history h2 { margin: 0; font-size: 18px; }
 .ranking-history-heading p, .ranking-history-note, .ranking-history-status { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .ranking-history-heading label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
-.ranking-history select { max-width: min(300px, 100%); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+.ranking-history select { min-width: 220px; max-width: min(320px, 100%); min-height: 44px; padding: 10px 44px 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center; color: var(--text); font: inherit; font-size: 14px; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.ranking-history select:hover { border-color: var(--muted); }
+.ranking-history select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ranking-history-body { transition: opacity .2s ease; }
+.ranking-history-body[data-loading] { opacity: .55; }
 .ranking-history-chart { position: relative; height: 160px; margin: 18px 0 8px; border-bottom: 1px solid var(--line); }
 .ranking-history-chart svg { display: block; width: 100%; height: calc(100% - 20px); overflow: visible; }
 .ranking-history-chart polyline { fill: none; stroke: var(--bar); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.ranking-history-chart circle { fill: var(--bar); stroke: var(--surface); stroke-width: .7; }
+.ranking-history-dots { position: absolute; inset: 0 0 20px; pointer-events: none; }
+.ranking-history-dots span { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1.5px solid var(--surface); border-radius: 50%; background: var(--bar); box-sizing: content-box; transform: translate(-1.5px, -1.5px); }
 .ranking-history-chart-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
 .ranking-history-scroll { overflow-x: auto; }
 .ranking-history table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }

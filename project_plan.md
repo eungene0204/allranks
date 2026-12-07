@@ -179,6 +179,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 연도별 변화 차트의 나라 전환을 끊김 없는 보간 애니메이션으로 바꾸고(이전 데이터 유지·캐시), 점 왜곡을 고치고, 나라 선택 드롭다운 여백을 늘림. |
 | 2026-12-08 | 랭킹 상세 하단 "You may also like" 썸네일 카드 추천 추가(`RecommendedRankings`, `recommended-rankings.ts`). 데스크톱·모바일 렌더링 확인. |
 | 2026-12-07 | SEO 응답 검사의 RSS 항목 수 단언을 랭킹 50개 + 컬럼 20개 이하로 분리해 컬럼 추가 후 연속된 CI 실패를 해결. 워크플로의 `actions/checkout`·`actions/setup-node`를 v5로 올려 Node.js 20 사용 중단 경고 제거. |
 | 2026-10-20 | `/ranking/cars`의 검증 대기 상태를 확인하고 Consumer Reports 공식 2026 자동차 브랜드 종합 순위 원문과 대조. Subaru·BMW·Porsche·Honda·Toyota 상위 5개 순서와 선정 기준을 확인해 `verified:true`로 갱신하고 미국 시장의 브랜드 종합 비교임을 명시. |

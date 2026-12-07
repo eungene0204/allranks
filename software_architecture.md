@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: `RankingHistory`가 나라별 응답을 컴포넌트 내 `Map`에 캐시하고, 로딩 중에도 이전 데이터를 `data-loading`(흐림)으로 유지한다. `useTweenedPoints`가 rAF로 선 좌표를 380ms ease-out 보간한다(연도가 다르면 새 점의 출발 y를 이전 선에서 선형 보간). SVG `preserveAspectRatio="none"` 때문에 타원이 되던 점은 `.ranking-history-dots` HTML 요소로 바꿨다.
+
 2026-12-08: 랭킹 상세 하단 추천 `src/components/RecommendedRankings.tsx`(서버 컴포넌트)를 `RankingContext` 뒤에 붙였다. 선택은 순수 함수 `src/lib/recommended-rankings.ts`의 `recommendedRankings(r, rankings, exclude)`가 한다(같은 분류·범위의 제목 단어 일치 + 다른 분류 인기 랭킹, FNV 해시로 결정적 순서). 썸네일은 기존 `/ranking/<id>/card`(1200×630, CDN 캐시) PNG를 `loading="lazy"`로 쓴다. 스타일은 `globals.css`의 `.also-like*`.
 
 2026-12-08: `story.ts`가 `rankingStory(r)` → `{ text, focus }`를 반환한다(`rankingHeadline`은 그 `text`). `RankingViz`가 `focus`를 각 시각화에 넘겨 강조색/회색을 정하고, `storyBars`의 `hl` 필드로 카드·임베드도 같은 항목을 강조한다. 헤드라인 숫자는 `headlineValue`. 시각화 `radial`·`packed`를 제거하고 `viz/Bars.tsx`(`bars`)로 대체했으며 `d3-hierarchy` 의존성을 뺐다. CSS 토큰 `--gray`/`--gray-soft`/`--accent-ink`, 브랜드 토큰 `gray`를 추가하고 `gold`/`silver`/`bronze`와 대륙 범주색 `--c0`~`--c5`를 제거했다.
