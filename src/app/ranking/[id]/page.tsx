@@ -10,6 +10,7 @@ import RankingReading, { RankingCoverage } from "@/components/RankingReading";
 import { supportsSnapshotComparison } from "@/lib/ranking-content";
 import RankingHistory from "@/components/RankingHistory";
 import RankingContext from "@/components/RankingContext";
+import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz from "@/components/RankingViz";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
@@ -120,6 +121,7 @@ export default async function RankingPage({ params }: Props) {
       <RankingCorrelations ranking={r} />
       <RankingReading ranking={r} />
       <RankingContext ranking={r} />
+      <RecommendedRankings ranking={r} />
     </>
   );
 }

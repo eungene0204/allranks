@@ -1,6 +1,10 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: 랭킹 상세 하단 추천 `src/components/RecommendedRankings.tsx`(서버 컴포넌트)를 `RankingContext` 뒤에 붙였다. 선택은 순수 함수 `src/lib/recommended-rankings.ts`의 `recommendedRankings(r, rankings, exclude)`가 한다(같은 분류·범위의 제목 단어 일치 + 다른 분류 인기 랭킹, FNV 해시로 결정적 순서). 썸네일은 기존 `/ranking/<id>/card`(1200×630, CDN 캐시) PNG를 `loading="lazy"`로 쓴다. 스타일은 `globals.css`의 `.also-like*`.
+
 2026-12-08: `story.ts`가 `rankingStory(r)` → `{ text, focus }`를 반환한다(`rankingHeadline`은 그 `text`). `RankingViz`가 `focus`를 각 시각화에 넘겨 강조색/회색을 정하고, `storyBars`의 `hl` 필드로 카드·임베드도 같은 항목을 강조한다. 헤드라인 숫자는 `headlineValue`. 시각화 `radial`·`packed`를 제거하고 `viz/Bars.tsx`(`bars`)로 대체했으며 `d3-hierarchy` 의존성을 뺐다. CSS 토큰 `--gray`/`--gray-soft`/`--accent-ink`, 브랜드 토큰 `gray`를 추가하고 `gold`/`silver`/`bronze`와 대륙 범주색 `--c0`~`--c5`를 제거했다.
+
+2026-12-08: 자정 런처 `run.sh`에 대체 실행을 추가했다. Codex가 사용량 한도·로그인 오류로 막히거나 비정상 종료하면 같은 작업 지시와 `allranks-daily-local-deploy` 스킬 절차를 Claude Code(`claude -p`)로 다시 실행한다.
 
 2026-12-07: Daily Chart 자동화를 추가했다. `src/lib/daily-chart.ts`(순수·결정적 선택 규칙, 스크립트와 사이트 공용)와 `scripts/daily-chart.mts`(prebuild에서 `ALLRANKS_DAILY_CHART=1`일 때만 `data/charts/YYYY-MM-DD.json` 생성, 그 외에는 기록 검사)를 두고, `src/lib/charts.ts`가 공개 랭킹과 조인해 홈 섹션·`/charts`·`/charts/feed.xml`에 쓴다. 자정 런처 `run.sh`가 변수를 설정한다. 상세는 `docs/daily-charts.md`.
 

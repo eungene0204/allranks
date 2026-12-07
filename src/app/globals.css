@@ -928,3 +928,23 @@ a.pd-card:hover { border-color: var(--accent); }
 .daily-chart-downloads { font-size: 13px; color: var(--muted); }
 .daily-chart-list { display: grid; gap: 18px; margin-top: 16px; }
 @media (max-width: 720px) { .daily-chart { grid-template-columns: 1fr; } }
+
+/* Ranking page footer recommendations ("You may also like") */
+.also-like { margin: 32px 0 24px; padding-top: 20px; border-top: 2px solid var(--text); }
+.also-like h2 { margin: 0 0 16px; font-size: 20px; }
+.also-like-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; margin: 0; padding: 0; list-style: none; }
+.also-like-card { display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+.also-like-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.also-like-tag { margin-top: 4px; color: var(--accent-solid); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.also-like-card strong { font-size: 15px; line-height: 1.35; }
+.also-like-title { color: var(--muted); font-size: 12px; }
+.also-like-card:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.also-like-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
+@media (max-width: 900px) { .also-like-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .also-like-grid { grid-template-columns: 1fr; gap: 14px; }
+  .also-like-card { display: grid; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; row-gap: 3px; }
+  .also-like-card img { grid-row: 1 / 4; border-radius: 8px; }
+  .also-like-tag { margin-top: 0; }
+  .also-like-card strong { font-size: 14px; }
+}
