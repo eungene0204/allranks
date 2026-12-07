@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Continue pending data additions
@@ -33,7 +33,7 @@ jobs:
           if git show-ref --verify --quiet refs/remotes/origin/agent/data-update; then
             git switch --create data-agent-work origin/agent/data-update
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
