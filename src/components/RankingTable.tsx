@@ -7,11 +7,13 @@ import Mark from "./Mark";
 import RankBadge from "./RankBadge";
 
 const LOG_BAR_FLOOR = 10_000_000;
+const INITIAL_ROWS = 20;
 
 export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
   const [filter, setFilter] = useState("");
   const [reversed, setReversed] = useState(false);
   const [byName, setByName] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const all = useMemo(() => ranked(r), [r]);
   const max = Math.max(...all.map((x) => x.value));
 
@@ -20,6 +22,9 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
   let rows = all.filter((x) => x.name.toLowerCase().includes(q) || (positionOnly && x.detail?.toLowerCase().includes(q)));
   if (byName) rows = [...rows].sort((a, b) => a.name.localeCompare(b.name));
   if (reversed) rows = [...rows].reverse();
+  // Filtering always shows every match; otherwise only the first rows until "More…" is pressed.
+  // Hidden rows stay in the HTML (hidden attribute) so crawlers still see the full list.
+  const collapsed = !expanded && !q && rows.length > INITIAL_ROWS;
 
   return (
     <section className="ranking-full" aria-labelledby="full-ranking-title">
@@ -47,7 +52,7 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
         <thead className="sr-only"><tr><th scope="col">Rank</th><th scope="col">Entry</th>{!positionOnly && <th scope="col">Relative value</th>}<th scope="col">Value ({r.unit})</th></tr></thead>
         <tbody>
         {rows.length === 0 && <tr><td colSpan={positionOnly ? 3 : 4} className="empty">No entries match “{filter}”.</td></tr>}
-        {rows.map((x) => {
+        {rows.map((x, i) => {
           // Rank-style rankings (lower is better) show a bar that grows toward #1.
           const pct = r.unit === "Rank"
             ? ((all.length + 1 - x.rank) / all.length) * 100
@@ -56,7 +61,7 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
                   (Math.log10(max) - Math.log10(LOG_BAR_FLOOR))) * 100
               : (x.value / max) * 100;
           return (
-            <tr className={positionOnly ? "row row-position-only" : "row"} key={x.name}>
+            <tr className={positionOnly ? "row row-position-only" : "row"} key={x.name} hidden={collapsed && i >= INITIAL_ROWS}>
               <td><RankBadge rank={x.rank} /></td>
               <th scope="row" className="name">
                 {x.logo ? <Mark icon="" logo={x.logo} /> : ((!r.scope && !r.entityType) || r.entityType === "bank") && <span>{x.flag}</span>}
@@ -77,6 +82,13 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
         })}
         </tbody>
       </table>
+      {!q && rows.length > INITIAL_ROWS && (
+        <div className="table-more">
+          <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}>
+            {expanded ? "Show less" : `More… (${rows.length - INITIAL_ROWS} more)`}
+          </button>
+        </div>
+      )}
       {q && <p className="muted" role="status">{rows.length} of {all.length} entries match.</p>}
     </section>
   );

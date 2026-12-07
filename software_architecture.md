@@ -143,7 +143,7 @@ src/
   lib/site.ts                        배포 환경변수(ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL)
   app/
     layout.tsx, globals.css, not-found.tsx, sitemap.ts, robots.ts(전체 허용·검색 포함·사이트맵 위치)
-    page.tsx                         홈 (지구본 + 랭킹 카드, 카테고리 탐색은 헤더에서 제공)
+    page.tsx                         홈 (헤드라인·검색 → Key rankings + 지구본 → 랭킹 카드, 카테고리 탐색은 헤더에서 제공)
     popular/page.tsx                 전체 인기 세계 랭킹 목록
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
@@ -158,7 +158,7 @@ src/
     about / methodology / privacy    정보 페이지 (methodology는 데이터에서 출처 표 생성)
     ads.txt/route.ts                 AdSense ads.txt (환경변수 설정 시에만 200, 정적)
   components/
-    GlobeExplorer.tsx   인터랙티브 지구본 (클라이언트 컴포넌트, 국기 툴팁)
+    GlobeExplorer.tsx   인터랙티브 지구본 (클라이언트 컴포넌트, 국기 hover 툴팁 + 클릭 프리뷰 카드)
     RankingCard / RankingTable / RankingViz(상단 시각화 디스패처) / RankingMap(`map`) / viz/(Treemap·Regions·Bars·Waffle·Strip·Histogram·DotDistribution·Scatter·Diverging·Bubbles·Podium) / RankingInsights(표 아래 자동 해설) / RankBadge / SourceLine / Header / Mark
     CountryRegional.tsx 국가 상세의 국내 랭킹 칩 탭과 선택된 순위표(첫 순위만 초기 전달, 탭 선택 시 API 로딩)
     CountryWorldRankings.tsx 세계 순위 첫 48개만 초기 전달, 이후 페이지는 국가 API에서 조회하고 브라우저 메모리에 캐시
@@ -250,7 +250,7 @@ npm run agent -- run          (수동 전체 갱신+발굴; 일일 실행은 로
 - 랭킹 JSON은 프로세스 캐시를 사용한다. 개발에서는 1초 간격으로 파일명·mtime·크기를 확인하고 변경 시 새 랭킹 배열을 만든다. `countrySummaries`와 `countryDetail`은 React 요청 캐시와 랭킹 배열을 키로 하는 WeakMap 캐시를 함께 사용해 요청 간 집계도 재사용한다. 국가별 랭킹 중복 집계는 랭킹별 Map으로 처리한다. `ranked`는 랭킹 객체별 정렬 결과를 WeakMap에 보관하고, `formatValue`는 소수 자릿수별 Intl.NumberFormat 인스턴스를 재사용한다.
 - 지구본 국기의 hover/focus 및 국가 선택 시 `router.prefetch`로 해당 상세페이지를 미리 불러온다. 전체 국기 링크의 일괄 prefetch는 비활성화한다.
 
-- 지구본 배경에서 포인터 조작을 시작하면 국가 선택과 국기 포커스를 해제하여 고정된 버블을 닫는다. 국기 및 버블 내부 조작은 상세 페이지 링크로 유지한다.
+- 지구본 배경에서 포인터 조작을 시작하면 국가 선택과 국기 포커스를 해제하여 프리뷰를 닫는다. 국기 링크의 첫 클릭은 `preventDefault` 후 선택(프리뷰 표시)만 하고, 선택된 국기 재클릭·수정키 클릭은 상세 페이지로 이동한다(`href`는 크롤러용으로 유지).
 
 - `RankingCard`는 항목 이름을 별도 `.entry-name` 요소로 감싸 남은 너비에서 말줄임표로 표시한다. 카드와 행의 최소 너비를 0으로 설정하고 값은 축소하지 않아 긴 이름이 카드 밖으로 값을 밀어내지 않는다. 전체 이름은 title 속성으로 제공한다.
 - 카드 내부 순위 배지는 `.card .rk`로 원 크기 32px, 숫자 18px를 적용한다. 상세 순위표의 공통 배지(22px/12px)는 유지한다.
@@ -259,7 +259,7 @@ npm run agent -- run          (수동 전체 갱신+발굴; 일일 실행은 로
 
 - 모든 페이지는 빌드 시 `src/lib/data.ts`가 `data/`를 읽어 정적으로 생성된다 (`generateStaticParams` 사용).
 - `data.ts`는 `server-only`; 프로덕션에서는 랭킹 목록을 메모리에 캐시한다.
-- `GlobeExplorer`는 서버에서 축약한 `GlobeCountry[]`를 받는 클라이언트 컴포넌트다. 국가별 전체 랭킹 이력 대신 요약 6개·1위 배지 3개·지역 아이콘 8개와 전체 개수만 전달해 랭킹 증가에 따른 직렬화·hydration 비용을 제한한다.
+- `GlobeExplorer`는 서버에서 축약한 `GlobeCountry[]`를 받는 클라이언트 컴포넌트다. 국가별 전체 랭킹 이력 대신 요약 6개(Popular 랭킹 우선)와 전체 개수만 전달해 랭킹 증가에 따른 직렬화·hydration 비용을 제한한다.
 - 국기 툴팁은 `src/app/globals.css`에서 최대 360px(화면 폭이 좁으면 화면 너비에서 좌우 여백을 뺀 폭)로 제한한다. 긴 랭킹 제목이 `min-width:max-content`로 툴팁 폭을 밀어내지 않도록 최소 너비를 0으로 두고 텍스트를 말줄임 처리한다.
 - 지구본은 Canvas와 d3 orthographic 투영을 유지한다. 회전·드래그·줌 중에는 110m 지도와 완화된 투영 정밀도를 사용하고 확대 정지 상태에서는 비동기로 로드한 50m 지도로 전환한다. 투영은 캔버스 영역으로 클리핑한다.
 - 국기 라벨 정렬·문자 폭을 캐시하고, 국기 이모지는 기본·강조 모양별로 작은 캔버스에 그려 프레임마다 재사용한다. 표시 중인 링크는 국기와 같은 투영 좌표에서 CSS `translate`로 이동하며, 숨긴 링크는 키보드 탐색에서 제외한다.
@@ -285,7 +285,7 @@ npm run agent -- run          (수동 전체 갱신+발굴; 일일 실행은 로
 홈 소개 문구는 `src/app/page.tsx`의 제목 “No country tops everything.”와 설명 “From universities to GDP, fuel to Big Macs — discover where each country stands.”로 구성한다.
 홈 상단 배지는 `allRankings()` 전체 개수를 표시하고, 최신·인기 카드 입력은 `scope`가 없는 세계 랭킹만 사용한다. 따라서 전체 랭킹 수에는 국가 내 지역 랭킹도 포함된다.
 
-헤더 오른쪽에는 돋보기 버튼을 제공하며, 누르면 기존 `SearchForm`이 작은 패널로 열린다. 홈 지구본 아래, Popular rankings 위, 검색 결과 페이지에는 통합 검색 폼을 제공한다. 검색 결과 페이지는 `searchCountries`, `searchRankings`, `searchEntries`로
+헤더 오른쪽에는 돋보기 버튼을 제공하며, 누르면 기존 `SearchForm`이 작은 패널로 열린다. 홈 히어로(`SearchForm hero`)와 검색 결과 페이지에는 통합 검색 폼을 제공한다. 검색 결과 페이지는 `searchCountries`, `searchRankings`, `searchEntries`로
 국가·랭킹·항목을 구분한다. 국가명·ISO-2 코드로 관련 랭킹도 찾으며 항목 상세 설명을 검색 대상에 포함한다. 전체 검색도 정규화 필드·항목 순위·국가별 랭킹 개수를 서버 메모리에 색인해 재사용한다. 국가 상세 집계(`countrySummaries`)를 검색 요청에서 호출하지 않는다. 개발에서는 5초 후 색인을 다시 만들어 JSON 변경을 반영하고, 프로덕션에서는 프로세스 수명 동안 재사용한다.
 문자열은 NFKC 정규화 후 대소문자 구분 없이 비교한다. 국가명은 2글자 접두 검색(예: `ko`→South Korea)을 유지한다. 랭킹·항목 단일 검색어는 완전 단어 및 일반 복수형(`gun`/`guns`)을 허용하고, 일반 단어는 4글자 이상일 때 시작 부분 일치를 허용한다. 하이픈으로 연결한 이름은 3글자 이상 검색어에 한해 시작 부분 일치를 허용한다. 따라서 `gun`은 `Gunsan`, `Gunjur`, `Jinan-gun`에는 잘못 일치하지 않는다. 랭킹 검색은 ID·단위·출처명·출처 설명도 대상으로 하므로 `pet`이나 `cat`으로 반려동물 랭킹을 찾을 수 있다. 자동완성 색인은 랭킹 배열이 바뀌면 재작성한다. 항목 순위는 전체 랭킹에서 계산하며 표시 한도는 100개다. 랭킹 카드는 `page` 쿼리로 48개씩 표시하고 전체 개수·현재 범위·이전/다음 링크를 제공한다.
 서버의 기존 JSON 로더를 사용하며 `/search`는 쿼리별 서버 렌더링된다. `/api/search-suggestions`는 간략한 국가·랭킹 링크와 일치 맥락만 반환하며, 전체 색인을 브라우저에 보내지 않는다. 전체 결과는 명시적 제출 시 App Router 탐색으로 표시한다.
@@ -404,7 +404,7 @@ GitHub Actions `data-agent.yml`과 `container-ports.yml`은 `workflow_dispatch` 
 
 - `src/lib/seo.ts`의 공통 메타 생성기로 정상 페이지별 canonical·Open Graph·Twitter 메타를 생성한다. 국가/분류/검색은 쿼리와 유효 페이지 번호를 정규화하고 페이지별 canonical을 유지한다. 국가 페이지는 빈 generateStaticParams를 제거하여 요청 시 쿼리 기반으로 렌더링한다.
 - `JsonLd`는 `<`를 이스케이프하여 전역 Organization/WebSite 및 상세 Dataset/BreadcrumbList를 HTML에 출력한다. 외부 원자료는 citation/isBasedOn이며 AllRanks는 집계 publisher다. `/share-image`는 1200×630 공통 공유 이미지를 제공하고 국가별 기존 이미지는 유지한다.
-- `RankingTable`은 초기 50개 제한 없이 전체 행을 semantic table로 렌더링한다. 국가의 세계 랭킹 목록은 서버 컴포넌트로 전환하고 국가·분류를 48개 단위 링크 기반 페이지로 나눈다. 출처 설명은 웹사이트/라이선스로 묶고 지구본 상세 툴팁은 hover/focus/선택 시 렌더링하여 초기 HTML을 줄인다.
+- `RankingTable`은 전체 행을 semantic table로 렌더링하되 필터가 없을 때 21번째 행부터 `hidden`으로 접고 `More…` 버튼으로 펼친다. 국가의 세계 랭킹 목록은 서버 컴포넌트로 전환하고 국가·분류를 48개 단위 링크 기반 페이지로 나눈다. 출처 설명은 웹사이트/라이선스로 묶고 지구본 상세 툴팁은 hover/focus/선택 시 렌더링하여 초기 HTML을 줄인다.
 - `/sitemap.xml`에 `/latest` 및 랭킹 콘텐츠 스냅샷 lastmod를 추가한다. `scripts/seo-snapshots.mts`는 updatedAt을 제외한 해시 변경만 기록하고 최초 관측 시점을 기준선으로 삼는다. `data/seo-snapshots.json`은 버전 관리 대상이며 사전 빌드 때 갱신한다. `/llms.txt`는 선택 안내다.
 - 소유 확인 메타는 Google/Bing/Naver 환경변수로 지원하며 계정 등록을 자동 가정하지 않는다. 실제 HTML 회귀 검사는 `scripts/seo-check.mts`, 스냅샷 날짜 보존 검사는 `scripts/seo-snapshots.test.mts`, CI는 `.github/workflows/seo.yml`에서 실행한다. 운영 측정 절차는 `seo_operations.md`에 기록한다.
 

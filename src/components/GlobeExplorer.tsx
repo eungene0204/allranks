@@ -32,7 +32,7 @@ const PALETTES: Record<"light" | "dark", Palette> = {
   },
 };
 
-const TIP_LINES = 6; // rankings listed in a flag's hover card
+const TIP_LINES = 3; // rankings listed in a flag's hover card and preview
 const TILT = (23.4 * Math.PI) / 180; // axial tilt of a real desk globe
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 6;
@@ -90,10 +90,6 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 export type GlobeCountry = Omit<CountrySummary, "appearances" | "regional"> & {
   appearances: CountrySummary["appearances"];
   appearanceCount: number;
-  leads: Pick<CountrySummary["appearances"][number], "id" | "title" | "icon" | "logo">[];
-  leadCount: number;
-  regionalCount: number;
-  regionalIcons: string[];
 };
 
 export default function GlobeExplorer({ countries }: { countries: GlobeCountry[] }) {
@@ -517,8 +513,18 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     view.current.dirty = true;
   };
 
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") select(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
+  const preview = countries.find((c) => c.flag === selected) ?? null;
+
   return (
-    <section className="globe-section">
+    <section className="globe-section" aria-label="Explore countries on the globe">
       <div
         className="globe-wrap"
         ref={wrapRef}
@@ -531,7 +537,6 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
           <canvas ref={canvasRef} aria-label="Interactive globe showing countries that appear in rankings" role="img" />
         </div>
         {countries.map((c, i) => {
-          const leads = c.leads;
           const shown = c.appearances.slice(0, TIP_LINES);
           return (
             <Link
@@ -542,23 +547,19 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
               onMouseLeave={() => setHovered(null)}
               onFocus={() => { setHovered(c.flag); router.prefetch(`/country/${c.code}`); }}
               onBlur={() => setHovered(null)}
+              onClick={(e) => {
+                // First click previews the country; a second click (or a modified click) opens its page.
+                if (selected === c.flag || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                select(c.flag);
+              }}
               className={`marker-hit ${c.flag === selected ? "on" : ""} ${c.firsts ? "has-lead" : ""}`}
               ref={(el) => {
                 hitRefs.current[i] = el;
               }}
             >
               <span className="sr-only">{c.name} · {c.appearanceCount} rankings</span>
-              {c.firsts > 0 && (
-                <span className="badges" aria-hidden="true">
-                  {leads.slice(0, 3).map((l) => (
-                    <span className="badge" key={l.id}>
-                      <Mark icon={l.icon} logo={l.logo} />
-                    </span>
-                  ))}
-                  {c.leadCount > 3 && <span className="badge more">+{c.leadCount - 3}</span>}
-                </span>
-              )}
-              {(hovered === c.flag || selected === c.flag) && <span className="tip" aria-hidden="true">
+              {hovered === c.flag && selected !== c.flag && <span className="tip" aria-hidden="true">
                 <b>
                   {c.flag} {c.name}
                 </b>
@@ -568,27 +569,47 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
                 {shown.map((a) => (
                   <span className="tip-line" key={a.id}>
                     <Mark icon={a.icon} logo={a.logo} /> <em>#{a.rank}</em>
-                    <span className="tip-title">
-                      {a.title}
-                      {a.entry !== c.name && ` — ${a.entry}`}
-                    </span>
-                    <span className="tip-val">{a.value}</span>
+                    <span className="tip-title">{a.title}</span>
                   </span>
                 ))}
-                {c.appearanceCount > shown.length && <span className="tip-sub">+{c.appearanceCount - shown.length} more rankings</span>}
-                {c.regionalCount > 0 && (
-                  <span className="tip-sub">
-                    {c.regionalCount} rankings only in {c.name}: {c.regionalIcons.join(" ")}
-                    {c.regionalCount > 8 && " …"}
-                  </span>
-                )}
-                <span className="tip-cta">Click for full details →</span>
+                <span className="tip-cta">Click to preview</span>
               </span>}
             </Link>
           );
         })}
       </div>
 
+      <div className="globe-preview-slot" aria-live="polite">
+        {preview ? (
+          <div className="globe-preview" role="group" aria-label={`${preview.name} preview`}>
+            <div className="globe-preview-head">
+              <span className="globe-preview-flag" aria-hidden="true">{preview.flag}</span>
+              <span className="globe-preview-name">
+                <b>{preview.name}</b>
+                <small>
+                  {preview.firsts > 0 && <>{preview.firsts} × #1 · </>}{preview.top3} × top 3 · {preview.appearanceCount} ranking{preview.appearanceCount === 1 ? "" : "s"}
+                </small>
+              </span>
+              <button type="button" className="globe-preview-close" aria-label="Close preview" onClick={() => select(null)}>×</button>
+            </div>
+            {preview.appearances.length > 0 && <ul className="globe-preview-list">
+              {preview.appearances.slice(0, TIP_LINES).map((a) => (
+                <li key={a.id}>
+                  <Link href={`/ranking/${a.id}`} prefetch={false}>
+                    <Mark icon={a.icon} logo={a.logo} />
+                    <em>#{a.rank}</em>
+                    <span className="globe-preview-title">{a.title}</span>
+                    <span className="globe-preview-val">{a.value}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>}
+            <Link className="globe-preview-cta" href={`/country/${preview.code}`}>
+              View all {preview.appearanceCount} rankings for {preview.name} →
+            </Link>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

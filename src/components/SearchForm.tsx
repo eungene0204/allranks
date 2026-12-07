@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 type Suggestion = { href: string; title: string; detail: string };
 type SearchResponse = { query: string; suggestions: Suggestion[]; error?: boolean };
 
-export default function SearchForm({ query = "", id = "explore-search", compact = false }: { query?: string; id?: string; compact?: boolean }) {
+export default function SearchForm({ query = "", id = "explore-search", compact = false, hero = false }: { query?: string; id?: string; compact?: boolean; hero?: boolean }) {
   const router = useRouter();
   const [value, setValue] = useState(query);
   const [open, setOpen] = useState(false);
@@ -56,7 +56,7 @@ export default function SearchForm({ query = "", id = "explore-search", compact 
   }, [q]);
 
   return (
-    <form ref={form} action="/search" className={`explore-search${compact ? " header-search" : ""}`} role="search"
+    <form ref={form} action="/search" className={`explore-search${compact ? " header-search" : ""}${hero ? " hero-search" : ""}`} role="search"
       onSubmit={(event) => {
         event.preventDefault();
         setOpen(false);
@@ -67,7 +67,7 @@ export default function SearchForm({ query = "", id = "explore-search", compact 
         // removes the selected link before its click event can navigate.
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false);
       }}>
-      <label htmlFor={id}>Search countries, rankings &amp; entries</label>
+      <label htmlFor={id} className={hero ? "sr-only" : undefined}>Search countries, rankings &amp; entries</label>
       <div className="explore-search-row">
         <input id={id} name="q" type="search" value={value}
           onChange={(event) => { setValue(event.currentTarget.value); setOpen(true); }}

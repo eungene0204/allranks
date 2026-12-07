@@ -12,9 +12,11 @@ import SearchForm from "@/components/SearchForm";
 import GlobeExplorer from "@/components/GlobeExplorer";
 import RandomRankingCards from "@/components/RandomRankingCards";
 import { allRankings, countrySummaries } from "@/lib/data";
-import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
+import { isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
 import { toRankingCard } from "@/lib/ranking-card";
+
+const KEY_RANKING_IDS = ["gdp-nominal", "gdp-per-capita", "happiness", "big-mac", "internet-speed-fixed", "corruption-perceptions"];
 
 export default function HomePage() {
   const countries = countrySummaries();
@@ -23,42 +25,56 @@ export default function HomePage() {
   const rankings = all.filter((r) => !r.scope);
   const latestRankings = latestHomeRankings(rankings);
   const popularRankings = popularHomeRankings(rankings);
+  // The first screen leads with a handful of widely searched rankings; the rest stay in the popular grid below.
+  const keyRankings = KEY_RANKING_IDS.map((id) => rankings.find((r) => r.id === id)).filter((r) => r !== undefined).map(toRankingCard);
+  const keyIds = new Set(keyRankings.map((r) => r.id));
   return (
     <>
       <section className="hero center home-hero" aria-labelledby="home-headline">
-        <div className="hero-data-label">
-          <span><b>{all.length.toLocaleString("en-US")}</b> total rankings</span>
-          <span className="hero-data-divider" aria-hidden="true" />
-          <span><b>{countries.length}</b> countries</span>
-        </div>
         <h1 id="home-headline">
-          <span className="hero-headline-line">World rankings.</span>{" "}
-          <em>Compare countries<span className="hero-period">.</span></em>
+          World rankings. <em>Compare countries.</em>
         </h1>
-        <p>Compare countries using rankings with original sources and reference years.<br className="hero-copy-break" /> Discover where each country stands.</p>
-        <div className="hero-explore-cue" aria-hidden="true">
-          <span>One world. A thousand perspectives.</span>
-          <span className="hero-cue-line" />
-        </div>
+        <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, each with its original source and reference year.</p>
+        <SearchForm hero />
       </section>
 
-      <GlobeExplorer countries={countries.map(({ appearances, regional, ...country }) => ({
-        ...country,
-        appearanceCount: appearances.length,
-        appearances: appearances.slice(0, 6),
-        leadCount: appearances.filter((a) => a.rank === 1).length,
-        leads: appearances.filter((a) => a.rank === 1).slice(0, 3).map(({ id, title, icon, logo }) => ({ id, title, icon, logo })),
-        regionalCount: regional.length,
-        regionalIcons: regional.slice(0, 8).map((r) => r.icon),
-      }))} />
+      <div className="home-explore">
+        <section className="home-key-rankings" aria-labelledby="home-key-title">
+          <div className="home-key-heading">
+            <h2 id="home-key-title">Key rankings</h2>
+            <Link href="/popular">All popular →</Link>
+          </div>
+          <ol className="key-ranking-list">
+            {keyRankings.map((r) => {
+              const leader = r.top[0];
+              return (
+                <li key={r.id}>
+                  <Link href={`/ranking/${r.id}`}>
+                    <span className="key-icon" aria-hidden="true">{r.icon}</span>
+                    <span className="key-body">
+                      <span className="key-title">{r.title}</span>
+                      {leader && <span className="key-leader">#1 {leader.flag} {leader.name} · {leader.formatted}</span>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <GlobeExplorer countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
+          ...country,
+          appearanceCount: appearances.length,
+          // Previews lead with widely known rankings (GDP, happiness…) before niche indicators.
+          appearances: [...appearances.filter((a) => isPopularRanking(a.id)), ...appearances.filter((a) => !isPopularRanking(a.id))].slice(0, 6),
+        }))} />
+      </div>
       <details className="ranking-directory">
         <summary>Browse country rankings by name</summary>
         <ul>{[...countries].sort((a, b) => a.name.localeCompare(b.name, "en")).map(({ code, name }) => (
           <li key={code}><Link href={`/country/${code}`} prefetch={false}>{name}</Link></li>
         ))}</ul>
       </details>
-
-      <SearchForm />
 
       {(() => { const today = publishedCharts()[0]; return today && <section className="home-daily-chart" aria-labelledby="home-daily-chart-title">
         <div className="reading-guides-heading columns-heading">
@@ -77,7 +93,7 @@ export default function HomePage() {
       <RandomRankingCards rankings={latestRankings.map(toRankingCard)} shuffle={false} />
 
       <h2 className="section">Popular rankings</h2>
-      <RandomRankingCards rankings={popularRankings.slice(0, 15).map(toRankingCard)} limit={15} rerollOnRestore className="popular-ranking-cards" />
+      <RandomRankingCards rankings={popularRankings.filter((r) => !keyIds.has(r.id)).slice(0, 15).map(toRankingCard)} limit={15} rerollOnRestore className="popular-ranking-cards" />
       <div className="more-rankings">
         <Link className="more-rankings-link" href="/popular">All popular rankings</Link>
       </div>
