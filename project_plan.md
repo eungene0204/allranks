@@ -14,15 +14,11 @@
 
 2026-10-29: Vercel 최근 1시간 요청 로그에서 랭킹 경로 176건 중 152건 CDN MISS, 169개 고유 경로를 확인했다. ExaSearchBot 88건·Amazonbot 42건이 포함된다. 로그는 ISR 쓰기 자체를 입증하지 않으며 12시간보다 오래된 CDN 로그는 현재 플랜에서 확인할 수 없다.
 
-
 2026-10-29: 상관관계 결과 지연 로딩으로 페이지 크기를 줄이는 변경을 로컬에 적용하고 API·타입 검사를 완료했다. 현재 프로덕션은 후속 배포로 상관관계 기능이 빠져 있어 실제 ISR 쓰기 원인은 Vercel 프로젝트별 지표 확인이 필요하다.
-
 
 2026-10-28: 완료: 전체 적격 상관관계 표시 프로덕션 배포. 빌드와 공개 페이지 확인을 완료했다.
 
-
 2026-10-28: 완료: 전체 공개 국가 랭킹 간 적격 상관관계 표시로 확장하고 다중 비교 해석 안내를 추가했다.
-
 
 2026-10-28: 일일 자동화의 미커밋 변경 보존, 검토·커밋 및 검사 통과 후 배포 절차를 갱신했다. 기존 실행 잔여 변경은 다음 실행에서 처리한다.
 
@@ -33,6 +29,12 @@
 2026-10-28: 완료: 상관관계 분석 기능 프로덕션 배포 및 공개 페이지 확인. 타입 검사·배포본 데이터 검증(3,406개 파일, 오류·경고 0건) 통과. 기존 미커밋 휘발유·법치주의 데이터 변경은 이번 배포에서 제외했다.
 
 2026-10-27: 완료: 랭킹 상세 공통 관계 분석 섹션 추가. 동률 평균 순위, 역방향·정방향 상관, 상수 표본, 기간 불일치, 표본 부족, 중복 국가 및 미검증 자료 제외를 확인했다. 원자료 추가·수정 및 신규 검증 확정은 없으며 기존 공개 필터를 유지한다. 후속 확장: 안정적인 개체 식별자와 관측일 메타데이터를 확보하면 지역·기관 단위 비교를 별도로 설계한다.
+
+2026-11-27: FAQ 위 Columns, 전체 목록·상세·RSS·사이트맵을 구현했다. 첫 컬럼은 WJP 2026 지수의 덴마크·노르웨이 종합 점수와 8개 세부 요소의 차이를 공식 CSV로 검증했다. 기존 자정 랭킹 작업에서 [일일 컬럼 절차](docs/daily-columns.md)를 실행한다. 로컬 운영 빌드와 운영 도메인에서 FAQ 앞 배치, 본문·표, 관련 랭킹과 RSS·사이트맵을 확인했다. 로컬 테스트에서는 비공개·예약 컬럼의 404도 확인했다. 코드 커밋 `008434e`의 운영 배포 `dpl_4k4LoHNLaz2SrMeEihz8yPfkfM7R`가 READY이고 `allranks.world`에 연결됐다. 자정 작업의 새 집필 지침과 체크아웃 동기화를 확인했다. 출시 14일 후인 2026-12-11에 첫 컬럼의 색인·노출·클릭을 확인한다.
+
+2026-10-31: 일일 수집: main/origin 동기화 및 미완료 변경 없음 확인, agent:plan 실행, HPCG June 2026 상위 10개 원자료 검증 완료. 신규 비공개 초안·차단 후보 없음. 3,411개 파일 검증(오류·경고 0), 린트, 편집 해설 검사 및 프로덕션 빌드 통과(정적 생성 후 SecurityFatalError에 따른 허용된 1회 재시도). 로컬 상세·최신 목록·사이트맵과 생성 카탈로그에 신규 ID 표시 확인. main 커밋·푸시 후 프로덕션 배포 및 도메인 연결을 확인한다. Next.js 보안 업그레이드는 후속 과제다.
+
+2026-10-25 완료: WJP Rule of Law Index 2026 공식 CSV의 종합 점수 행에서 143개 국가·관할구역의 이름·ISO 코드·점수를 직접 검증하고 사회 랭킹으로 추가했다. 정밀 점수의 내림차순, 0–1 범위, WJP의 2026 판본과 143개 범위를 기록했으며 Kosovo도 `XK`로 연결했다. 전체 데이터 검증, 타입 검사, Production 빌드(보안 권고에 따른 1회 재시도 포함)를 통과했다. 출처 링크의 접근 상태도 기록했다.
 
 2026-10-23 완료·배포: 전역 CSS에 640px/380px 모바일 대응을 추가해 헤더 탐색, 검색 입력, 콘텐츠 여백, 랭킹 카드, 필터, 맥락 정보, 표/시계열 스크롤, 시각화와 터치 대상 크기를 좁은 화면에 맞췄다. NFR-07의 최소 폭 기준을 320px로 구체화했다. Vercel Production `dpl_HwheztTxuP7d1pXpocVPg5351EUD`가 READY이며 `allranks.world`에 연결됐다. 인증 보호를 우회한 운영 HTML과 CSS에서 홈페이지 응답 및 640px/380px 규칙을 확인했다. 실제 휴대폰 기기별 시각 검수는 후속이다.
 
@@ -60,7 +62,7 @@
 ## 2. 현재 상태 요약
 
 - Next.js 16 사전 생성 + 요청 시 생성·캐시, JSON 기반 데이터, 자동 수집 파이프라인 구축 완료
-- 랭킹 3,342개 (세계 1,719 + 국가 한정 1,616), 독립국 194개 중 178개국에 국내 랭킹이 있음. 73개국은 10개 이상이며, 나머지는 신뢰 가능한 국내 자료가 부족해 후속 발굴 대상. Everyday Essentials에 비누·샴푸·세탁/주방 세제·치약·화장지·생리대·데오도란트·보습제·선크림 등 10개 생활 필수품과 검증된 가정용품 추천을 우선 배치
+- 랭킹 3,407개 (세계 1,750 + 국가 한정 1,657), 독립국 194개 중 178개국에 국내 랭킹이 있음. 73개국은 10개 이상이며, 나머지는 신뢰 가능한 국내 자료가 부족해 후속 발굴 대상. Everyday Essentials에 비누·샴푸·세탁/주방 세제·치약·화장지·생리대·데오도란트·보습제·선크림 등 10개 생활 필수품과 검증된 가정용품 추천을 우선 배치
 - 랭킹 상단 시각화는 성격별 13종(지도·트리맵·대륙별 막대·원 패킹·와플·분포 스트립·히스토그램·점 분포·산점도·발산 막대·버블맵·포디움·방사형 리더보드)이며 `pickViz` 가 고르고 `ranking-viz` 스킬로 관리
 - 2026-10-19 완료: 공통 값 포맷터가 작은 비영 값을 0으로 반올림해 표시하던 문제를 수정. 기본 정밀도로 값이 0이 될 때 표시 소수점만 최대 6자리까지 늘림.
 - 2026-10-19 완료: “Latest published data” 및 “Historical data” 배지의 글꼴과 패딩을 줄여 화면에서 차지하는 크기를 낮춤.
@@ -77,6 +79,7 @@
 
 | # | 마일스톤 | 상태 | 비고 |
 | --- | --- | --- | --- |
+| 2026-12-07 | 상단 헤더 메뉴에서 Reading guides·Columns 링크를 제거해 카테고리만 표시. `/guides`·`/columns` 페이지는 유지 |
 | M1 | 프로토타입: 세계 랭킹 몇 개 + 지구본 + 기본 페이지 | ✅ 완료 | 초기 커밋 |
 | M2 | 데이터 파이프라인: 레지스트리, World Bank/Wikipedia/Economist/Ookla 어댑터, 검증, 안전장치 | ✅ 완료 | |
 | M3 | 랭킹 확장: 세계 36개, 국가 한정(scope) 랭킹 구조, US 20개 | ✅ 완료 | |
@@ -164,6 +167,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-07 | SEO 응답 검사의 RSS 항목 수 단언을 랭킹 50개 + 컬럼 20개 이하로 분리해 컬럼 추가 후 연속된 CI 실패를 해결. 워크플로의 `actions/checkout`·`actions/setup-node`를 v5로 올려 Node.js 20 사용 중단 경고 제거. |
 | 2026-10-20 | `/ranking/cars`의 검증 대기 상태를 확인하고 Consumer Reports 공식 2026 자동차 브랜드 종합 순위 원문과 대조. Subaru·BMW·Porsche·Honda·Toyota 상위 5개 순서와 선정 기준을 확인해 `verified:true`로 갱신하고 미국 시장의 브랜드 종합 비교임을 명시. |
 | 2026-10-20 | 생활 필수품 10개 제품 랭킹을 AllRanks 어시스턴트가 출처별 원문과 항목·선정 문맥·순서·연도까지 대조하고 `verified:true`로 갱신. 제품 해설은 원출처 순서를 사용하고 부문별 추천은 직접 비교가 아님을 명시. 검증 책임과 절차를 AGENTS.md·SRS·아키텍처에 기록. 선크림 출처의 4개 픽을 보존하도록 제품 목록 최소 항목 수를 4개로 조정. |
 | 2026-10-20 | Everyday Essentials를 생활 필수품 중심으로 수정. Consumer Reports·Good Housekeeping·ADA 등 출처에 근거한 비누·샴푸·세탁세제·주방세제·치약·화장지·생리대·데오도란트·보습제·선크림 10개 목록을 카테고리 앞에 배치하고, 기존 자동차·헬멧 등은 후순위로 이동. 각 목록에 출처·선정 맥락·검증 전 표본 표시 반영 |
@@ -502,18 +506,47 @@
 ## 2026-10-25 일일 스킬 직접 실행 시험
 
 - 완료: 별도 모델 자격증명이 없어도 Codex가 직접 랭킹을 수집·검증하도록 스킬을 수정했다. 자동 갱신 전체 실행이 3,475개 파이프라인을 훑는 점을 확인해 일일 작업에서는 전체 갱신을 생략하고 개별 ID를 지정하도록 변경했다.
+
 - 수집: WJP Rule of Law Index 2026 공식 CSV에서 143개국·관할구역의 점수와 순서를 직접 대조해 신규 랭킹을 만들었다. 중단된 전체 자동 갱신에서 GlobalPetrolPrices 2026-10 휘발유 스냅샷 1개도 갱신했다.
+
 - 검증: 데이터 3,407개 오류·경고 0, 타입 검사 통과, Editorial coverage 3,407/3,407 오류 0, 프로덕션 빌드는 Next.js 보안 안내로 첫 시도 중단 후 같은 명령 재실행에서 통과했다.
 
 ## 2026-10-25 일일 수집 스킬 격리 실행 개선
 
 - 완료: 개인 작업 트리의 미커밋 변경이 일일 작업을 막거나 배포에 섞이지 않도록 자동화 전용 clone을 준비하는 런처로 변경했다. 기존 전용 clone은 원격 `main`으로 동기화한다.
+
 - 완료: 검증·빌드가 성공한 이번 실행 변경만 `main`에 커밋·푸시하고 나서 Vercel 프로덕션 배포하도록 스킬 순서를 갱신했다.
+
 - 진행: 격리 런처를 이용한 전체 수집·검증·커밋·배포 실행 확인.
 
 ## 2026-10-31 GA4 조회 CSV 분석
 
 완료: 사용자 제공 GA4 CSV(2026-10-03~2026-10-30) 47행을 분석했다. 전체 조회 182회, 랭킹 상세 제목 22개·60회, 제목 미식별 조회 18회다. 현재 로컬 공개 랭킹 3,408개 중 제목이 정확히 일치하고 조회가 양수인 것은 20개이며, 나머지 3,388개는 미조회 확정이 아닌 미매칭 후보다. 후속: URL 기준 전체 보고서와 기간별 공개 이력을 대조한다.
+
+## 2026-10-28 daily collection — stopped on source blocker
+
+- Completed clean main/origin synchronization, dependency and Vercel authentication checks, catalog coverage planning, and direct review of WIPO 2026 landing/results/cluster pages.
+- Candidate: WIPO innovation clusters 2026; unresolved Seoul rank discrepancy (fifth on landing/cluster pages versus fourth in results text). Full linked chapter inaccessible (browser HTTP 403; curl exit 56).
+- Changed ranking IDs: none. New private drafts: none. No ranking was marked verified.
+- Stopped before validation/build, commit, push, or deployment under the requested blocker policy. Only these required run-documentation entries changed; no production changes exist to deploy.
+- Follow-up: obtain the complete authoritative cluster dataset and resolve the official-source discrepancy before reconsidering this candidate.
+- Sources opened: https://www.wipo.int/en/web/global-innovation-index/2026/index ; https://www.wipo.int/web-publications/global-innovation-index-2026/en/gii-2026-results.html ; https://www.wipo.int/en/web/global-innovation-index/2026/innovation-clusters .
+
+## 2026-10-28 daily collection — continued
+
+- Continued after the WIPO source discrepancy using an independent primary source. Added `top500-fastest-supercomputers-2026-06`, the top ten of the June 2026 TOP500 list, after comparing all names, countries, ranks and HPL Rmax values against TOP500 directly. No WIPO draft was created.
+- Run data validation, lint and build, review the preserved documentation and publication filters, then commit, push and deploy the reviewed result.
+- Data validation passed (3,408 files, no errors or warnings) and lint passed. Build stopped in the editorial report because `top500-fastest-supercomputers-2026-06` has no source accessibility record. The run stopped before commit, push and deployment; resolve the editorial record and rerun all required checks before publishing.
+
+The resumed run directly rechecked all ten TOP500 entries against the official June 2026 table and recorded the source HTTP 200 accessibility observation; the editorial gate can now assess the ranking. The WIPO candidate remains uncreated pending resolution of its source discrepancy.
+
+Validation completed: data validation (3,408 files, zero errors or warnings), lint, and build passed; build passed on its permitted retry after Next.js SecurityFatalError following static generation. The local TOP500 detail and sitemap were checked; no private drafts exist. Next.js recommends a security upgrade.
+
+## 2026-10-29 daily collection
+
+Added `world-athletics-womens-100m-2026-10-20` after directly comparing all ten names, countries, places and points with the official table. The men’s candidate was inaccessible; the women’s table provided an independently accessible alternative. No draft was created.
+
+- 2026-10-30: Added and source-verified the June 2026 Green500 energy-efficiency top ten; future runs should check for a newer edition.
 
 ## 2026-10-31 Fast Origin Transfer 절감
 
@@ -521,11 +554,9 @@
 
 - 운영 반영 완료: 격리 체크아웃의 변경 5개 파일만 커밋 60d17c0으로 main에 푸시하고, 검증한 배포 dpl_8kNemkavgE7ypMdJ6VC8diWKHxhk를 승격했다. Vercel 후보 배포에서 국가 1·2페이지와 사이트맵 반복 요청 HIT, HTML/RSC 응답 분리를 확인했다. allranks.world에서도 국가 페이지 반복 요청 MISS→HIT를 확인했다. 월간 누적 사용량은 초기화되지 않으며 절감량은 이후 증가분으로 평가한다.
 
-
 ## 2026-11-04 온페이지 SEO 진단
 
 운영 HTML 및 로컬 구현 진단 완료. 대표 응답 SEO 검사 통과. 검색 빈 결과 index 허용, 상세/국가 복수 H1, 핵심 요약 위치, 구조화 데이터 작성 주체와 HTML 크기를 개선 후보로 기록했다. 기능·랭킹·배포 변경 없음. 상세: `docs/audits/2026-11-04-onpage-seo.md`, 응답 증빙: `docs/audits/2026-11-04-seo-responses.json`. 후속: 우선순위별 수정 및 배포 14일 뒤 검색 성과 비교.
-
 
 ## 2026-11-04 온페이지 개선 구현
 
@@ -535,17 +566,64 @@
 
 상태: 로컬 구현 완료, 운영 미배포. 랭킹 원장/검증 플래그를 이번 작업에서 변경하지 않음. 날짜가 확인되지 않은 Article 발행일은 미기입. GSC/네이버 계정 지표·외부 구조화 데이터 검사·모바일 화면 검증은 미수행. 배포일+14일(11월 4일 배포 시 11월 18일)에 색인 검색 URL 수, 노출/클릭/CTR과 실사용 성능을 비교한다.
 
-
 ## 2026-11-04 Next.js 보안 업데이트
 
 완료: 별도 worktree에서 보안 버전 점검, Next.js 16.4.3 설치, 프로덕션 빌드 및 SEO HTTP 검사 통과. 원 작업 폴더에 package.json/package-lock.json 및 설치 버전 반영, 타입 검사 통과. 기존 작업 보존. 커밋·푸시·운영 배포는 수행하지 않았다. 후속: 운영 배포 후 응답 재확인.
 
 증빙: `docs/audits/2026-11-04-security-seo.json`, `docs/audits/2026-11-04-npm-audit.json`.
 
-
 ## 2026-11-04 프로덕션 반영 완료
 
 온페이지 SEO·Next.js 16.4.3 변경 커밋 d7c6d26을 origin/main에 푸시하고 배포 dpl_D9JUsW6ZmXyQb1UCyRvbWF1X5mAM을 프로덕션에 반영했다. Vercel Ready 및 allranks.world 별칭 확인. 운영 seo-check 전체 통과, 홈/상세/국가/빈 검색 결과 H1 각각 1개, 빈 검색 noindex/follow와 표 앞 상세 요약 검사 통과. 배포본 3,415개 데이터 검증 오류·경고 0, 타입/빌드 통과. 새 랭킹 원장은 수정하지 않았다. 운영 증빙: docs/audits/2026-11-04-production-seo.json(원 작업 폴더). 11월 18일 검색 성과 재측정 예정이며 별도 자동 예약은 설정하지 않았다.
+
+## 2026-11-01 daily collection
+
+Clean main checkout; no unfinished local automation files existed. Reviewed and fast-forwarded origin/main (60d17c0). Ran coverage planning and directly verified all ten men’s 200m rows against World Athletics. No candidate was blocked and no private draft was created. Required validation, local page review, commit/push and production deployment follow.
+
+Required checks passed: data validation 3,412 files (0 errors/warnings), lint, editorial coverage 3,412 public / 0 private drafts, production build on the single permitted retry after post-generation SecurityFatalError. Next.js recommends a security upgrade. Local production detail, search and sitemap returned HTTP 200 with the new snapshot; public filters reviewed unchanged. Diff reviewed; commit/push and production READY/domain verification are the remaining release steps.
+
+## 2026-11-02 daily collection
+
+Clean main matched origin/main; no unfinished files required preservation. Ran agent:plan and checked dependencies and Vercel authentication. Browser access to the men’s 400m source returned 403; direct retrieval of the same original source succeeded (HTTP 200), enabling comparison of all ten rows, units, edition and scope. Alternative TOP500 sources were also investigated; existing June 2026 coverage did not warrant duplication. Added world-athletics-mens-400m-2026-10-27; no private drafts created. Required checks and release verification follow.
+
+Required checks passed: data validation 3,413 files (0 errors/warnings), lint, editorial coverage 3,413 public / 0 private drafts, and production build on the single permitted retry after post-generation SecurityFatalError. Next.js recommends a security upgrade. Local production detail, search suggestions and sitemap returned HTTP 200 with the new snapshot; missing detail returned 404. Public filters and all six changed files reviewed; git diff --check passed. Commit/push and production READY/domain confirmation are the remaining release steps.
+
+## 2026-11-03 daily collection
+
+Clean main matched origin/main, with no unfinished automation changes. Ran agent:plan and confirmed dependencies/current Codex session and Vercel authentication. Browser access to the official men’s 800m source returned 403; direct retrieval of the same original source succeeded with HTTP 200. Compared all ten rows and date/scope; added world-athletics-mens-800m-2026-10-27. No private drafts created. Required validation and release checks follow.
+
+Required checks passed: data validation 3,414 files (0 errors/warnings), lint, editorial coverage 3,414 public / 0 private drafts, and production build on the single permitted retry after post-generation SecurityFatalError. Next.js recommends a security upgrade. Local production detail, search suggestions and sitemap returned HTTP 200 with the new snapshot; missing detail returned 404. All six changed files and unchanged public verification filters reviewed; git diff --check passed. Proceeding to commit/push and production READY/domain confirmation.
+
+## 2026-11-04 daily collection
+
+Clean main matched origin/main; no unfinished automation changes existed. Ran coverage planning and confirmed dependencies, current Codex session and Vercel authentication. Directly opened the official men’s 1500m source and compared all ten names, countries, places, scores, date and scope. Added world-athletics-mens-1500m-2026-10-27; no blocked candidate or private draft. Required checks and release verification follow.
+
+Required checks passed: data validation 3,415 files (0 errors/warnings), lint, editorial coverage and production build on the single permitted retry after post-generation SecurityFatalError. Next.js still reports a security upgrade recommendation. Local production detail, search suggestions and sitemap returned HTTP 200 with the new snapshot; missing detail returned 404. No private drafts exist. Reviewed all six changed files and unchanged public verification filters; git diff --check passed. Proceeding to commit/push and production READY/domain confirmation.
+
+
+## 2026-11-04 온페이지 SEO·보안 배포
+
+최신 origin/main ef0f7a4 기준 격리 작업 폴더에 SEO 변경과 Next.js 16.4.3을 반영했다. 검색 noindex/follow, 로딩 H1 제거, 홈 주제/제목, 상세 요약·출처 배치와 검색 제목, Dataset 원 제공자/수정일, 해설 직답, 지도 지연 로딩을 포함한다. 작업 중이던 별도 랭킹·상관관계 기능은 제외했다. 기존 원격 랭킹은 유지하며 새 원장 변경은 없다. 배포 전 데이터 검증·타입·빌드·실제 HTML 검사 후 프로덕션 배포한다. 배포 후 같은 응답 검사를 수행하고 11월 18일 검색 노출/클릭/CTR 및 검색 URL 색인 상태를 비교한다.
+
+## 2026-11-05 daily collection
+
+Clean local main had no unfinished automation files. Fast-forwarded origin/main SEO/security update; synchronized dependencies. Ran coverage planning and verified all ten men’s 5000m rows against the directly retrieved official source. Search copy lagged by one edition; direct HTML establishes 3 November 2026. No blocked candidate or private draft. Required checks and release verification follow.
+
+Required checks passed: data validation 3,416 files (0 errors/warnings), lint, editorial coverage 3,416 public / 0 private drafts, and production build on its first attempt with Next.js 16.4.3. Local production detail, search suggestions and sitemap returned HTTP 200 containing the new snapshot; missing detail returned 404. Reviewed all six changed files and unchanged public verification filters; git diff --check passed. Commit/push and production READY/domain confirmation follow.
+
+
+## 2026-11-05 유럽 법치 지수
+
+Visual Capitalist와 The European Correspondent의 유럽 41개국 법치 지수 순위를 추가했다. 기사 표의 국가와 순위 및 2026년 점수를 WJP 공식 CSV와 대조했다. 2021 비교값은 기사에서 전사했으며 WJP 원자료와 별도 대조하지 않았다.
+
+- 2026-11-06: Added the source-verified World Athletics men’s 10,000m top-ten snapshot (3 November 2026); equal points are displayed as ties and the live source may change.
+
+
+## 2026-11-07 daily collection
+
+Clean main matched origin/main; no unfinished automation files existed. Ran coverage planning and confirmed dependencies, current Codex session and Vercel authentication. Two candidate steeplechase URL forms returned no results; continued with the original official marathon source (100 page-one rows) and verified its first ten entries. Added world-athletics-mens-marathon-2026-11-03; no private draft created. Required checks and release verification follow.
+
+Required checks passed: 3,419 files, zero errors/warnings; lint; editorial coverage 3,419 public / zero private drafts; production build on first attempt. Local production detail, search, suggestions and sitemap returned HTTP 200 with the new ranking; missing detail returned 404. Port 3100 was occupied, so isolated verification used port 3117. All six changed files and unchanged public verification filters reviewed; diff check passed. Proceeding to commit/push and production READY/domain verification.
 
 
 ## 2026-11-08 AI 랭킹 21개 추가
@@ -557,20 +635,244 @@
 
 완료: localhost:3100 오류 로그 진단, 이전 Next.js 프로세스 종료 및 16.4.3 자동 재기동 확인, 홈 HTTP 200 검증. 앱 코드와 랭킹 데이터 변경 없음.
 
+## 2026-11-08 AI 랭킹 배포 검증
+
+최신 origin/main(bb54aa4)에서 분리한 publish/ai-rankings-20261108 체크아웃에 AI 랭킹 21개와 검증 기록만 반영했다. 원 작업 폴더의 미완료 변경은 포함하지 않았다. 공식 원자료 접근 기록 3개, 편집 커버리지와 SEO 스냅샷을 갱신했다. 3,440개 데이터 검증 오류·경고 0, 타입 검사 및 프로덕션 빌드 통과. 프로덕션 로컬 서버에서 상세 21개 HTTP 200, 카테고리·사이트맵 21개 포함, 검색 200, 존재하지 않는 상세 404를 확인했다. Vercel 운영 반영 및 원격 확인을 진행한다. 증빙: docs/audits/2026-11-08-ai-rankings/production-build-checks.json.
+
 
 ## 2026-11-08 AI 랭킹 운영 배포 완료
 
 AI 랭킹 21개/1,147개 평가 행 추가 커밋 fcb2bfe를 main에 반영하고 Vercel dpl_2XNfiiVzYdu4bGhYfaLPaLbbUVcW를 운영 배포했다. READY 및 allranks.world의 해당 배포 연결을 확인했다. 최신 main의 기존 AI 자료를 포함해 AI 카테고리는 총 35개다. 운영 신규 상세 21개 HTTP 200, 제목/1위 일치, AI 카테고리·사이트맵의 신규 ID 21개 포함, 검색 HTTP 200 및 존재하지 않는 상세 HTTP 404를 확인했다. 데이터 검증 3,440개 오류·경고 0, 타입 검사/프로덕션 빌드 통과. 이번 추가 자료에 미검증 초안은 없다. 원 작업 폴더의 다른 미완료 변경은 배포에서 제외했다. 증빙: docs/audits/2026-11-08-ai-rankings/production-http-checks.json 및 deployment.json.
+
+
+## 2026-11-08 daily collection
+
+Clean main matched origin/main; no unfinished automation changes existed. Ran coverage planning and confirmed dependencies, current Codex session and Vercel authentication. Official men’s 100m source was accessible; verified all ten rows and 3 November 2026 edition. No blocked candidates or private drafts. Required validation and release checks follow.
+
+Validation passed: 3,420 ranking files, zero errors/warnings; lint passed. Production build stopped in prebuild editorial-report with one error: world-athletics-mens-100m-2026-11-03 source accessibility record missing. Per the daily skill’s mandatory stop rule for failures other than post-generation SecurityFatalError, this run did not commit, push or deploy. All local changes are preserved. Follow-up: add the source accessibility record using the existing editorial workflow, rerun required checks and resume release in a subsequent run.
+
+
+## 2026-11-09 daily collection and recovery
+
+Reconciled two newer origin/main commits by fast-forwarding and retaining both sets of appended documentation; reviewed and preserved the previous run’s 100m data. Reverified all ten entries and repaired the missing source accessibility observation that blocked the earlier build. Ran coverage planning against the reconciled catalog and added the missing women’s 200m top ten (ten additional source-verified entries). Browser retrieval timed out for the women’s source; direct official HTTP retrieval succeeded with the complete table, so no candidate remained blocked. Dependencies, current Codex session and Vercel authentication confirmed. Data validation: 3,442 files, zero errors/warnings; lint and editorial coverage pass (3,442 public, zero private drafts). Production build passed on the first attempt. Local production detail pages, category, search, suggestions and sitemap passed; missing detail returned HTTP 404. Reviewed all preserved/new files and unchanged verification filters; git diff --check passed. Release is ready for commit/push and Vercel production deployment; final READY/domain verification remains. Evidence: docs/audits/2026-11-09-daily/local-http-checks.json.
+
+
+## 2026-11-10 daily collection
+
+Clean main matched origin/main; no unfinished automation files existed. Ran coverage planning and confirmed dependencies, current Codex session and Vercel authentication. Directly opened the official women’s 400m source and compared all eleven included names, countries, scores, places and edition against the 100-row table. No blocked candidate or private draft. Required validation and release verification follow.
+
+Required checks passed: 3,443 ranking files, zero validation errors/warnings; lint, editorial coverage (3,443 public, zero private drafts), and production build on first attempt. Local production detail, category, search, suggestions and sitemap passed; missing detail returned HTTP 404. Reviewed all changed/new files and unchanged public verification filters; git diff --check passed. Proceeding to commit/push and production READY/domain verification. Evidence: docs/audits/2026-11-10-daily/local-http-checks.json.
+
+
+## 2026-11-11 daily collection
+
+Clean main matched origin/main; no unfinished automation files existed. Ran coverage planning and confirmed local dependencies, current Codex session and Vercel authentication. Web source retrieval returned 403; continued via direct official HTTP retrieval, verifying the complete top ten and current edition against 100 source rows. Added world-athletics-womens-800m-2026-11-03. No private draft. Required checks and release verification follow.
+
+Required checks passed: 3,444 ranking files, zero data validation errors/warnings; lint, editorial coverage (3,444 public, zero private drafts), and production build on first attempt. Six local HTTP checks passed for detail, category, search, suggestions, sitemap and missing-detail HTTP 404. Reviewed every changed/new file and unchanged public verification filters; git diff --check passed. Proceeding to commit/push and production READY/domain verification. Evidence: docs/audits/2026-11-11-daily/local-http-checks.json.
+
+
+## 2026-11-12 daily collection
+
+Clean main matched origin/main; no unfinished automation files existed. Coverage planning, dependencies, current Codex session and Vercel authentication confirmed. Direct official retrieval establishes the newer 10 November edition despite lagging search indexes. Verified all ten entries and the cutoff against the 100-row table; no blocked candidate or private draft. Required checks and release verification follow.
+
+Required checks passed: 3,445 ranking files, zero data validation errors/warnings; lint, editorial coverage (3,445 public, zero private drafts), and production build on first attempt. Six local HTTP checks passed for detail, category, search, suggestions, sitemap and missing-detail HTTP 404. Reviewed every changed/new file and unchanged public verification filters; git diff --check passed. Proceeding to commit/push and production READY/domain verification. Evidence: docs/audits/2026-11-12-daily/local-http-checks.json.
+
+Release blocked: ranking commit 385444f was pushed successfully to origin/main. Vercel production deploy exited 1: “Your Team exceeded our fair use limits and has been blocked.” No new deployment ID was issued. Domain inspection still points allranks.world at the existing READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN (11 November); the new ranking URL returns HTTP 402. This run is not published. Resolve the Vercel team limit/billing restriction, rerun required checks and retry production deployment. Evidence: docs/audits/2026-11-12-daily/deployment.json.
+
+
+## 2026-11-13 daily collection
+
+Clean main matched origin/main; no unfinished automation files. Coverage plan, dependencies, current Codex session and Vercel authentication confirmed. Web tool 403 was resolved by direct official HTTP retrieval of 100 rows; verified all ten entries and cutoff. Added world-athletics-womens-5000m-2026-11-10. Required checks and release verification follow; prior team fair-use blocker will be rechecked.
+
+Required checks passed: 3,446 ranking files, zero validation errors/warnings; lint, editorial coverage (3,446 public, zero private drafts), and production build on first attempt. Six local production HTTP checks passed: detail, category, search, suggestions, sitemap and missing-detail 404. Reviewed all changed/new files and unchanged public verification filters; diff check passed. Proceeding to commit/push and production READY/domain verification. Evidence: docs/audits/2026-11-13-daily/local-http-checks.json.
+
+Release blocked: ranking commit d4f583a was pushed to origin/main. Production deploy exited 1 because the Vercel team exceeded fair-use limits; no deployment ID was issued. allranks.world still aliases existing READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN from 11 November, and the new ranking URL returns HTTP 402. This run is not published. Resolve the team limit/billing restriction before retrying required checks and production deployment. Evidence: docs/audits/2026-11-13-daily/deployment.json.
+
+
+## 2026-11-14 daily collection
+
+Clean main matched origin/main with no unfinished changes. Verified the official 10 November women’s 10,000m top ten and cutoff against the direct 100-row source. No private draft created. Required checks and release verification follow.
+
+Data validation passed (3,447 files, zero errors or warnings), lint passed, and build passed after adding the missing source access record. Editorial coverage: 3,447 public, zero private drafts. Six local detail, category, sitemap, search, suggestion and missing-page checks passed. Evidence: docs/audits/2026-11-14-daily/local-http-checks.json.
+
+Release blocked: ranking commit deb94dd was pushed to origin/main, but Vercel rejected the production deployment because the team exceeded fair-use limits; no new deployment ID was issued. allranks.world remains aliased to READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN from 11 November and the new ranking URL returned HTTP 402. Resolve the team limit before retrying the deployment. Evidence: docs/audits/2026-11-14-daily/deployment.json.
+
+
+## 2026-11-15 daily collection
+
+Clean main matched origin/main; no unfinished automation changes. Planning and source discovery found the official 10 November men’s 10,000m top ten unchanged from the existing 3 November snapshot; the June TOP500 list is already covered. No duplicate ranking or private draft added. Data validation passed for 3,447 files with zero errors or warnings; lint and production build passed, with 3,447 public and zero private drafts. Production deployment and domain verification remain to be attempted after push.
+
+Release blocked: commit 99a1ad6 was pushed to origin/main. Vercel rejected production deployment because the team exceeded fair-use limits; no new deployment ID was issued. allranks.world remains aliased to the 11 November READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN, but the domain returned HTTP 402. A team owner must resolve the account limit before retrying deployment.
+
+
+## 2026-11-16 daily collection
+
+Clean main matched origin/main and had no unfinished changes. Reviewed coverage and verified the official 10 November women’s marathon top ten and cutoff. Added one ranking and source access record. Data validation passed (3,448 files, zero errors or warnings); lint and production build passed, with zero private drafts. Local detail, category, search and sitemap checks passed; an unknown detail returned 404. Production deployment follows push.
+
+Release blocked: ranking commit dc3c7c4 was pushed to origin/main. Vercel rejected production deployment because the team exceeded fair-use limits; no new deployment ID was issued. allranks.world remains aliased to READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN from 11 November, while both the home page and new ranking returned HTTP 402. A team owner must resolve the account limit before deployment can be retried.
+
+
+## 2026-11-17 daily collection
+
+Clean main matched origin/main with no unfinished changes. Planning, dependencies, current Codex session and Vercel authentication confirmed. The web reader returned an older source edition; direct official HTTP retrieval supplied the current 100-row table. Verified the women’s 100m hurdles top ten and cutoff. Required validation and production deployment follow.
+
+Required checks passed: 3,449 files, zero data errors/warnings; lint and production build passed on the first attempt. Editorial coverage: 3,449 public and zero private drafts. Six local production checks passed for detail, category, sitemap, search, suggestions and unknown-detail 404. Reviewed all changed/new files and unchanged verification filters; diff check passed. Proceeding to commit/push and production deployment verification.
+
+Release blocked: ranking commit 7d99e66 was pushed to origin/main. Vercel rejected production deployment because the team exceeded fair-use limits; no new deployment ID was issued. allranks.world remains aliased to existing READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN from 11 November. Home and new ranking both return HTTP 402. This run is not published. A team owner must resolve the account limit before required checks and deployment can be retried. Evidence: docs/audits/2026-11-17-daily/deployment.json.
+
+
+## 2026-11-18 daily collection
+
+Clean main matched origin/main with no unfinished automation changes. Coverage planning, dependencies, current Codex session and Vercel authentication confirmed. Verified the women’s 400m hurdles top ten and cutoff against the official 100-row table. Required checks and production deployment follow.
+
+Required checks passed: 3,450 files, zero data errors/warnings; lint passed. Build passed on the permitted single retry after SecurityFatalError following completed static generation. Next.js reports a known security vulnerability and recommends upgrading; no dependency changes made in this data run. Editorial coverage: 3,450 public, zero private drafts. Six local production checks passed for detail, category, sitemap, search, suggestions and unknown-detail 404. Reviewed all changed/new files and unchanged publication filters; diff check passed. Proceeding to commit/push and production deployment verification.
+
+Release blocked: ranking commit aacf93b was pushed to origin/main. Vercel rejected production deployment because the team exceeded fair-use limits; no new deployment ID was issued. allranks.world still aliases existing READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN from 11 November. Home and new ranking both return HTTP 402. This run is not published. A team owner must resolve the account limit before required checks and deployment can be retried. Evidence: docs/audits/2026-11-18-daily/deployment.json.
+
+## 2026-11-19 daily collection
+
+Reviewed the clean automation checkout and added the men’s 400m hurdles top ten from the World Athletics 10 November edition.
+
+Validation covered 3,451 ranking files with zero errors or warnings. Editorial checks found zero private drafts. Lint passed. The production build passed on the permitted retry after Next.js reported a known security vulnerability following static generation. Six local HTTP checks passed for detail, category, search, suggestions, sitemap and an unknown ranking’s 404.
+
+Ranking commit 825718e reached origin/main. Vercel blocked the production deployment because the team exceeded its fair-use limits and issued no deployment ID. The allranks.world alias still pointed to READY deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN from 11 November. Both the homepage and ranking URL returned HTTP 402. Deployment can resume after a team owner resolves the limit.
+
+## 2026-11-20 daily collection
+
+Added `world-athletics-mens-long-jump-2026-11-17` after checking all ten athletes, places, federations and scores against the dated World Athletics table.
+
+Validation passed for 3,452 files with zero errors or warnings and zero private drafts. Lint, the production build (on the permitted security-advisory retry), and six local HTTP checks passed. Ranking commit ff7c2d3 reached origin/main. Vercel rejected the release because the team exceeded its fair-use limits and issued no deployment ID. The production alias still points to the 11 November deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN (READY). The homepage and ranking URL returned HTTP 402. Deployment can resume after the team owner resolves the limit.
+
+## 2026-11-21 women’s pole vault
+
+world-athletics-womens-pole-vault-2026-11-17 — Verified all ten athletes, federation codes, places and scores against World Athletics, including the two-point cutoff between tenth and eleventh.
+
+All 3,453 files passed validation and editorial checks with zero warnings, errors or private drafts. Lint, the permitted build retry after the Next.js security advisory, and six local HTTP checks passed. Ranking commit bb96c75 reached origin/main. Vercel rejected production deployment under the team fair-use limit and issued no deployment ID. The domain still points to the READY 11 November deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN, and the new ranking URL returned HTTP 402. A team owner must resolve the block before deployment can resume.
+
+## 2026-11-22 women’s triple jump
+
+Added `world-athletics-womens-triple-jump-2026-11-17` after verifying all ten places, athlete names, federations and scores and confirming the two-point cutoff at place ten.
+
+Data validation and editorial checks covered 3,454 rankings with zero errors, warnings or private drafts. Lint and six local HTTP checks passed. The production build passed on the permitted retry after the Next.js security advisory.
+
+Ranking commit 5067c95 reached origin/main. Vercel rejected the production deployment under the team fair-use limit and issued no new deployment ID. The allranks.world alias still points to the READY 11 November deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN. The homepage and new ranking URL both returned HTTP 402.
+
+## 2026-11-23 TOP500 snapshot
+
+Added `top500-fastest-supercomputers-2026-11` after checking the names, countries, places and measured Rmax values of all ten systems against TOP500. The top ten match the June edition. Deferred the women’s long jump snapshot because the current renderer groups equal points, while World Athletics assigns distinct places nine and ten.
+
+Data validation covered 3,455 files with zero errors or warnings. Editorial checks found zero private drafts. Lint and the production build passed, with one permitted build retry after the Next.js security advisory. Local checks covered the ten detail rows, category, search, sitemap, generated catalog and the deferred ranking’s 404.
+
+Ranking commit 5606c73 reached origin/main. Vercel blocked the production deployment because the team exceeded its fair-use limits and issued no new deployment ID. The allranks.world alias still points to the 11 November deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN, which Vercel marks READY. The homepage and the November TOP500 detail URL returned HTTP 402.
+
+## 2026-11-24 HPCG and Green500 snapshots
+
+Started from clean main synchronized with origin/main. Verified places 1–10, system names, countries, metric values and the cutoff at place 11 in both November 2026 official tables. HANGANG enters HPCG at eighth. The Green500 top ten matches June, and the November snapshot records the new edition.
+
+Data validation covered 3,457 files with zero errors or warnings. Editorial checks found zero private drafts. Lint passed. The production build passed on the permitted retry after Next.js reported a security advisory following static generation. Local checks verified all 20 rendered rows, both source links, category, search, suggestions, sitemap, generated catalog and an unknown ranking’s 404.
+
+Ranking commit e1a7c4d reached origin/main. Vercel rejected the production deployment because the team exceeded its fair-use limits. No new deployment ID was issued. The allranks.world alias resolves to the 11 November deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN, which Vercel marks READY. The homepage and both new ranking URLs returned HTTP 402.
+
+## 2026-11-25 Winter Paralympic medal standings
+
+Verified the top ten medal-winning committees and the eleventh-place cutoff against the IPC’s final standings. The automation checkout started clean and synchronized with origin/main.
+
+Validation covered 3,458 files with zero errors or warnings. Editorial checks found zero private drafts. Lint passed and the production build passed on the permitted retry after the Next.js security advisory. Local production checks confirmed all ten rendered places, names and medal counts, the IPC link, category, search, suggestions, sitemap, generated catalog and a 404 for an unknown ranking.
+
+Ranking commit 80047a3 reached origin/main. Vercel rejected the production deploy because the team exceeded its fair-use limits and issued no deployment ID. The allranks.world alias still resolves to the November 11 deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN (Ready). Both the homepage and the new ranking URL returned HTTP 402. Production publication is pending resolution of the team block.
+
+## 2026-11-26 Beijing Winter Paralympic standings
+
+Added the verified Beijing 2022 top ten as a historical companion to Milano Cortina 2026. Deferred Paris 2024 after the IPC summary and detailed table gave different places for the Netherlands.
+
+Validation passed for 3,459 files with zero errors or warnings and zero private drafts. Lint passed. The build passed on the permitted retry after the Next.js security advisory. Local checks confirmed the ten rendered rows, source link, search, suggestions, category, sitemap, generated catalog and unknown-ranking 404.
+
+Ranking commit fea5bbd reached origin/main. Vercel rejected the deployment because the team exceeded its fair-use limits and issued no deployment ID. The production alias still points to the November 11 deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN (Ready). The Beijing ranking URL returned HTTP 402. Production publication is pending resolution of the team block.
+
+## 2026-11-27 Sochi Winter Paralympic standings
+
+Added the Sochi 2014 top ten after confirming every row and the shared eleventh-place cutoff in the IPC results archive. The IPC's March 2025 disqualification decision explains the Russian Federation medal count in the archive. Deferred PyeongChang 2018 and Paris 2024 because the IPC summary and detailed table show different places.
+
+Data validation covered 3,460 files with zero errors or warnings. Editorial checks found zero private drafts. Lint passed and the build passed on the permitted retry after the Next.js security advisory. Local production checks confirmed all ten rendered rows, the IPC source link, category, search, suggestions, sitemap, generated catalog and 404 responses for the deferred ranking URLs.
+
+Ranking commit 3c924fb reached origin/main. Vercel rejected the production deployment because the team exceeded its fair-use limits and issued no deployment ID. The allranks.world alias still points to the November 11 deployment dpl_Fhj27YHRqsGkgJXkp6gBL87qsfrN (Ready). The homepage and the Sochi ranking URL returned HTTP 402.
+
+## 2026-11-27 랭킹 갱신 밀린 항목 정리
+
+- 캐나다·독일·뉴질랜드의 지역 GDP와 1인당 GDP 6개를 2025년으로, 벨기에·폴란드·그리스·핀란드·리투아니아·슬로바키아·영국·스웨덴의 16개를 2024년으로 갱신했다. 휘발유 가격은 10월 자료에서 11월 23일 기준으로 갱신했다.
+- 23개 랭킹의 472행을 원자료와 전수 대조했다. 자동 수집 17개의 드라이런이 모두 동일한 스냅샷을 반환했다. 데이터 3,460개 파일에서 오류·경고 0건, 편집 검증에서 비공개 초안 0개를 확인했다. 타입 검사와 프로덕션 빌드를 통과했다. Next.js 보안 알림으로 첫 빌드가 정적 생성 후 종료되어 같은 명령으로 재시도했다.
+- 2024년 이하 기준연도의 자료는 675개에서 669개로 줄었다. 이 집계에는 이번에 2024년 공식 통계로 갱신한 16개와 과거 대회·인구총조사 스냅샷이 포함된다. 갱신 후보 판단에는 각 원출처의 발표 주기를 함께 확인한다.
+- 로컬 운영 빌드에서 23개 상세 페이지의 472행, 국가 랭킹 API, 출처 링크, 검색, 카테고리, 사이트맵, 클라이언트 카탈로그를 확인했다. 임시 비공개 초안으로 상세·국가 API 404와 검색·제안·카테고리·국가 페이지·사이트맵·카탈로그 제외를 확인했다.
+- 운영 배포 완료. 랭킹 커밋 `48e58da`를 포함한 Vercel 배포 `dpl_4ABso4EAF8TjpY7Fs5AirMxv8Sj6`의 READY 상태와 `allranks.world` 연결을 확인했다. 운영 도메인에서 갱신된 23개 상세 페이지, 472행과 출처 링크, 국가 랭킹 API, 검색·카테고리·사이트맵, 미등록 경로의 404를 확인했다. 11월 12~27일 배포 대기 중이던 육상·슈퍼컴퓨터·동계 패럴림픽 랭킹 16개도 상세 HTTP 200과 사이트맵 등록을 확인했다.
+
+## 2026-11-27 배포 범위 재대조
+
+- 운영 사이트맵과 배포 전 main의 공개 카탈로그 3,460개가 일치했다. 사용자 작업 폴더의 랭킹 파일까지 대조해 Rolling Stone 록 곡 목록과 로컬 법치주의 지수 주소를 발견했다.
+- Rolling Stone 원문 네 페이지에서 곡명·아티스트·표기 연도·순위 200행을 재검증해 추가했다. 법치주의 지수는 원자료와 기존 페이지의 전체 143개 점수를 대조하고 로컬 주소를 기존 표준 주소에 연결했다.
+- 로컬 데이터 3,461개 파일과 편집 검사에서 오류·경고 0건, 타입 검사와 재시도한 프로덕션 빌드를 통과했다. 렌더링 200행, 사이트맵 3,461개 ID 전수, 엔터테인먼트·검색·제안, 법치주의 308과 일반 미등록 주소 404를 확인했다. Chromium 모바일에서 곡명·아티스트 필터와 역순 정렬을 확인했다.
+
+## 2026-11-28 daily collection
+
+- Added `ef-english-proficiency-index-2026` after matching the ten names, places and scores and the eleventh-place cutoff in EF’s official chart and report. The 2026 edition uses 2025 tests and earlier published scores. ITU’s ICT Development Index workbook reports scores under a methodology that omits rankings.
+- Filled both Korean publication-date slots. The EF column compares overall, reading and speaking results. The Green500 column compares published Linpack throughput and efficiency. Recomputed the differences from the primary sources.
+- Validation covered 3,462 ranking files and the columns with zero data errors or warnings. Editorial checks reported zero private drafts. Lint passed. The build passed on the permitted retry after the Next.js security advisory. Local HTTP checks confirmed both columns above the FAQ and in the archive, RSS feed and sitemap, all ten ranking rows, the original links, search, catalog and an unknown-ranking 404.
+- Content commit `8c806b6` reached `origin/main`. Vercel deployment `dpl_GiW3iwGigqrbjSmG3Pq5m1do1Dg6` is READY and aliased to `allranks.world`. Both column URLs returned HTTP 200 with the verified tables and sources, and both appear above the homepage FAQ, in the archive, in the column RSS feed and in the sitemap. The EF ranking returned HTTP 200 with all ten verified rows and the source link. An unknown ranking returned HTTP 404.
 
 ## 2026-11-27 SEO·AEO·GEO 통합 개선
 
 - 로컬 구현 완료. 국가 soft 404, 페이지 번호 별칭, 중복 검색 제목, 지역 랭킹의 HTML 링크, 출처·편집 정보의 구조화 표현과 홈 접근성·전송량을 개선했다. Next.js는 16.4.6으로 패치했다.
 - 프로덕션 빌드, 타입 검사, HTTP·XML·JSON-LD 회귀 검사와 브라우저 검증 범위는 [SEO·AEO·GEO 보고서](SEO-AEO-GEO-REPORT.md)를 참조한다.
 - 11월 28일 운영 반영을 완료했다. 반영 14일 뒤 검색·인용 표본, 28일 이후 가능한 실사용 Core Web Vitals를 기준선과 비교한다.
-- 2026-11-28 운영 반영 완료. 커밋 `c129d80`과 Vercel 배포 `dpl_3xAuXqfrzq9Wr3WUfHdbLvwxmasU`의 운영 도메인 연결을 확인했다. 공개 주소 3,730개를 보존했고 HTTP 회귀 352개, Googlebot·Yeti 등 크롤러 요청 표본 18개, GitHub SEO CI를 통과했다.
 
 ## 2026-11-29 geo-seo-claude 기반 AEO·GEO 개선
 
 - 랭킹 요약과 `/llms.txt`의 로컬 구현을 완료했다. 타입 검사, 프로덕션 빌드, SEO 스냅샷 테스트, 전체 HTTP 회귀 검사 4,062건을 통과했다. 사이트맵 URL 3,697개의 제목·설명·canonical을 확인했다. 6종 AI User-Agent로 요청한 상세와 안내 파일 응답 12건이 일반 요청과 같은 인용 문단 및 안내 내용을 반환했다.
+
 - [geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude/tree/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c)의 문단 평가기로 운영과 로컬 HTML을 비교했다. 인구 21→29점, 1인당 GDP 44→58점, 물류 추적 26→54점, UAE 공항 고도 19→36점, 행복도 25→38점으로 5개 평균은 27→43점이었다. 원본 `llms.txt` 검사기는 두 환경에서 모두 형식을 통과시켰고 링크 수는 11→18개였다. 이 지표는 문단과 안내 파일의 기술 기준선이다.
+
 - 운영 배포와 실제 AI 인용은 미측정 상태다. 배포 14일 후 동일 표본의 검색 노출·클릭과 ChatGPT·Claude·Perplexity 답변 내 AllRanks 인용을 비교한다. 11월 29일 배포를 가정한 재측정 날짜는 12월 13일이다.
+
+- 2026-11-28 사용자의 승인에 따라 최신 main으로 배포를 진행한다. 배포 후보의 빌드·타입·단위 테스트 및 HTTP 회귀 검사를 통과했고 운영 사이트맵의 공개 URL 3,730개를 모두 보존했다. 운영 반영 직후 URL 검사·방화벽 로그·캐시를 확인하고, 14일 뒤 검색·인용 표본, 28일 이후 가능한 실사용 Core Web Vitals를 기준선과 비교한다.
+- 2026-11-28 운영 반영 완료. 커밋 `c129d80`과 Vercel 배포 `dpl_3xAuXqfrzq9Wr3WUfHdbLvwxmasU`의 운영 도메인 연결을 확인했다. 공개 주소 3,730개를 보존했고 HTTP 회귀 352개, Googlebot·Yeti 등 크롤러 요청 표본 18개, GitHub SEO CI를 통과했다.
+
+## 2026-11-29 daily collection
+
+- Matched 27 EU member-state accommodation totals to Eurostat’s annual report and reconciled them to the published EU total. Checked 10 universities, their scores and their places against the Times Higher Education white paper and results announcement. The annual report and the official white paper supplied the complete figures after the filtered tourism API request and the university landing page did not yield usable tables.
+- Filled both open Korean-date column slots with calculations from the original sources. The accommodation column covers the share of nights recorded in the four largest markets. The interdisciplinary science column compares the pillar scores of the two universities tied for seventh.
+- Data validation covered 3,464 ranking files and the columns with zero errors or warnings. Editorial checks reported zero private drafts. Type checking and the production build passed. The local production server confirmed all 37 ranking rows, both verified column tables and source links, homepage placement before the FAQ, archive, RSS, sitemap and 404 responses for unknown ranking and column URLs.
+
+## 2026-11-30 daily collection
+
+- Verified all 54 member-state observations against Eurostat’s 2025 data, checked units, reference year, coverage and provisional flags, and sorted the published values. The original APIs supplied complete observations for both indicators.
+- Filled both open Korean-date column slots. Recomputed the energy and online purchasing gaps from the published values and linked both columns to the data and definitions.
+- Data validation covered 3,466 ranking files and the columns with zero errors or warnings. The editorial check found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks covered all 54 rendered ranking rows, both column tables, homepage placement before the FAQ, archives, RSS, sitemap, search and unknown-page 404 responses.
+
+## 2026-12-02 daily collection
+
+- Matched 22 maritime passenger throughput rows and 27 part-time employment rows to Eurostat’s original APIs. Verified the measures and their scope against the accompanying methodology. The employment ranking pins the October API snapshot because the November article reports a different Netherlands estimate.
+- Filled both open Korean-date column slots. Recomputed the EU shares for the highest-throughput countries and the part-time employment gaps from the published values. Switched from the circular material use candidate after the source request timed out.
+- Data validation covered 3,468 ranking files and the columns with zero errors or warnings. Editorial coverage reported zero private drafts. Type checking and the production build passed. The local production server confirmed all 49 ranking rows, both columns and source links, homepage placement before the FAQ, archive, RSS, sitemap and unknown-page 404 behavior.
+
+## 2026-12-03 daily collection
+
+- Verified all 54 member-state observations and both EU aggregates, including source flags, units, reference period and coverage. The filtered and full e-government API responses agreed, and the April snapshot supplies the ranking and column values where the March-extracted article differs.
+- Filled both open Korean-date column slots. Recomputed the Netherlands’ circular material use lead and the Denmark–Romania gap in use of public authority websites and apps.
+- Data validation covered 3,470 ranking files and columns with zero errors or warnings. Editorial checks found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks verified all 54 rendered rows, both columns and source links, home placement before the FAQ, archive, RSS, sitemap, search suggestions and unknown-page 404 responses.
+
+## 2026-12-04 daily collection
+
+- Verified both national rankings, all 54 displayed values and the EU aggregates against the original Eurostat tables. Verified the separate healthcare euros-per-inhabitant series and recorded source flags and access observations.
+- Filled both open Korea-date column slots with analyses of heating affordability and the effect of changing the healthcare spending denominator.
+- Data validation covered 3,472 ranking files and the columns with zero errors or warnings. Editorial checks found zero private ranking drafts. Type checking and the production build passed. Local HTTP checks matched all 54 visible rows and verified both columns, their source links, home placement above the FAQ, archive, RSS, sitemap and unknown-route 404s. The feed contained 50 ranking snapshots and all 14 published columns with unique GUIDs in descending date order.
+
+## 2026-12-06 daily collection
+
+- Matched 24 rail and 25 portable battery observations, including missing-data flags and the battery EU estimate, against the Eurostat source extracts. Recorded six original source URLs and access observations.
+- Filled both open Korea-date column slots. Recomputed the share of rail passenger-kilometres attributed to Germany and France and the number of national battery collection rates meeting the 45% target.
+- Data validation covered 3,474 rankings and the columns with zero errors or warnings. Editorial coverage reported zero private ranking drafts. Type checking and the production build passed. Local HTTP checks matched all 49 rendered ranking rows and verified both column URLs, citations, homepage placement before the FAQ, archive, both RSS feeds, sitemap and unknown-route 404s.
+
+## 2026-12-07 daily collection
+
+- Verified 52 national observations and both EU aggregates against filtered and full Eurostat API extracts. Checked the waste coverage and flags and compared selected values against the total-waste series.
+- Filled both open Korea-date column slots. Recomputed the gaps to the 80% digital skills target and between the published waste generation figures.
+- Data validation passed for 3,476 rankings and the columns with zero errors or warnings. Editorial checks reported zero private drafts. Type checking and the production build passed. Local HTTP checks matched all 52 rendered rows and verified both columns, their source links, homepage placement before the FAQ, archive, both RSS feeds, sitemap and unknown-route 404s.

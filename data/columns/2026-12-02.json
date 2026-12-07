@@ -1,0 +1,72 @@
+{
+  "id": "three-countries-half-eu-port-passenger-throughput-2025",
+  "title": "Three Countries Accounted for Half of EU Port Passenger Throughput",
+  "summary": "Italy, Greece and Denmark accounted for 51.93% of recorded passenger movements at EU seaports in 2025. Together they handled 219.870 million embarkations and disembarkations.",
+  "publishedOn": "2026-12-02",
+  "edition": "Eurostat maritime passenger statistics, November 2026 release for 2025",
+  "sourceReview": "On 2026-12-02 the AllRanks assistant checked all 22 country observations and the EU aggregate in mar_mp_aa_cph, recomputed the concentration shares from the published thousands and reviewed Eurostat’s coverage and counting rules.",
+  "verified": true,
+  "rankingIds": [
+    "eu-maritime-passenger-throughput-2025"
+  ],
+  "table": {
+    "caption": "Passenger embarkations and disembarkations at covered seaports in 2025. Shares use Eurostat’s EU aggregate.",
+    "headers": [
+      "Area",
+      "Passenger movements",
+      "EU share"
+    ],
+    "rows": [
+      [
+        "Italy",
+        "96.536 million",
+        "22.80%"
+      ],
+      [
+        "Greece",
+        "81.219 million",
+        "19.18%"
+      ],
+      [
+        "Denmark",
+        "42.115 million",
+        "9.95%"
+      ],
+      [
+        "Top three combined",
+        "219.870 million",
+        "51.93%"
+      ],
+      [
+        "EU aggregate",
+        "423.394 million",
+        "100.00%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The top 11 handled nearly all reported traffic",
+      "paragraphs": [
+        "Italy led with 96.536 million passenger movements, followed by Greece and Denmark. The 11 largest country totals came to 97.52% of the EU aggregate. The shares use the source counts in thousands and are rounded to two decimal places."
+      ]
+    },
+    {
+      "title": "One ferry trip can count at two ports",
+      "paragraphs": [
+        "A passenger on a ferry between two EU ports contributes an embarkation at the departure port and a disembarkation at the arrival port. The ranking therefore measures traffic handled by ports. Estimating the number of people who travelled requires different data.",
+        "Eurostat’s aggregate covers the 22 maritime EU members. It primarily covers main ports, defined for passenger traffic as those handling more than 200,000 passengers annually, and may include some smaller ports."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat 2025 data (mar_mp_aa_cph)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_mp_aa_cph?lang=en&time=2025"
+    },
+    {
+      "title": "Eurostat maritime passenger statistics and coverage",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Maritime_passenger_statistics"
+    }
+  ]
+}

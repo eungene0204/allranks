@@ -6,6 +6,8 @@
 
 2026-11-28: 교육 랭킹에서 EF 영어능력지수 2026판 상위 10개를 제공한다. 해당 판은 2025년 응시 결과와 이전 두 판의 지수를 반영한다.
 
+2026-11-28: 교육 랭킹에 EF 영어능력지수 2026판 상위 10개를 추가했다. 2025년 응시 자료와 이전 두 판의 지수를 반영한다. 일일 컬럼 두 편은 EF의 읽기·말하기 점수와 Green500의 처리량·전력 효율을 각각 비교한다.
+
 2026-11-27: 한국시간 기준 하루 두 편의 원출처 검증 컬럼을 발행한다. 홈은 최신 두 편을 넓은 화면에서 같은 폭으로 나란히, 모바일에서 한 장씩 보여준다.
 
 2026-11-27: 컬럼 한 편을 표시할 때 카드는 홈과 아카이브의 콘텐츠 폭을 모두 사용한다. 여러 편은 화면 폭이 허용하는 경우 가로로 배치한다.
@@ -14,12 +16,9 @@
 
 2026-10-29: 전체 적격 상관관계 중 처음 3개는 즉시 표시하고 나머지는 버튼으로 불러온다. 요청 실패 시 재시도할 수 있다.
 
-
 2026-10-28: 전체 적격 상관관계 표시 기능을 프로덕션에 배포하고 공개 랭킹 페이지 응답을 확인했다.
 
-
 2026-10-28: 상관관계 섹션은 카테고리와 표시 개수 제한 없이 비교 조건을 충족하는 모든 공개 국가 지표를 표시한다. 약한 관계도 포함하며 다중 비교 및 인과 해석의 한계를 밝힌다.
-
 
 2026-10-28: 일일 작업은 이전 자동화 변경을 검토해 반영하고 필수 검사를 통과하면 신규 랭킹이 없어도 배포한다. 미검증 랭킹은 공개하지 않는다.
 
@@ -30,6 +29,12 @@
 2026-10-28: 상관관계 분석 기능의 프로덕션 반영 완료. 실제 공개 인구 상세의 계수·해석과 인터넷 사용 상세의 표본 부족 안내를 HTTP 응답에서 확인했다.
 
 2026-10-27: ✅ 모든 랭킹 상세에 순위 간 관계 섹션을 표시한다. 비교 가능한 국가 지표에는 Spearman ρ, 순위 산점도, 방향·강도 해설, 공통 표본 수와 기간을 제공한다. 국가 내부·다중 개체·제품 목록이나 표본 부족 자료에는 계산하지 못하는 이유를 명시한다. 결측값은 제외하고 상수 표본의 계수는 표시하지 않는다. 국가 단위 상관관계를 인과관계·개인 단위 효과·시간 추세로 해석하지 않도록 설명하며 원출처 재검증으로 오인하지 않게 저장 스냅샷 계산임을 표시한다.
+
+2026-11-27: 홈의 FAQ 바로 위와 상단 메뉴에서 Columns를 열 수 있다. 홈은 최신 두 편을, 아카이브는 전체 공개 컬럼을 최신순으로 표시한다. 컬럼 상세에는 주요 결론, 분석, 기준 판본, 방법론의 한계, 관련 랭킹 및 원출처를 제공한다. 검증 전 초안과 예약일 이전 컬럼은 모든 공개 경로에서 제외한다.
+
+2026-10-31: `hpcg-supercomputers-2026-06`은 공식 June 2026 HPCG 상위 10개 시스템의 국가·순서·수치를 원출처 전체 표와 요약에 대조한 verified:true 자료다. 제출 결과만 포함하는 범위와 벤치마크 해석 한계를 상세 설명에 명시한다.
+
+2026-10-25: 사회 지표에 WJP Rule of Law Index 2026을 추가했다. 공개 상세 페이지는 공식 CSV에서 검증한 143개 국가·관할구역의 전체 점수를 내림차순으로 제공하며, 점수 범위(0–1), 기준 판본과 적용 범위를 안내한다. 상세 자료는 `verified:true` 원출처만 공개한다.
 
 2026-10-23: 랭킹 상세 구조화 데이터는 AllRanks를 편집 해설 작성자로 표시한다. 출처 라이선스가 확인된 자료만 `Dataset`으로 표시하고, 라이선스 미기재 자료는 원출처를 직접 연결하는 `Article`로 표시한다. 미기재 라이선스는 추정하거나 생성하지 않는다.
 
@@ -457,8 +462,11 @@ E-E-A-T 콘텐츠 개선 및 검증된 초안 4개는 Vercel production에 배�
 ## 2026-10-25 일일 스킬 직접 수집 검증
 
 - ✅ 일일 수집은 Anthropic API/별도 모델에 의존하지 않고 스케줄러가 호출한 Codex가 직접 원출처를 조사하고 자료를 검증한다.
+
 - ✅ 전체 3,475 자동 파이프라인을 매일 실행하지 않으며, 자동 갱신은 필요한 랭킹 ID로 범위를 제한한다.
+
 - ✅ WJP 공식 2026 CSV의 143개 전체 점수·범위·순서를 확인하고 신규 랭킹을 구성했다.
+
 - ⬜ 배포 후 첫 LaunchAgent 예약 실행에서 재현 확인.
 
 ## 2026-10-25 일일 수집 실행 격리 요구사항
@@ -469,15 +477,31 @@ E-E-A-T 콘텐츠 개선 및 검증된 초안 4개는 Vercel production에 배�
 
 조회 기록 해석: 2026-10-03~2026-10-30 제목별 GA4 내보내기에서 누락된 랭킹을 실제 방문 0회로 확정하지 않는다. 정확한 URL별 미기록 후보 분류에는 동일 기간의 페이지 경로별 전체 내보내기와 해당 기간 공개 목록이 필요하다. 기능 요구사항·구현 상태 변경은 없다.
 
+## 2026-10-28 daily collection — verification gate
+
+The proposed WIPO 2026 innovation-cluster ranking was not created or published. The official landing page lists Seoul fifth, while the GII results text describes Seoul as fourth. The linked complete cluster chapter returned HTTP 403 via the browser; a direct curl request also failed (exit 56). Complete source order could not be established, so the verification gate stopped this run. Existing ranking verification and public filters remain unchanged.
+
+## 2026-10-28 continued collection
+
+The verified TOP500 June 2026 top ten exposes measured HPL Rmax in PFlop/s and identifies the selection as the top ten of submitted systems. The unresolved WIPO cluster candidate remains unpublished.
+
+The continued run remains unpublished: the build's editorial coverage gate requires a source accessibility record for the TOP500 ranking before deployment.
+
+The resumed run directly rechecked all ten TOP500 entries against the official June 2026 table and recorded the source HTTP 200 accessibility observation; the editorial gate can now assess the ranking. The WIPO candidate remains uncreated pending resolution of its source discrepancy.
+
+## 2026-10-29 daily collection
+
+The women’s 100m ranking displays World Athletics ranking points for the dated top ten, distinguishes points from race times, and identifies the live-source and short-sprint scope.
+
+- The catalog includes the verified June 2026 Green500 top ten by HPL energy efficiency, with units and submission/partition limitations shown in its description.
+
 ## 2026-10-31 Fast Origin Transfer 절감
 
 국가 페이지는 ?page=N별 내용·제목을 유지하며 Vercel CDN에서 최대 하루 캐시한다. 사이트맵은 공개 스냅샷으로 정적 생성한다. 개인화·사용자별 콘텐츠를 국가 페이지에 도입하면 이 공유 캐시 정책을 재검토해야 한다.
 
-
 ## 2026-11-04 온페이지 SEO 진단
 
 운영 HTML 및 로컬 구현 진단 완료. 대표 응답 SEO 검사 통과. 검색 빈 결과 index 허용, 상세/국가 복수 H1, 핵심 요약 위치, 구조화 데이터 작성 주체와 HTML 크기를 개선 후보로 기록했다. 기능·랭킹·배포 변경 없음. 상세: `docs/audits/2026-11-04-onpage-seo.md`, 응답 증빙: `docs/audits/2026-11-04-seo-responses.json`. 후속: 우선순위별 수정 및 배포 14일 뒤 검색 성과 비교.
-
 
 ## 2026-11-04 온페이지 개선 구현
 
@@ -487,17 +511,52 @@ E-E-A-T 콘텐츠 개선 및 검증된 초안 4개는 Vercel production에 배�
 
 상태: 로컬 구현 완료, 운영 미배포. 랭킹 원장/검증 플래그를 이번 작업에서 변경하지 않음. 날짜가 확인되지 않은 Article 발행일은 미기입. GSC/네이버 계정 지표·외부 구조화 데이터 검사·모바일 화면 검증은 미수행. 배포일+14일(11월 4일 배포 시 11월 18일)에 색인 검색 URL 수, 노출/클릭/CTR과 실사용 성능을 비교한다.
 
-
 ## 2026-11-04 Next.js 보안 업데이트
 
 온페이지 기능을 유지한 Next.js 16.4.3 보안 업데이트 완료. 공식 next upgrade --agent=security 검사에서 추가 보안 업데이트 불필요를 확인했다. 알려진 의존성 취약점은 npm audit 기준 0건이며 보안 전체를 보장하는 의미는 아니다.
 
 증빙: `docs/audits/2026-11-04-security-seo.json`, `docs/audits/2026-11-04-npm-audit.json`.
 
-
 ## 2026-11-04 프로덕션 반영 완료
 
 온페이지 SEO·Next.js 16.4.3 변경 커밋 d7c6d26을 origin/main에 푸시하고 배포 dpl_D9JUsW6ZmXyQb1UCyRvbWF1X5mAM을 프로덕션에 반영했다. Vercel Ready 및 allranks.world 별칭 확인. 운영 seo-check 전체 통과, 홈/상세/국가/빈 검색 결과 H1 각각 1개, 빈 검색 noindex/follow와 표 앞 상세 요약 검사 통과. 배포본 3,415개 데이터 검증 오류·경고 0, 타입/빌드 통과. 새 랭킹 원장은 수정하지 않았다. 운영 증빙: docs/audits/2026-11-04-production-seo.json(원 작업 폴더). 11월 18일 검색 성과 재측정 예정이며 별도 자동 예약은 설정하지 않았다.
+
+## 2026-11-01 daily collection
+
+`world-athletics-mens-200m-2026-10-27` exposes ten source-verified athletes and ranking points as of 27 October 2026, with top-ten, live-source and short-track limitations. Public verification filters remain unchanged.
+
+## 2026-11-02 daily collection
+
+The 27 October 2026 men’s 400m (300m–500m) snapshot shows ranking points, short-track scope and top-ten limitations. Source places 9/10 share 1326 points; the existing UI displays equal-value ties.
+
+## 2026-11-03 daily collection
+
+world-athletics-mens-800m-2026-10-27 contains ten verified athletes, countries and ranking points as of 27 October 2026. The description identifies 600m–1000m scope, short-track inclusion and top-ten/live-source limitations.
+
+## 2026-11-04 daily collection
+
+world-athletics-mens-1500m-2026-10-27 contains ten verified athletes, countries and ranking points as of 27 October 2026. Description covers Mile–2000m–Mile Road scope, short-track inclusion, top-ten/live-source limitations and equal-score display for source places 8/9.
+
+
+## 2026-11-04 온페이지 SEO·보안 배포
+
+최신 origin/main ef0f7a4 기준 격리 작업 폴더에 SEO 변경과 Next.js 16.4.3을 반영했다. 검색 noindex/follow, 로딩 H1 제거, 홈 주제/제목, 상세 요약·출처 배치와 검색 제목, Dataset 원 제공자/수정일, 해설 직답, 지도 지연 로딩을 포함한다. 작업 중이던 별도 랭킹·상관관계 기능은 제외했다. 기존 원격 랭킹은 유지하며 새 원장 변경은 없다. 배포 전 데이터 검증·타입·빌드·실제 HTML 검사 후 프로덕션 배포한다. 배포 후 같은 응답 검사를 수행하고 11월 18일 검색 노출/클릭/CTR 및 검색 URL 색인 상태를 비교한다.
+
+## 2026-11-05 daily collection
+
+world-athletics-mens-5000m-2026-11-03 contains ten source-verified athletes, countries and ranking points as of 3 November 2026. Description identifies associated-event scope, short-track/road inclusion, top-ten/live-source limits and ties at source places 5–7.
+
+
+## 2026-11-05 유럽 법치 지수
+
+Visual Capitalist와 The European Correspondent의 유럽 41개국 법치 지수 순위를 추가했다. 기사 표의 국가와 순위 및 2026년 점수를 WJP 공식 CSV와 대조했다. 2021 비교값은 기사에서 전사했으며 WJP 원자료와 별도 대조하지 않았다.
+
+- 2026-11-06: Added the source-verified World Athletics men’s 10,000m top-ten snapshot (3 November 2026); equal points are displayed as ties and the live source may change.
+
+
+## 2026-11-07 daily collection
+
+world-athletics-mens-marathon-2026-11-03 contains ten source-verified athletes, countries and ranking points as of 3 November 2026. Its description states half-marathon scope, top-ten coverage and live-source limitations.
 
 
 ## 2026-11-08 AI 랭킹 21개 추가
@@ -509,10 +568,113 @@ AI 카테고리는 기존 11개에서 32개로 확장했다. LiveBench v2 종합
 
 localhost:3100 홈 HTTP 500을 재현하고 개발 서버 재시작 후 HTTP 200 복구를 확인했다. 실행 중 의존성을 갱신한 경우 개발 서버도 재시작해야 한다.
 
+## 2026-11-08 AI 랭킹 배포 검증
+
+최신 origin/main(bb54aa4)에서 분리한 publish/ai-rankings-20261108 체크아웃에 AI 랭킹 21개와 검증 기록만 반영했다. 원 작업 폴더의 미완료 변경은 포함하지 않았다. 공식 원자료 접근 기록 3개, 편집 커버리지와 SEO 스냅샷을 갱신했다. 3,440개 데이터 검증 오류·경고 0, 타입 검사 및 프로덕션 빌드 통과. 프로덕션 로컬 서버에서 상세 21개 HTTP 200, 카테고리·사이트맵 21개 포함, 검색 200, 존재하지 않는 상세 404를 확인했다. Vercel 운영 반영 및 원격 확인을 진행한다. 증빙: docs/audits/2026-11-08-ai-rankings/production-build-checks.json.
+
 
 ## 2026-11-08 AI 랭킹 운영 배포 완료
 
 AI 랭킹 21개/1,147개 평가 행 추가 커밋 fcb2bfe를 main에 반영하고 Vercel dpl_2XNfiiVzYdu4bGhYfaLPaLbbUVcW를 운영 배포했다. READY 및 allranks.world의 해당 배포 연결을 확인했다. 최신 main의 기존 AI 자료를 포함해 AI 카테고리는 총 35개다. 운영 신규 상세 21개 HTTP 200, 제목/1위 일치, AI 카테고리·사이트맵의 신규 ID 21개 포함, 검색 HTTP 200 및 존재하지 않는 상세 HTTP 404를 확인했다. 데이터 검증 3,440개 오류·경고 0, 타입 검사/프로덕션 빌드 통과. 이번 추가 자료에 미검증 초안은 없다. 원 작업 폴더의 다른 미완료 변경은 배포에서 제외했다. 증빙: docs/audits/2026-11-08-ai-rankings/production-http-checks.json 및 deployment.json.
+
+
+## 2026-11-08 daily collection
+
+world-athletics-mens-100m-2026-11-03 includes ten athletes, countries and ranking points verified against World Athletics. Description states the associated sprint-event scope, top-ten coverage and live-source limitation.
+
+
+## 2026-11-09 daily collection and recovery
+
+world-athletics-mens-100m-2026-11-03 and world-athletics-womens-200m-2026-11-03 each include ten source-verified athletes, ISO-2 countries and ranking points from the official 3 November 2026 edition. All 20 entries and ordering were compared with directly retrieved original HTML; each source table contains 100 page-one athletes. Descriptions disclose top-ten coverage, associated sprint-event scope, points rather than times, and live-source limitations. Both records are verified:true; no private drafts were created.
+
+
+## 2026-11-10 daily collection
+
+world-athletics-womens-400m-2026-11-03 includes eleven verified athletes from the official 3 November 2026 edition, retaining both 1317-point athletes at the cutoff. Descriptions disclose partial coverage, 300m–500m/short-track scope, ranking points rather than times, and equal-score display differences from official sequential places. No private draft was created.
+
+
+## 2026-11-11 daily collection
+
+world-athletics-womens-800m-2026-11-03 contains ten source-verified athletes, countries and ranking points from the official 3 November 2026 edition. Description discloses top-ten coverage, associated 600m–1000m/short-track scope, points rather than times and live-source limitations. The cutoff has no equal-score omission. No private draft was created.
+
+
+## 2026-11-12 daily collection
+
+world-athletics-womens-1500m-2026-11-10 contains ten source-verified athletes, countries and ranking points from the official 10 November 2026 edition. Description discloses partial coverage, mile–2000m–road-mile/short-track scope, points rather than times, equal-score display and live-source limitations. No private draft was created.
+
+
+## 2026-11-13 daily collection
+
+Added world-athletics-womens-5000m-2026-11-10: ten verified athletes, ranking points and countries from the 10 November edition. Explicitly describes associated events, partial scope and live-source limitations; no private draft added.
+
+
+## 2026-11-14 daily collection
+
+Added world-athletics-womens-10000m-2026-11-10: ten verified athletes, countries and ranking points; scope includes 10km road performances and excludes the rest of the list.
+
+
+## 2026-11-15 daily collection
+
+No ranking data or public behavior changed. The current official men’s 10,000m top ten matches the existing snapshot; the June 2026 TOP500 edition is already represented.
+
+
+## 2026-11-16 daily collection
+
+Added world-athletics-womens-marathon-2026-11-10: the official top ten, countries and ranking points, with event scope and live-source limitations.
+
+
+## 2026-11-17 daily collection
+
+Added world-athletics-womens-100mh-2026-11-10: all ten official athletes, countries and ranking points verified against the 10 November edition; associated short hurdles, equal scores and partial/live-source limitations disclosed. No private draft created.
+
+
+## 2026-11-18 daily collection
+
+Added world-athletics-womens-400mh-2026-11-10: all ten official athletes, countries and ranking points verified against the 10 November edition; equal scores and partial/live-source limitations disclosed. No private draft created.
+
+## 2026-11-19 daily collection
+
+Added `world-athletics-mens-400mh-2026-11-10`. The detail page explains the shared fifth place and the source’s fifth and sixth places.
+
+## 2026-11-20 daily collection
+
+The men’s long jump detail page covers the ten highest World Athletics ranking scores on 17 November 2026.
+
+## 2026-11-21 women’s pole vault
+
+world-athletics-womens-pole-vault-2026-11-17 — The public table covers official places 1–10 by ranking points from the 17 November World Athletics edition.
+
+## 2026-11-22 women’s triple jump
+
+The women’s triple jump detail page displays places 1–10 from the 17 November 2026 World Athletics edition in ranking points.
+
+## 2026-11-23 TOP500 snapshot
+
+The November 2026 TOP500 detail page shows official places 1–10, system names, countries and measured High Performance Linpack Rmax in PFlop/s. The source note documents the submission-based scope of the edition.
+
+## 2026-11-24 HPCG and Green500 snapshots
+
+The November 2026 HPCG and Green500 rankings each show the official top ten with system names and countries. HPCG shows benchmark throughput in TFLOP/s for systems with submitted HPCG results. Green500 shows HPL throughput per watt for eligible TOP500 submissions, including system partitions.
+
+## 2026-11-25 Winter Paralympic medal standings
+
+The Milano Cortina medal standings show the IPC’s top ten National Paralympic Committees, their official places and their medal counts across all sports at the 2026 Winter Games.
+
+## 2026-11-26 Beijing Winter Paralympic standings
+
+The Beijing 2022 standings display the official top ten committees, their places and their gold, silver, bronze and total medals across all 78 events.
+
+## 2026-11-27 Sochi Winter Paralympic standings
+
+The Sochi 2014 ranking displays the ten highest-placed National Paralympic Committees across all 72 events, with official place and gold, silver, bronze and total counts. It uses the IPC results archive, which reflects the medal forfeitures announced in March 2025.
+
+## 2026-11-27 지역 GDP 및 휘발유 랭킹
+
+지역별 명목 GDP와 1인당 GDP는 동일한 기존 랭킹 주소에서 제공하고, 기준연도와 단위는 출처의 관측 기간과 통화에 맞춘다. 캐나다 1인당 GDP는 같은 해 7월 1일의 추계인구를 사용한다. 뉴질랜드의 지역 GDP는 3월 종료 연도와 원자료 통화인 뉴질랜드달러를 사용하며, Tasman과 Nelson을 합치고 Chatham Islands를 Canterbury에 포함한다. 휘발유는 기준일 2026-11-23의 162개국 가격을 미국 달러/리터로 표시한다.
+
+## 2026-11-27 누락된 랭킹 상세와 주소
+
+록 곡 목록은 발행처의 순위·곡명·아티스트·표기 연도를 제공하고 상세 표에서 곡명과 아티스트로 필터링한다. 2026년 법치주의 지수의 두 주소는 하나의 랭킹 상세로 연결하며, 사이트맵과 검색에는 표준 주소를 사용한다.
 
 ## 2026-11-27 검색 발견·인용 요구사항
 
@@ -524,4 +686,39 @@ AI 랭킹 21개/1,147개 평가 행 추가 커밋 fcb2bfe를 main에 반영하�
 ## 2026-11-29 AEO·GEO 인용 요구사항
 
 - 공개 랭킹은 자바스크립트 없이 읽을 수 있는 첫 요약 문단에 지표명, 기준 기간, 데이터 특성에 맞는 핵심 결과와 출처를 제공한다. 해당하는 경우 판, 단위, 표에 포함된 항목 수와 동률을 표시한다. 출처의 주소가 있으면 이름을 링크한다.
+
 - `/llms.txt`는 대표 공개 랭킹의 정규 URL, 기준 기간, 출처와 함께 가이드·방법론·편집 정책·컬럼·피드를 안내한다. 랭킹 링크에는 상세 페이지와 동일한 공개 요건을 적용한다.
+
+## 2026-11-29 accommodation and interdisciplinary research
+
+The accommodation ranking covers all 27 EU members in 2025 and labels the measure as guest nights at covered establishments. The interdisciplinary science ranking displays the published top ten for the 2027 edition, including the shared seventh place, and documents the reporting and publication windows. The two daily columns explain how accommodation type and research-score weighting affect the comparisons.
+
+## 2026-11-30 renewable electricity and online shopping
+
+The rankings cover all 27 EU members in the 2025 reference year. The energy ranking labels the provisional share of gross electricity consumption. The purchase ranking uses people aged 16 to 74 who accessed the internet in the previous 12 months. The daily columns compare electricity with total energy and online buying among internet users with online buying across the survey population.
+
+## 2026-12-02 maritime passengers and part-time employment
+
+The maritime ranking covers the 22 EU members with maritime ports and counts embarkations and disembarkations. The employment ranking covers all 27 EU members and measures the part-time share of employed people aged 20 to 64. The two columns explain port traffic concentration and differences in part-time employment shares between women and men.
+
+## 2026-12-03 circular material use and e-government
+
+Both 2025 rankings cover all 27 EU member states. Circular material use is measured as a share of overall material use and carries an imputation caveat. E-government use is measured among people aged 16 to 74 over the preceding 12 months. The daily columns compare national estimates and the EU aggregates at the precision published by Eurostat.
+
+## 2026-12-04 heating affordability and healthcare expenditure
+
+Both rankings cover the 27 EU member states. The heating ranking reports the share of people in private households that could not afford adequate warmth in 2025. The healthcare ranking reports current expenditure across all financing schemes as a share of GDP in 2024. The linked column also compares nominal euros per inhabitant.
+
+The RSS feed lists recent verified columns alongside ranking updates. Column timestamps use the start of the editorial date in Korea.
+
+## 2026-12-06 rail passenger distance and portable battery collection
+
+- Rank 24 EU members by their published 2025 passenger-kilometres in descending order. Belgium’s data are confidential, and Cyprus and Malta have no railways.
+- Rank 25 EU members by their published 2024 portable battery collection rates in descending order. Eurostat publishes the rates to one decimal. Romania and Sweden have no published rate in the release.
+- Publish two verified December 6 columns on the concentration of rail passenger distance and national results against the portable battery collection target.
+
+## 2026-12-07 digital skills and waste generation
+
+- Rank all 27 EU members by the share of people aged 16–74 with at least basic digital skills in 2025, using Eurostat’s published two-decimal precision.
+- Rank 25 EU members with published 2024 waste generation per inhabitant excluding major mineral waste. Identify the missing Romanian value, confidential Swedish value and provisional Greek value.
+- Publish two verified December 7 columns covering progress toward the digital skills target and the effect of excluding major mineral waste.

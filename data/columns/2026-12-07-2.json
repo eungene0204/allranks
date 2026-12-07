@@ -1,0 +1,72 @@
+{
+  "id": "eu-waste-generation-mineral-exclusion-2024",
+  "title": "Excluding Major Mineral Waste Changes Which EU Country Leads",
+  "summary": "Finland recorded 21,774 kg of total waste per person in 2024. Once major mineral waste is excluded, Estonia leads the published figures at 4,703 kg per person, 3,125 kg above Finland.",
+  "edition": "Eurostat 2024 waste generation, October 2026 release",
+  "sourceReview": "On 2026-12-07 the AllRanks assistant checked 25 national observations, the two missing values, the released EU aggregates and the comparison with the total-waste series from the same API.",
+  "rankingIds": [
+    "eu-waste-excluding-major-minerals-per-capita-2024"
+  ],
+  "table": {
+    "caption": "2024 waste generation in kilograms per inhabitant at Eurostat’s published precision.",
+    "headers": [
+      "Area",
+      "All waste",
+      "Excluding major mineral waste"
+    ],
+    "rows": [
+      [
+        "Finland",
+        "21,774",
+        "1,578"
+      ],
+      [
+        "Estonia",
+        "10,239",
+        "4,703"
+      ],
+      [
+        "Belgium",
+        "5,909",
+        "3,157"
+      ],
+      [
+        "European Union",
+        "4,872",
+        "1,697"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Finland and Estonia trade places when the scope changes",
+      "paragraphs": [
+        "Finland had the highest total among EU countries with available figures, at 21,774 kg per inhabitant. After the mineral exclusion it recorded 1,578 kg. Estonia went from 10,239 kg in the total series to 4,703 kg after the exclusion and led the next-highest country, Belgium, by 1,546 kg.",
+        "The EU figures were 4,872 kg in total and 1,697 kg with the exclusion. Eurostat links Estonia’s high result after the exclusion to oil shale energy production."
+      ]
+    },
+    {
+      "title": "The denominator is population and the numerator covers the economy",
+      "paragraphs": [
+        "The exclusion reduces the influence of large mineral waste streams from activities such as construction and mining. The remaining series still includes waste from economic activities as well as households. Dividing by population makes the figures comparable per inhabitant while retaining the effect of each country’s industrial mix.",
+        "Romania had no published value in either comparison. Sweden’s total is published, but its figure excluding major mineral waste is confidential. The ranking uses the 25 national observations published for the narrower measure."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-07",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat waste generation API (env_wasgen)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasgen?lang=en&time=2024&freq=A&unit=KG_HAB&hazard=HAZ_NHAZ&nace_r2=TOTAL_HH&waste=TOT_X_MIN"
+    },
+    {
+      "title": "Eurostat October 2026 waste generation release",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261029-2?ecmid=61584"
+    },
+    {
+      "title": "Eurostat waste statistics and methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Waste_statistics"
+    }
+  ]
+}

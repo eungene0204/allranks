@@ -107,6 +107,10 @@ Lighthouse 13.6.0과 Chrome을 사용했다. 같은 머신의 로컬 프로덕�
 
 홈 모바일 TBT는 기준선 4,457ms, 최종 표본 379ms였다. 개선 중 반복 측정은 285~4,325ms였으므로 일정한 TBT 개선으로 판단하지 않았다. 홈의 초기 전송량은 반복 측정에서 약 44% 줄었다. 랭킹 상세는 히스토리를 표 뒤로 옮긴 이후 초기 레이아웃 이동이 줄었고, 샘플 산점도의 작은 차트 링크는 Lighthouse `target-size` 항목에 남았다. 랭킹 기준선은 최초 요청을, 최종 측정은 같은 상세 주소를 한 번 읽은 서버를 사용했다. 서버 캐시와 로컬 머신 부하가 시간 차이에 포함된다. 최종 로컬 curl TTFB 표본은 홈 7ms, 국가 2페이지 12ms, 랭킹 6ms였다. 실사용 75번째 백분위수와 INP는 별도 운영 데이터에서 확인한다. [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) · [Core Web Vitals](https://web.dev/articles/vitals)
 
+## 배포 범위
+
+2026년 11월 28일 배포 후보는 최신 GitHub main의 공개 콘텐츠를 사용한다. 위의 3,696개 URL 및 Lighthouse 수치는 11월 27일 작업 폴더의 기준선·개선본을 비교한 값이다. 별도로 작업 중인 로컬 상관관계 UI와 그 SVG 수정은 배포 후보에 포함되지 않는다. 운영에 있는 법치주의 기존 주소 리디렉션과 11월 28일 발행 자료를 보존한다.
+
 ## 2026-11-28 운영 반영 결과
 
 SEO 구현 커밋 `c129d80`의 Vercel 프로덕션 배포 `dpl_3xAuXqfrzq9Wr3WUfHdbLvwxmasU`가 READY였으며 `allranks.world` 연결을 확인했다. 로컬 후보와 운영 사이트맵의 공개 경로 3,730개가 일치했다. 운영 HTTP 회귀 352개가 통과했고 목록에서 연결되지 않는 사이트맵 경로는 0개였다. 기준 국가와 법치주의 별칭의 308, 잘못된 국가의 404, JSON API의 색인 제외 헤더, 11월 28일 컬럼 두 편과 기존 공개 랭킹의 200을 확인했다. 검색 크롤러 User-Agent를 사용한 별도 HTTP 표본은 18건이었다. 실제 검색 색인, AI 인용 및 실사용 지표는 후속 측정 항목이다. [운영 사이트](https://allranks.world) · [GitHub SEO 검사](https://github.com/eungene0204/allranks/actions/runs/46090382493)

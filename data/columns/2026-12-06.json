@@ -1,0 +1,67 @@
+{
+  "id": "eu-rail-passenger-distance-germany-france-2025",
+  "title": "Germany and France Accounted for Nearly Half of Reported EU Rail Passenger Distance",
+  "summary": "Germany and France together accounted for 48.7% of rail passenger-kilometres across 24 reporting EU countries in 2025. Germany led France by just 1.146 billion passenger-kilometres.",
+  "edition": "Eurostat annual rail passenger transport, 29 October 2026 data snapshot for 2025",
+  "sourceReview": "On 2026-12-06 the AllRanks assistant checked the 24 available member-state records, the missing observations, the detailed reporting scope and the calculations against the original Eurostat releases.",
+  "rankingIds": [
+    "eu-rail-passenger-kilometres-2025"
+  ],
+  "table": {
+    "caption": "Rail passenger distance in 2025, in millions of passenger-kilometres at the API’s published precision.",
+    "headers": [
+      "Area",
+      "Million passenger-kilometres"
+    ],
+    "rows": [
+      [
+        "Germany",
+        "111,764"
+      ],
+      [
+        "France",
+        "110,618"
+      ],
+      [
+        "Italy",
+        "55,566"
+      ],
+      [
+        "Total for 24 reporting EU countries",
+        "456,854"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Two networks accounted for 222.382 billion passenger-kilometres",
+      "paragraphs": [
+        "France nearly matched Germany in total distance travelled by rail passengers. Together their networks recorded 222.382 billion passenger-kilometres. Dividing that sum by the 456.854 billion in the 24 published national figures gives 48.7%, rounded to one decimal.",
+        "Belgium’s figure is confidential, while Cyprus and Malta have no railways. The denominator is the sum of the published national figures at their displayed precision."
+      ]
+    },
+    {
+      "title": "A longer journey contributes more",
+      "paragraphs": [
+        "One person travelling 100 kilometres contributes 100 passenger-kilometres, as do ten people each travelling 10 kilometres. The figures measure travel within the reporting country, so population, route length and the mix of short and long trips all matter when interpreting the totals.",
+        "Eurostat’s detailed reporting threshold is 100 million annual passenger-kilometres per undertaking. Countries may include smaller undertakings in detailed reporting. Metro, tram and light rail are outside the series."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-06",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat rail passenger transport API (ttr00015)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ttr00015?lang=en&time=2025"
+    },
+    {
+      "title": "Eurostat railway passenger transport statistics and methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_passenger_transport_statistics_-_quarterly_and_annual_data"
+    },
+    {
+      "title": "Eurostat detailed rail passenger transport API (rail_pa_typepas)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_pa_typepas?lang=en&time=2025"
+    }
+  ]
+}

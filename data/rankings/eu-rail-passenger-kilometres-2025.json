@@ -1,0 +1,147 @@
+{
+  "id": "eu-rail-passenger-kilometres-2025",
+  "title": "Rail Passenger-Kilometres in EU Countries (2025)",
+  "category": "economy",
+  "icon": "🚆",
+  "desc": "Millions of passenger-kilometres recorded on the networks of 24 EU member states in 2025. Belgium’s figure is confidential. Cyprus and Malta have no railways. The series covers main railway undertakings and excludes metro, tram and light rail.",
+  "unit": "million passenger-km",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat rail passenger transport API (ttr00015)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ttr00015?lang=en&time=2025",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_passenger_transport_statistics_-_quarterly_and_annual_data",
+      "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_pa_typepas?lang=en&time=2025"
+    ],
+    "verified": true,
+    "note": "On 2026-12-06 (Korea time), the AllRanks assistant (Codex) matched all 24 member-state names, values and flags in the 29 October 2026 API snapshot against the two-year headline extract and the detailed rail dataset, checked the annual total-transport unit, and sorted available observations in descending order. Belgium is confidential and Cyprus and Malta have no railways. The EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-05T15:02:42.050Z",
+  "items": [
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 111764
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 110618
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 55566
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 38274
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 30649
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 17729
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 16145
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 14606
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 13897
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 10569
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 6848
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 6752
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 5428
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 5166
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 3599
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 2812
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 1456
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1229
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 918
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 746
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 718
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 547
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 475
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 343
+    }
+  ]
+}

@@ -6,6 +6,8 @@
 
 2026-11-28: EF 영어능력지수 2026판 상위 10개를 기존 수동 랭킹 JSON, 출처 접근 기록, SEO 스냅샷에 추가했다.
 
+2026-11-28: EF 영어능력지수 상위 10개는 기존 수동 랭킹 JSON과 출처 접근 기록에 추가했다. EF와 Green500 컬럼은 같은 한국 날짜의 두 컬럼 파일을 사용한다.
+
 2026-11-27: 컬럼 발행일마다 기존 `YYYY-MM-DD.json`과 `YYYY-MM-DD-2.json` 두 파일을 허용한다. 홈은 최신 두 편을 표시하고 아카이브는 전체 공개 글을 유지한다.
 
 2026-11-27: 홈과 아카이브가 공유하는 컬럼 그리드는 `auto-fit`으로 빈 열을 접는다.
@@ -14,12 +16,9 @@
 
 2026-10-29: 상관관계 섹션의 초기 HTML에는 상위 3개만 렌더링하고 나머지는 사용자 요청 시 공개 랭킹 전용 no-store API로 불러온다. ISR 응답 크기를 줄이면서 전체 비교와 출처를 유지한다.
 
-
 2026-10-28: 전체 적격 국가 지표 비교를 Vercel 프로덕션에 배포했다 (dpl_2WJMZVsQeZsYhTS4ZpRgHz729PrX). 기존 미커밋 랭킹 데이터 변경은 배포에서 제외했다.
 
-
 2026-10-28: 상관관계 비교 대상을 같은 카테고리와 고정 지표에서 모든 공개 국가 랭킹으로 확장했다. 기간·표본·분산 조건을 충족하는 모든 쌍을 절대 계수 순으로 표시하고 국가 값 매핑을 랭킹 객체별로 캐시한다. 다중 비교의 우연한 상관관계 가능성을 설명한다.
-
 
 2026-10-28: 일일 자동화 실행 스크립트가 기존 체크아웃 변경을 삭제하지 않고 보존하며, 스킬이 이전 실행의 변경을 검토·통합하도록 수정했다.
 
@@ -30,6 +29,12 @@
 2026-10-28: 상관관계 분석 서버 컴포넌트·계산 모듈을 Vercel 프로덕션 `allranks.world`에 배포했다(배포 ID `dpl_2zMpazaJCDzvgxXk8DHPNvYuLnML`). HEAD 기반 별도 배포본에 분석 기능·관련 문서만 포함하여 기존 미커밋 랭킹 데이터 변경은 제외했다.
 
 2026-10-27: 공통 랭킹 상세에 `RankingCorrelations` 서버 컴포넌트와 순수 계산 모듈 `ranking-correlations.ts`를 추가했다. 공개 스냅샷의 고유 국가 코드만 일대일 매칭하고 동일 연도·월, 공통 표본 20개 이상 및 양쪽 50% 이상 포함을 요구한다. 공통 표본 내 평균 동률 순위의 Pearson 계수로 Spearman ρ를 계산한다. 고정 맥락 지표와 같은 카테고리에서 계수와 무관하게 최대 3개를 선택하여 서버 SVG 산점도·해석·표본 범위·출처 링크를 렌더링한다. 원자료와 검증 플래그는 변경하지 않았다.
+
+2026-11-27: 컬럼은 `data/columns/`의 발행일별 스냅샷으로 관리한다. 공개 목록은 한국 시간 기준 공개일에 도달하고 검증을 통과한 컬럼을 최신순으로 읽는다. 홈 FAQ 바로 위의 최신 두 편, `/columns` 아카이브, 정적 상세, RSS와 사이트맵이 같은 목록을 사용한다. 빌드 전 데이터 검사는 날짜·슬러그·내용·출처·표·공개 랭킹 연결을 확인한다. 자정 작업의 집필 및 배포는 [일일 컬럼 절차](docs/daily-columns.md)를 따른다.
+
+2026-10-31: 공식 TOP500 HPCG June 2026 상위 10개를 기존 JSON 데이터 구조에 추가했다. HPCG TFLOP/s를 저장하며 HPL Rmax 및 Green500 효율과 구분한다. 구조·코드 변경은 없다.
+
+2026-10-25: 공식 WJP Rule of Law Index 2026 CSV의 전체 점수 행을 대조해 143개국·관할구역을 `wjp-rule-of-law-index-2026`에 추가했다. 원점수는 0–1이며 정렬은 내림차순이다. CSV 원본 검증 기록은 ranking JSON에, URL 접근 상태는 `data/editorial/source-access.json`에 둔다. Kosovo는 ISO-3 `XKX`에서 ISO-2 `XK`로 연결했다.
 
 2026-10-23: 랭킹 상세 JSON-LD는 AllRanks를 편집 해설 작성자로 표시한다. 출처 라이선스가 확인된 자료만 `Dataset`으로 표시하며, 라이선스 미기재 자료는 `Article`에서 원출처를 직접 연결한다. 미기재 라이선스는 추정하지 않는다.
 
@@ -530,15 +535,31 @@ E-E-A-T 콘텐츠 개선과 검증된 수동 랭킹 4개를 Vercel deployment `d
 
 분석 데이터 확인: GA4 CSV는 페이지 제목 기준으로 집계되어 URL별 미조회 판정에 직접 사용할 수 없다. 현재 공개 JSON 제목과 대조할 때 제목 변경·삭제·번역 및 빈 제목을 별도로 고려해야 한다. 서비스 구조와 코드는 변경하지 않았다.
 
+## 2026-10-28 daily collection — source blocker
+
+No architecture, code, or ranking data changed. The clean automation checkout on main matched origin/main at eb86850835f08e780123bf1b240efe3410e32569; dependencies and authenticated Vercel CLI were available. The current Codex session ran agent:plan without invoking an external model.
+
+## 2026-10-28 continued collection
+
+Added a source-verified manual ranking for the top ten systems in TOP500's June 2026 list. Existing public filtering and data architecture are unchanged.
+
+The build's editorial coverage gate also requires a source accessibility record for the new ranking; this requirement blocked the continued run before deployment.
+
+The resumed run directly rechecked all ten TOP500 entries against the official June 2026 table and recorded the source HTTP 200 accessibility observation; the editorial gate can now assess the ranking. The WIPO candidate remains uncreated pending resolution of its source discrepancy.
+
+## 2026-10-29 daily collection
+
+The 20 October 2026 women’s 100m top-ten snapshot uses the existing verified manual ranking and source-access records; publication filters are unchanged.
+
+- The June 2026 Green500 top-ten energy-efficiency snapshot is stored as a source-verified manual ranking alongside the TOP500 performance snapshot; its scope is eligible submitted systems and partitions.
+
 ## 2026-10-31 Fast Origin Transfer 절감
 
 국가 페이지는 searchParams 기반 페이지네이션으로 동적 렌더링되므로 /country/:code에만 Vercel-CDN-Cache-Control: public, s-maxage=86400을 설정한다. 공개 배포 스냅샷이며 개인정보는 없다. URL별 CDN 캐시를 사용하고 배포 시 갱신한다. 사이트맵은 force-static으로 배포 시 생성한다. API·하위 공유 이미지 경로에는 이 정책을 확장하지 않는다.
 
-
 ## 2026-11-04 온페이지 SEO 진단
 
 운영 HTML 및 로컬 구현 진단 완료. 대표 응답 SEO 검사 통과. 검색 빈 결과 index 허용, 상세/국가 복수 H1, 핵심 요약 위치, 구조화 데이터 작성 주체와 HTML 크기를 개선 후보로 기록했다. 기능·랭킹·배포 변경 없음. 상세: `docs/audits/2026-11-04-onpage-seo.md`, 응답 증빙: `docs/audits/2026-11-04-seo-responses.json`. 후속: 우선순위별 수정 및 배포 14일 뒤 검색 성과 비교.
-
 
 ## 2026-11-04 온페이지 개선 구현
 
@@ -548,17 +569,52 @@ E-E-A-T 콘텐츠 개선과 검증된 수동 랭킹 4개를 Vercel deployment `d
 
 상태: 로컬 구현 완료, 운영 미배포. 랭킹 원장/검증 플래그를 이번 작업에서 변경하지 않음. 날짜가 확인되지 않은 Article 발행일은 미기입. GSC/네이버 계정 지표·외부 구조화 데이터 검사·모바일 화면 검증은 미수행. 배포일+14일(11월 4일 배포 시 11월 18일)에 색인 검색 URL 수, 노출/클릭/CTR과 실사용 성능을 비교한다.
 
-
 ## 2026-11-04 Next.js 보안 업데이트
 
 Next.js를 16.4.0에서 16.4.3으로 고정하고 lockfile의 Next.js/env/SWC 관련 의존성을 함께 갱신했다. 별도 worktree `allranks-onpage-security`에서 현재 미커밋 온페이지 변경을 포함해 호환성을 검증한 뒤 의존성 파일만 원 작업 폴더에 반영했다.
 
 증빙: `docs/audits/2026-11-04-security-seo.json`, `docs/audits/2026-11-04-npm-audit.json`.
 
-
 ## 2026-11-04 프로덕션 반영 완료
 
 온페이지 SEO·Next.js 16.4.3 변경 커밋 d7c6d26을 origin/main에 푸시하고 배포 dpl_D9JUsW6ZmXyQb1UCyRvbWF1X5mAM을 프로덕션에 반영했다. Vercel Ready 및 allranks.world 별칭 확인. 운영 seo-check 전체 통과, 홈/상세/국가/빈 검색 결과 H1 각각 1개, 빈 검색 noindex/follow와 표 앞 상세 요약 검사 통과. 배포본 3,415개 데이터 검증 오류·경고 0, 타입/빌드 통과. 새 랭킹 원장은 수정하지 않았다. 운영 증빙: docs/audits/2026-11-04-production-seo.json(원 작업 폴더). 11월 18일 검색 성과 재측정 예정이며 별도 자동 예약은 설정하지 않았다.
+
+## 2026-11-01 daily collection
+
+Added the verified men’s 200m top-ten snapshot using the existing ranking JSON and source accessibility record. No application structure or code changes.
+
+## 2026-11-02 daily collection
+
+Added the verified men’s 400m top-ten snapshot and source-access observation using the existing JSON architecture. Public verification filters are unchanged; no application code changes.
+
+## 2026-11-03 daily collection
+
+Added a verified manual men’s 800m snapshot and HTTP 200 source-access observation using the existing JSON architecture; publication filters and application code are unchanged.
+
+## 2026-11-04 daily collection
+
+Added the verified manual men’s 1500m snapshot and source-access observation using the existing JSON architecture. Application code and public verification filters are unchanged.
+
+
+## 2026-11-04 온페이지 SEO·보안 배포
+
+최신 origin/main ef0f7a4 기준 격리 작업 폴더에 SEO 변경과 Next.js 16.4.3을 반영했다. 검색 noindex/follow, 로딩 H1 제거, 홈 주제/제목, 상세 요약·출처 배치와 검색 제목, Dataset 원 제공자/수정일, 해설 직답, 지도 지연 로딩을 포함한다. 작업 중이던 별도 랭킹·상관관계 기능은 제외했다. 기존 원격 랭킹은 유지하며 새 원장 변경은 없다. 배포 전 데이터 검증·타입·빌드·실제 HTML 검사 후 프로덕션 배포한다. 배포 후 같은 응답 검사를 수행하고 11월 18일 검색 노출/클릭/CTR 및 검색 URL 색인 상태를 비교한다.
+
+## 2026-11-05 daily collection
+
+Added a verified manual men’s 5000m snapshot and source-access observation using the existing JSON architecture; public verification filters remain unchanged.
+
+
+## 2026-11-05 유럽 법치 지수
+
+Visual Capitalist와 The European Correspondent의 유럽 41개국 법치 지수 순위를 추가했다. 기사 표의 국가와 순위 및 2026년 점수를 WJP 공식 CSV와 대조했다. 2021 비교값은 기사에서 전사했으며 WJP 원자료와 별도 대조하지 않았다.
+
+- 2026-11-06: Added the source-verified World Athletics men’s 10,000m top-ten snapshot (3 November 2026); equal points are displayed as ties and the live source may change.
+
+
+## 2026-11-07 daily collection
+
+Added a verified manual marathon snapshot using the existing JSON architecture; public verification filters remain unchanged.
 
 
 ## 2026-11-08 AI 랭킹 21개 추가
@@ -570,10 +626,113 @@ Next.js를 16.4.0에서 16.4.3으로 고정하고 lockfile의 Next.js/env/SWC �
 
 로컬 개발 서버의 Next.js 16.4.0 프로세스와 설치된 16.4.3 패키지가 혼용되어 instrumentation 함수 오류로 HTTP 500이 발생했다. 서버 종료 후 기존 관리 프로세스가 16.4.3으로 자동 재기동하여 복구했다. 구조 및 앱 코드 변경은 없다.
 
+## 2026-11-08 AI 랭킹 배포 검증
+
+최신 origin/main(bb54aa4)에서 분리한 publish/ai-rankings-20261108 체크아웃에 AI 랭킹 21개와 검증 기록만 반영했다. 원 작업 폴더의 미완료 변경은 포함하지 않았다. 공식 원자료 접근 기록 3개, 편집 커버리지와 SEO 스냅샷을 갱신했다. 3,440개 데이터 검증 오류·경고 0, 타입 검사 및 프로덕션 빌드 통과. 프로덕션 로컬 서버에서 상세 21개 HTTP 200, 카테고리·사이트맵 21개 포함, 검색 200, 존재하지 않는 상세 404를 확인했다. Vercel 운영 반영 및 원격 확인을 진행한다. 증빙: docs/audits/2026-11-08-ai-rankings/production-build-checks.json.
+
 
 ## 2026-11-08 AI 랭킹 운영 배포 완료
 
 AI 랭킹 21개/1,147개 평가 행 추가 커밋 fcb2bfe를 main에 반영하고 Vercel dpl_2XNfiiVzYdu4bGhYfaLPaLbbUVcW를 운영 배포했다. READY 및 allranks.world의 해당 배포 연결을 확인했다. 최신 main의 기존 AI 자료를 포함해 AI 카테고리는 총 35개다. 운영 신규 상세 21개 HTTP 200, 제목/1위 일치, AI 카테고리·사이트맵의 신규 ID 21개 포함, 검색 HTTP 200 및 존재하지 않는 상세 HTTP 404를 확인했다. 데이터 검증 3,440개 오류·경고 0, 타입 검사/프로덕션 빌드 통과. 이번 추가 자료에 미검증 초안은 없다. 원 작업 폴더의 다른 미완료 변경은 배포에서 제외했다. 증빙: docs/audits/2026-11-08-ai-rankings/production-http-checks.json 및 deployment.json.
+
+
+## 2026-11-08 daily collection
+
+Added the verified men’s 100m top-ten snapshot using the existing ranking JSON schema and public verification filters. No structural or code changes.
+
+
+## 2026-11-09 daily collection and recovery
+
+Preserved and reconciled the unfinished 8 November automation changes with origin/main (including the 21 already-published AI rankings). Added the women’s 200m snapshot and reverified the preserved men’s 100m snapshot through the existing JSON schema. Added targeted HTTP source-access observations and regenerated editorial coverage; public server/client verification filters are unchanged. Row-level source comparisons and source hashes are recorded in docs/audits/2026-11-09-daily/verification.json. No runtime or structural changes.
+
+
+## 2026-11-10 daily collection
+
+Added a verified manual women’s 400m snapshot and targeted source-access observation using the existing JSON schema. Public server/client verification filters are unchanged; no runtime or structural changes. Row-level comparison and source hash: docs/audits/2026-11-10-daily/verification.json.
+
+
+## 2026-11-11 daily collection
+
+Added the verified manual women’s 800m snapshot and a targeted source-access observation using the existing JSON schema. Public server/client verification filters are unchanged; no runtime or structural changes. Row-level evidence and source hash: docs/audits/2026-11-11-daily/verification.json.
+
+
+## 2026-11-12 daily collection
+
+Added a verified manual women’s 1500m snapshot and targeted source-access observation using the existing JSON schema. Server/client verification filters remain unchanged; no runtime or structural changes. Row-level evidence and source hash: docs/audits/2026-11-12-daily/verification.json.
+
+
+## 2026-11-13 daily collection
+
+No application architecture changes. Added a manually verified official World Athletics snapshot using the existing public verification filters, with source accessibility and audit evidence.
+
+
+## 2026-11-14 daily collection
+
+Added a manually verified World Athletics snapshot using existing public verification filters; no structural changes. Source evidence: docs/audits/2026-11-14-daily/verification.json.
+
+
+## 2026-11-15 daily collection
+
+Reviewed the existing source-verification and public-catalog workflow; no structural or data changes were needed for this collection.
+
+
+## 2026-11-16 daily collection
+
+Added a source-verified manual World Athletics snapshot and source accessibility record using existing publication filters; no structural changes.
+
+
+## 2026-11-17 daily collection
+
+Added a verified manual World Athletics snapshot and source-access observation using existing publication filters; no structural changes. Row-level evidence: docs/audits/2026-11-17-daily/verification.json.
+
+
+## 2026-11-18 daily collection
+
+Added a verified manual World Athletics snapshot and source-access observation using existing publication filters; no structural changes. Row-level evidence: docs/audits/2026-11-18-daily/verification.json.
+
+## 2026-11-19 daily collection
+
+The men’s 400m hurdles snapshot uses the existing manual ranking schema and source-access register, with a date-specific World Athletics URL.
+
+## 2026-11-20 daily collection
+
+The men’s long jump snapshot uses the existing manual ranking schema and links its dated source to the editorial access register.
+
+## 2026-11-21 women’s pole vault
+
+world-athletics-womens-pole-vault-2026-11-17 — The ranking uses the existing manual ranking schema, federation country codes and source-access log.
+
+## 2026-11-22 women’s triple jump
+
+The verified women’s triple jump snapshot uses the manual ranking schema and links the dated World Athletics table to its editorial source-access record.
+
+## 2026-11-23 TOP500 snapshot
+
+The November TOP500 edition uses the existing manual ranking schema and editorial source-access log. Its edition-specific ID preserves the June snapshot.
+
+## 2026-11-24 HPCG and Green500 snapshots
+
+The November editions use the existing verified manual ranking schema and editorial source-access log. Edition-specific IDs preserve both June snapshots.
+
+## 2026-11-25 Winter Paralympic medal standings
+
+The Winter Paralympic snapshot uses the existing manual ranking format. The numeric value stores the official place in ascending order. Each row’s detail field carries the gold, silver, bronze and total counts.
+
+## 2026-11-26 Beijing Winter Paralympic standings
+
+The Beijing 2022 snapshot reuses the Winter Paralympic standings schema and has its own edition-specific ID and source-access record.
+
+## 2026-11-27 Sochi Winter Paralympic standings
+
+The Sochi 2014 snapshot uses the manual ranking format with an edition-specific ID and an IPC source-access record. It stores official place as the ascending value and medal counts in the row detail.
+
+## 2026-11-27 지역 GDP 및 휘발유 가격 갱신
+
+벨기에·폴란드·그리스의 NUTS 2와 핀란드·리투아니아·슬로바키아의 NUTS 3 GDP는 Eurostat API에서 가져온다. 지역 코드 목록을 명시하고, 지표별로 모든 지역의 값이 있는 최신 연도를 선택한다. 영국은 ONS 공식 발표의 ITL1 표, 스웨덴은 Statistics Sweden PxWebApi v2의 21개 주 자료에서 명목 GDP와 1인당 GDP를 가져온다. 캐나다·독일·뉴질랜드의 2025년 자료는 공식 표를 직접 대조한 검증 스냅샷으로 관리한다. 휘발유 가격 수집기는 월 기준 `asOf`와 함께 원출처의 정확한 기준일을 출처 주석에 기록한다.
+
+## 2026-11-27 록 곡 랭킹과 법치주의 주소 복구
+
+Rolling Stone 록 곡 200위 목록을 검증된 수동 랭킹으로 main에 포함한다. `rank position` 단위 상세에서는 위치를 나타내는 숫자에 막대와 분포 시각화를 적용하지 않는다. 법치주의 지수의 로컬 주소 `/ranking/rule-of-law-index-2026`는 동일한 143개 점수를 제공하는 표준 주소 `/ranking/wjp-rule-of-law-index-2026`에 308로 연결한다.
 
 ## 2026-11-27 검색 발견·콘텐츠 출처 아키텍처
 
@@ -586,5 +745,37 @@ AI 랭킹 21개/1,147개 평가 행 추가 커밋 fcb2bfe를 main에 반영하�
 ## 2026-11-29 AEO·GEO 인용 정보
 
 - `src/lib/insights.ts`는 표의 공통 순위·값 표시 함수를 사용해 랭킹 요약을 만든다. 상세 페이지는 지표명, 기준 기간, 핵심 결과와 출처 링크를 초기 HTML의 같은 문단에 넣는다. 검색 설명도 같은 결과 생성 함수를 사용한다.
+
 - `/llms.txt`는 빌드 시 생성한다. 대표 랭킹의 제목·기준 기간·출처는 공개 필터가 적용된 `getRanking()`에서 읽고, 링크는 공통 canonical 함수로 만든다. RSS와 XML 사이트맵은 `Optional`에 목록화한다.
+
 - 기존 HTTP 회귀 검사가 /llms.txt의 텍스트 응답, 대표 URL과 사이트맵의 일치, 미공개 랭킹 제외, 랭킹 인용 문단, 검색·사용자 요청용 AI User-Agent 6종의 응답을 검증한다.
+
+## 2026-11-29 daily ranking snapshots
+
+The Eurostat snapshot stores exact guest-night counts from the October 2026 annual accommodation report. The Times Higher Education snapshot stores the white paper’s one-decimal scores and uses the ranking table’s competition ranking to render both seventh-place institutions. Both use the verified manual data format and record accessibility for the official reports. The two verified column records use the existing Korean-date publication slots and link to the matching snapshots.
+
+## 2026-11-30 daily ranking snapshots
+
+The two verified manual Eurostat snapshots store the published precision and source-access observations for the 2025 renewable electricity and online shopping series. The two Korean-date column records link to those rankings and compare the original source measures with different denominators.
+
+## 2026-12-02 daily ranking snapshots
+
+Two verified manual Eurostat snapshots store maritime passenger throughput in published thousands and part-time employment shares to one decimal. Their API access observations accompany the data. Both dated column records link to their source ranking and reuse the existing publication flow.
+
+## 2026-12-03 daily ranking snapshots
+
+Two verified manual Eurostat snapshots preserve the published one-decimal circular material use rates and two-decimal e-government use estimates. The source records pin the API selections and list the methodology separately. Both Korean-date column records link to the corresponding ranking through the existing publication flow.
+
+## 2026-12-04 daily ranking snapshots
+
+Two verified manual snapshots store Eurostat’s heating affordability and current healthcare expenditure estimates. Source records capture the filtered API reads and methodology. The two daily columns link to the snapshots through the existing publication flow.
+
+The static RSS feed combines up to 50 ranking snapshots with up to 20 columns from the same verified, Korea-date-filtered list used by the site. Ranking GUIDs retain their snapshot hashes. Column GUIDs use their public URLs.
+
+## 2026-12-06 daily ranking snapshots
+
+The rail passenger-kilometres and portable battery collection rankings use the verified manual JSON schema and record six source-access observations. The two daily columns reference these snapshots and explain the coverage and denominators behind the comparisons.
+
+## 2026-12-07 daily ranking snapshots
+
+The verified digital skills and waste generation snapshots use manual JSON with parameterized Eurostat source URLs and five source-access records. Both daily columns link to their corresponding snapshots through the existing Korea-date publication flow.

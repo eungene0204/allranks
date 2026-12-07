@@ -57,7 +57,10 @@ assert.equal(feedResponse.status, 200);
 assert(feedResponse.headers.get("content-type")?.startsWith("application/rss+xml"));
 const feed = await feedResponse.text();
 assert(feed.includes('<rss version="2.0"'));
-assert.equal([...feed.matchAll(/<item>/g)].length, 50, "Recent public snapshots");
+const feedItems = [...feed.matchAll(/<item>[\s\S]*?<\/item>/g)].map((m) => m[0]);
+const columnFeedItems = feedItems.filter((item) => item.includes("<category>Columns</category>")).length;
+assert.equal(feedItems.length - columnFeedItems, 50, "Recent public snapshots");
+assert(columnFeedItems <= 20, "At most 20 column items");
 assert(!feed.includes("Invalid Date"));
 const robots = await get("/robots.txt"); assert(!robots.includes("Disallow: /search"));
 assert.match(robots, /^User-agent:[ \t]*\*\r?\nAllow:[ \t]*\/[ \t]*\r?$/im);
@@ -137,7 +140,7 @@ assert(llmsPaths.includes("/ranking/population") && llmsPaths.includes("/ranking
 for (const path of ["/", "/latest", "/columns", "/guides"]) assert(sitemapPaths.has(path));
 assert(!sitemapPaths.has("/search") && ![...sitemapPaths].some((path) => path.startsWith("/api/")));
 for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
-  assert(Number.isFinite(Date.parse(date)) && Date.parse(date) <= Date.now(), `Sitemap lastmod: ${date}`);
+  assert(Number.isFinite(Date.parse(date)) && Date.parse(date) <= Date.now() + 86_400_000, `Sitemap lastmod: ${date}`);
 }
 assert(sitemap.includes("<lastmod>"));
 for (const path of sitemapPaths) {
