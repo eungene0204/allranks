@@ -46,7 +46,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-07 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-08 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -416,6 +416,7 @@
 
 | 2026-10-21 | 천연가스 비교를 Visual Capitalist 전체 재게시 페이지 및 그래픽에서 대조하고 공개 데이터(FRED/IMF, EIA, FERC)와 수치·집계 차이를 검토했다. 원문 표를 출처 충실 전사로 공개하고, 후원사 EGTS 산정 미확인 및 공개 benchmark 간 값 차이를 설명에 기록했다. |
 | 2026-12-07 | 랭킹 상세 비주얼 스토리텔링 전환: 데이터 기반 헤드라인, 대표 시각화+핵심 요약 캡션, 브랜드 공유 카드(wide/square/portrait, OG 겸용), `/embed/ranking/<id>` 임베드와 코드 복사, 표 이름순 정렬. |
+| 2026-12-08 | 자정 작업이 Codex 사용량 한도(12-12 07:33까지)로 실패해 12-08 Daily Chart를 수동 실행(`npm run chart:daily`)으로 생성·배포. |
 | 2026-12-07 | 결정: 영어 단일 운영, 뉴스레터는 무료 서비스로 시작, SNS 자동 게시는 마지막 작업. |
 | 2026-12-07 | Daily Chart 자동화: `src/lib/daily-chart.ts`·`scripts/daily-chart.mts`, prebuild 연동, 홈 섹션·`/charts`·`/charts/feed.xml`, 자정 런처 `ALLRANKS_DAILY_CHART=1`. |
 | 2026-12-07 | 기획서 저장(`docs/media-plan.md`) 및 0단계: 브랜드 스타일 가이드, Inter 글꼴(OFL) 내장, story 9:16 카드, leader 템플릿, 내부 그래픽 스튜디오 `/studio`(개발·STUDIO_KEY 한정). |
