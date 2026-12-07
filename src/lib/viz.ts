@@ -4,7 +4,7 @@ import type { Ranking } from "./types";
 //   map        a share or rate where neighbours matter                 → choropleth
 //   treemap    an additive money total across many entries             → area = share of the whole
 //   regions    an additive physical total across many entries          → one stacked bar split by world region
-//   packed     an additive total across a medium-sized list            → circles packed by area
+//   bars       a short list, or an additive total across fewer than 30  → horizontal bars from zero, headline subject in the accent
 //   waffle     an additive total held by a handful of entries          → 100 squares, one per percent of the total
 //   strip      a per-person figure, score or level                     → every entry on one number line, by world region
 //   histogram  a rate per 1,000 / 100,000 people                       → how many entries fall in each band
@@ -12,13 +12,12 @@ import type { Ranking } from "./types";
 //   diverging  values that go below zero                               → bars on both sides of zero
 //   bubbles    a list of things that each sit in a country             → bubble per country, sized by entries
 //   podium     a short list led by a clear winner                      → three big cards
-//   radial     a short list without a runaway leader                   → radial leaderboard
 export type VizKind =
-  | "map" | "treemap" | "regions" | "packed" | "waffle" | "strip" | "histogram" | "dots"
-  | "scatter" | "diverging" | "bubbles" | "podium" | "radial";
+  | "map" | "treemap" | "regions" | "bars" | "waffle" | "strip" | "histogram" | "dots"
+  | "scatter" | "diverging" | "bubbles" | "podium";
 
 export const VIZ_KINDS: VizKind[] = [
-  "map", "treemap", "regions", "packed", "waffle", "strip", "histogram", "dots", "scatter", "diverging", "bubbles", "podium", "radial",
+  "map", "treemap", "regions", "bars", "waffle", "strip", "histogram", "dots", "scatter", "diverging", "bubbles", "podium",
 ];
 
 /** Hand-picked exceptions to the rules below (ranking id → kind). Prefer fixing the rule if several rankings need the same exception. */
@@ -84,21 +83,21 @@ export function pickViz(r: Ranking): VizKind | null {
   if (o) return o;
   const n = r.items.length;
   if (n < 5) return null;
-  if (r.entityType) return "radial";
+  if (r.entityType) return "bars";
   if (VIZ_PAIRS[r.id] && !r.scope && !r.multi) return "scatter";
   if (r.items.some((i) => i.value < 0)) return n >= 10 ? "diverging" : null;
   const additive = isAdditive(r);
   if (r.scope) {
     if (n < 8) return null;
     if (!additive) return "strip";
-    return n < 25 ? "packed" : "treemap";
+    return n < 25 ? "bars" : "treemap";
   }
   if (r.multi) return "bubbles";
   if (n < 15) {
     const [a, b] = [...r.items].map((i) => i.value).sort((p, q) => (r.order === "asc" ? p - q : q - p));
     // A clear winner (at least 1.5× the runner-up, on a real quantity) deserves the big-number treatment.
     if (r.unit !== "Rank" && a > 0 && b > 0 && a / b >= 1.5) return "podium";
-    return "radial";
+    return "bars";
   }
   // Discrete or highly concentrated country indicators pile up on a strip's few x
   // positions, making tall swarms instead of a useful distribution. Their country
@@ -110,7 +109,7 @@ export function pickViz(r: Ranking): VizKind | null {
   if (distinctValues <= 8 || largestPile >= 0.3) return "map";
   if (additive) {
     if (topShare(r) >= 0.65) return "waffle";
-    if (n < 30) return "packed";
+    if (n < 30) return "bars";
     return MONEY.test(r.unit) ? "treemap" : "regions";
   }
   const u = stripPeriod(r.unit);
@@ -123,7 +122,7 @@ export const VIZ_LABEL: Record<VizKind, string> = {
   map: "Map",
   treemap: "Share of the total",
   regions: "By world region",
-  packed: "Bubble chart",
+  bars: "Bar chart",
   waffle: "Who holds the total",
   strip: "Distribution",
   histogram: "Histogram",
@@ -132,5 +131,4 @@ export const VIZ_LABEL: Record<VizKind, string> = {
   diverging: "Above and below zero",
   bubbles: "Where the entries are",
   podium: "Top three",
-  radial: "Radial leaderboard",
 };

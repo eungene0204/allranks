@@ -3,12 +3,13 @@ import { countryCoords } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
 import { placeLabels } from "@/lib/labels";
 import { mapAssetUrl, mapShapes, MAP_H, MAP_W, projectPoint } from "@/lib/map";
+import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 
 const GROUPS = 5; // fifths of the list, best first; each gets a shade class s0 (strongest) … s4
 
 /** World map coloured by rank (not by raw value, so one giant like the US cannot wash out everyone else). */
-export default function RankingMap({ ranking: r }: { ranking: Ranking }) {
+export default function RankingMap({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r);
   if (r.scope || r.multi || r.entityType || e.length < 15) return null;
 
@@ -56,7 +57,7 @@ export default function RankingMap({ ranking: r }: { ranking: Ranking }) {
             const path = (
               <use
                 href={`${mapAssetUrl()}#shape-${index}`}
-                className={x ? `s${groupOf(x.value)}` : "none"}
+                className={x ? `s${groupOf(x.value)}${focus.includes(x.name) ? " hl" : ""}` : "none"}
                 data-tip={x ? `${x.name}: ${fmt(x.value)} (#${x.rank})` : undefined}
               />
             );
@@ -69,13 +70,16 @@ export default function RankingMap({ ranking: r }: { ranking: Ranking }) {
             );
           })}
         </svg>
-        {anchored.map(({ x, p }, i) =>
-          sides[i] ? (
+        {anchored.map(({ x, p }, i) => {
+          // The headline's subject is always labelled, with its value, even where the map is crowded.
+          const hl = focus.includes(x.name);
+          const side = sides[i] || (hl ? (p[0] > MAP_W * 0.7 ? "l" : "r") : null);
+          return side ? (
             <span key={x.country} className="map-anchor" style={{ left: `${(p[0] / MAP_W) * 100}%`, top: `${(p[1] / MAP_H) * 100}%` }}>
-              <span className={`map-name ${sides[i]}`}>{x.name}</span>
+              <span className={`map-name ${side}${hl ? " hl" : ""}`}>{x.name}{hl && <> {headlineValue(r, x.value)}</>}</span>
             </span>
-          ) : null,
-        )}
+          ) : null;
+        })}
       </div>
       <figcaption className="map-legend" aria-label="Legend">
         {groups.map(({ g, from, to }) =>

@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: `story.ts`가 `rankingStory(r)` → `{ text, focus }`를 반환한다(`rankingHeadline`은 그 `text`). `RankingViz`가 `focus`를 각 시각화에 넘겨 강조색/회색을 정하고, `storyBars`의 `hl` 필드로 카드·임베드도 같은 항목을 강조한다. 헤드라인 숫자는 `headlineValue`. 시각화 `radial`·`packed`를 제거하고 `viz/Bars.tsx`(`bars`)로 대체했으며 `d3-hierarchy` 의존성을 뺐다. CSS 토큰 `--gray`/`--gray-soft`/`--accent-ink`, 브랜드 토큰 `gray`를 추가하고 `gold`/`silver`/`bronze`와 대륙 범주색 `--c0`~`--c5`를 제거했다.
+
 2026-12-07: Daily Chart 자동화를 추가했다. `src/lib/daily-chart.ts`(순수·결정적 선택 규칙, 스크립트와 사이트 공용)와 `scripts/daily-chart.mts`(prebuild에서 `ALLRANKS_DAILY_CHART=1`일 때만 `data/charts/YYYY-MM-DD.json` 생성, 그 외에는 기록 검사)를 두고, `src/lib/charts.ts`가 공개 랭킹과 조인해 홈 섹션·`/charts`·`/charts/feed.xml`에 쓴다. 자정 런처 `run.sh`가 변수를 설정한다. 상세는 `docs/daily-charts.md`.
 
 2026-12-07: 공유 카드 렌더링을 `src/lib/card.tsx`(`renderCard`, Inter 글꼴을 `assets/fonts/`에서 `readFile`로 1회 로드)로 모았다. 카드 경로·OG 이미지·`/studio`(서버 페이지 + 클라이언트 `Studio`)가 같은 렌더러를 쓴다. 문구 덮어쓰기는 `studioAllowed()`(개발 또는 `STUDIO_KEY`)에서만 받는다. 브랜드 규칙은 `docs/brand-style-guide.md`.
@@ -44,7 +46,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-07 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-08 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -157,7 +159,7 @@ src/
     ads.txt/route.ts                 AdSense ads.txt (환경변수 설정 시에만 200, 정적)
   components/
     GlobeExplorer.tsx   인터랙티브 지구본 (클라이언트 컴포넌트, 국기 툴팁)
-    RankingCard / RankingTable / RankingViz(상단 시각화 디스패처) / RankingMap(`map`) / viz/(Treemap·Regions·Packed·Waffle·Strip·Histogram·Scatter·Diverging·Bubbles·Podium·Lollipop·Radial) / RankingInsights(표 아래 자동 해설) / RankBadge / SourceLine / Header / Mark
+    RankingCard / RankingTable / RankingViz(상단 시각화 디스패처) / RankingMap(`map`) / viz/(Treemap·Regions·Bars·Waffle·Strip·Histogram·DotDistribution·Scatter·Diverging·Bubbles·Podium) / RankingInsights(표 아래 자동 해설) / RankBadge / SourceLine / Header / Mark
     CountryRegional.tsx 국가 상세의 국내 랭킹 칩 탭과 선택된 순위표(첫 순위만 초기 전달, 탭 선택 시 API 로딩)
     CountryWorldRankings.tsx 세계 순위 첫 48개만 초기 전달, 이후 페이지는 국가 API에서 조회하고 브라우저 메모리에 캐시
     Studio.tsx          그래픽 스튜디오 편집기(Client Component): 랭킹 검색, 템플릿·규격·문구, 미리보기, 다운로드, 캡션 복사
@@ -166,7 +168,7 @@ src/
     Header.tsx          로고·카테고리 탐색·검색 아이콘, 공용 생성 사전으로 활성 카테고리 표시
   lib/
     types.ts            웹과 스크립트가 공유하는 타입 (RankingFile 등)
-    story.ts            랭킹 헤드라인·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)
+    story.ts            랭킹 헤드라인+강조 항목(`rankingStory`)·헤드라인 숫자 포맷·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)
     brand.ts            CSS 변수를 쓸 수 없는 이미지·임베드용 브랜드 색상, 카드 규격·템플릿
     daily-chart.ts      Daily Chart 선택 규칙(요일 주제·180일 중복 제외·점수, 결정적), 스크립트 공용
     charts.ts           data/charts 기록을 공개 랭킹·헤드라인과 조인 (server-only)

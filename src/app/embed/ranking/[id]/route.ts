@@ -16,8 +16,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const rows = Math.min(20, Math.max(3, Number(new URL(request.url).searchParams.get("rows")) || 10));
   const url = canonicalUrl(`/ranking/${r.id}`);
   const link = `${url}?utm_source=embed&utm_medium=iframe`;
-  const bars = storyBars(r, rows).map((b) => `<li>
-      <span class="rk${b.rank <= 3 ? ` r${b.rank}` : ""}">${b.rank}</span>
+  const bars = storyBars(r, rows).map((b) => `<li${b.hl ? ' class="hl"' : ""}>
+      <span class="rk">${b.rank}</span>
       <span class="nm">${b.flag ? `${b.flag} ` : ""}${esc(b.name)}</span>
       <span class="tr">${b.pct === null ? "" : `<i style="width:${Math.max(b.pct, 1.5).toFixed(1)}%"></i>`}</span>
       <span class="vl">${esc(b.formatted)}</span>
@@ -33,8 +33,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 .k{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;color:${BRAND.accentInk}}.k span:last-child{font-weight:400;letter-spacing:0;color:${BRAND.muted}}
 h1{margin:8px 0 2px;font-size:20px;line-height:1.25}p{margin:0;color:${BRAND.muted};font-size:13px}
 ol{list-style:none;margin:14px 0 10px;padding:0}li{display:grid;grid-template-columns:28px minmax(0,1.4fr) minmax(40px,2fr) auto;align-items:center;gap:10px;padding:6px 0;border-top:1px solid ${BRAND.line}}
-.rk{font-weight:700;color:${BRAND.muted}}.r1{color:${BRAND.gold}}.r2{color:${BRAND.silver}}.r3{color:${BRAND.bronze}}
-.nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}.tr{height:10px;background:${BRAND.track};border-radius:3px}.tr i{display:block;height:100%;background:${BRAND.accent};border-radius:3px}.vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rk{font-weight:700;color:${BRAND.muted}}.hl .rk{color:${BRAND.accentInk}}
+.nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}.tr{height:10px;background:${BRAND.track};border-radius:3px}.tr i{display:block;height:100%;background:${BRAND.gray};border-radius:3px}.hl .tr i{background:${BRAND.accent}}.vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;color:${BRAND.muted}}a{color:${BRAND.accentInk}}footer a{font-weight:700}
 @media (max-width:420px){li{grid-template-columns:24px minmax(0,1fr) auto}.tr{display:none}}
 </style></head><body><div class="c">

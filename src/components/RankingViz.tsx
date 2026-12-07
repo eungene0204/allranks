@@ -1,13 +1,13 @@
 import TipLayer from "./TipLayer";
+import { rankingStory } from "@/lib/story";
 import { pickViz } from "@/lib/viz";
 import type { Ranking } from "@/lib/types";
+import Bars from "./viz/Bars";
 import Bubbles from "./viz/Bubbles";
 import Diverging from "./viz/Diverging";
 import Histogram from "./viz/Histogram";
 import DotDistribution from "./viz/DotDistribution";
-import Packed from "./viz/Packed";
 import Podium from "./viz/Podium";
-import Radial from "./viz/Radial";
 import RankingMap from "./RankingMap";
 import Regions from "./viz/Regions";
 import Scatter from "./viz/Scatter";
@@ -26,21 +26,22 @@ export default function RankingViz({ ranking }: { ranking: Ranking }) {
   );
 }
 
+// Every chart colours only the entries the page headline is about (rankingStory().focus); the rest stay grey.
 function Picture({ ranking }: { ranking: Ranking }) {
+  const { focus } = rankingStory(ranking);
   switch (pickViz(ranking)) {
-    case "map": return <RankingMap ranking={ranking} />;
-    case "treemap": return <Treemap ranking={ranking} />;
-    case "regions": return <Regions ranking={ranking} />;
-    case "packed": return <Packed ranking={ranking} />;
-    case "waffle": return <Waffle ranking={ranking} />;
-    case "strip": return <Strip ranking={ranking} />;
-    case "histogram": return <Histogram ranking={ranking} />;
+    case "map": return <RankingMap ranking={ranking} focus={focus} />;
+    case "treemap": return <Treemap ranking={ranking} focus={focus} />;
+    case "regions": return <Regions ranking={ranking} focus={focus} />;
+    case "bars": return <Bars ranking={ranking} focus={focus} />;
+    case "waffle": return <Waffle ranking={ranking} focus={focus} />;
+    case "strip": return <Strip ranking={ranking} focus={focus} />;
+    case "histogram": return <Histogram ranking={ranking} focus={focus} />;
     case "dots": return <DotDistribution ranking={ranking} />;
     case "scatter": return <Scatter ranking={ranking} />;
     case "diverging": return <Diverging ranking={ranking} />;
     case "bubbles": return <Bubbles ranking={ranking} />;
-    case "podium": return <Podium ranking={ranking} />;
-    case "radial": return <Radial ranking={ranking} />;
+    case "podium": return <Podium ranking={ranking} focus={focus} />;
     default: return null;
   }
 }

@@ -6,7 +6,7 @@ import type { Ranking } from "@/lib/types";
 const BINS = 14;
 
 /** Rates per 1,000 people and the like: how many entries fall in each band of values, with the median marked. */
-export default function Histogram({ ranking: r }: { ranking: Ranking }) {
+export default function Histogram({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r);
   if (e.length < 15) return null;
   const vs = e.map((x) => x.value);
@@ -32,9 +32,11 @@ export default function Histogram({ ranking: r }: { ranking: Ranking }) {
           <i className="hg-med" style={{ left: `${medPos}%` }}><span>median {fmt(med)}</span></i>
           {bins.map((b, i) => {
             const names = b.slice(0, 6).map((x) => x.name).join(", ");
+            const hl = b.filter((x) => focus.includes(x.name));
             return (
-              <div className="hg-col" key={i} data-tip={`${fmt(edge(i))} – ${fmt(edge(i + 1))}: ${b.length} ${b.length === 1 ? "entry" : "entries"}${b.length ? ` — ${names}${b.length > 6 ? "…" : ""}` : ""}`}>
+              <div className={hl.length ? "hg-col hl" : "hg-col"} key={i} data-tip={`${fmt(edge(i))} – ${fmt(edge(i + 1))}: ${b.length} ${b.length === 1 ? "entry" : "entries"}${b.length ? ` — ${names}${b.length > 6 ? "…" : ""}` : ""}`}>
                 <span className="hg-n">{b.length || ""}</span>
+                {hl.length > 0 && <span className={i >= BINS * 0.7 ? "hg-note end" : i < BINS * 0.3 ? "hg-note start" : "hg-note"}>{hl.map((x) => x.name).join(", ")} ↓</span>}
                 <i style={{ height: `${(b.length / peak) * 100}%` }} />
               </div>
             );

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
 import { compact, makeScale } from "@/lib/scale";
+import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 
 const VW = 800; // virtual width in px used only to keep dots from overlapping
@@ -30,7 +31,7 @@ const median = (vs: number[]) => {
 };
 
 /** Levels (per-capita figures, scores, rates): every entry as a dot on one number line, one row per world region. */
-export default function Strip({ ranking: r }: { ranking: Ranking }) {
+export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r);
   if (e.length < 8) return null;
   const vs = e.map((x) => x.value);
@@ -72,12 +73,18 @@ export default function Strip({ ranking: r }: { ranking: Ranking }) {
               {row.dots.map((d) => {
                 const style = { left: `${d.x}%`, top: `${-row.top + d.y - D / 2}px` };
                 const title = `${d.name}: ${fmt(d.value)} (#${d.rank})`;
+                const cls = focus.includes(d.name) ? "strip-dot hl" : "strip-dot";
                 return !r.scope && !r.multi ? (
-                  <Link key={d.name} className="strip-dot" style={style} href={`/country/${d.country}`} prefetch={false} data-tip={title} aria-label={title} />
+                  <Link key={d.name} className={cls} style={style} href={`/country/${d.country}`} prefetch={false} data-tip={title} aria-label={title} />
                 ) : (
-                  <span key={d.name} className="strip-dot" style={style} data-tip={title} />
+                  <span key={d.name} className={cls} style={style} data-tip={title} />
                 );
               })}
+              {row.dots.filter((d) => focus.includes(d.name)).map((d) => (
+                <span key={`note-${d.name}`} className={`strip-note ${d.x > 62 ? "l" : "r"}`} style={{ left: `${d.x}%`, top: `${-row.top + d.y}px` }} aria-hidden="true">
+                  <b>{d.name}</b> {headlineValue(r, d.value)}
+                </span>
+              ))}
             </div>
           </div>
         ))}
@@ -91,7 +98,7 @@ export default function Strip({ ranking: r }: { ranking: Ranking }) {
         </div>
       </div>
       <figcaption className="viz-cap">
-        Every dot is one {r.scope || r.multi ? "entry" : "country"}, placed by its value ({r.unit}{scale.log ? ", logarithmic scale" : ""}); the vertical bar marks each row’s median.
+        Every dot is one {r.scope || r.multi ? "entry" : "country"}{focus.length > 0 && <>; {focus.join(" and ")} {focus.length > 1 ? "are" : "is"} highlighted</>}, placed by its value ({r.unit}{scale.log ? ", logarithmic scale" : ""}); the vertical bar marks each row’s median.
         {!r.scope && !r.multi && " Rows are world regions, ordered by their median. Hover a dot for its name."}
       </figcaption>
     </figure>

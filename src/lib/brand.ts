@@ -15,9 +15,8 @@ export const BRAND = {
   accent: "#e4572e",
   accentInk: "#b83c18",
   negative: "#2a78d6",
-  gold: "#d9a21b",
-  silver: "#8d96a3",
-  bronze: "#b0703c",
+  /** Bars and marks the headline does not name. */
+  gray: "#c9c2b6",
 } as const;
 
 /** Share-card sizes: wide for link previews, square and portrait (4:5) for feeds, story (9:16) for stories/shorts. */
@@ -36,5 +35,5 @@ export const cardFormat = (raw: string | null): CardFormat =>
   raw === "square" || raw === "portrait" || raw === "story" ? raw : "wide";
 export const cardTemplate = (raw: string | null): CardTemplate => (raw === "leader" ? "leader" : "bars");
 
-export const rankColor = (rank: number) =>
-  rank === 1 ? BRAND.gold : rank === 2 ? BRAND.silver : rank === 3 ? BRAND.bronze : BRAND.muted;
+/** Rank numbers: the accent only on the entries the headline names, so the eye goes straight to them. */
+export const rankColor = (hl: boolean) => (hl ? BRAND.accentInk : BRAND.muted);

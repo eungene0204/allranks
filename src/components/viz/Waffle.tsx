@@ -1,12 +1,12 @@
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 
-// Groups of ranks, best first. Each group shares a shade (s0 strongest); everything below the last group is "the rest".
+// Groups of ranks, best first. The top three (the headline's subject) carry the accent; #4–10 are grey and the rest light grey.
 const GROUPS: [number, number][] = [[1, 1], [2, 3], [4, 10]];
-const SHADES = ["s0", "s1", "s3"];
+const SHADES = ["hl", "hl2", "g"];
 
 /** An additive total held by a few entries: 100 squares, one per percent, filled from the top rank down. */
-export default function Waffle({ ranking: r }: { ranking: Ranking }) {
+export default function Waffle({ ranking: r }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r).filter((x) => x.value > 0);
   if (e.length < 5) return null;
   const total = e.reduce((s, x) => s + x.value, 0);

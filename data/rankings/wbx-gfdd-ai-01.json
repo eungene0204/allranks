@@ -1,93 +1,428 @@
 {
   "id": "wbx-gfdd-ai-01",
-  "title": "Bank accounts per 1,000 adults",
+  "title": "Bank depositors per 1,000 adults",
   "category": "markets",
   "icon": "💹",
-  "desc": "For each country calculated as: 1,000*reported number of depositors/adult population in the reporting country.",
-  "unit": "indicator value",
+  "desc": "Deposit account holders (households and non-financial firms) at commercial banks for every 1,000 adults (IMF Financial Access Survey). Each bank reports its own account holders, so a person banking with several banks can be counted more than once and values above 1,000 are possible. Sourced from the World Bank WDI series (IMF Financial Access Survey) rather than the archived Global Financial Development Database, whose Saudi Arabia figures are about 175 times too high.",
+  "unit": "depositors per 1,000 adults",
   "prefix": "",
   "suffix": "",
   "decimals": 1,
   "order": "desc",
-  "indicator": "GFDD.AI.01",
-  "year": 2021,
+  "indicator": "FB.CBK.DPTR.P3",
+  "year": 2024,
   "source": {
     "kind": "api",
-    "name": "World Bank Open Data — Bank accounts per 1,000 adults",
-    "url": "https://data.worldbank.org/indicator/GFDD.AI.01",
+    "name": "World Bank Open Data — Depositors with commercial banks (per 1,000 adults)",
+    "url": "https://data.worldbank.org/indicator/FB.CBK.DPTR.P3",
     "license": "CC BY 4.0"
   },
-  "updatedAt": "2026-10-17T11:50:25.539Z",
+  "updatedAt": "2026-12-07T21:13:23.568Z",
   "items": [
+    {
+      "name": "Singapore",
+      "country": "SG",
+      "value": 3020.033
+    },
+    {
+      "name": "Ukraine",
+      "country": "UA",
+      "value": 2549.612
+    },
+    {
+      "name": "Türkiye",
+      "country": "TR",
+      "value": 2515.736
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 2149.626
+    },
+    {
+      "name": "Mauritius",
+      "country": "MU",
+      "value": 1991.307
+    },
+    {
+      "name": "Costa Rica",
+      "country": "CR",
+      "value": 1958.001
+    },
+    {
+      "name": "Azerbaijan",
+      "country": "AZ",
+      "value": 1948.831
+    },
+    {
+      "name": "Maldives",
+      "country": "MV",
+      "value": 1936.179
+    },
+    {
+      "name": "Bahrain",
+      "country": "BH",
+      "value": 1923.293
+    },
+    {
+      "name": "Nigeria",
+      "country": "NG",
+      "value": 1914.489
+    },
+    {
+      "name": "Cape Verde",
+      "country": "CV",
+      "value": 1883.941
+    },
     {
       "name": "Saudi Arabia",
       "country": "SA",
-      "value": 273253.87
+      "value": 1833.996
+    },
+    {
+      "name": "Indonesia",
+      "country": "ID",
+      "value": 1823.302
+    },
+    {
+      "name": "Moldova",
+      "country": "MD",
+      "value": 1816.848
     },
     {
       "name": "Colombia",
       "country": "CO",
-      "value": 1596.103
+      "value": 1802.826
     },
     {
-      "name": "Malta",
-      "country": "MT",
-      "value": 1539.554
+      "name": "Kyrgyzstan",
+      "country": "KG",
+      "value": 1799.216
     },
     {
-      "name": "Croatia",
-      "country": "HR",
-      "value": 1474.468
+      "name": "Suriname",
+      "country": "SR",
+      "value": 1792.64
     },
     {
-      "name": "Latvia",
-      "country": "LV",
-      "value": 1282.101
-    },
-    {
-      "name": "Poland",
-      "country": "PL",
-      "value": 1274.176
-    },
-    {
-      "name": "Kuwait",
-      "country": "KW",
-      "value": 1256.963
-    },
-    {
-      "name": "North Macedonia",
-      "country": "MK",
-      "value": 1076.593
-    },
-    {
-      "name": "Israel",
-      "country": "IL",
-      "value": 1062.079
-    },
-    {
-      "name": "Belize",
-      "country": "BZ",
-      "value": 796.122
-    },
-    {
-      "name": "Malaysia",
-      "country": "MY",
-      "value": 714.397
-    },
-    {
-      "name": "Lebanon",
-      "country": "LB",
-      "value": 468.925
-    },
-    {
-      "name": "Nicaragua",
-      "country": "NI",
-      "value": 399.673
+      "name": "Seychelles",
+      "country": "SC",
+      "value": 1626.567
     },
     {
       "name": "San Marino",
       "country": "SM",
-      "value": 377.432
+      "value": 1612.572
+    },
+    {
+      "name": "Thailand",
+      "country": "TH",
+      "value": 1571.089
+    },
+    {
+      "name": "Peru",
+      "country": "PE",
+      "value": 1553.479
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1544.553
+    },
+    {
+      "name": "Nauru",
+      "country": "NR",
+      "value": 1479.688
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 1449.38
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 1436.622
+    },
+    {
+      "name": "Samoa",
+      "country": "WS",
+      "value": 1416.346
+    },
+    {
+      "name": "Paraguay",
+      "country": "PY",
+      "value": 1403.092
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 1373.235
+    },
+    {
+      "name": "Uruguay",
+      "country": "UY",
+      "value": 1327.178
+    },
+    {
+      "name": "Albania",
+      "country": "AL",
+      "value": 1299.199
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 1288.065
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 1274.686
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 1263.14
+    },
+    {
+      "name": "Kuwait",
+      "country": "KW",
+      "value": 1251.861
+    },
+    {
+      "name": "Eswatini",
+      "country": "SZ",
+      "value": 1219.893
+    },
+    {
+      "name": "Bangladesh",
+      "country": "BD",
+      "value": 1143.38
+    },
+    {
+      "name": "El Salvador",
+      "country": "SV",
+      "value": 1111.154
+    },
+    {
+      "name": "Israel",
+      "country": "IL",
+      "value": 1097.629
+    },
+    {
+      "name": "Georgia",
+      "country": "GE",
+      "value": 1091.248
+    },
+    {
+      "name": "Namibia",
+      "country": "NA",
+      "value": 1056.32
+    },
+    {
+      "name": "Philippines",
+      "country": "PH",
+      "value": 1029.368
+    },
+    {
+      "name": "Argentina",
+      "country": "AR",
+      "value": 992.375
+    },
+    {
+      "name": "Brazil",
+      "country": "BR",
+      "value": 954.935
+    },
+    {
+      "name": "Laos",
+      "country": "LA",
+      "value": 948.711
+    },
+    {
+      "name": "Tanzania",
+      "country": "TZ",
+      "value": 942.848
+    },
+    {
+      "name": "Uzbekistan",
+      "country": "UZ",
+      "value": 896.651
+    },
+    {
+      "name": "Dominican Republic",
+      "country": "DO",
+      "value": 895.767
+    },
+    {
+      "name": "Botswana",
+      "country": "BW",
+      "value": 850.961
+    },
+    {
+      "name": "Mauritania",
+      "country": "MR",
+      "value": 842.143
+    },
+    {
+      "name": "Palestine",
+      "country": "PS",
+      "value": 800.418
+    },
+    {
+      "name": "Ghana",
+      "country": "GH",
+      "value": 786.173
+    },
+    {
+      "name": "Belize",
+      "country": "BZ",
+      "value": 785.73
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 773.044
+    },
+    {
+      "name": "Ecuador",
+      "country": "EC",
+      "value": 761.081
+    },
+    {
+      "name": "Uganda",
+      "country": "UG",
+      "value": 760.98
+    },
+    {
+      "name": "Zimbabwe",
+      "country": "ZW",
+      "value": 733.147
+    },
+    {
+      "name": "Malaysia",
+      "country": "MY",
+      "value": 674.368
+    },
+    {
+      "name": "Pakistan",
+      "country": "PK",
+      "value": 617.491
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "country": "ST",
+      "value": 592.323
+    },
+    {
+      "name": "Sierra Leone",
+      "country": "SL",
+      "value": 487.903
+    },
+    {
+      "name": "Nicaragua",
+      "country": "NI",
+      "value": 483.834
+    },
+    {
+      "name": "Madagascar",
+      "country": "MG",
+      "value": 466.587
+    },
+    {
+      "name": "Rwanda",
+      "country": "RW",
+      "value": 447.894
+    },
+    {
+      "name": "Lesotho",
+      "country": "LS",
+      "value": 446.879
+    },
+    {
+      "name": "Lebanon",
+      "country": "LB",
+      "value": 440.815
+    },
+    {
+      "name": "Solomon Islands",
+      "country": "SB",
+      "value": 427.199
+    },
+    {
+      "name": "Egypt",
+      "country": "EG",
+      "value": 420.763
+    },
+    {
+      "name": "Ivory Coast",
+      "country": "CI",
+      "value": 410.16
+    },
+    {
+      "name": "Algeria",
+      "country": "DZ",
+      "value": 377.917
+    },
+    {
+      "name": "Benin",
+      "country": "BJ",
+      "value": 266.605
+    },
+    {
+      "name": "Zambia",
+      "country": "ZM",
+      "value": 246.277
+    },
+    {
+      "name": "Senegal",
+      "country": "SN",
+      "value": 243.543
+    },
+    {
+      "name": "Togo",
+      "country": "TG",
+      "value": 197.184
+    },
+    {
+      "name": "Malawi",
+      "country": "MW",
+      "value": 187.986
+    },
+    {
+      "name": "Mali",
+      "country": "ML",
+      "value": 182.588
+    },
+    {
+      "name": "Comoros",
+      "country": "KM",
+      "value": 178.748
+    },
+    {
+      "name": "Djibouti",
+      "country": "DJ",
+      "value": 160.114
+    },
+    {
+      "name": "Guinea",
+      "country": "GN",
+      "value": 131.372
+    },
+    {
+      "name": "Guinea-Bissau",
+      "country": "GW",
+      "value": 129.924
+    },
+    {
+      "name": "South Sudan",
+      "country": "SS",
+      "value": 88.047
+    },
+    {
+      "name": "China",
+      "country": "CN",
+      "value": 52.272
     }
   ]
 }

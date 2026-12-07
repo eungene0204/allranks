@@ -2822,18 +2822,18 @@
       "organization": "World Bank: Women, Business and the Law. https://wbl.worldbank.org/",
       "topics": []
     },
-    "GFDD.AI.01": {
-      "name": "Bank accounts per 1,000 adults",
-      "definition": "For each country calculated as: 1,000*reported number of depositors/adult population in the reporting country.",
-      "organization": "Financial Access Survey (FAS), International Monetary Fund (IMF)",
+    "FB.CBK.DPTR.P3": {
+      "name": "Depositors with commercial banks (per 1,000 adults)",
+      "definition": "Depositors with commercial banks are the reported number of deposit account holders, including both resident non-financial corporations (both public and private) and individuals from the household sector, at commercial banks within the reporting jurisdiction for every 1,000 adults. The major types of deposits are checking accounts, savings accounts, and time deposits.",
+      "organization": "Financial Access Survey, International Monetary Fund (IMF), uri: https://data.imf.org/en/datasets/IMF.STA:FAS",
       "topics": [
         "Financial Sector "
       ]
     },
-    "GFDD.AI.02": {
-      "name": "Bank branches per 100,000 adults ",
-      "definition": "For each country calculated as: 100,000*reported number of depositors/adult population in the reporting country.",
-      "organization": "Financial Access Survey (FAS), International Monetary Fund (IMF)",
+    "FB.CBK.BRCH.P5": {
+      "name": "Commercial bank branches (per 100,000 adults)",
+      "definition": "Commercial bank branches are retail locations of resident commercial banks and other resident banks that function as commercial banks that provide financial services to customers and are physically separated from the main office but not organized as legally separated subsidiaries.",
+      "organization": "Financial Access Survey, International Monetary Fund (IMF), uri: https://data.imf.org/en/datasets/IMF.STA:FAS",
       "topics": [
         "Financial Sector "
       ]
@@ -2966,10 +2966,10 @@
         "Financial Sector "
       ]
     },
-    "GFDD.AI.25": {
-      "name": "ATMs per 100,000 adults",
-      "definition": "For each country calculated as: 100,000*Number of ATMs/adult population in the reporting country.",
-      "organization": "Financial Access Survey (FAS), International Monetary Fund (IMF)",
+    "FB.ATM.TOTL.P5": {
+      "name": "Automated teller machines (ATMs) (per 100,000 adults)",
+      "definition": "Automated teller machines (ATMs) are electromechanical devices which enable customers of financial institutions to perform financial transactions such as cash withdrawals, balance inquiries, deposits, transfer of funds, and obtaining account information, using an electronic card.",
+      "organization": "Financial Access Survey, International Monetary Fund (IMF), uri: https://data.imf.org/?sk=E5DCAB7E-A5CA-4892-A6EA-598B5463A34C",
       "topics": [
         "Financial Sector "
       ]

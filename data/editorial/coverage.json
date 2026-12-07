@@ -1,10 +1,10 @@
 {
   "note": "Coverage and content integrity only. Not an E-E-A-T score, expert review, or new verification of original observations.",
-  "publicRankings": 3461,
+  "publicRankings": 3476,
   "privateDrafts": [],
   "officialWorldBankDefinitions": 1627,
   "sourceAccessCounts": {
-    "http-response-received": 1049,
+    "http-response-received": 1064,
     "source-not-retrievable": 785,
     "official-metadata-retrieved": 1627
   },
@@ -20,12 +20,12 @@
     "research-publications": 154,
     "research-citations": 153,
     "building-height": 55,
-    "share": 511,
+    "share": 520,
     "growth": 27,
-    "per-person": 80,
+    "per-person": 81,
     "capacity": 12,
-    "score": 170,
-    "event-count": 11,
+    "score": 172,
+    "event-count": 13,
     "price": 6,
     "product-picks": 23,
     "airport-traffic": 23,
@@ -33,7 +33,7 @@
     "regional-gdp": 38,
     "arms-volume": 2,
     "company-revenue": 5,
-    "duration": 18,
+    "duration": 19,
     "chart": 11,
     "wealth-count": 1,
     "ordinal": 18,
@@ -3524,6 +3524,13 @@
       "hash": "e339452bfbd126e1b25f1d81cb2907a2c95a4c36ce091b63db4c27d2bf1ee5f9"
     },
     {
+      "id": "ef-english-proficiency-index-2026",
+      "profile": "score",
+      "words": 399,
+      "sourceAccess": "http-response-received",
+      "hash": "cd7bf5d839d08096213719c69049af853f3566d9e18bc5c7b4a15b68d8a27e2f"
+    },
+    {
       "id": "eg-airports-by-elevation",
       "profile": "airport-elevation",
       "words": 336,
@@ -3879,6 +3886,97 @@
       "words": 346,
       "sourceAccess": "source-not-retrievable",
       "hash": "0c8e97292fbdbc12c86c9d457653615a026edde1195ddd9f61d60928b69c55c6"
+    },
+    {
+      "id": "eu-basic-digital-skills-2025",
+      "profile": "share",
+      "words": 383,
+      "sourceAccess": "http-response-received",
+      "hash": "86f0abc7609f1913a5e39ff678f46c337c7da46991f9005b76d427cce9f60615"
+    },
+    {
+      "id": "eu-circular-material-use-rate-2025",
+      "profile": "share",
+      "words": 411,
+      "sourceAccess": "http-response-received",
+      "hash": "e5de9430389a4b17d4c120f0c78b65837eedd1c2c516eec5c0f20aee642b5bdc"
+    },
+    {
+      "id": "eu-egovernment-use-2025",
+      "profile": "share",
+      "words": 400,
+      "sourceAccess": "http-response-received",
+      "hash": "1761186f07340379791806ee569d8f5bca0d8ece16a2384e03ca756a6af83e33"
+    },
+    {
+      "id": "eu-healthcare-expenditure-share-gdp-2024",
+      "profile": "share",
+      "words": 388,
+      "sourceAccess": "http-response-received",
+      "hash": "1b00778651da684d94328f16f9610e0d86c8fadaa5f566d9c736cf4ef2c028f3"
+    },
+    {
+      "id": "eu-maritime-passenger-throughput-2025",
+      "profile": "duration",
+      "words": 420,
+      "sourceAccess": "http-response-received",
+      "hash": "b544ce899853f51ae3ac2025e439dae76cd1524e6efcf07cf88c8ffeb9053802"
+    },
+    {
+      "id": "eu-online-shopping-internet-users-2025",
+      "profile": "share",
+      "words": 405,
+      "sourceAccess": "http-response-received",
+      "hash": "4fba35fad6b5e500a35b130ab03f4714119ef7a173c1bdaf718a7ca8967d7f7c"
+    },
+    {
+      "id": "eu-part-time-employment-share-2025",
+      "profile": "share",
+      "words": 415,
+      "sourceAccess": "http-response-received",
+      "hash": "bc9b54b00773a8acf39741d2def324c3b7157a141daa3b28c704ecd90929a420"
+    },
+    {
+      "id": "eu-portable-battery-collection-rate-2024",
+      "profile": "share",
+      "words": 395,
+      "sourceAccess": "http-response-received",
+      "hash": "bb985f20e49562e5b5d6b7d6c8a229ad05c84403ad35cb18943373f04b124c0d"
+    },
+    {
+      "id": "eu-rail-passenger-kilometres-2025",
+      "profile": "event-count",
+      "words": 368,
+      "sourceAccess": "http-response-received",
+      "hash": "d93c86247239f26a7e3340c3bae78238a5bcd49fb9faabc82b38c97b09a37ed3"
+    },
+    {
+      "id": "eu-renewable-electricity-consumption-share-2025",
+      "profile": "share",
+      "words": 387,
+      "sourceAccess": "http-response-received",
+      "hash": "8f856f456453dc888ec60b94a9e1fa016c53e13eccef18526e9014d006d4d15a"
+    },
+    {
+      "id": "eu-tourist-accommodation-nights-2025",
+      "profile": "event-count",
+      "words": 384,
+      "sourceAccess": "http-response-received",
+      "hash": "d6956c458c783d788312d2de38d235e9166b2b75ca3aa0699fa70d40098f6003"
+    },
+    {
+      "id": "eu-unable-to-keep-home-warm-2025",
+      "profile": "share",
+      "words": 390,
+      "sourceAccess": "http-response-received",
+      "hash": "37bef18946d0fdc6065d28f2e1ed4682f9cf4ec50898677278487b042d89055f"
+    },
+    {
+      "id": "eu-waste-excluding-major-minerals-per-capita-2024",
+      "profile": "per-person",
+      "words": 392,
+      "sourceAccess": "http-response-received",
+      "hash": "ea8f00e73d27236f05be69a8d38e4a4f2b53eb2ab11716ffb0b768e403097efa"
     },
     {
       "id": "ev-market-share",
@@ -12141,6 +12239,13 @@
       "hash": "601c032c9147d18854926c022fb03953c039a75b417081e66efffc1663c05770"
     },
     {
+      "id": "the-interdisciplinary-science-rankings-2027",
+      "profile": "score",
+      "words": 383,
+      "sourceAccess": "http-response-received",
+      "hash": "7cfa0a480f55a326cc2838fd3d6e313d4b0dbecc7d9450ef370308e1609bd41f"
+    },
+    {
       "id": "tj-airports-by-elevation",
       "profile": "airport-elevation",
       "words": 334,
@@ -17834,16 +17939,16 @@
     {
       "id": "wbx-gfdd-ai-01",
       "profile": "per-person",
-      "words": 363,
+      "words": 425,
       "sourceAccess": "official-metadata-retrieved",
-      "hash": "9bae0936f9871334cd03975e71faadfac19d0d4beb143272a891442037fbcd85"
+      "hash": "ca60ac4daebaafc4c26f1428a3f8095b521b717594e14823b45c9959409fcf8d"
     },
     {
       "id": "wbx-gfdd-ai-02",
       "profile": "per-person",
-      "words": 364,
+      "words": 394,
       "sourceAccess": "official-metadata-retrieved",
-      "hash": "b87ca7340222e181c250a8c30d334d3abba7bedc85d2c5628ec9e159bab4e997"
+      "hash": "d1cf0a8c893a7cc5484d0f734922801ec332ee81b48f6ee4d3922ed181d2d9ea"
     },
     {
       "id": "wbx-gfdd-ai-05",
@@ -17960,9 +18065,9 @@
     {
       "id": "wbx-gfdd-ai-25",
       "profile": "per-person",
-      "words": 360,
+      "words": 391,
       "sourceAccess": "official-metadata-retrieved",
-      "hash": "84c2896bbe6cb7057a707a0026a43d2bb61338a48cc8a4632ce7a92773424e72"
+      "hash": "a2da84011e22fbb6660bbe507394f8e0ee7c246c49a13c0913af15e4c5f9a6cc"
     },
     {
       "id": "wbx-gfdd-ai-26",

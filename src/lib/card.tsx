@@ -66,10 +66,10 @@ function Bars({ r, wide, rows }: { r: Ranking; wide: boolean; rows: number }) {
   const size = wide ? 24 : 30;
   return <div style={{ display: "flex", flexDirection: "column", flexShrink: 1, overflow: "hidden", marginTop: wide ? 22 : 36 }}>
     {bars.map((b) => <div key={`${b.rank}-${b.name}`} style={{ display: "flex", flexShrink: 0, alignItems: "center", height: rowHeight, gap: 16, borderTop: `1px solid ${BRAND.line}` }}>
-      <span style={{ display: "flex", width: wide ? 44 : 56, fontSize: size, fontWeight: 800, color: rankColor(b.rank) }}>{b.rank}</span>
-      <span style={{ display: "flex", width: wide ? 360 : 380, fontSize: size, fontWeight: 600 }}>{short(b.name, wide ? 26 : 22)}</span>
+      <span style={{ display: "flex", width: wide ? 44 : 56, fontSize: size, fontWeight: 800, color: rankColor(b.hl) }}>{b.rank}</span>
+      <span style={{ display: "flex", width: wide ? 360 : 380, fontSize: size, fontWeight: b.hl ? 800 : 600 }}>{short(b.name, wide ? 26 : 22)}</span>
       <div style={{ display: "flex", flex: 1, height: wide ? 16 : 22, background: b.pct === null ? "transparent" : BRAND.track, borderRadius: 4 }}>
-        {b.pct !== null && <div style={{ display: "flex", width: `${Math.max(b.pct, 1.5).toFixed(1)}%`, height: "100%", background: b.rank === 1 ? BRAND.accent : BRAND.accentInk, opacity: b.rank === 1 ? 1 : 0.55, borderRadius: 4 }} />}
+        {b.pct !== null && <div style={{ display: "flex", width: `${Math.max(b.pct, 1.5).toFixed(1)}%`, height: "100%", background: b.hl ? BRAND.accent : BRAND.gray, borderRadius: 4 }} />}
       </div>
       <span style={{ display: "flex", justifyContent: "flex-end", width: wide ? 200 : 210, fontSize: size, fontWeight: 600 }}>{short(b.formatted, 14)}</span>
     </div>)}
@@ -83,13 +83,13 @@ function Leader({ r, wide, rows }: { r: Ranking; wide: boolean; rows: number }) 
   const size = wide ? 24 : 30;
   return <div style={{ display: "flex", flexDirection: wide ? "row" : "column", flexShrink: 1, overflow: "hidden", gap: wide ? 40 : 28, marginTop: wide ? 24 : 44 }}>
     <div style={{ display: "flex", flexDirection: "column", flexShrink: 0, width: wide ? 520 : "100%", padding: wide ? 24 : 36, background: BRAND.track, borderLeft: `10px solid ${BRAND.accent}` }}>
-      <span style={{ fontSize: wide ? 22 : 28, fontWeight: 800, color: BRAND.gold }}>#1</span>
+      <span style={{ fontSize: wide ? 22 : 28, fontWeight: 800, color: BRAND.accentInk }}>#1</span>
       <span style={{ fontSize: wide ? 44 : 64, fontWeight: 800, letterSpacing: -1, lineHeight: 1.1 }}>{short(first.name, 28)}</span>
       <span style={{ fontSize: wide ? 34 : 48, fontWeight: 600, color: BRAND.accentInk, marginTop: 8 }}>{first.formatted}</span>
     </div>
     <div style={{ display: "flex", flexDirection: "column", flexShrink: 0, ...(wide ? { flex: 1 } : {}) }}>
       {rest.map((b) => <div key={`${b.rank}-${b.name}`} style={{ display: "flex", flexShrink: 0, alignItems: "center", gap: 16, height: wide ? 46 : 60, borderTop: `1px solid ${BRAND.line}`, fontSize: size }}>
-        <span style={{ display: "flex", width: 48, fontWeight: 800, color: rankColor(b.rank) }}>{b.rank}</span>
+        <span style={{ display: "flex", width: 48, fontWeight: 800, color: rankColor(b.hl) }}>{b.rank}</span>
         <span style={{ display: "flex", flex: 1, fontWeight: 600 }}>{short(b.name, wide ? 18 : 34)}</span>
         <span style={{ display: "flex", fontWeight: 600 }}>{short(b.formatted, 14)}</span>
       </div>)}

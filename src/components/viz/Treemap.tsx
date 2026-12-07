@@ -6,16 +6,14 @@ import type { Ranking } from "@/lib/types";
 const SHOWN = 40; // tiles beyond this are merged into one "Other" tile
 const W = 100;
 const H = 50;
-const GROUPS = 5;
 
 /** Additive totals (GDP, population, tonnes…): each entry's area is its share of the sum of the whole list. */
-export default function Treemap({ ranking: r }: { ranking: Ranking }) {
+export default function Treemap({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r).filter((x) => x.value > 0);
   if (e.length < 5) return null;
   const total = e.reduce((s, x) => s + x.value, 0);
   const head = e.slice(0, SHOWN);
   const rest = e.slice(SHOWN);
-  const per = head.length / GROUPS;
   const other = rest.length ? rest.reduce((s, x) => s + x.value, 0) : 0;
   type T = (typeof head)[number] & { other?: boolean };
   const items: { value: number; item: T }[] = head.map((x) => ({ value: x.value, item: x }));
@@ -29,7 +27,8 @@ export default function Treemap({ ranking: r }: { ranking: Ranking }) {
         {tiles.map(({ x, y, w, h, item: t }) => {
           const wp = (w / W) * 100;
           const hp = (h / H) * 100;
-          const shade = t.other ? "none" : `s${Math.min(GROUPS - 1, Math.floor((t.rank - 1) / per))}`;
+          // The entries the headline is about carry the accent; every other tile stays grey.
+          const shade = t.other ? "none" : focus.includes(t.name) ? "hl" : "";
           const style = { left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${wp}%`, height: `${hp}%` };
           const label = wp >= 5.5 && hp >= 9;
           const body = (
@@ -57,7 +56,7 @@ export default function Treemap({ ranking: r }: { ranking: Ranking }) {
         })}
       </div>
       <figcaption className="viz-cap">
-        Each tile’s area is its share of the combined total of {formatValue(r, total)} ({e.length} entries). Stronger colour means a higher rank.
+        Each tile’s area is its share of the combined total of {formatValue(r, total)} ({e.length} entries). {focus.length > 0 && ` Highlighted: ${focus.join(", ")}.`}
         {rest.length > 0 && ` The smallest ${rest.length} are merged into one grey tile.`}
       </figcaption>
     </figure>

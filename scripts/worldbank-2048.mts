@@ -9400,31 +9400,31 @@ const SPECS: Spec[] = [
   },
   {
     "id": "wbx-gfdd-ai-02",
-    "title": "Bank branches per 100,000 adults ",
+    "title": "Bank branches per 100,000 adults",
     "category": "markets",
     "icon": "💹",
-    "desc": "For each country calculated as: 100,000*reported number of depositors/adult population in the reporting country.",
-    "unit": "indicator value",
+    "desc": "Retail branches of commercial banks for every 100,000 adults (IMF Financial Access Survey). Sourced from the World Bank WDI series (IMF Financial Access Survey) rather than the archived Global Financial Development Database, whose Saudi Arabia figures are about 175 times too high.",
+    "unit": "branches per 100,000 adults",
     "prefix": "",
     "suffix": "",
     "decimals": 1,
-    "indicator": "GFDD.AI.02",
+    "indicator": "FB.CBK.BRCH.P5",
     "scale": 1,
-    "year": 2021
+    "year": 2024
   },
   {
     "id": "wbx-gfdd-ai-25",
     "title": "ATMs per 100,000 adults",
     "category": "economy",
     "icon": "📊",
-    "desc": "For each country calculated as: 100,000*Number of ATMs/adult population in the reporting country.",
-    "unit": "indicator value",
+    "desc": "Automated teller machines for every 100,000 adults (IMF Financial Access Survey). Sourced from the World Bank WDI series (IMF Financial Access Survey) rather than the archived Global Financial Development Database, whose Saudi Arabia figures are about 175 times too high.",
+    "unit": "ATMs per 100,000 adults",
     "prefix": "",
     "suffix": "",
     "decimals": 1,
-    "indicator": "GFDD.AI.25",
+    "indicator": "FB.ATM.TOTL.P5",
     "scale": 1,
-    "year": 2021
+    "year": 2024
   },
   {
     "id": "wbx-gfdd-am-03",
@@ -9442,17 +9442,17 @@ const SPECS: Spec[] = [
   },
   {
     "id": "wbx-gfdd-ai-01",
-    "title": "Bank accounts per 1,000 adults",
+    "title": "Bank depositors per 1,000 adults",
     "category": "markets",
     "icon": "💹",
-    "desc": "For each country calculated as: 1,000*reported number of depositors/adult population in the reporting country.",
-    "unit": "indicator value",
+    "desc": "Deposit account holders (households and non-financial firms) at commercial banks for every 1,000 adults (IMF Financial Access Survey). Each bank reports its own account holders, so a person banking with several banks can be counted more than once and values above 1,000 are possible. Sourced from the World Bank WDI series (IMF Financial Access Survey) rather than the archived Global Financial Development Database, whose Saudi Arabia figures are about 175 times too high.",
+    "unit": "depositors per 1,000 adults",
     "prefix": "",
     "suffix": "",
     "decimals": 1,
-    "indicator": "GFDD.AI.01",
+    "indicator": "FB.CBK.DPTR.P3",
     "scale": 1,
-    "year": 2021
+    "year": 2024
   },
   {
     "id": "wbx-bi-emp-pwrk-pb-zs",

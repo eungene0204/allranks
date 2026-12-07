@@ -70,13 +70,17 @@ export default async function RankingPage({ params }: Props) {
   const path = `/ranking/${r.id}`;
   const hasHistory = supportsHistory(r);
   const takeaways = rankingTakeaways(r);
+  const headline = rankingHeadline(r);
   return (
     <>
       <JsonLd data={rankingSchema(r, path)} />
       <div className="page-head">
         <Breadcrumbs items={[{ name: c.name, path: `/category/${c.id}` }, { name: r.title, path }]} />
-        <h1>{r.title}</h1>
-        <p className="ranking-dek">{rankingHeadline(r)}</p>
+        {/* The conclusion is the headline; the ranking's own title stays inside the H1 as its kicker, so the topic keywords remain. */}
+        <h1 className="ranking-h1">
+          <span className="ranking-kicker">{r.title}</span>
+          {headline !== r.title && <span className="ranking-headline">{headline}</span>}
+        </h1>
       </div>
       {r.scope && <div className="meta">
           <Link className="chip" href={`/country/${r.scope}`}>

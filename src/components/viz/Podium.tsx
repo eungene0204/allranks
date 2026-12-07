@@ -3,10 +3,9 @@ import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 import Mark from "../Mark";
 
-const MEDAL = ["var(--gold)", "var(--silver)", "var(--bronze)"];
 
 /** A short list with a clear winner: the top three as big numbers, the rest as small chips. */
-export default function Podium({ ranking: r }: { ranking: Ranking }) {
+export default function Podium({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r);
   if (e.length < 4) return null;
   const top = e.slice(0, 3);
@@ -17,9 +16,10 @@ export default function Podium({ ranking: r }: { ranking: Ranking }) {
     <figure className="viz">
       <div className="pd">
         {top.map((x, i) => {
+          const hl = focus.length ? focus.includes(x.name) : i === 0;
           const inner = (
             <>
-              <span className="pd-rank" style={{ background: MEDAL[i] }}>{x.rank}</span>
+              <span className="pd-rank">{x.rank}</span>
               <span className="pd-name">
                 {x.logo ? <Mark icon="" logo={x.logo} /> : !r.scope && <span>{x.flag}</span>}
                 <span data-tip={x.name}>{x.name}</span>
@@ -29,7 +29,8 @@ export default function Podium({ ranking: r }: { ranking: Ranking }) {
               <span className="pd-bar"><i style={{ width: `${(x.value / lead) * 100}%` }} /></span>
             </>
           );
-          return r.scope ? <div key={x.name} className="pd-card">{inner}</div> : <Link key={x.name} className="pd-card" href={`/country/${x.country}`} prefetch={false}>{inner}</Link>;
+          const cls = hl ? "pd-card hl" : "pd-card";
+          return r.scope ? <div key={x.name} className={cls}>{inner}</div> : <Link key={x.name} className={cls} href={`/country/${x.country}`} prefetch={false}>{inner}</Link>;
         })}
       </div>
       {rest.length > 0 && (
