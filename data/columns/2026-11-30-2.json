@@ -1,0 +1,68 @@
+{
+  "id": "how-eu-online-shopping-gaps-change-with-the-denominator-2025",
+  "title": "The Ireland–Bulgaria Online Shopping Gap Widens When Everyone Is Counted",
+  "summary": "Ireland led Bulgaria by 38.25 percentage points among internet users in Eurostat’s 2025 survey. The gap widened to 43.85 points when the denominator included everyone aged 16 to 74 in the survey population.",
+  "publishedOn": "2026-11-30",
+  "edition": "Eurostat household ICT survey, 2025 reference year",
+  "sourceReview": "On 2026-11-30 the AllRanks assistant checked the 2025 I_BLT12 observations in Eurostat’s tin00096 dataset for both population units and reviewed the e-commerce report’s purchase definition and recall period. Differences use the published two-decimal values.",
+  "verified": true,
+  "rankingIds": [
+    "eu-online-shopping-internet-users-2025"
+  ],
+  "table": {
+    "caption": "Share who ordered or bought online in the previous 12 months. Both columns cover people aged 16 to 74. The first includes only those who used the internet in that period.",
+    "headers": [
+      "Area",
+      "Internet users",
+      "All individuals"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "95.26%",
+        "95.05%"
+      ],
+      [
+        "Netherlands",
+        "94.42%",
+        "94.18%"
+      ],
+      [
+        "Bulgaria",
+        "57.01%",
+        "51.20%"
+      ],
+      [
+        "EU aggregate",
+        "77.82%",
+        "73.56%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The gap widens by 5.60 percentage points",
+      "paragraphs": [
+        "Ireland ranked first and Bulgaria last among the 27 EU members on the share of internet users who shopped online. Including people who had not used the internet in the previous 12 months lowers Bulgaria’s estimate by 5.81 percentage points and Ireland’s by 0.21 points. The EU aggregate falls by 4.26 points.",
+        "The two denominators answer different questions. The internet-user share measures how common buying is among people already online. The all-individuals share measures how widely online buying reaches across the survey’s age group."
+      ]
+    },
+    {
+      "title": "One purchase is enough to count",
+      "paragraphs": [
+        "Eurostat counts people who placed an online order for private use in the 12 months before the survey. An order can count when payment takes place offline, as long as payment is required.",
+        "The shares measure participation. Comparing spending, order frequency or the reasons for differences across countries would require other evidence."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat 2025 online purchase data for both population units",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00096?lang=en&time=2025"
+    },
+    {
+      "title": "Eurostat e-commerce statistics and survey definitions",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-commerce_statistics_for_individuals"
+    }
+  ]
+}

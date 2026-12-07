@@ -2,93 +2,112 @@
   "purpose": "Accessibility observations only; not numerical verification or expert review.",
   "sources": [
     {
-      "url": "https://www.visualcapitalist.com/cp/ranked-the-worlds-fastest-growing-economies-in-2026/",
-      "checkedAt": "2026-10-23T00:00:00.000Z",
-      "status": 200,
-      "finalUrl": "https://www.visualcapitalist.com/cp/ranked-the-worlds-fastest-growing-economies-in-2026/",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Just a moment..."
-    },
-    {
       "url": "https://blog.duolingo.com/2025-duolingo-language-report/",
-      "checkedAt": "2026-10-22T20:24:32.781466+00:00",
+      "checkedAt": "2026-12-07T14:24:48.386924+00:00",
       "status": 200,
       "finalUrl": "https://blog.duolingo.com/2025-duolingo-language-report/",
       "contentType": "text/html; charset=utf-8",
       "title": "2025 Duolingo Language Report Reveals the Most Popular Languages",
-      "bytesRead": 224165
+      "bytesRead": 224164
     },
     {
       "url": "https://censusindia.gov.in/nada/index.php/catalog/6191/download/9268/DDW_PCA0000_2011_Indiastatedist.xlsx",
-      "checkedAt": "2026-10-22T20:24:32.782104+00:00",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>"
+      "checkedAt": "2026-12-07T14:24:48.387622+00:00",
+      "status": 200,
+      "finalUrl": "https://censusindia.gov.in/nada/index.php/catalog/6191/download/9268/DDW_PCA0000_2011_Indiastatedist.xlsx",
+      "contentType": "application/octet-stream",
+      "bytesRead": 1376414
     },
     {
       "url": "https://collegescorecard.ed.gov/data/",
-      "checkedAt": "2026-10-22T20:24:32.782412+00:00",
+      "checkedAt": "2026-12-07T14:24:48.387825+00:00",
       "status": 200,
       "finalUrl": "https://collegescorecard.ed.gov/data/",
       "contentType": "text/html",
       "title": "Data Home | College Scorecard",
-      "bytesRead": 35006
+      "bytesRead": 35082
     },
     {
       "url": "https://data.cdc.gov/d/489q-934x",
-      "checkedAt": "2026-10-22T20:24:32.782625+00:00",
+      "checkedAt": "2026-12-07T14:24:48.388023+00:00",
       "status": 200,
       "finalUrl": "https://data.cdc.gov/National-Center-for-Health-Statistics/NCHS-VSRR-Quarterly-provisional-estimates-for-sele/489q-934x",
       "contentType": "text/html; charset=utf-8",
       "title": "NCHS - VSRR Quarterly provisional estimates for selected indicators of mortality | Data | Centers for Disease Control and Prevention",
-      "bytesRead": 713829
+      "bytesRead": 715382
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025",
+      "checkedAt": "2026-12-07T14:24:48.388236+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025",
+      "contentType": "application/json",
+      "bytesRead": 5970
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00096?lang=en&time=2025",
+      "checkedAt": "2026-12-07T14:24:48.388416+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00096?lang=en&time=2025",
+      "contentType": "application/json",
+      "bytesRead": 6674
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/37341.pdf?v=6594905999619854",
+      "checkedAt": "2026-12-07T14:24:48.388596+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/37341.pdf?v=6594905999619854",
+      "contentType": "application/pdf",
+      "bytesRead": 1500000
     },
     {
       "url": "https://en.wikipedia.org/wiki/Administrative_divisions_of_Myanmar",
-      "checkedAt": "2026-10-22T20:24:32.782817+00:00",
+      "checkedAt": "2026-12-07T14:24:48.388871+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Administrative_divisions_of_Myanmar",
       "contentType": "text/html; charset=UTF-8",
       "title": "Administrative divisions of Myanmar - Wikipedia",
-      "bytesRead": 471785
+      "bytesRead": 505210
     },
     {
       "url": "https://en.wikipedia.org/wiki/Counties_of_Croatia",
-      "checkedAt": "2026-10-22T20:24:32.782999+00:00",
+      "checkedAt": "2026-12-07T14:24:48.606071+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Counties_of_Croatia",
       "contentType": "text/html; charset=UTF-8",
       "title": "Counties of Croatia - Wikipedia",
-      "bytesRead": 609279
+      "bytesRead": 617504
     },
     {
       "url": "https://en.wikipedia.org/wiki/Counties_of_Estonia",
-      "checkedAt": "2026-10-22T20:24:32.783219+00:00",
+      "checkedAt": "2026-12-07T14:24:48.691900+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Counties_of_Estonia",
       "contentType": "text/html; charset=UTF-8",
       "title": "Counties of Estonia - Wikipedia",
-      "bytesRead": 197512
+      "bytesRead": 200283
     },
     {
       "url": "https://en.wikipedia.org/wiki/Counties_of_Lithuania",
-      "checkedAt": "2026-10-22T20:24:32.783482+00:00",
+      "checkedAt": "2026-12-07T14:24:48.973747+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Counties_of_Lithuania",
       "contentType": "text/html; charset=UTF-8",
       "title": "Counties of Lithuania - Wikipedia",
-      "bytesRead": 210116
+      "bytesRead": 212538
     },
     {
       "url": "https://en.wikipedia.org/wiki/Counties_of_Romania",
-      "checkedAt": "2026-10-22T20:24:32.863275+00:00",
+      "checkedAt": "2026-12-07T14:24:49.180470+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Counties_of_Romania",
       "contentType": "text/html; charset=UTF-8",
       "title": "Counties of Romania - Wikipedia",
-      "bytesRead": 429963
+      "bytesRead": 434411
     },
     {
       "url": "https://en.wikipedia.org/wiki/Electric_car_use_by_country",
-      "checkedAt": "2026-10-22T20:24:32.924006+00:00",
+      "checkedAt": "2026-12-07T14:24:49.471295+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Electric_car_use_by_country",
       "contentType": "text/html; charset=UTF-8",
@@ -97,403 +116,403 @@
     },
     {
       "url": "https://en.wikipedia.org/wiki/Emirates_of_the_United_Arab_Emirates",
-      "checkedAt": "2026-10-22T20:24:33.277068+00:00",
+      "checkedAt": "2026-12-07T14:24:49.474410+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Emirates_of_the_United_Arab_Emirates",
       "contentType": "text/html; charset=UTF-8",
       "title": "Emirates of the United Arab Emirates - Wikipedia",
-      "bytesRead": 224675
+      "bytesRead": 226637
     },
     {
       "url": "https://en.wikipedia.org/wiki/Federative_units_of_Brazil",
-      "checkedAt": "2026-10-22T20:24:33.282315+00:00",
+      "checkedAt": "2026-12-07T14:24:49.487111+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Federative_units_of_Brazil",
       "contentType": "text/html; charset=UTF-8",
       "title": "Federative units of Brazil - Wikipedia",
-      "bytesRead": 401649
+      "bytesRead": 406712
     },
     {
       "url": "https://en.wikipedia.org/wiki/Governorates_of_Tunisia",
-      "checkedAt": "2026-10-22T20:24:33.369714+00:00",
+      "checkedAt": "2026-12-07T14:24:49.987358+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Governorates_of_Tunisia",
       "contentType": "text/html; charset=UTF-8",
       "title": "Governorates of Tunisia - Wikipedia",
-      "bytesRead": 145485
+      "bytesRead": 147137
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Argentine_regions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:33.385052+00:00",
+      "checkedAt": "2026-12-07T14:24:49.997642+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Argentine_regions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Argentine regions by GDP - Wikipedia",
-      "bytesRead": 190539
+      "bytesRead": 175523
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Australian_states_and_territories_by_gross_state_product",
-      "checkedAt": "2026-10-22T20:24:33.407608+00:00",
+      "checkedAt": "2026-12-07T14:24:50.032642+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Australian_states_and_territories_by_gross_state_product",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Australian states and territories by gross state product - Wikipedia",
-      "bytesRead": 261383
+      "bytesRead": 263236
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Austrian_states_by_GDP",
-      "checkedAt": "2026-10-22T20:24:33.590642+00:00",
+      "checkedAt": "2026-12-07T14:24:50.183602+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Austrian_states_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Austrian states by GDP - Wikipedia",
-      "bytesRead": 170606
+      "bytesRead": 172222
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Belgian_provinces_by_GDP",
-      "checkedAt": "2026-10-22T20:24:33.787061+00:00",
+      "checkedAt": "2026-12-07T14:24:50.519195+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Belgian_provinces_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Belgian provinces by GDP - Wikipedia",
-      "bytesRead": 175807
+      "bytesRead": 176938
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Brazilian_federative_units_by_gross_regional_domestic_product",
-      "checkedAt": "2026-10-22T20:24:33.840939+00:00",
+      "checkedAt": "2026-12-07T14:24:50.740665+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Brazilian_federative_units_by_gross_regional_domestic_product",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Brazilian federative units by gross regional domestic product - Wikipedia",
-      "bytesRead": 246826
+      "bytesRead": 248386
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Canadian_provinces_and_territories_by_gross_domestic_product",
-      "checkedAt": "2026-10-22T20:24:33.843013+00:00",
+      "checkedAt": "2026-12-07T14:24:51.047013+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Canadian_provinces_and_territories_by_gross_domestic_product",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Canadian provinces and territories by gross domestic product - Wikipedia",
-      "bytesRead": 322971
+      "bytesRead": 362082
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Chinese_administrative_divisions_by_population",
-      "checkedAt": "2026-10-22T20:24:33.876118+00:00",
+      "checkedAt": "2026-12-07T14:24:51.268160+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Chinese_administrative_divisions_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Chinese provincial-level divisions by population - Wikipedia",
-      "bytesRead": 280717
+      "bytesRead": 281695
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Chinese_provincial-level_divisions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:33.900646+00:00",
+      "checkedAt": "2026-12-07T14:24:51.346248+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Chinese_provincial-level_divisions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Chinese provincial-level divisions by GDP - Wikipedia",
-      "bytesRead": 317501
+      "bytesRead": 318700
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Colombian_departments_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.048164+00:00",
+      "checkedAt": "2026-12-07T14:24:51.527077+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Colombian_departments_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Colombian departments by GDP - Wikipedia",
-      "bytesRead": 113882
+      "bytesRead": 115710
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Czech_regions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.089161+00:00",
+      "checkedAt": "2026-12-07T14:24:51.595630+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Czech_regions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Czech regions by GDP - Wikipedia",
-      "bytesRead": 157603
+      "bytesRead": 159216
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Finnish_regions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.273042+00:00",
+      "checkedAt": "2026-12-07T14:24:51.604375+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Finnish_regions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Finnish regions by GDP - Wikipedia",
-      "bytesRead": 117028
+      "bytesRead": 118761
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_French_regions_and_overseas_collectivities_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.323893+00:00",
+      "checkedAt": "2026-12-07T14:24:51.796048+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_French_regions_and_overseas_collectivities_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of French regions and overseas collectivities by GDP - Wikipedia",
-      "bytesRead": 300450
+      "bytesRead": 301497
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_German_states_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.367524+00:00",
+      "checkedAt": "2026-12-07T14:24:51.817908+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_German_states_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of German states by GRDP - Wikipedia",
-      "bytesRead": 209336
+      "bytesRead": 211045
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_German_states_by_population",
-      "checkedAt": "2026-10-22T20:24:34.395953+00:00",
+      "checkedAt": "2026-12-07T14:24:51.879518+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_German_states_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "States of Germany - Wikipedia",
-      "bytesRead": 562373
+      "bytesRead": 566591
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Greek_subdivisions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.401551+00:00",
+      "checkedAt": "2026-12-07T14:24:51.987150+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Greek_subdivisions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Greek subdivisions by GDP - Wikipedia",
-      "bytesRead": 109083
+      "bytesRead": 110307
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Hungarian_counties_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.463570+00:00",
+      "checkedAt": "2026-12-07T14:24:52.060342+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Hungarian_counties_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Hungarian counties by GDP - Wikipedia",
-      "bytesRead": 135290
+      "bytesRead": 136979
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Indian_states_and_union_territories_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.538728+00:00",
+      "checkedAt": "2026-12-07T14:24:52.332092+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Indian_states_and_union_territories_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Indian states and union territories by GDP - Wikipedia",
-      "bytesRead": 687766
+      "bytesRead": 674067
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Indonesian_provinces_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.738977+00:00",
+      "checkedAt": "2026-12-07T14:24:52.479106+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Indonesian_provinces_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Indonesian provinces by GDP - Wikipedia",
-      "bytesRead": 460697
+      "bytesRead": 462335
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Irish_counties_by_population",
-      "checkedAt": "2026-10-22T20:24:34.807554+00:00",
+      "checkedAt": "2026-12-07T14:24:52.788234+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Irish_counties_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Irish counties by population - Wikipedia",
-      "bytesRead": 212785
+      "bytesRead": 214545
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Italian_regions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.828485+00:00",
+      "checkedAt": "2026-12-07T14:24:52.796778+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Italian_regions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Italian regions by GDP - Wikipedia",
-      "bytesRead": 414472
+      "bytesRead": 416144
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Japanese_prefectures_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.843636+00:00",
+      "checkedAt": "2026-12-07T14:24:52.822749+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Japanese_prefectures_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Japanese prefectures by GDP - Wikipedia",
-      "bytesRead": 455123
+      "bytesRead": 457084
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Japanese_prefectures_by_population",
-      "checkedAt": "2026-10-22T20:24:34.897742+00:00",
+      "checkedAt": "2026-12-07T14:24:52.933227+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Japanese_prefectures_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Japanese prefectures by population - Wikipedia",
-      "bytesRead": 818710
+      "bytesRead": 819512
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Mexican_states_by_GDP",
-      "checkedAt": "2026-10-22T20:24:34.986311+00:00",
+      "checkedAt": "2026-12-07T14:24:53.046751+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Mexican_states_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Mexican states by GDP - Wikipedia",
-      "bytesRead": 259197
+      "bytesRead": 260911
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Nigerian_states_by_GDP",
-      "checkedAt": "2026-10-22T20:24:35.141508+00:00",
+      "checkedAt": "2026-12-07T14:24:53.350765+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Nigerian_states_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Nigerian states by GDP - Wikipedia",
-      "bytesRead": 95094
+      "bytesRead": 96583
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Nigerian_states_by_population",
-      "checkedAt": "2026-10-22T20:24:35.282685+00:00",
+      "checkedAt": "2026-12-07T14:24:53.405247+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Nigerian_states_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Nigerian states by population - Wikipedia",
-      "bytesRead": 94989
+      "bytesRead": 96841
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_by_country",
-      "checkedAt": "2026-10-22T20:24:35.283924+00:00",
+      "checkedAt": "2026-12-07T14:24:53.475401+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_by_country",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Nobel laureates by country - Wikipedia",
-      "bytesRead": 627363
+      "bytesRead": 634131
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Pakistani_administrative_units_by_gross_state_product",
-      "checkedAt": "2026-10-22T20:24:35.398558+00:00",
+      "checkedAt": "2026-12-07T14:24:53.574257+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Pakistani_administrative_units_by_gross_state_product",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Pakistani administrative units by gross state product - Wikipedia",
-      "bytesRead": 201648
+      "bytesRead": 203300
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Philippine_provinces_by_population",
-      "checkedAt": "2026-10-22T20:24:35.405670+00:00",
+      "checkedAt": "2026-12-07T14:24:53.575258+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Philippine_provinces_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Philippine provinces by population - Wikipedia",
-      "bytesRead": 325201
+      "bytesRead": 325601
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Portuguese_municipalities_by_population",
-      "checkedAt": "2026-10-22T20:24:35.483068+00:00",
+      "checkedAt": "2026-12-07T14:24:53.621450+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Portuguese_municipalities_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Portuguese municipalities by population - Wikipedia",
-      "bytesRead": 288518
+      "bytesRead": 290187
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Russian_federal_subjects_by_GRDP",
-      "checkedAt": "2026-10-22T20:24:35.508572+00:00",
+      "checkedAt": "2026-12-07T14:24:53.791096+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Russian_federal_subjects_by_GRDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Russian federal subjects by GRDP - Wikipedia",
-      "bytesRead": 370343
+      "bytesRead": 373243
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Slovak_regions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:35.543986+00:00",
+      "checkedAt": "2026-12-07T14:24:53.827911+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Slovak_regions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Slovak regions by GDP - Wikipedia",
-      "bytesRead": 140811
+      "bytesRead": 142587
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_South_African_provinces_by_GDP",
-      "checkedAt": "2026-10-22T20:24:35.709852+00:00",
+      "checkedAt": "2026-12-07T14:24:53.872872+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_South_African_provinces_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of South African provinces by GDP - Wikipedia",
-      "bytesRead": 129490
+      "bytesRead": 130698
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_South_Korean_regions_by_GDP",
-      "checkedAt": "2026-10-22T20:24:35.883894+00:00",
+      "checkedAt": "2026-12-07T14:24:54.078918+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_South_Korean_regions_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of South Korean regions by GDP - Wikipedia",
-      "bytesRead": 172824
+      "bytesRead": 173877
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Swedish_counties_by_GDP",
-      "checkedAt": "2026-10-22T20:24:35.896455+00:00",
+      "checkedAt": "2026-12-07T14:24:54.094824+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Swedish_counties_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Swedish counties by GDP - Wikipedia",
-      "bytesRead": 119107
+      "bytesRead": 120960
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Swiss_cantons_by_GRDP",
-      "checkedAt": "2026-10-22T20:24:35.945442+00:00",
+      "checkedAt": "2026-12-07T14:24:54.111991+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Swiss_cantons_by_GRDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Swiss cantons by GRDP - Wikipedia",
-      "bytesRead": 176396
+      "bytesRead": 178079
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Thai_provinces_by_GPP",
-      "checkedAt": "2026-10-22T20:24:35.976231+00:00",
+      "checkedAt": "2026-12-07T14:24:54.324136+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Thai_provinces_by_GPP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Thai provinces by GPP - Wikipedia",
-      "bytesRead": 217695
+      "bytesRead": 219271
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Turkish_provinces_by_GDP",
-      "checkedAt": "2026-10-22T20:24:35.993091+00:00",
+      "checkedAt": "2026-12-07T14:24:54.389926+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Turkish_provinces_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Turkish provinces by GDP - Wikipedia",
-      "bytesRead": 160055
+      "bytesRead": 161768
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_GDP",
-      "checkedAt": "2026-10-22T20:24:36.014189+00:00",
+      "checkedAt": "2026-12-07T14:24:54.582922+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of U.S. states and territories by GDP - Wikipedia",
-      "bytesRead": 561469
+      "bytesRead": 575125
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population",
-      "checkedAt": "2026-10-22T20:24:36.029805+00:00",
+      "checkedAt": "2026-12-07T14:24:54.613408+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of U.S. states and territories by population - Wikipedia",
-      "bytesRead": 610501
+      "bytesRead": 613837
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_unemployment_rate",
-      "checkedAt": "2026-10-22T20:24:36.193213+00:00",
+      "checkedAt": "2026-12-07T14:24:54.776628+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_unemployment_rate",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of U.S. states and territories by unemployment rate - Wikipedia",
-      "bytesRead": 526946
+      "bytesRead": 535168
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_Ukrainian_oblasts_and_territories_by_population",
-      "checkedAt": "2026-10-22T20:24:36.310178+00:00",
+      "checkedAt": "2026-12-07T14:24:54.835348+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_Ukrainian_oblasts_and_territories_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Ukrainian oblasts and territories by population - Wikipedia",
-      "bytesRead": 189861
+      "bytesRead": 196027
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population",
-      "checkedAt": "2026-10-22T20:24:36.348901+00:00",
+      "checkedAt": "2026-12-07T14:24:54.842327+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population",
       "contentType": "text/html; charset=UTF-8",
@@ -502,196 +521,196 @@
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_United_States_public_university_campuses_by_enrollment",
-      "checkedAt": "2026-10-22T20:24:36.415610+00:00",
+      "checkedAt": "2026-12-07T14:24:54.849848+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_United_States_public_university_campuses_by_enrollment",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of United States public university campuses by enrollment - Wikipedia",
-      "bytesRead": 556356
+      "bytesRead": 578962
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities,_towns_and_villages_in_Cyprus",
-      "checkedAt": "2026-10-22T20:24:36.436198+00:00",
+      "checkedAt": "2026-12-07T14:24:55.145364+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities,_towns_and_villages_in_Cyprus",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities, towns and villages in Cyprus - Wikipedia",
-      "bytesRead": 478205
+      "bytesRead": 482916
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_municipalities_in_the_Philippines",
-      "checkedAt": "2026-10-22T20:24:36.463378+00:00",
+      "checkedAt": "2026-12-07T14:24:55.181379+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_municipalities_in_the_Philippines",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and municipalities in the Philippines - Wikipedia",
-      "bytesRead": 1500000
+      "bytesRead": 904594
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Austria",
-      "checkedAt": "2026-10-22T20:24:36.584778+00:00",
+      "checkedAt": "2026-12-07T14:24:55.220314+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Austria",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Austria - Wikipedia",
-      "bytesRead": 763316
+      "bytesRead": 764533
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Belarus",
-      "checkedAt": "2026-10-22T20:24:36.618810+00:00",
+      "checkedAt": "2026-12-07T14:24:55.370134+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Belarus",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Belarus - Wikipedia",
-      "bytesRead": 560413
+      "bytesRead": 562553
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Bulgaria",
-      "checkedAt": "2026-10-22T20:24:36.750730+00:00",
+      "checkedAt": "2026-12-07T14:24:55.518150+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Bulgaria",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Bulgaria - Wikipedia",
-      "bytesRead": 641995
+      "bytesRead": 643974
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Croatia",
-      "checkedAt": "2026-10-22T20:24:36.797474+00:00",
+      "checkedAt": "2026-12-07T14:24:55.801749+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Croatia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Croatia - Wikipedia",
-      "bytesRead": 576419
+      "bytesRead": 580019
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Latvia",
-      "checkedAt": "2026-10-22T20:24:36.975440+00:00",
+      "checkedAt": "2026-12-07T14:24:55.857628+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Latvia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Latvia - Wikipedia",
-      "bytesRead": 422720
+      "bytesRead": 424924
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Poland",
-      "checkedAt": "2026-10-22T20:24:36.991903+00:00",
+      "checkedAt": "2026-12-07T14:24:55.880597+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Poland",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Poland - Wikipedia",
-      "bytesRead": 823947
+      "bytesRead": 825899
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Romania",
-      "checkedAt": "2026-10-22T20:24:37.023825+00:00",
+      "checkedAt": "2026-12-07T14:24:55.970999+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Romania",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Romania - Wikipedia",
-      "bytesRead": 679891
+      "bytesRead": 683579
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Russia_by_population",
-      "checkedAt": "2026-10-22T20:24:37.137773+00:00",
+      "checkedAt": "2026-12-07T14:24:56.039266+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Russia_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Russia by population - Wikipedia",
-      "bytesRead": 920521
+      "bytesRead": 923265
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Saudi_Arabia",
-      "checkedAt": "2026-10-22T20:24:37.194677+00:00",
+      "checkedAt": "2026-12-07T14:24:56.130028+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Saudi_Arabia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Saudi Arabia - Wikipedia",
-      "bytesRead": 203948
+      "bytesRead": 205728
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Slovenia",
-      "checkedAt": "2026-10-22T20:24:37.206285+00:00",
+      "checkedAt": "2026-12-07T14:24:56.138203+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Slovenia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in Slovenia - Wikipedia",
-      "bytesRead": 325610
+      "bytesRead": 326936
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_the_Czech_Republic",
-      "checkedAt": "2026-10-22T20:24:37.372814+00:00",
+      "checkedAt": "2026-12-07T14:24:56.409614+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_the_Czech_Republic",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns in the Czech Republic - Wikipedia",
-      "bytesRead": 338386
+      "bytesRead": 341856
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_of_Hungary",
-      "checkedAt": "2026-10-22T20:24:37.397202+00:00",
+      "checkedAt": "2026-12-07T14:24:56.508352+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_and_towns_of_Hungary",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities and towns of Hungary - Wikipedia",
-      "bytesRead": 410174
+      "bytesRead": 412301
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Australia_by_population",
-      "checkedAt": "2026-10-22T20:24:37.519730+00:00",
+      "checkedAt": "2026-12-07T14:24:56.625259+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Australia_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Australia by population - Wikipedia",
-      "bytesRead": 1172633
+      "bytesRead": 1183829
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_China_by_population",
-      "checkedAt": "2026-10-22T20:24:37.611409+00:00",
+      "checkedAt": "2026-12-07T14:24:56.689347+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_China_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in China by population - Wikipedia",
-      "bytesRead": 801005
+      "bytesRead": 803103
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Germany_by_population",
-      "checkedAt": "2026-10-22T20:24:37.616060+00:00",
+      "checkedAt": "2026-12-07T14:24:56.695563+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Germany_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Germany by population - Wikipedia",
-      "bytesRead": 644732
+      "bytesRead": 646423
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Indonesia",
-      "checkedAt": "2026-10-22T20:24:37.688693+00:00",
+      "checkedAt": "2026-12-07T14:24:56.843660+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Indonesia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of Indonesian cities by population - Wikipedia",
-      "bytesRead": 286207
+      "bytesRead": 288060
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Israel",
-      "checkedAt": "2026-10-22T20:24:37.747513+00:00",
+      "checkedAt": "2026-12-07T14:24:57.053780+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Israel",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Israel - Wikipedia",
-      "bytesRead": 497884
+      "bytesRead": 503045
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Italy_by_population",
-      "checkedAt": "2026-10-22T20:24:37.759053+00:00",
+      "checkedAt": "2026-12-07T14:24:57.280369+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Italy_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Italy - Wikipedia",
-      "bytesRead": 439835
+      "bytesRead": 441338
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Japan",
-      "checkedAt": "2026-10-22T20:24:37.900768+00:00",
+      "checkedAt": "2026-12-07T14:24:57.286210+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Japan",
       "contentType": "text/html; charset=UTF-8",
@@ -700,862 +719,814 @@
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Kazakhstan",
-      "checkedAt": "2026-10-22T20:24:37.964252+00:00",
+      "checkedAt": "2026-12-07T14:24:57.330618+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Kazakhstan",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Kazakhstan - Wikipedia",
-      "bytesRead": 276426
+      "bytesRead": 279379
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Lithuania",
-      "checkedAt": "2026-10-22T20:24:38.186384+00:00",
+      "checkedAt": "2026-12-07T14:24:57.332601+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Lithuania",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Lithuania - Wikipedia",
-      "bytesRead": 576764
+      "bytesRead": 579066
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Mexico",
-      "checkedAt": "2026-10-22T20:24:38.190075+00:00",
+      "checkedAt": "2026-12-07T14:24:57.692341+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Mexico",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Mexico - Wikipedia",
-      "bytesRead": 416909
+      "bytesRead": 418628
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Morocco",
-      "checkedAt": "2026-10-22T20:24:38.201580+00:00",
+      "checkedAt": "2026-12-07T14:24:57.964228+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Morocco",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Morocco - Wikipedia",
-      "bytesRead": 216456
+      "bytesRead": 220855
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_New_Zealand",
-      "checkedAt": "2026-10-22T20:24:38.216065+00:00",
+      "checkedAt": "2026-12-07T14:24:58.138002+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_New_Zealand",
       "contentType": "text/html; charset=UTF-8",
       "title": "Cities in New Zealand - Wikipedia",
-      "bytesRead": 316792
+      "bytesRead": 320733
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Pakistan_by_population",
-      "checkedAt": "2026-10-22T20:24:38.312031+00:00",
+      "checkedAt": "2026-12-07T14:24:58.241981+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Pakistan_by_population",
       "contentType": "text/html; charset=UTF-8",
-      "title": "List of cities in Pakistan - Wikipedia",
-      "bytesRead": 600187
+      "title": "List of cities in Pakistan by population - Wikipedia",
+      "bytesRead": 608472
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_South_Korea",
-      "checkedAt": "2026-10-22T20:24:38.315166+00:00",
+      "checkedAt": "2026-12-07T14:24:58.827997+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_South_Korea",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in South Korea - Wikipedia",
-      "bytesRead": 445097
+      "bytesRead": 446793
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Spain_by_population",
-      "checkedAt": "2026-10-22T20:24:38.456321+00:00",
+      "checkedAt": "2026-12-07T14:24:58.846164+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Spain_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked lists of Spanish municipalities - Wikipedia",
-      "bytesRead": 254341
+      "bytesRead": 255349
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Switzerland",
-      "checkedAt": "2026-10-22T20:24:38.563076+00:00",
+      "checkedAt": "2026-12-07T14:24:58.962928+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Switzerland",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Switzerland - Wikipedia",
-      "bytesRead": 557317
+      "bytesRead": 564951
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Tunisia",
-      "checkedAt": "2026-10-22T20:24:38.697755+00:00",
+      "checkedAt": "2026-12-07T14:24:59.056602+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Tunisia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Tunisia - Wikipedia",
-      "bytesRead": 258039
+      "bytesRead": 259097
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Uzbekistan",
-      "checkedAt": "2026-10-22T20:24:38.735998+00:00",
+      "checkedAt": "2026-12-07T14:24:59.127200+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Uzbekistan",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Uzbekistan - Wikipedia",
-      "bytesRead": 175206
+      "bytesRead": 177987
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_Vietnam",
-      "checkedAt": "2026-10-22T20:24:38.742705+00:00",
+      "checkedAt": "2026-12-07T14:24:59.383043+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_Vietnam",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in Vietnam - Wikipedia",
-      "bytesRead": 277170
+      "bytesRead": 269183
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_cities_in_the_United_Arab_Emirates",
-      "checkedAt": "2026-10-22T20:24:38.774677+00:00",
+      "checkedAt": "2026-12-07T14:24:59.578610+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_cities_in_the_United_Arab_Emirates",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of cities in the United Arab Emirates - Wikipedia",
-      "bytesRead": 353991
+      "bytesRead": 358054
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_colleges_and_universities_in_the_United_States_by_endowment",
-      "checkedAt": "2026-10-22T20:24:38.872846+00:00",
+      "checkedAt": "2026-12-07T14:24:59.595917+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_colleges_and_universities_in_the_United_States_by_endowment",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of colleges and universities in the United States by endowment - Wikipedia",
-      "bytesRead": 217880
+      "bytesRead": 220258
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_communes_in_France_with_over_20,000_inhabitants",
-      "checkedAt": "2026-10-22T20:24:38.928267+00:00",
+      "checkedAt": "2026-12-07T14:24:59.811066+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_communes_in_France_with_over_20,000_inhabitants",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of communes in France with over 20,000 inhabitants - Wikipedia",
-      "bytesRead": 565525
+      "bytesRead": 567856
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_communes_of_Luxembourg",
-      "checkedAt": "2026-10-22T20:24:38.970780+00:00",
+      "checkedAt": "2026-12-07T14:25:00.059365+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_communes_of_Luxembourg",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of communes of Luxembourg - Wikipedia",
-      "bytesRead": 333506
+      "bytesRead": 334516
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_Internet_connection_speeds",
-      "checkedAt": "2026-10-22T20:24:39.127259+00:00",
+      "checkedAt": "2026-12-07T14:25:00.082727+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_Internet_connection_speeds",
       "contentType": "text/html; charset=UTF-8",
-      "title": "List of countries by Internet connection speeds - Wikipedia",
-      "bytesRead": 395187
+      "title": "List of countries by internet connection speeds - Wikipedia",
+      "bytesRead": 397728
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt",
-      "checkedAt": "2026-10-22T20:24:39.202673+00:00",
+      "checkedAt": "2026-12-07T14:25:00.146240+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_government_debt",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of countries by government debt - Wikipedia",
-      "bytesRead": 716094
+      "bytesRead": 722709
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_motor_vehicle_production",
-      "checkedAt": "2026-10-22T20:24:39.217246+00:00",
+      "checkedAt": "2026-12-07T14:25:00.154662+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_motor_vehicle_production",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of countries by motor vehicle production - Wikipedia",
-      "bytesRead": 524551
+      "bytesRead": 534984
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_billionaires",
-      "checkedAt": "2026-10-22T20:24:39.246563+00:00",
+      "checkedAt": "2026-12-07T14:25:00.401150+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_billionaires",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of countries by number of billionaires - Wikipedia",
-      "bytesRead": 305293
+      "bytesRead": 307955
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_millionaires",
-      "checkedAt": "2026-10-22T20:24:39.310857+00:00",
+      "checkedAt": "2026-12-07T14:25:00.560234+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_number_of_millionaires",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of countries by number of millionaires - Wikipedia",
-      "bytesRead": 162460
+      "bytesRead": 164390
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_oil_production",
-      "checkedAt": "2026-10-22T20:24:39.352872+00:00",
+      "checkedAt": "2026-12-07T14:25:00.640999+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_oil_production",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of countries by oil extraction - Wikipedia",
-      "bytesRead": 327678
+      "bytesRead": 330068
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_countries_by_proven_oil_reserves",
-      "checkedAt": "2026-10-22T20:24:39.483463+00:00",
+      "checkedAt": "2026-12-07T14:25:00.738220+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_countries_by_proven_oil_reserves",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of countries by proven oil reserves - Wikipedia",
-      "bytesRead": 649592
+      "bytesRead": 657429
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_federal_subjects_of_Russia_by_population",
-      "checkedAt": "2026-10-22T20:24:39.491645+00:00",
+      "checkedAt": "2026-12-07T14:25:00.764064+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_federal_subjects_of_Russia_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of federal subjects of Russia by population - Wikipedia",
-      "bytesRead": 272919
+      "bytesRead": 274948
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_governorates_of_Egypt_by_GDP",
-      "checkedAt": "2026-10-22T20:24:39.666177+00:00",
+      "checkedAt": "2026-12-07T14:25:00.951796+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_governorates_of_Egypt_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of governorates of Egypt by GDP - Wikipedia",
-      "bytesRead": 169349
+      "bytesRead": 171077
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_cities",
-      "checkedAt": "2026-10-22T20:24:39.749721+00:00",
+      "checkedAt": "2026-12-07T14:25:01.162361+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_cities",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest cities - Wikipedia",
-      "bytesRead": 871071
+      "bytesRead": 882415
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_companies_by_revenue",
-      "checkedAt": "2026-10-22T20:24:39.760603+00:00",
+      "checkedAt": "2026-12-07T14:25:01.260733+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_companies_by_revenue",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest companies by revenue - Wikipedia",
-      "bytesRead": 406180
+      "bytesRead": 390922
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_Australia",
-      "checkedAt": "2026-10-22T20:24:39.805072+00:00",
+      "checkedAt": "2026-12-07T14:25:01.289230+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_Australia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest Australian companies - Wikipedia",
-      "bytesRead": 89589
+      "bytesRead": 90015
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_India",
-      "checkedAt": "2026-10-22T20:24:39.815782+00:00",
+      "checkedAt": "2026-12-07T14:25:01.314106+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_India",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest companies in India - Wikipedia",
-      "bytesRead": 187719
+      "bytesRead": 188326
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_Japan",
-      "checkedAt": "2026-10-22T20:24:39.871008+00:00",
+      "checkedAt": "2026-12-07T14:25:01.418396+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_Japan",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest Japanese companies - Wikipedia",
-      "bytesRead": 288072
+      "bytesRead": 288660
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_the_United_States_by_revenue",
-      "checkedAt": "2026-10-22T20:24:40.020689+00:00",
+      "checkedAt": "2026-12-07T14:25:01.463352+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_companies_in_the_United_States_by_revenue",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest companies in the United States by revenue - Wikipedia",
-      "bytesRead": 253091
+      "bytesRead": 253437
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_largest_companies_of_South_Korea",
-      "checkedAt": "2026-10-22T20:24:40.113051+00:00",
+      "checkedAt": "2026-12-07T14:25:01.633245+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_largest_companies_of_South_Korea",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of largest companies of South Korea - Wikipedia",
-      "bytesRead": 162380
+      "bytesRead": 164316
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_most-visited_websites",
-      "checkedAt": "2026-10-22T20:24:40.214382+00:00",
+      "checkedAt": "2026-12-07T14:25:01.796330+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_most-visited_websites",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of most-visited websites - Wikipedia",
-      "bytesRead": 254360
+      "bytesRead": 249974
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
-      "checkedAt": "2026-10-22T20:24:40.294682+00:00",
+      "checkedAt": "2026-12-07T14:25:01.812261+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of municipalities in Brazil by population - Wikipedia",
-      "bytesRead": 791683
+      "bytesRead": 794513
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States",
-      "checkedAt": "2026-10-22T20:24:40.308987+00:00",
+      "checkedAt": "2026-12-07T14:25:01.816527+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of national parks of the United States - Wikipedia",
-      "bytesRead": 790269
+      "bytesRead": 799583
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_regions_of_New_Zealand_by_GDP",
-      "checkedAt": "2026-10-22T20:24:40.368947+00:00",
+      "checkedAt": "2026-12-07T14:25:01.864064+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_regions_of_New_Zealand_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of regions of New Zealand by GDP - Wikipedia",
-      "bytesRead": 156449
+      "bytesRead": 158290
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_regions_of_Poland_by_GDP",
-      "checkedAt": "2026-10-22T20:24:40.383319+00:00",
+      "checkedAt": "2026-12-07T14:25:02.106491+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_regions_of_Poland_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of regions of Poland by GDP - Wikipedia",
-      "bytesRead": 315471
+      "bytesRead": 322099
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_regions_of_the_United_Kingdom_by_GRDP",
-      "checkedAt": "2026-10-22T20:24:40.532417+00:00",
+      "checkedAt": "2026-12-07T14:25:02.266428+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_regions_of_the_United_Kingdom_by_GRDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of regions of the United Kingdom by GRDP - Wikipedia",
-      "bytesRead": 154908
+      "bytesRead": 156819
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_states_and_federal_territories_of_Malaysia_by_GDP",
-      "checkedAt": "2026-10-22T20:24:40.575799+00:00",
+      "checkedAt": "2026-12-07T14:25:02.286477+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_states_and_federal_territories_of_Malaysia_by_GDP",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of states and federal territories of Malaysia by GDP - Wikipedia",
-      "bytesRead": 274465
+      "bytesRead": 277109
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_population",
-      "checkedAt": "2026-10-22T20:24:40.732346+00:00",
+      "checkedAt": "2026-12-07T14:25:02.320999+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of states and union territories of India by population - Wikipedia",
-      "bytesRead": 268921
+      "bytesRead": 271039
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_states_of_Mexico",
-      "checkedAt": "2026-10-22T20:24:40.856065+00:00",
+      "checkedAt": "2026-12-07T14:25:02.475959+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_states_of_Mexico",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of states of Mexico - Wikipedia",
-      "bytesRead": 333689
+      "bytesRead": 336824
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
-      "checkedAt": "2026-10-22T20:24:40.898727+00:00",
+      "checkedAt": "2026-12-07T14:25:02.671780+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings - Wikipedia",
-      "bytesRead": 1346584
+      "bytesRead": 1366994
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Algeria",
-      "checkedAt": "2026-10-22T20:24:40.909100+00:00",
+      "checkedAt": "2026-12-07T14:25:02.746912+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Algeria",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Algeria - Wikipedia",
-      "bytesRead": 178897
+      "bytesRead": 181547
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Argentina",
-      "checkedAt": "2026-10-22T20:24:40.935900+00:00",
+      "checkedAt": "2026-12-07T14:25:02.804046+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Argentina",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Argentina - Wikipedia",
-      "bytesRead": 534930
+      "bytesRead": 536495
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Australia",
-      "checkedAt": "2026-10-22T20:24:40.989781+00:00",
+      "checkedAt": "2026-12-07T14:25:02.820274+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Australia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Australia - Wikipedia",
-      "bytesRead": 659668
+      "bytesRead": 714408
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Austria",
-      "checkedAt": "2026-10-22T20:24:41.059015+00:00",
+      "checkedAt": "2026-12-07T14:25:02.990791+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Austria",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Austria - Wikipedia",
-      "bytesRead": 252547
+      "bytesRead": 265665
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Belgium",
-      "checkedAt": "2026-10-22T20:24:41.095884+00:00",
+      "checkedAt": "2026-12-07T14:25:02.993749+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Belgium",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest structures in Belgium - Wikipedia",
-      "bytesRead": 431150
+      "bytesRead": 432726
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Brazil",
-      "checkedAt": "2026-10-22T20:24:41.251166+00:00",
+      "checkedAt": "2026-12-07T14:25:03.313189+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Brazil",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Brazil - Wikipedia",
-      "bytesRead": 500207
+      "bytesRead": 509483
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Bulgaria",
-      "checkedAt": "2026-10-22T20:24:41.375109+00:00",
+      "checkedAt": "2026-12-07T14:25:03.344097+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Bulgaria",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Bulgaria - Wikipedia",
-      "bytesRead": 147873
+      "bytesRead": 149528
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Cambodia",
-      "checkedAt": "2026-10-22T20:24:41.383343+00:00",
+      "checkedAt": "2026-12-07T14:25:03.396831+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Cambodia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Cambodia - Wikipedia",
-      "bytesRead": 252198
+      "bytesRead": 256826
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Canada",
-      "checkedAt": "2026-10-22T20:24:41.497318+00:00",
+      "checkedAt": "2026-12-07T14:25:03.414130+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Canada",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Canada - Wikipedia",
-      "bytesRead": 1243780
+      "bytesRead": 1266994
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Chile",
-      "checkedAt": "2026-10-22T20:24:41.551677+00:00",
+      "checkedAt": "2026-12-07T14:25:03.503989+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Chile",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Chile - Wikipedia",
-      "bytesRead": 197126
+      "bytesRead": 199839
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_China",
-      "checkedAt": "2026-10-22T20:24:41.558407+00:00",
+      "checkedAt": "2026-12-07T14:25:03.671157+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_China",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in China - Wikipedia",
-      "bytesRead": 745492
+      "bytesRead": 757688
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Colombia",
-      "checkedAt": "2026-10-22T20:24:41.579929+00:00",
+      "checkedAt": "2026-12-07T14:25:03.996734+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Colombia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Colombia - Wikipedia",
-      "bytesRead": 217497
+      "bytesRead": 220694
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Croatia",
-      "checkedAt": "2026-10-22T20:24:41.640196+00:00",
+      "checkedAt": "2026-12-07T14:25:04.121937+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Croatia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Croatia - Wikipedia",
-      "bytesRead": 328101
+      "bytesRead": 333181
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Cyprus",
-      "checkedAt": "2026-10-22T20:24:41.824205+00:00",
+      "checkedAt": "2026-12-07T14:25:04.164267+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Cyprus",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Cyprus - Wikipedia",
-      "bytesRead": 291554
+      "bytesRead": 296356
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Denmark",
-      "checkedAt": "2026-10-22T20:24:41.843265+00:00",
+      "checkedAt": "2026-12-07T14:25:04.198611+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Denmark",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Denmark - Wikipedia",
-      "bytesRead": 211298
+      "bytesRead": 213293
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Egypt",
-      "checkedAt": "2026-10-22T20:24:42.036237+00:00",
+      "checkedAt": "2026-12-07T14:25:04.307544+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Egypt",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings and structures in Egypt - Wikipedia",
-      "bytesRead": 510252
+      "bytesRead": 514832
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_France",
-      "checkedAt": "2026-10-22T20:24:42.065865+00:00",
+      "checkedAt": "2026-12-07T14:25:04.333408+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_France",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in France - Wikipedia",
-      "bytesRead": 243769
+      "bytesRead": 245758
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Germany",
-      "checkedAt": "2026-10-22T20:24:42.161068+00:00",
+      "checkedAt": "2026-12-07T14:25:04.374080+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Germany",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Germany - Wikipedia",
-      "bytesRead": 417790
+      "bytesRead": 419248
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Hungary",
-      "checkedAt": "2026-10-22T20:24:42.168348+00:00",
+      "checkedAt": "2026-12-07T14:25:04.527809+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Hungary",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest structures in Hungary - Wikipedia",
-      "bytesRead": 771671
+      "bytesRead": 773308
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
-      "checkedAt": "2026-10-22T20:24:42.173426+00:00",
+      "checkedAt": "2026-12-07T14:25:04.677024+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_India",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in India - Wikipedia",
-      "bytesRead": 961462
+      "bytesRead": 982517
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Indonesia",
-      "checkedAt": "2026-10-22T20:24:42.336958+00:00",
+      "checkedAt": "2026-12-07T14:25:04.686633+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Indonesia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Indonesia - Wikipedia",
-      "bytesRead": 295184
+      "bytesRead": 297726
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Iran",
-      "checkedAt": "2026-10-22T20:24:42.537207+00:00",
+      "checkedAt": "2026-12-07T14:25:04.760413+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Iran",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Iran - Wikipedia",
-      "bytesRead": 303734
+      "bytesRead": 308782
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Ireland",
-      "checkedAt": "2026-10-22T20:24:42.595313+00:00",
+      "checkedAt": "2026-12-07T14:25:04.838971+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Ireland",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Ireland - Wikipedia",
-      "bytesRead": 364850
+      "bytesRead": 296191
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Israel",
-      "checkedAt": "2026-10-22T20:24:42.713379+00:00",
+      "checkedAt": "2026-12-07T14:25:04.939481+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Israel",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Israel - Wikipedia",
-      "bytesRead": 421429
+      "bytesRead": 425821
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Italy",
-      "checkedAt": "2026-10-22T20:24:42.786973+00:00",
+      "checkedAt": "2026-12-07T14:25:05.179438+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Italy",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Italy - Wikipedia",
-      "bytesRead": 241234
+      "bytesRead": 246101
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Japan",
-      "checkedAt": "2026-10-22T20:24:42.825245+00:00",
+      "checkedAt": "2026-12-07T14:25:05.205396+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Japan",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest structures in Japan - Wikipedia",
-      "bytesRead": 1389974
+      "bytesRead": 1469339
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Kazakhstan",
-      "checkedAt": "2026-10-22T20:24:42.879597+00:00",
+      "checkedAt": "2026-12-07T14:25:05.299068+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Kazakhstan",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Kazakhstan - Wikipedia",
-      "bytesRead": 254480
+      "bytesRead": 256135
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Kenya",
-      "checkedAt": "2026-10-22T20:24:43.058593+00:00",
+      "checkedAt": "2026-12-07T14:25:05.334790+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Kenya",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Kenya - Wikipedia",
-      "bytesRead": 249039
+      "bytesRead": 250623
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Malaysia",
-      "checkedAt": "2026-10-22T20:24:43.102962+00:00",
+      "checkedAt": "2026-12-07T14:25:05.430541+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Malaysia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Malaysia - Wikipedia",
-      "bytesRead": 1367459
+      "bytesRead": 1394815
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Mexico",
-      "checkedAt": "2026-10-22T20:24:43.172673+00:00",
+      "checkedAt": "2026-12-07T14:25:05.695624+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Mexico",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Mexico - Wikipedia",
-      "bytesRead": 381378
+      "bytesRead": 386914
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Morocco",
-      "checkedAt": "2026-10-22T20:24:43.264204+00:00",
+      "checkedAt": "2026-12-07T14:25:05.756376+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Morocco",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Morocco - Wikipedia",
-      "bytesRead": 209185
+      "bytesRead": 210789
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Myanmar",
-      "checkedAt": "2026-10-22T20:24:43.295312+00:00",
+      "checkedAt": "2026-12-07T14:25:06.079644+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Myanmar",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Myanmar - Wikipedia",
-      "bytesRead": 307544
+      "bytesRead": 309218
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_New_Zealand",
-      "checkedAt": "2026-10-22T20:24:43.361548+00:00",
+      "checkedAt": "2026-12-07T14:25:06.081467+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_New_Zealand",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest structures in New Zealand - Wikipedia",
-      "bytesRead": 373261
+      "bytesRead": 394213
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Nigeria",
-      "checkedAt": "2026-10-22T20:24:43.497180+00:00",
+      "checkedAt": "2026-12-07T14:25:06.131841+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Nigeria",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Nigeria - Wikipedia",
-      "bytesRead": 255265
+      "bytesRead": 258950
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Poland",
-      "checkedAt": "2026-10-22T20:24:43.533824+00:00",
+      "checkedAt": "2026-12-07T14:25:06.135101+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Poland",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Poland - Wikipedia",
-      "bytesRead": 519327
+      "bytesRead": 525804
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Portugal",
-      "checkedAt": "2026-10-22T20:24:43.558104+00:00",
+      "checkedAt": "2026-12-07T14:25:06.163262+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Portugal",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in Portugal - Wikipedia",
-      "bytesRead": 270358
+      "bytesRead": 272010
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Romania",
-      "checkedAt": "2026-10-22T20:24:43.707343+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Romania",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Romania - Wikipedia",
-      "bytesRead": 380429
+      "checkedAt": "2026-12-07T14:25:06.259631+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Russia",
-      "checkedAt": "2026-10-22T20:24:43.736615+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Russia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Russia - Wikipedia",
-      "bytesRead": 1033937
+      "checkedAt": "2026-12-07T14:25:06.495651+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Saudi_Arabia",
-      "checkedAt": "2026-10-22T20:24:43.772416+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Saudi_Arabia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Saudi Arabia - Wikipedia",
-      "bytesRead": 479090
+      "checkedAt": "2026-12-07T14:25:06.501850+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Singapore",
-      "checkedAt": "2026-10-22T20:24:44.014966+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Singapore",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Singapore - Wikipedia",
-      "bytesRead": 1002160
+      "checkedAt": "2026-12-07T14:25:06.558994+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_Africa",
-      "checkedAt": "2026-10-22T20:24:44.330617+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_Africa",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in South Africa - Wikipedia",
-      "bytesRead": 338803
+      "checkedAt": "2026-12-07T14:25:06.662981+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_Korea",
-      "checkedAt": "2026-10-22T20:24:44.339046+00:00",
+      "checkedAt": "2026-12-07T14:25:06.726041+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_Korea",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of tallest buildings in South Korea - Wikipedia",
-      "bytesRead": 981800
+      "bytesRead": 983720
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Spain",
-      "checkedAt": "2026-10-22T20:24:44.349688+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Spain",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Spain - Wikipedia",
-      "bytesRead": 473205
+      "checkedAt": "2026-12-07T14:25:06.734838+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Sweden",
-      "checkedAt": "2026-10-22T20:24:44.382593+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Sweden",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Sweden - Wikipedia",
-      "bytesRead": 388124
+      "checkedAt": "2026-12-07T14:25:06.747802+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Switzerland",
-      "checkedAt": "2026-10-22T20:24:44.665224+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Switzerland",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Switzerland - Wikipedia",
-      "bytesRead": 283633
+      "checkedAt": "2026-12-07T14:25:06.798629+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Thailand",
-      "checkedAt": "2026-10-22T20:24:44.670973+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Thailand",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest structures in Thailand - Wikipedia",
-      "bytesRead": 1489579
+      "checkedAt": "2026-12-07T14:25:06.894506+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Turkey",
-      "checkedAt": "2026-10-22T20:24:45.040010+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Turkey",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Turkey - Wikipedia",
-      "bytesRead": 342460
+      "checkedAt": "2026-12-07T14:25:06.957290+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Vietnam",
-      "checkedAt": "2026-10-22T20:24:45.199434+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Vietnam",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in Vietnam - Wikipedia",
-      "bytesRead": 553538
+      "checkedAt": "2026-12-07T14:25:06.979891+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_Czech_Republic",
-      "checkedAt": "2026-10-22T20:24:45.202059+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_Czech_Republic",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in the Czech Republic - Wikipedia",
-      "bytesRead": 200429
+      "checkedAt": "2026-12-07T14:25:07.028640+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_Netherlands",
-      "checkedAt": "2026-10-22T20:24:45.626980+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_Netherlands",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in the Netherlands - Wikipedia",
-      "bytesRead": 264058
+      "checkedAt": "2026-12-07T14:25:07.109227+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_Philippines",
-      "checkedAt": "2026-10-22T20:24:45.794099+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_Philippines",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest structures in the Philippines - Wikipedia",
-      "bytesRead": 1088304
+      "checkedAt": "2026-12-07T14:25:07.129169+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_United_Arab_Emirates",
-      "checkedAt": "2026-10-22T20:24:45.850390+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_United_Arab_Emirates",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in the United Arab Emirates - Wikipedia",
-      "bytesRead": 868479
+      "checkedAt": "2026-12-07T14:25:07.192065+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_United_Kingdom",
-      "checkedAt": "2026-10-22T20:24:46.147156+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_United_Kingdom",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of tallest buildings in the United Kingdom - Wikipedia",
-      "bytesRead": 1500000
+      "checkedAt": "2026-12-07T14:25:07.213787+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_United_States",
-      "checkedAt": "2026-10-22T20:24:46.175209+00:00",
+      "checkedAt": "2026-12-07T14:25:07.251563+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_the_United_States",
       "contentType": "text/html; charset=UTF-8",
@@ -1564,151 +1535,117 @@
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Argentina",
-      "checkedAt": "2026-10-22T20:24:46.257229+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Argentina",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Argentina - Wikipedia",
-      "bytesRead": 423731
+      "checkedAt": "2026-12-07T14:25:07.264761+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Australia",
-      "checkedAt": "2026-10-22T20:24:46.336956+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Australia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Australia - Wikipedia",
-      "bytesRead": 175061
+      "checkedAt": "2026-12-07T14:25:07.354470+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Brazil",
-      "checkedAt": "2026-10-22T20:24:46.806143+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Brazil",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Brazil - Wikipedia",
-      "bytesRead": 1408161
+      "checkedAt": "2026-12-07T14:25:07.358255+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Canada",
-      "checkedAt": "2026-10-22T20:24:46.808327+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Canada",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Canada - Wikipedia",
-      "bytesRead": 1274074
+      "checkedAt": "2026-12-07T14:25:07.429288+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Chile",
-      "checkedAt": "2026-10-22T20:24:46.816104+00:00",
+      "checkedAt": "2026-12-07T14:25:07.441824+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Chile",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of the busiest airports in Chile - Wikipedia",
-      "bytesRead": 413734
+      "bytesRead": 407632
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_China",
-      "checkedAt": "2026-10-22T20:24:46.863776+00:00",
+      "checkedAt": "2026-12-07T14:25:07.513644+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_China",
       "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in China - Wikipedia",
-      "bytesRead": 1500000
+      "error": "The read operation timed out"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Colombia",
-      "checkedAt": "2026-10-22T20:24:46.937533+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Colombia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Colombia - Wikipedia",
-      "bytesRead": 667540
+      "checkedAt": "2026-12-07T14:25:07.589165+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Denmark",
-      "checkedAt": "2026-10-22T20:24:47.056976+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Denmark",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in the Nordic countries - Wikipedia",
-      "bytesRead": 1500000
+      "checkedAt": "2026-12-07T14:25:07.663972+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Germany",
-      "checkedAt": "2026-10-22T20:24:47.376734+00:00",
+      "checkedAt": "2026-12-07T14:25:07.666362+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Germany",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of the busiest airports in Germany - Wikipedia",
-      "bytesRead": 970896
+      "bytesRead": 972465
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_India",
-      "checkedAt": "2026-10-22T20:24:47.527993+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_India",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of busiest airports in India - Wikipedia",
-      "bytesRead": 1500000
+      "checkedAt": "2026-12-07T14:25:07.744070+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Ireland",
-      "checkedAt": "2026-10-22T20:24:47.552887+00:00",
+      "checkedAt": "2026-12-07T14:25:07.891713+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Ireland",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of the busiest airports in the Republic of Ireland - Wikipedia",
-      "bytesRead": 627903
+      "bytesRead": 628943
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Italy",
-      "checkedAt": "2026-10-22T20:24:47.718661+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Italy",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Italy - Wikipedia",
-      "bytesRead": 1109903
+      "checkedAt": "2026-12-07T14:25:07.898904+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Japan",
-      "checkedAt": "2026-10-22T20:24:47.761547+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Japan",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Japan - Wikipedia",
-      "bytesRead": 1169577
+      "checkedAt": "2026-12-07T14:25:07.933973+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Malaysia",
-      "checkedAt": "2026-10-22T20:24:47.965735+00:00",
+      "checkedAt": "2026-12-07T14:25:07.978826+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Malaysia",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of the busiest airports in Malaysia - Wikipedia",
-      "bytesRead": 180536
+      "bytesRead": 182977
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Mexico",
-      "checkedAt": "2026-10-22T20:24:48.032836+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Mexico",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Mexico - Wikipedia",
-      "bytesRead": 499479
+      "checkedAt": "2026-12-07T14:25:08.065070+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Pakistan",
-      "checkedAt": "2026-10-22T20:24:48.220746+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Pakistan",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Pakistan - Wikipedia",
-      "bytesRead": 104896
+      "checkedAt": "2026-12-07T14:25:08.143216+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Russia",
-      "checkedAt": "2026-10-22T20:24:48.407779+00:00",
+      "checkedAt": "2026-12-07T14:25:08.164579+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Russia",
       "contentType": "text/html; charset=UTF-8",
@@ -1717,43 +1654,34 @@
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_South_Korea",
-      "checkedAt": "2026-10-22T20:24:48.433650+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_South_Korea",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in South Korea - Wikipedia",
-      "bytesRead": 305239
+      "checkedAt": "2026-12-07T14:25:08.182525+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Spain",
-      "checkedAt": "2026-10-22T20:24:48.926900+00:00",
+      "checkedAt": "2026-12-07T14:25:08.299857+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Spain",
       "contentType": "text/html; charset=UTF-8",
       "title": "List of the busiest airports in Spain - Wikipedia",
-      "bytesRead": 1287985
+      "bytesRead": 1289270
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Thailand",
-      "checkedAt": "2026-10-22T20:24:48.960841+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Thailand",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Thailand - Wikipedia",
-      "bytesRead": 561483
+      "checkedAt": "2026-12-07T14:25:08.308016+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Vietnam",
-      "checkedAt": "2026-10-22T20:24:48.988924+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_Vietnam",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in Vietnam - Wikipedia",
-      "bytesRead": 370066
+      "checkedAt": "2026-12-07T14:25:08.384014+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_the_United_Kingdom",
-      "checkedAt": "2026-10-22T20:24:49.011519+00:00",
+      "checkedAt": "2026-12-07T14:25:08.419539+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_the_United_Kingdom",
       "contentType": "text/html; charset=UTF-8",
@@ -1762,331 +1690,269 @@
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_the_United_States",
-      "checkedAt": "2026-10-22T20:24:49.158375+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_the_United_States",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "List of the busiest airports in the United States - Wikipedia",
-      "bytesRead": 309608
+      "checkedAt": "2026-12-07T14:25:08.461924+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/List_of_urban_areas_in_Sweden_by_population",
-      "checkedAt": "2026-10-22T20:24:49.364751+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/List_of_urban_areas_in_Sweden_by_population",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Urban areas in Sweden - Wikipedia",
-      "bytesRead": 158508
+      "checkedAt": "2026-12-07T14:25:08.535014+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Local_councils_of_Malta",
-      "checkedAt": "2026-10-22T20:24:49.597055+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Local_councils_of_Malta",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Local councils of Malta - Wikipedia",
-      "bytesRead": 301489
+      "checkedAt": "2026-12-07T14:25:08.613465+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Mukims_of_Brunei",
-      "checkedAt": "2026-10-22T20:24:49.657493+00:00",
+      "checkedAt": "2026-12-07T14:25:08.708904+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Mukims_of_Brunei",
       "contentType": "text/html; charset=UTF-8",
       "title": "Mukims of Brunei - Wikipedia",
-      "bytesRead": 170543
+      "bytesRead": 171802
     },
     {
       "url": "https://en.wikipedia.org/wiki/Municipalities_of_East_Timor",
-      "checkedAt": "2026-10-22T20:24:49.789282+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Municipalities_of_East_Timor",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Municipalities of Timor-Leste - Wikipedia",
-      "bytesRead": 231073
+      "checkedAt": "2026-12-07T14:25:08.789174+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Municipalities_of_Iceland",
-      "checkedAt": "2026-10-22T20:24:49.843072+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Municipalities_of_Iceland",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Municipalities of Iceland - Wikipedia",
-      "bytesRead": 237221
+      "checkedAt": "2026-12-07T14:25:08.834244+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Planning_areas_of_Singapore",
-      "checkedAt": "2026-10-22T20:24:50.105580+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Planning_areas_of_Singapore",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Planning areas of Singapore - Wikipedia",
-      "bytesRead": 184754
+      "checkedAt": "2026-12-07T14:25:08.857711+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Population_of_Canada_by_province_and_territory",
-      "checkedAt": "2026-10-22T20:24:50.362791+00:00",
+      "checkedAt": "2026-12-07T14:25:08.989237+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Population_of_Canada_by_province_and_territory",
       "contentType": "text/html; charset=UTF-8",
       "title": "Population of Canada by province and territory - Wikipedia",
-      "bytesRead": 245734
+      "bytesRead": 241703
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Angola",
-      "checkedAt": "2026-10-22T20:24:50.408085+00:00",
+      "checkedAt": "2026-12-07T14:25:09.030829+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Angola",
       "contentType": "text/html; charset=UTF-8",
       "title": "Provinces of Angola - Wikipedia",
-      "bytesRead": 175618
+      "bytesRead": 177422
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Bulgaria",
-      "checkedAt": "2026-10-22T20:24:50.586757+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Bulgaria",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Bulgaria - Wikipedia",
-      "bytesRead": 217047
+      "checkedAt": "2026-12-07T14:25:09.071081+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Cambodia",
-      "checkedAt": "2026-10-22T20:24:50.851405+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Cambodia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Cambodia - Wikipedia",
-      "bytesRead": 195925
+      "checkedAt": "2026-12-07T14:25:09.099285+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Costa_Rica",
-      "checkedAt": "2026-10-22T20:24:50.861286+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Costa_Rica",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Costa Rica - Wikipedia",
-      "bytesRead": 181802
+      "checkedAt": "2026-12-07T14:25:09.189071+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Indonesia",
-      "checkedAt": "2026-10-22T20:24:50.896386+00:00",
+      "checkedAt": "2026-12-07T14:25:09.307689+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Indonesia",
       "contentType": "text/html; charset=UTF-8",
       "title": "Provinces of Indonesia - Wikipedia",
-      "bytesRead": 498274
+      "bytesRead": 512249
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Iran",
-      "checkedAt": "2026-10-22T20:24:50.911385+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Iran",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Iran - Wikipedia",
-      "bytesRead": 359433
+      "checkedAt": "2026-12-07T14:25:09.338545+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Laos",
-      "checkedAt": "2026-10-22T20:24:50.913893+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Laos",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Laos - Wikipedia",
-      "bytesRead": 148702
+      "checkedAt": "2026-12-07T14:25:09.420848+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Saudi_Arabia",
-      "checkedAt": "2026-10-22T20:24:51.061016+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Saudi_Arabia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Saudi Arabia - Wikipedia",
-      "bytesRead": 163553
+      "checkedAt": "2026-12-07T14:25:09.486891+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Turkey_by_population",
-      "checkedAt": "2026-10-22T20:24:51.101260+00:00",
+      "checkedAt": "2026-12-07T14:25:09.574599+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Turkey_by_population",
       "contentType": "text/html; charset=UTF-8",
       "title": "Provinces of Turkey by population - Wikipedia",
-      "bytesRead": 190285
+      "bytesRead": 190712
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Zambia",
-      "checkedAt": "2026-10-22T20:24:51.218291+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Zambia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Zambia - Wikipedia",
-      "bytesRead": 242828
+      "checkedAt": "2026-12-07T14:25:09.657490+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Provinces_of_Zimbabwe",
-      "checkedAt": "2026-10-22T20:24:51.451645+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Provinces_of_Zimbabwe",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Provinces of Zimbabwe - Wikipedia",
-      "bytesRead": 162572
+      "checkedAt": "2026-12-07T14:25:09.731144+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Ranked_lists_of_Chilean_regions",
-      "checkedAt": "2026-10-22T20:24:51.454463+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Ranked_lists_of_Chilean_regions",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Ranked lists of Chilean regions - Wikipedia",
-      "bytesRead": 460030
+      "checkedAt": "2026-12-07T14:25:09.897235+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Ranked_lists_of_Spanish_autonomous_communities",
-      "checkedAt": "2026-10-22T20:24:51.501559+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Ranked_lists_of_Spanish_autonomous_communities",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Ranked lists of Spanish autonomous communities - Wikipedia",
-      "bytesRead": 410760
+      "checkedAt": "2026-12-07T14:25:09.902545+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Rankings_of_universities_in_Canada",
-      "checkedAt": "2026-10-22T20:24:51.576761+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Rankings_of_universities_in_Canada",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Rankings of universities in Canada - Wikipedia",
-      "bytesRead": 345526
+      "checkedAt": "2026-12-07T14:25:09.967665+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Rankings_of_universities_in_China",
-      "checkedAt": "2026-10-22T20:24:51.600530+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Rankings_of_universities_in_China",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Rankings of universities in China - Wikipedia",
-      "bytesRead": 393779
+      "checkedAt": "2026-12-07T14:25:09.969833+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Rankings_of_universities_in_the_United_Kingdom",
-      "checkedAt": "2026-10-22T20:24:51.738896+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Rankings_of_universities_in_the_United_Kingdom",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Rankings of universities in the United Kingdom - Wikipedia",
-      "bytesRead": 527182
+      "checkedAt": "2026-12-07T14:25:10.135045+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Belarus",
-      "checkedAt": "2026-10-22T20:24:51.971040+00:00",
+      "checkedAt": "2026-12-07T14:25:10.137742+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Belarus",
       "contentType": "text/html; charset=UTF-8",
       "title": "Regions of Belarus - Wikipedia",
-      "bytesRead": 194519
+      "bytesRead": 196389
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Cameroon",
-      "checkedAt": "2026-10-22T20:24:52.030508+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Cameroon",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Cameroon - Wikipedia",
-      "bytesRead": 133161
+      "checkedAt": "2026-12-07T14:25:10.202784+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Ethiopia",
-      "checkedAt": "2026-10-22T20:24:52.104163+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Ethiopia",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Ethiopia - Wikipedia",
-      "bytesRead": 229804
+      "checkedAt": "2026-12-07T14:25:10.203946+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Ghana",
-      "checkedAt": "2026-10-22T20:24:52.319831+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Ghana",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Ghana - Wikipedia",
-      "bytesRead": 216182
+      "checkedAt": "2026-12-07T14:25:10.205572+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Morocco",
-      "checkedAt": "2026-10-22T20:24:52.483022+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Morocco",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Morocco - Wikipedia",
-      "bytesRead": 215559
+      "checkedAt": "2026-12-07T14:25:10.385072+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Senegal",
-      "checkedAt": "2026-10-22T20:24:52.511342+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Senegal",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Senegal - Wikipedia",
-      "bytesRead": 161861
+      "checkedAt": "2026-12-07T14:25:10.454646+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Tanzania",
-      "checkedAt": "2026-10-22T20:24:52.594342+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Tanzania",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Tanzania - Wikipedia",
-      "bytesRead": 214861
+      "checkedAt": "2026-12-07T14:25:10.459900+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Regions_of_Uzbekistan",
-      "checkedAt": "2026-10-22T20:24:52.681820+00:00",
-      "status": 200,
-      "finalUrl": "https://en.wikipedia.org/wiki/Regions_of_Uzbekistan",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "Regions of Uzbekistan - Wikipedia",
-      "bytesRead": 175350
+      "checkedAt": "2026-12-07T14:25:10.461724+00:00",
+      "status": 429,
+      "error": "HTTP 429"
     },
     {
       "url": "https://en.wikipedia.org/wiki/States_and_territories_of_Australia",
-      "checkedAt": "2026-10-22T20:24:52.805747+00:00",
+      "checkedAt": "2026-12-07T14:25:10.623131+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/States_and_territories_of_Australia",
       "contentType": "text/html; charset=UTF-8",
       "title": "States and territories of Australia - Wikipedia",
-      "bytesRead": 759466
+      "bytesRead": 777428
     },
     {
       "url": "https://en.wikipedia.org/wiki/TOP500",
-      "checkedAt": "2026-10-22T20:24:52.860576+00:00",
+      "checkedAt": "2026-12-07T14:25:10.720316+00:00",
       "status": 200,
       "finalUrl": "https://en.wikipedia.org/wiki/TOP500",
       "contentType": "text/html; charset=UTF-8",
       "title": "TOP500 - Wikipedia",
-      "bytesRead": 735267
+      "bytesRead": 747724
     },
     {
       "url": "https://epoch.ai/data/gpu-clusters",
-      "checkedAt": "2026-10-22T20:24:52.984268+00:00",
+      "checkedAt": "2026-12-07T14:25:10.720617+00:00",
       "status": 200,
       "finalUrl": "https://epoch.ai/data/gpu-clusters",
       "contentType": "text/html",
       "title": "Data on GPU clusters | Epoch AI",
-      "bytesRead": 130819
+      "bytesRead": 130656
     },
     {
       "url": "https://github.com/TheEconomist/big-mac-data",
-      "checkedAt": "2026-10-22T20:24:53.265111+00:00",
+      "checkedAt": "2026-12-07T14:25:10.724316+00:00",
       "status": 200,
       "finalUrl": "https://github.com/TheEconomist/big-mac-data",
       "contentType": "text/html; charset=utf-8",
       "title": "GitHub - TheEconomist/big-mac-data: Data and methodology for the Big Mac index · GitHub",
-      "bytesRead": 321207
+      "bytesRead": 276860
+    },
+    {
+      "url": "https://livebench.ai/data/20261025/table.csv",
+      "checkedAt": "2026-12-07T14:25:10.878724+00:00",
+      "status": 200,
+      "finalUrl": "https://livebench.ai/data/20261025/table.csv",
+      "contentType": "text/csv; charset=utf-8",
+      "bytesRead": 1678
+    },
+    {
+      "url": "https://livebench.ai/v1/table_2026_06_25.csv",
+      "checkedAt": "2026-12-07T14:25:11.255199+00:00",
+      "status": 200,
+      "finalUrl": "https://livebench.ai/v1/table_2026_06_25.csv",
+      "contentType": "text/csv; charset=utf-8",
+      "bytesRead": 11910
     },
     {
       "url": "https://nationsinquiry.com/datasets/corruption-perceptions-index/2025/data.csv",
-      "checkedAt": "2026-10-22T20:24:53.341687+00:00",
+      "checkedAt": "2026-12-07T14:25:11.259770+00:00",
       "status": 200,
       "finalUrl": "https://nationsinquiry.com/datasets/corruption-perceptions-index/2025/data.csv",
       "contentType": "text/csv; charset=utf-8",
@@ -2094,210 +1960,216 @@
     },
     {
       "url": "https://openalex.org/institutions",
-      "checkedAt": "2026-10-22T20:24:53.424035+00:00",
+      "checkedAt": "2026-12-07T14:25:11.326111+00:00",
       "status": 403,
       "error": "HTTP 403"
     },
     {
       "url": "https://ourairports.com/data/",
-      "checkedAt": "2026-10-22T20:24:53.433486+00:00",
+      "checkedAt": "2026-12-07T14:25:11.496078+00:00",
       "status": 200,
       "finalUrl": "https://ourairports.com/data/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Open data @ OurAirports",
-      "bytesRead": 13269
+      "bytesRead": 13278
     },
     {
       "url": "https://ourworldindata.org/grapher/beer-consumption-per-person",
-      "checkedAt": "2026-10-22T20:24:53.468013+00:00",
+      "checkedAt": "2026-12-07T14:25:11.954354+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/beer-consumption-per-person",
       "contentType": "text/html; charset=utf-8",
       "title": "Beer consumption per person | Our World in Data",
-      "bytesRead": 64215
+      "bytesRead": 63162
     },
     {
       "url": "https://ourworldindata.org/grapher/chocolate-consumption-per-person",
-      "checkedAt": "2026-10-22T20:24:53.647848+00:00",
+      "checkedAt": "2026-12-07T14:25:12.056251+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/chocolate-consumption-per-person",
       "contentType": "text/html; charset=utf-8",
       "title": "Cocoa bean consumption per person | Our World in Data",
-      "bytesRead": 75571
+      "bytesRead": 79029
     },
     {
       "url": "https://ourworldindata.org/grapher/cumulative-number-of-large-scale-ai-systems-by-country",
-      "checkedAt": "2026-10-22T20:24:53.730479+00:00",
+      "checkedAt": "2026-12-07T14:25:12.740767+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/cumulative-number-of-large-scale-ai-systems-by-country",
       "contentType": "text/html; charset=utf-8",
       "title": "Cumulative number of large-scale AI systems by country since 2019 | Our World in Data",
-      "bytesRead": 57188
+      "bytesRead": 53921
     },
     {
       "url": "https://ourworldindata.org/grapher/electricity-mix",
-      "checkedAt": "2026-10-22T20:24:53.899278+00:00",
+      "checkedAt": "2026-12-07T14:25:12.796475+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/electricity-mix",
       "contentType": "text/html; charset=utf-8",
       "title": "Electricity mix | Our World in Data",
-      "bytesRead": 288489
+      "bytesRead": 290358
     },
     {
       "url": "https://ourworldindata.org/grapher/estimated-share-people-generative-ai",
-      "checkedAt": "2026-10-22T20:24:53.916490+00:00",
+      "checkedAt": "2026-12-07T14:25:12.923847+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/estimated-share-people-generative-ai",
       "contentType": "text/html; charset=utf-8",
       "title": "Estimated share of working-age adults who use generative AI | Our World in Data",
-      "bytesRead": 61795
+      "bytesRead": 60770
     },
     {
       "url": "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita",
-      "checkedAt": "2026-10-22T20:24:53.919091+00:00",
+      "checkedAt": "2026-12-07T14:25:12.926627+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/fish-and-seafood-consumption-per-capita",
       "contentType": "text/html; charset=utf-8",
       "title": "Fish and seafood consumption per capita | Our World in Data",
-      "bytesRead": 73735
+      "bytesRead": 76947
     },
     {
       "url": "https://ourworldindata.org/grapher/food-waste-per-capita",
-      "checkedAt": "2026-10-22T20:24:53.976005+00:00",
+      "checkedAt": "2026-12-07T14:25:13.134201+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/food-waste-per-capita",
       "contentType": "text/html; charset=utf-8",
       "title": "Food waste per capita | Our World in Data",
-      "bytesRead": 28992
+      "bytesRead": 31988
     },
     {
       "url": "https://ourworldindata.org/grapher/happiness-cantril-ladder",
-      "checkedAt": "2026-10-22T20:24:54.187684+00:00",
+      "checkedAt": "2026-12-07T14:25:13.247870+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/happiness-cantril-ladder",
       "contentType": "text/html; charset=utf-8",
       "title": "Self-reported life satisfaction | Our World in Data",
-      "bytesRead": 69197
+      "bytesRead": 68173
     },
     {
       "url": "https://ourworldindata.org/grapher/homicide-rates-from-firearms",
-      "checkedAt": "2026-10-22T20:24:54.225040+00:00",
+      "checkedAt": "2026-12-07T14:25:13.380048+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/homicide-rates-from-firearms",
       "contentType": "text/html; charset=utf-8",
       "title": "Homicide rate from firearms | Our World in Data",
-      "bytesRead": 93395
+      "bytesRead": 97978
     },
     {
       "url": "https://ourworldindata.org/grapher/homicides-by-firearm",
-      "checkedAt": "2026-10-22T20:24:54.413758+00:00",
+      "checkedAt": "2026-12-07T14:25:13.608225+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/homicides-by-firearm",
       "contentType": "text/html; charset=utf-8",
       "title": "Homicides by firearm | Our World in Data",
-      "bytesRead": 89621
+      "bytesRead": 90227
     },
     {
       "url": "https://ourworldindata.org/grapher/per-capita-egg-consumption-kilograms-per-year",
-      "checkedAt": "2026-10-22T20:24:54.417548+00:00",
+      "checkedAt": "2026-12-07T14:25:13.693665+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/per-capita-egg-consumption-kilograms-per-year",
       "contentType": "text/html; charset=utf-8",
       "title": "Per capita egg consumption | Our World in Data",
-      "bytesRead": 78823
+      "bytesRead": 82069
     },
     {
       "url": "https://ourworldindata.org/grapher/per-capita-milk-consumption",
-      "checkedAt": "2026-10-22T20:24:54.452194+00:00",
+      "checkedAt": "2026-12-07T14:25:13.776639+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/per-capita-milk-consumption",
       "contentType": "text/html; charset=utf-8",
       "title": "Milk  supply per person | Our World in Data",
-      "bytesRead": 80456
+      "bytesRead": 84497
     },
     {
       "url": "https://ourworldindata.org/grapher/plastic-waste-trade?metric=exports&rate=per_capita",
-      "checkedAt": "2026-10-22T20:24:54.537496+00:00",
+      "checkedAt": "2026-12-07T14:25:13.831740+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/plastic-waste-trade?metric=exports&rate=per_capita",
       "contentType": "text/html; charset=utf-8",
       "title": "Plastic waste exports per capita | Plastic waste trade - by metric and rate | Our World in Data",
-      "bytesRead": 63889
+      "bytesRead": 65300
     },
     {
       "url": "https://ourworldindata.org/grapher/plastic-waste-trade?metric=imports&rate=per_capita",
-      "checkedAt": "2026-10-22T20:24:54.674872+00:00",
+      "checkedAt": "2026-12-07T14:25:13.933987+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/plastic-waste-trade?metric=imports&rate=per_capita",
       "contentType": "text/html; charset=utf-8",
       "title": "Plastic waste imports per capita | Plastic waste trade - by metric and rate | Our World in Data",
-      "bytesRead": 63889
+      "bytesRead": 65300
     },
     {
       "url": "https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence-cset",
-      "checkedAt": "2026-10-22T20:24:54.682488+00:00",
+      "checkedAt": "2026-12-07T14:25:14.089526+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/private-investment-in-artificial-intelligence-cset",
       "contentType": "text/html; charset=utf-8",
       "title": "Estimated funding raised by privately held AI companies | Our World in Data",
-      "bytesRead": 65930
+      "bytesRead": 64908
     },
     {
       "url": "https://ourworldindata.org/grapher/share-artificial-intelligence-job-postings",
-      "checkedAt": "2026-10-22T20:24:54.698666+00:00",
+      "checkedAt": "2026-12-07T14:25:14.236922+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/share-artificial-intelligence-job-postings",
       "contentType": "text/html; charset=utf-8",
       "title": "Share of artificial intelligence jobs among all job postings | Our World in Data",
-      "bytesRead": 57795
+      "bytesRead": 56893
     },
     {
       "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
-      "checkedAt": "2026-10-22T20:24:54.881868+00:00",
+      "checkedAt": "2026-12-07T14:25:14.505590+00:00",
       "status": 200,
       "finalUrl": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space",
       "contentType": "text/html; charset=utf-8",
       "title": "Annual number of objects launched into space | Our World in Data",
-      "bytesRead": 69811
+      "bytesRead": 72830
     },
     {
       "url": "https://qz.com/best-bar-soaps-consumer-reports",
-      "checkedAt": "2026-10-22T20:24:55.005605+00:00",
+      "checkedAt": "2026-12-07T14:25:14.525465+00:00",
       "status": 200,
       "finalUrl": "https://qz.com/best-bar-soaps-consumer-reports",
       "contentType": "text/html; charset=utf-8",
       "title": "6 best bar soaps of 2026, tested and rated by Consumer Reports",
-      "bytesRead": 315710
+      "bytesRead": 311077
     },
     {
       "url": "https://qz.com/best-dish-soaps-consumer-reports",
-      "checkedAt": "2026-10-22T20:24:55.040905+00:00",
+      "checkedAt": "2026-12-07T14:25:14.544368+00:00",
       "status": 200,
       "finalUrl": "https://qz.com/best-dish-soaps-consumer-reports",
       "contentType": "text/html; charset=utf-8",
       "title": "Best dish soaps of 2026, tested and ranked by Consumer Reports",
-      "bytesRead": 310208
+      "bytesRead": 307869
     },
     {
       "url": "https://qz.com/best-sunscreens-summer-2026-consumer-reports",
-      "checkedAt": "2026-10-22T20:24:55.058040+00:00",
+      "checkedAt": "2026-12-07T14:25:14.613753+00:00",
       "status": 200,
       "finalUrl": "https://qz.com/best-sunscreens-summer-2026-consumer-reports",
       "contentType": "text/html; charset=utf-8",
       "title": "Consumer Reports&#x27;s best sunscreens for summer 2026",
-      "bytesRead": 277869
+      "bytesRead": 264064
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json",
+      "checkedAt": "2026-12-07T14:25:14.679839+00:00",
+      "status": 200,
+      "finalUrl": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json",
+      "contentType": "text/plain; charset=utf-8",
+      "bytesRead": 1500000
     },
     {
       "url": "https://reprints.theygsgroup.com/cr/reprints/BestRefrigeratorBrands_2025.pdf",
-      "checkedAt": "2026-10-22T20:24:55.072067+00:00",
-      "status": 200,
-      "finalUrl": "https://reprints.theygsgroup.com/cr/reprints/BestRefrigeratorBrands_2025.pdf",
-      "contentType": "application/pdf",
-      "bytesRead": 116635
+      "checkedAt": "2026-12-07T14:25:15.092360+00:00",
+      "status": 404,
+      "error": "HTTP 404"
     },
     {
       "url": "https://reprints.theygsgroup.com/cr/reprints/LG_MostReliableApplianceBrands.pdf",
-      "checkedAt": "2026-10-22T20:24:55.204535+00:00",
+      "checkedAt": "2026-12-07T14:25:15.136896+00:00",
       "status": 200,
       "finalUrl": "https://reprints.theygsgroup.com/cr/reprints/LG_MostReliableApplianceBrands.pdf",
       "contentType": "application/pdf",
@@ -2305,146 +2177,381 @@
     },
     {
       "url": "https://rsf.org/en/index",
-      "checkedAt": "2026-10-22T20:24:55.212036+00:00",
+      "checkedAt": "2026-12-07T14:25:15.192603+00:00",
       "status": 200,
       "finalUrl": "https://rsf.org/en/index",
-      "contentType": "text/html; charset=UTF-8",
+      "contentType": "text/html; charset=utf-8",
       "title": "Index | RSF",
-      "bytesRead": 1191212
+      "bytesRead": 1190381
     },
     {
       "url": "https://sharp.dft.gov.uk/brand/shark/",
-      "checkedAt": "2026-10-22T20:24:55.277864+00:00",
-      "error": "<urlopen error timed out>"
+      "checkedAt": "2026-12-07T14:25:15.397061+00:00",
+      "status": 200,
+      "finalUrl": "https://sharp.dft.gov.uk/brand/shark/",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Shark Motorcycle Helmet Safety Ratings - SHARP",
+      "bytesRead": 131089
     },
     {
       "url": "https://steamdb.info/charts/?sort=24h",
-      "checkedAt": "2026-10-22T20:24:55.395914+00:00",
+      "checkedAt": "2026-12-07T14:25:15.469922+00:00",
       "status": 403,
       "error": "HTTP 403"
     },
     {
       "url": "https://us.oricon-group.com/news/5292/2/",
-      "checkedAt": "2026-10-22T20:24:55.850289+00:00",
+      "checkedAt": "2026-12-07T14:25:15.672590+00:00",
       "status": 200,
       "finalUrl": "https://us.oricon-group.com/news/5292/2/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Latest: Japan Weekly Manga Sales Ranking As of July 14 2025 Announced by Oricon | Japan Anime News powered by ORICON NEWS",
-      "bytesRead": 45374
+      "bytesRead": 44424
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/10000m/men",
+      "checkedAt": "2026-12-07T14:25:15.829253+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/10000m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 10,000m (10km)",
+      "bytesRead": 512895
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/10000m/women",
+      "checkedAt": "2026-12-07T14:25:15.882094+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/10000m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 10,000m (10km)",
+      "bytesRead": 511458
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/100m/men",
+      "checkedAt": "2026-12-07T14:25:16.123384+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/100m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 100m (50m-55m-60m)",
+      "bytesRead": 515910
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/100m/women",
+      "checkedAt": "2026-12-07T14:25:16.409795+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/100m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 100m (50m-55m-60m)",
+      "bytesRead": 515777
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/100mh/women",
+      "checkedAt": "2026-12-07T14:25:16.612992+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/100mh/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 100mH (50mH-55mH-60mH)",
+      "bytesRead": 512351
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/1500m/men",
+      "checkedAt": "2026-12-07T14:25:17.011821+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/1500m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 1500m (Mile-2000m-Mile Road)",
+      "bytesRead": 512365
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/1500m/women",
+      "checkedAt": "2026-12-07T14:25:17.097683+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/1500m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 1500m (Mile-2000m-Road Mile)",
+      "bytesRead": 512070
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/200m/men",
+      "checkedAt": "2026-12-07T14:25:17.769961+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/200m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 200m",
+      "bytesRead": 513096
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/200m/women",
+      "checkedAt": "2026-12-07T14:25:17.943854+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/200m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 200m",
+      "bytesRead": 513203
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/400m/men",
+      "checkedAt": "2026-12-07T14:25:18.124613+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/400m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 400m (300m-500m)",
+      "bytesRead": 513221
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/400m/women",
+      "checkedAt": "2026-12-07T14:25:18.295688+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/400m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 400m (300m-500m)",
+      "bytesRead": 513014
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/400mh/men?rankDate=2026-11-10",
+      "checkedAt": "2026-12-07T14:25:18.381117+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/400mh/men?rankDate=2026-11-10",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 400mH",
+      "bytesRead": 510908
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/400mh/women",
+      "checkedAt": "2026-12-07T14:25:18.422799+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/400mh/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 400mH",
+      "bytesRead": 510558
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/5000m/men",
+      "checkedAt": "2026-12-07T14:25:19.038299+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/5000m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 5000m (3000m-2 Miles-5km)",
+      "bytesRead": 512549
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/5000m/women",
+      "checkedAt": "2026-12-07T14:25:19.392832+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/5000m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 5000m (3000m-2 Miles-5km)",
+      "bytesRead": 512072
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/800m/men",
+      "checkedAt": "2026-12-07T14:25:19.679633+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/800m/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s 800m (600m-1000m)",
+      "bytesRead": 513360
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/800m/women",
+      "checkedAt": "2026-12-07T14:25:19.729731+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/800m/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s 800m (600m-1000m)",
+      "bytesRead": 512512
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/long-jump/men?rankDate=2026-11-17",
+      "checkedAt": "2026-12-07T14:25:19.980778+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/long-jump/men?rankDate=2026-11-17",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s Long Jump",
+      "bytesRead": 512493
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/marathon/men",
+      "checkedAt": "2026-12-07T14:25:20.015477+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/marathon/men",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Men&#39;s Marathon (Half Marathon-25km-30km)",
+      "bytesRead": 515081
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/marathon/women",
+      "checkedAt": "2026-12-07T14:25:20.039323+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/marathon/women",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s Marathon (Half Marathon-25km-30km)",
+      "bytesRead": 513772
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/pole-vault/women?rankDate=2026-11-17",
+      "checkedAt": "2026-12-07T14:25:20.096812+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/pole-vault/women?rankDate=2026-11-17",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s Pole Vault",
+      "bytesRead": 511471
+    },
+    {
+      "url": "https://worldathletics.org/world-rankings/triple-jump/women?rankDate=2026-11-17",
+      "checkedAt": "2026-12-07T14:25:20.104119+00:00",
+      "status": 200,
+      "finalUrl": "https://worldathletics.org/world-rankings/triple-jump/women?rankDate=2026-11-17",
+      "contentType": "text/html; charset=utf-8",
+      "title": "World Rankings | Women&#39;s Triple Jump",
+      "bytesRead": 512290
+    },
+    {
+      "url": "https://worldjusticeproject.org/rule-of-law-index/data/2026.csv",
+      "checkedAt": "2026-12-07T14:25:20.186454+00:00",
+      "status": 200,
+      "finalUrl": "https://worldjusticeproject.org/rule-of-law-index/data/2026.csv",
+      "contentType": "text/csv",
+      "bytesRead": 93279
     },
     {
       "url": "https://www.billboard-japan.com/charts/detail?a=hot100_year&year=2025",
-      "checkedAt": "2026-10-22T20:24:55.899516+00:00",
-      "error": "<urlopen error timed out>"
+      "checkedAt": "2026-12-07T14:25:20.368709+00:00",
+      "status": 200,
+      "finalUrl": "https://www.billboard-japan.com/charts/detail?a=hot100_year&year=2025",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Billboard Japan Hot 100 Year End | Charts | Billboard JAPAN",
+      "bytesRead": 146944
     },
     {
       "url": "https://www.billboard-japan.com/charts/detail?a=hot_albums_year&year=2025",
-      "checkedAt": "2026-10-22T20:24:55.906652+00:00",
-      "error": "<urlopen error timed out>"
+      "checkedAt": "2026-12-07T14:25:20.457150+00:00",
+      "status": 200,
+      "finalUrl": "https://www.billboard-japan.com/charts/detail?a=hot_albums_year&year=2025",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Billboard Japan Hot Albums Year End | Charts | Billboard JAPAN",
+      "bytesRead": 153662
     },
     {
       "url": "https://www.billboard-japan.com/charts/detail?a=sales_year&year=2025",
-      "checkedAt": "2026-10-22T20:24:55.920918+00:00",
-      "error": "<urlopen error timed out>"
+      "checkedAt": "2026-12-07T14:25:20.601257+00:00",
+      "status": 200,
+      "finalUrl": "https://www.billboard-japan.com/charts/detail?a=sales_year&year=2025",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Billboard Japan Top Singles Sales Year End | Charts | Billboard JAPAN",
+      "bytesRead": 157096
     },
     {
       "url": "https://www.billboard-japan.com/charts/detail?a=stsongs_year&year=2025",
-      "checkedAt": "2026-10-22T20:24:56.015043+00:00",
-      "error": "<urlopen error timed out>"
+      "checkedAt": "2026-12-07T14:25:20.602484+00:00",
+      "status": 200,
+      "finalUrl": "https://www.billboard-japan.com/charts/detail?a=stsongs_year&year=2025",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Billboard Japan Top Streaming Songs Year End | Charts | Billboard JAPAN",
+      "bytesRead": 145905
     },
     {
       "url": "https://www.consumerreports.org/appliances/laundry-detergents/best-and-worst-laundry-detergents-from-consumer-reports-tests-a9342715268/",
-      "checkedAt": "2026-10-22T20:24:56.022047+00:00",
+      "checkedAt": "2026-12-07T14:25:20.642023+00:00",
       "status": 200,
       "finalUrl": "https://www.consumerreports.org/appliances/laundry-detergents/best-and-worst-laundry-detergents-from-consumer-reports-tests-a9342715268/",
       "contentType": "text/html; charset=utf-8",
       "title": "Best and Worst Laundry Detergents of 2026 - Consumer Reports",
-      "bytesRead": 457370
+      "bytesRead": 461981
     },
     {
       "url": "https://www.consumerreports.org/cars-which-car-brands-make-the-best-vehicles/",
-      "checkedAt": "2026-10-22T20:24:56.354662+00:00",
+      "checkedAt": "2026-12-07T14:25:20.929704+00:00",
       "status": 200,
       "finalUrl": "https://www.consumerreports.org/cars/cars-driving/which-brands-make-the-best-cars-a6159221985/",
       "contentType": "text/html; charset=utf-8",
       "title": "Which Brands Make the Best Cars? - Consumer Reports",
-      "bytesRead": 392302
+      "bytesRead": 398757
+    },
+    {
+      "url": "https://www.ef.com/wwen/epi/",
+      "checkedAt": "2026-12-07T14:25:20.955883+00:00",
+      "status": 200,
+      "finalUrl": "https://www.ef.com/wwen/epi/",
+      "contentType": "text/html",
+      "title": "EF EPI | EF English Proficiency Index | EF Global Site (English)",
+      "bytesRead": 608173
     },
     {
       "url": "https://www.eia.gov/electricity/data/state/index.php",
-      "checkedAt": "2026-10-22T20:24:57.071917+00:00",
+      "checkedAt": "2026-12-07T14:25:20.977939+00:00",
       "status": 200,
       "finalUrl": "https://www.eia.gov/electricity/data/state/index.php",
       "contentType": "text/html; charset=UTF-8",
       "title": "Historical State Data -\r\n\t\tU.S. Energy Information Administration (EIA)",
-      "bytesRead": 69915
+      "bytesRead": 68899
     },
     {
       "url": "https://www.equilar.com/reports/129-equilar-new-york-times-top-100-highest-paid-ceos-2026.html",
-      "checkedAt": "2026-10-22T20:24:57.085458+00:00",
+      "checkedAt": "2026-12-07T14:25:21.037101+00:00",
       "status": 200,
       "finalUrl": "https://www.equilar.com/reports/129-equilar-new-york-times-top-100-highest-paid-ceos-2026.html",
       "contentType": "text/html; charset=UTF-8",
       "title": "Equilar | New York Times 100 Highest-Paid CEOs",
-      "bytesRead": 111658
+      "bytesRead": 111772
     },
     {
       "url": "https://www.geonames.org/",
-      "checkedAt": "2026-10-22T20:24:57.444478+00:00",
+      "checkedAt": "2026-12-07T14:25:21.336070+00:00",
       "status": 200,
       "finalUrl": "https://www.geonames.org/",
       "contentType": "text/html; charset=utf-8",
       "title": "GeoNames — the world, as it is right now",
-      "bytesRead": 49274
+      "bytesRead": 49276
     },
     {
       "url": "https://www.globalpetrolprices.com/gasoline_prices/",
-      "checkedAt": "2026-10-22T20:24:58.305682+00:00",
+      "checkedAt": "2026-12-07T14:25:21.408749+00:00",
       "status": 200,
       "finalUrl": "https://www.globalpetrolprices.com/gasoline_prices/",
       "contentType": "text/html; charset=UTF-8",
-      "title": "Gasoline prices around the world,  19-Oct-2026 | GlobalPetrolPrices.com",
-      "bytesRead": 257446
+      "title": "Gasoline prices around the world,  30-Nov-2026 | GlobalPetrolPrices.com",
+      "bytesRead": 256887
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/a73464560/electric-razors-for-men/",
-      "checkedAt": "2026-10-22T20:24:58.533580+00:00",
+      "checkedAt": "2026-12-07T14:25:21.762984+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/a73464560/electric-razors-for-men/",
       "contentType": "text/html; charset=utf-8",
       "title": "Best Men's Electric Razors: 4 Expert-Tested Picks",
-      "bytesRead": 1166202
+      "bytesRead": 1193541
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/beauty-products/g65831459/best-period-pads/",
-      "checkedAt": "2026-10-22T20:24:59.219532+00:00",
+      "checkedAt": "2026-12-07T14:25:21.777550+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/beauty-products/g65831459/best-period-pads/",
       "contentType": "text/html; charset=utf-8",
       "title": "10 Best Period Pads of 2025, According to Testing",
-      "bytesRead": 1255173
+      "bytesRead": 1262234
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/beauty-products/g73871745/best-face-moisturizers/",
-      "checkedAt": "2026-10-22T20:24:59.790620+00:00",
+      "checkedAt": "2026-12-07T14:25:21.927586+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/beauty-products/g73871745/best-face-moisturizers/",
       "contentType": "text/html; charset=utf-8",
       "title": "9 Best Face Moisturizers of 2026, According to Beauty Lab Testing",
-      "bytesRead": 1322425
+      "bytesRead": 1370075
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/cleaning-products/g70010545/best-reusable-paper-towels/",
-      "checkedAt": "2026-10-22T20:25:00.979732+00:00",
+      "checkedAt": "2026-12-07T14:25:22.142493+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/cleaning-products/g70010545/best-reusable-paper-towels/",
       "contentType": "text/html; charset=utf-8",
       "title": "5 Best Reusable Paper Towels in 2026, Tested by Cleaning Experts",
-      "bytesRead": 1090210
+      "bytesRead": 1132065
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/g46276327/best-toothpastes/",
-      "checkedAt": "2026-10-22T20:25:01.048479+00:00",
+      "checkedAt": "2026-12-07T14:25:22.378909+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/g46276327/best-toothpastes/",
       "contentType": "text/html; charset=utf-8",
@@ -2453,34 +2560,34 @@
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/g64132211/best-drugstore-shampoos/",
-      "checkedAt": "2026-10-22T20:25:04.361498+00:00",
+      "checkedAt": "2026-12-07T14:25:23.119684+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/g64132211/best-drugstore-shampoos/",
       "contentType": "text/html; charset=utf-8",
       "title": "10 Best Drugstore Shampoos of 2025, Tested by Experts",
-      "bytesRead": 1258553
+      "bytesRead": 1305202
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/g73533729/best-microfiber-cleaning-cloth/",
-      "checkedAt": "2026-10-22T20:25:04.916954+00:00",
+      "checkedAt": "2026-12-07T14:25:23.134549+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/g73533729/best-microfiber-cleaning-cloth/",
       "contentType": "text/html; charset=utf-8",
       "title": "5 Best Microfiber Cleaning Cloths of 2026, Tested by Experts",
-      "bytesRead": 1046107
+      "bytesRead": 1086405
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/kitchen-products/g1513/best-dishwasher-reviews/",
-      "checkedAt": "2026-10-22T20:25:05.856499+00:00",
+      "checkedAt": "2026-12-07T14:25:23.331881+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/kitchen-products/g1513/best-dishwasher-reviews/",
       "contentType": "text/html; charset=utf-8",
       "title": "5 Best Dishwashers of 2026",
-      "bytesRead": 1183428
+      "bytesRead": 1195562
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/mattresses-sleep-products/a71462340/best-pillow/",
-      "checkedAt": "2026-10-22T20:25:06.021146+00:00",
+      "checkedAt": "2026-12-07T14:25:24.380979+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/mattresses-sleep-products/a71462340/best-pillow/",
       "contentType": "text/html; charset=utf-8",
@@ -2489,7 +2596,7 @@
     },
     {
       "url": "https://www.goodhousekeeping.com/what-to-buy/mattresses-sleep-products/g73488735/best-mattress-reviews/",
-      "checkedAt": "2026-10-22T20:25:06.731427+00:00",
+      "checkedAt": "2026-12-07T14:25:24.467826+00:00",
       "status": 200,
       "finalUrl": "https://www.goodhousekeeping.com/what-to-buy/mattresses-sleep-products/g73488735/best-mattress-reviews/",
       "contentType": "text/html; charset=utf-8",
@@ -2498,34 +2605,34 @@
     },
     {
       "url": "https://www.gov.uk/government/statistics/regional-renewable-statistics",
-      "checkedAt": "2026-10-22T20:25:07.331695+00:00",
+      "checkedAt": "2026-12-07T14:25:24.689884+00:00",
       "status": 200,
       "finalUrl": "https://www.gov.uk/government/statistics/regional-renewable-statistics",
       "contentType": "text/html; charset=utf-8",
       "title": "Regional Renewable Statistics - GOV.UK",
-      "bytesRead": 91969
+      "bytesRead": 92599
     },
     {
       "url": "https://www.lloydslist.com/one-hundred-container-ports-2026",
-      "checkedAt": "2026-10-22T20:25:07.772233+00:00",
+      "checkedAt": "2026-12-07T14:25:24.853957+00:00",
       "status": 200,
       "finalUrl": "https://www.lloydslist.com/one-hundred-container-ports-2026",
       "contentType": "text/html; charset=utf-8",
       "title": "One Hundred Container Ports 2026 :: Lloyd's List",
-      "bytesRead": 197522
+      "bytesRead": 196861
     },
     {
       "url": "https://www.mappr.co/countries-with-most-data-centers/",
-      "checkedAt": "2026-10-22T20:25:07.849526+00:00",
+      "checkedAt": "2026-12-07T14:25:24.894572+00:00",
       "status": 200,
       "finalUrl": "https://www.mappr.co/countries-with-most-data-centers/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The Countries With the Most Data Centers (2025) | Mappr",
-      "bytesRead": 241081
+      "bytesRead": 241151
     },
     {
       "url": "https://www.netflix.com/tudum/top10/most-popular/films-non-english",
-      "checkedAt": "2026-10-22T20:25:07.999590+00:00",
+      "checkedAt": "2026-12-07T14:25:25.051482+00:00",
       "status": 200,
       "finalUrl": "https://www.netflix.com/tudum/top10/most-popular/films-non-english",
       "contentType": "text/html; charset=utf-8",
@@ -2534,7 +2641,7 @@
     },
     {
       "url": "https://www.netflix.com/tudum/top10/most-popular/movies/english",
-      "checkedAt": "2026-10-22T20:25:08.000324+00:00",
+      "checkedAt": "2026-12-07T14:25:25.439616+00:00",
       "status": 200,
       "finalUrl": "https://www.netflix.com/tudum/top10/most-popular/movies/english",
       "contentType": "text/html; charset=utf-8",
@@ -2543,7 +2650,7 @@
     },
     {
       "url": "https://www.netflix.com/tudum/top10/most-popular/tv-non-english?week=2023-10-22",
-      "checkedAt": "2026-10-22T20:25:08.001084+00:00",
+      "checkedAt": "2026-12-07T14:25:26.239204+00:00",
       "status": 200,
       "finalUrl": "https://www.netflix.com/tudum/top10/most-popular/tv-non-english?week=2023-10-22",
       "contentType": "text/html; charset=utf-8",
@@ -2552,7 +2659,7 @@
     },
     {
       "url": "https://www.netflix.com/tudum/top10/most-popular/tv?week=2024-03-17",
-      "checkedAt": "2026-10-22T20:25:08.025761+00:00",
+      "checkedAt": "2026-12-07T14:25:26.284223+00:00",
       "status": 200,
       "finalUrl": "https://www.netflix.com/tudum/top10/most-popular/tv?week=2024-03-17",
       "contentType": "text/html; charset=utf-8",
@@ -2561,7 +2668,7 @@
     },
     {
       "url": "https://www.oas.org/ios/indicatorsdetails.aspx?indicator=30&lang=en",
-      "checkedAt": "2026-10-22T20:25:08.465505+00:00",
+      "checkedAt": "2026-12-07T14:25:26.827730+00:00",
       "status": 200,
       "finalUrl": "https://www.oas.org/ios/indicatorsdetails.aspx?indicator=30&lang=en",
       "contentType": "text/html; charset=utf-8",
@@ -2570,7 +2677,7 @@
     },
     {
       "url": "https://www.oas.org/ios/indicatorsdetails.aspx?indicator=341&lang=en",
-      "checkedAt": "2026-10-22T20:25:08.649430+00:00",
+      "checkedAt": "2026-12-07T14:25:27.279770+00:00",
       "status": 200,
       "finalUrl": "https://www.oas.org/ios/indicatorsdetails.aspx?indicator=341&lang=en",
       "contentType": "text/html; charset=utf-8",
@@ -2579,65 +2686,97 @@
     },
     {
       "url": "https://www.oecd.org/en/publications/pisa-2025-results-volume-i_73451bc5-en/full-report/student-performance-in-pisa-2025_23e075c2.html",
-      "checkedAt": "2026-10-22T20:25:08.680908+00:00",
+      "checkedAt": "2026-12-07T14:25:27.617793+00:00",
       "status": 403,
       "error": "HTTP 403"
     },
     {
       "url": "https://www.opinion-way.com/wp-content/uploads/2026/09/WIN-Worldviews-Survey-Animal-Day-2026-October-2026.pdf",
-      "checkedAt": "2026-10-22T20:25:08.779300+00:00",
+      "checkedAt": "2026-12-07T14:25:27.688082+00:00",
       "status": 200,
       "finalUrl": "https://www.opinion-way.com/wp-content/uploads/2026/09/WIN-Worldviews-Survey-Animal-Day-2026-October-2026.pdf",
       "contentType": "application/pdf",
       "bytesRead": 719789
     },
     {
+      "url": "https://www.paralympic.org/beijing-2022/results/medalstandings",
+      "checkedAt": "2026-12-07T14:25:28.092969+00:00",
+      "status": 200,
+      "finalUrl": "https://www.paralympic.org/beijing-2022/results/medalstandings",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Beijing 2022  - MedalStandings",
+      "bytesRead": 106765
+    },
+    {
+      "url": "https://www.paralympic.org/milano-cortina-2026-paralympic-winter-games/results/medalstandings",
+      "checkedAt": "2026-12-07T14:25:28.212106+00:00",
+      "status": 200,
+      "finalUrl": "https://www.paralympic.org/milano-cortina-2026-paralympic-winter-games/results/medalstandings",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Milano Cortina 2026 Paralympic Winter Games - MedalStandings",
+      "bytesRead": 109885
+    },
+    {
+      "url": "https://www.paralympic.org/sochi-2014/results/medalstandings",
+      "checkedAt": "2026-12-07T14:25:28.220459+00:00",
+      "status": 200,
+      "finalUrl": "https://www.paralympic.org/sochi-2014/results/medalstandings",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Sochi 2014 - MedalStandings",
+      "bytesRead": 105353
+    },
+    {
       "url": "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_1_national.pdf",
-      "checkedAt": "2026-10-22T20:25:09.117169+00:00",
+      "checkedAt": "2026-12-07T14:25:28.455412+00:00",
       "status": 200,
       "finalUrl": "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_1_national.pdf",
       "contentType": "application/pdf",
       "bytesRead": 30118
     },
     {
+      "url": "https://www.rollingstone.com/music/music-lists/best-rock-songs-of-the-21st-century-1235634033/",
+      "checkedAt": "2026-12-07T14:25:28.502508+00:00",
+      "status": 200,
+      "finalUrl": "https://www.rollingstone.com/music/music-lists/best-rock-songs-of-the-21st-century-1235634033/",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "The 200 Best Rock Songs of the 21st Century",
+      "bytesRead": 902038
+    },
+    {
       "url": "https://www.self.com/story/best-deodorants",
-      "checkedAt": "2026-10-22T20:25:09.425440+00:00",
+      "checkedAt": "2026-12-07T14:25:28.947942+00:00",
       "status": 200,
       "finalUrl": "https://www.self.com/story/best-deodorants",
       "contentType": "text/html; charset=utf-8",
       "title": "9 Best Deodorants to Try in 2025 | SELF",
-      "bytesRead": 957086
+      "bytesRead": 979184
     },
     {
       "url": "https://www.ssb.no/en/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/fylkesfordelt-nasjonalregnskap",
-      "checkedAt": "2026-10-22T20:25:09.588708+00:00",
+      "checkedAt": "2026-12-07T14:25:28.999381+00:00",
       "status": 200,
       "finalUrl": "https://www.ssb.no/en/nasjonalregnskap-og-konjunkturer/nasjonalregnskap/statistikk/fylkesfordelt-nasjonalregnskap",
       "contentType": "text/html;charset=utf-8",
       "title": "Regional accounts  –  SSB",
-      "bytesRead": 233331
+      "bytesRead": 233615
     },
     {
       "url": "https://www.techgearlab.com/topics/home/best-toilet-paper",
-      "checkedAt": "2026-10-22T20:25:09.733273+00:00",
-      "status": 200,
-      "finalUrl": "https://www.techgearlab.com/topics/home/best-toilet-paper",
-      "contentType": "text/html; charset=UTF-8",
-      "title": "The Best Toilet Paper | Tested & Ranked",
-      "bytesRead": 358086
+      "checkedAt": "2026-12-07T14:25:29.249887+00:00",
+      "error": "The read operation timed out"
     },
     {
       "url": "https://www.techradar.com/best/the-best-air-purifier-year-for-cleaner-healthier-air-in-the-home",
-      "checkedAt": "2026-10-22T20:25:09.770405+00:00",
+      "checkedAt": "2026-12-07T14:25:29.705056+00:00",
       "status": 200,
       "finalUrl": "https://www.techradar.com/best/the-best-air-purifier-year-for-cleaner-healthier-air-in-the-home",
       "contentType": "text/html; charset=utf-8",
-      "title": "The best air purifier: 9 powerful purifiers, tried and tested by experts | TechRadar",
+      "title": "Best air purifiers: 9 tested picks to fit your home and budget | TechRadar",
       "bytesRead": 1500000
     },
     {
       "url": "https://www.techradar.com/health-fitness/oral-health/best-electric-toothbrush",
-      "checkedAt": "2026-10-22T20:25:09.866874+00:00",
+      "checkedAt": "2026-12-07T14:25:30.163123+00:00",
       "status": 200,
       "finalUrl": "https://www.techradar.com/health-fitness/oral-health/best-electric-toothbrush",
       "contentType": "text/html; charset=utf-8",
@@ -2646,7 +2785,7 @@
     },
     {
       "url": "https://www.techradar.com/home/vacuums/the-best-vacuum-cleaners",
-      "checkedAt": "2026-10-22T20:25:09.902668+00:00",
+      "checkedAt": "2026-12-07T14:25:30.465373+00:00",
       "status": 200,
       "finalUrl": "https://www.techradar.com/home/vacuums/the-best-vacuum-cleaners",
       "contentType": "text/html; charset=utf-8",
@@ -2654,154 +2793,234 @@
       "bytesRead": 1500000
     },
     {
+      "url": "https://www.timeshighereducation.com/sites/default/files/isr_white_paper_2027_digital.pdf",
+      "checkedAt": "2026-12-07T14:25:30.519466+00:00",
+      "status": 200,
+      "finalUrl": "https://www.timeshighereducation.com/sites/default/files/isr_white_paper_2027_digital.pdf",
+      "contentType": "application/pdf",
+      "bytesRead": 1500000
+    },
+    {
+      "url": "https://www.top500.org/lists/green500/list/2026/06/",
+      "checkedAt": "2026-12-07T14:25:30.847427+00:00",
+      "status": 200,
+      "finalUrl": "https://www.top500.org/lists/green500/list/2026/06/",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Green500 List - June 2026\n    \n | TOP500",
+      "bytesRead": 123484
+    },
+    {
+      "url": "https://www.top500.org/lists/green500/list/2026/11/",
+      "checkedAt": "2026-12-07T14:25:30.953323+00:00",
+      "status": 200,
+      "finalUrl": "https://www.top500.org/lists/green500/list/2026/11/",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Green500 List - November 2026\n    \n | TOP500",
+      "bytesRead": 123629
+    },
+    {
+      "url": "https://www.top500.org/lists/hpcg/list/2026/06/",
+      "checkedAt": "2026-12-07T14:25:31.213836+00:00",
+      "status": 200,
+      "finalUrl": "https://www.top500.org/lists/hpcg/list/2026/06/",
+      "contentType": "text/html; charset=utf-8",
+      "title": "HPCG List - June 2026\n    \n | TOP500",
+      "bytesRead": 111354
+    },
+    {
+      "url": "https://www.top500.org/lists/hpcg/list/2026/11/",
+      "checkedAt": "2026-12-07T14:25:31.542631+00:00",
+      "status": 200,
+      "finalUrl": "https://www.top500.org/lists/hpcg/list/2026/11/",
+      "contentType": "text/html; charset=utf-8",
+      "title": "HPCG List - November 2026\n    \n | TOP500",
+      "bytesRead": 111360
+    },
+    {
+      "url": "https://www.top500.org/lists/top500/list/2026/06/",
+      "checkedAt": "2026-12-07T14:25:31.716326+00:00",
+      "status": 200,
+      "finalUrl": "https://www.top500.org/lists/top500/list/2026/06/",
+      "contentType": "text/html; charset=utf-8",
+      "title": "TOP500 List - June 2026\n    \n | TOP500",
+      "bytesRead": 116044
+    },
+    {
+      "url": "https://www.top500.org/lists/top500/list/2026/11/",
+      "checkedAt": "2026-12-07T14:25:31.733252+00:00",
+      "status": 200,
+      "finalUrl": "https://www.top500.org/lists/top500/list/2026/11/",
+      "contentType": "text/html; charset=utf-8",
+      "title": "TOP500 List - November 2026\n    \n | TOP500",
+      "bytesRead": 116192
+    },
+    {
       "url": "https://www.topuniversities.com/qs-top-uni-wur",
-      "checkedAt": "2026-10-22T20:25:09.903897+00:00",
+      "checkedAt": "2026-12-07T14:25:31.734243+00:00",
       "status": 403,
       "error": "HTTP 403"
     },
     {
       "url": "https://www.visualcapitalist.com/best-selling-albums-by-year-2000-2025/",
-      "checkedAt": "2026-10-22T20:25:09.924311+00:00",
+      "checkedAt": "2026-12-07T14:25:31.791465+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/best-selling-albums-by-year-2000-2025/",
       "contentType": "text/html; charset=UTF-8",
       "title": "The Best-Selling Album in America Every Year Since 2000",
-      "bytesRead": 449628
+      "bytesRead": 487144
     },
     {
       "url": "https://www.visualcapitalist.com/best-universities-outside-us-2027/",
-      "checkedAt": "2026-10-22T20:25:09.953479+00:00",
+      "checkedAt": "2026-12-07T14:25:31.815544+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/best-universities-outside-us-2027/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The 100 Best Universities Outside the U.S. for 2027",
-      "bytesRead": 461496
+      "bytesRead": 497888
     },
     {
       "url": "https://www.visualcapitalist.com/countries-owe-the-most-money-to-imf/",
-      "checkedAt": "2026-10-22T20:25:09.966894+00:00",
+      "checkedAt": "2026-12-07T14:25:32.185347+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/countries-owe-the-most-money-to-imf/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: Countries That Owe the Most Money to the IMF",
-      "bytesRead": 444593
+      "bytesRead": 484523
+    },
+    {
+      "url": "https://www.visualcapitalist.com/cp/ranked-rule-of-law-in-41-european-countries-in-2026/",
+      "checkedAt": "2026-12-07T14:25:32.301773+00:00",
+      "status": 200,
+      "finalUrl": "https://www.visualcapitalist.com/cp/ranked-rule-of-law-in-41-european-countries-in-2026/",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Ranked: Rule of Law in 41 European Countries in 2026",
+      "bytesRead": 520436
+    },
+    {
+      "url": "https://www.visualcapitalist.com/cp/ranked-the-worlds-fastest-growing-economies-in-2026/",
+      "checkedAt": "2026-12-07T14:25:32.573946+00:00",
+      "status": 200,
+      "finalUrl": "https://www.visualcapitalist.com/cp/ranked-the-worlds-fastest-growing-economies-in-2026/",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Ranked: The World&#039;s Fastest-Growing Economies in 2026",
+      "bytesRead": 471367
     },
     {
       "url": "https://www.visualcapitalist.com/how-hard-is-it-to-get-into-each-ivy-league-school/",
-      "checkedAt": "2026-10-22T20:25:10.205962+00:00",
+      "checkedAt": "2026-12-07T14:25:32.592396+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/how-hard-is-it-to-get-into-each-ivy-league-school/",
       "contentType": "text/html; charset=UTF-8",
       "title": "How Hard Is It to Get Into Each Ivy League School?",
-      "bytesRead": 443674
+      "bytesRead": 482409
     },
     {
       "url": "https://www.visualcapitalist.com/ranked-historys-highest-grossing-film-directors/",
-      "checkedAt": "2026-10-22T20:25:10.328964+00:00",
+      "checkedAt": "2026-12-07T14:25:32.702297+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/ranked-historys-highest-grossing-film-directors/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The Highest-Grossing Directors Ever",
-      "bytesRead": 436122
+      "bytesRead": 493292
     },
     {
       "url": "https://www.visualcapitalist.com/ranked-spotifys-most-streamed-albums-ever/",
-      "checkedAt": "2026-10-22T20:25:10.529556+00:00",
+      "checkedAt": "2026-12-07T14:25:32.719690+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/ranked-spotifys-most-streamed-albums-ever/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: Spotify’s Most Streamed Albums Ever",
-      "bytesRead": 436495
+      "bytesRead": 493283
     },
     {
       "url": "https://www.visualcapitalist.com/ranked-the-best-selling-video-game-consoles-of-all-time/",
-      "checkedAt": "2026-10-22T20:25:10.813488+00:00",
+      "checkedAt": "2026-12-07T14:25:32.914430+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/ranked-the-best-selling-video-game-consoles-of-all-time/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The Best-Selling Video Game Consoles of All Time",
-      "bytesRead": 459435
+      "bytesRead": 480809
     },
     {
       "url": "https://www.visualcapitalist.com/ranked-the-best-selling-video-games-in-history/",
-      "checkedAt": "2026-10-22T20:25:10.816647+00:00",
+      "checkedAt": "2026-12-07T14:25:33.279596+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/ranked-the-best-selling-video-games-in-history/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The Best-Selling Video Games Ever",
-      "bytesRead": 434040
+      "bytesRead": 490875
     },
     {
       "url": "https://www.visualcapitalist.com/ranked-the-highest-grossing-films-in-history/",
-      "checkedAt": "2026-10-22T20:25:10.855603+00:00",
+      "checkedAt": "2026-12-07T14:25:33.596519+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/ranked-the-highest-grossing-films-in-history/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The Highest-Grossing Films in History",
-      "bytesRead": 456562
+      "bytesRead": 493884
     },
     {
       "url": "https://www.visualcapitalist.com/ranked-the-worlds-busiest-container-ports/",
-      "checkedAt": "2026-10-22T20:25:11.069038+00:00",
+      "checkedAt": "2026-12-07T14:25:33.736594+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/ranked-the-worlds-busiest-container-ports/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The World&#039;s 30 Busiest Shipping Ports",
-      "bytesRead": 439407
+      "bytesRead": 485127
     },
     {
       "url": "https://www.visualcapitalist.com/sp/sc02-the-worlds-natural-gas-prices-over-time-2006-2026/",
-      "checkedAt": "2026-10-22T20:25:11.234585+00:00",
+      "checkedAt": "2026-12-07T14:25:34.221851+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/sp/sc02-the-worlds-natural-gas-prices-over-time-2006-2026/",
       "contentType": "text/html; charset=UTF-8",
       "title": "The World’s Natural Gas Prices Over Time (2006–2026)",
-      "bytesRead": 392376
+      "bytesRead": 429938
     },
     {
       "url": "https://www.visualcapitalist.com/spotifys-most-streamed-songs-ranked/",
-      "checkedAt": "2026-10-22T20:25:11.288991+00:00",
+      "checkedAt": "2026-12-07T14:25:34.511648+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/spotifys-most-streamed-songs-ranked/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: Spotify’s Most-Streamed Songs Ever",
-      "bytesRead": 434878
+      "bytesRead": 491681
     },
     {
       "url": "https://www.visualcapitalist.com/the-worlds-30-largest-banks-in-2026/",
-      "checkedAt": "2026-10-22T20:25:11.413661+00:00",
+      "checkedAt": "2026-12-07T14:25:34.628208+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/the-worlds-30-largest-banks-in-2026/",
       "contentType": "text/html; charset=UTF-8",
       "title": "Ranked: The World&#039;s 30 Largest Banks in 2026",
-      "bytesRead": 438910
+      "bytesRead": 486164
     },
     {
       "url": "https://www.visualcapitalist.com/visualized-jobs-gained-and-lost-in-america-in-2026/",
-      "checkedAt": "2026-10-22T20:25:11.673892+00:00",
+      "checkedAt": "2026-12-07T14:25:37.331235+00:00",
       "status": 200,
       "finalUrl": "https://www.visualcapitalist.com/visualized-jobs-gained-and-lost-in-america-in-2026/",
       "contentType": "text/html; charset=UTF-8",
       "title": "The U.S. Industries Gaining and Losing the Most Jobs",
-      "bytesRead": 441597
+      "bytesRead": 484207
     },
     {
       "url": "https://www.wikidata.org/",
-      "checkedAt": "2026-10-22T20:25:11.683125+00:00",
+      "checkedAt": "2026-12-07T14:25:38.258030+00:00",
       "status": 200,
       "finalUrl": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
       "contentType": "text/html; charset=UTF-8",
       "title": "Wikidata",
-      "bytesRead": 213531
+      "bytesRead": 211719
     },
     {
       "url": "https://www.wipo.int/en/web/global-innovation-index/2026/index",
-      "checkedAt": "2026-10-22T20:25:11.706994+00:00",
+      "checkedAt": "2026-12-07T14:25:38.650203+00:00",
       "status": 200,
       "finalUrl": "https://www.wipo.int/en/web/global-innovation-index/2026/index",
       "contentType": "text/html;charset=UTF-8",
       "title": "Which are the most innovative economies in 2026?",
-      "bytesRead": 184599
+      "bytesRead": 184691
     }
   ]
 }

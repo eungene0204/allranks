@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import { feature } from "topojson-client";
-import countries110 from "world-atlas/countries-110m.json";
 import type { CountrySummary } from "@/lib/types";
 import Mark from "./Mark";
 
@@ -40,6 +39,24 @@ const MAX_ZOOM = 6;
 const LABEL_ZOOM = 1.35; // country names appear once the user has zoomed in this far
 const GLOBE_FILL = 0.45; // sphere radius as a fraction of the canvas width at zoom 1
 const DEG = Math.PI / 180;
+const FLAG_FONT_SIZE = 48;
+const FLAG_SPRITE_SIZE = 64;
+
+function createFlagSprite(flag: string, hot: boolean) {
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = FLAG_SPRITE_SIZE;
+  const ctx = sprite.getContext("2d")!;
+  ctx.font = `${FLAG_FONT_SIZE}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  if (!hot) {
+    ctx.shadowColor = "rgba(0,0,0,.45)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 3;
+  }
+  ctx.fillText(flag, FLAG_SPRITE_SIZE / 2, FLAG_SPRITE_SIZE / 2);
+  return sprite;
+}
 
 /** Larger coastline data is loaded on demand; 110m is plenty until the user zooms in. */
 type Land = Feature<Geometry, { name?: string }> & { id?: string | number };
@@ -73,7 +90,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 export type GlobeCountry = Omit<CountrySummary, "appearances" | "regional"> & {
   appearances: CountrySummary["appearances"];
   appearanceCount: number;
-  leads: CountrySummary["appearances"];
+  leads: Pick<CountrySummary["appearances"][number], "id" | "title" | "icon" | "logo">[];
   leadCount: number;
   regionalCount: number;
   regionalIcons: string[];
@@ -90,7 +107,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
 
   // Mutable view state, read every frame without re-rendering. lng/lat (radians) is the point facing the viewer.
   const view = useRef({
-    lng: 0, lat: 0.3, zoom: 1, zoomTarget: 1,
+    lng: 0, lat: 0.3, zoom: 1, zoomTarget: 1, size: 1,
     target: null as [number, number] | null,
     /** Geographic point (deg) that must stay under screen position (sx, sy) while zooming. */
     anchor: null as { geo: [number, number]; sx: number; sy: number } | null,
@@ -118,6 +135,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     let size = 1;
     const resize = () => {
       size = Math.max(wrap.clientWidth, 1);
+      view.current.size = size;
       canvas.width = Math.round(size * dpr);
       canvas.height = Math.round(size * dpr);
       view.current.dirty = true;
@@ -131,22 +149,33 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
       projection.translate([size / 2, size / 2]).scale(size * GLOBE_FILL * v.zoom).rotate([-v.lng / DEG, -v.lat / DEG, -TILT / DEG]);
     };
     const graticule = geoGraticule().step([15, 15])();
-    const coarse = toShapes(countries110);
+    let coarse: Shape[] = [];
     let land = coarse;
     let disposed = false;
-    // Sharper borders for when the user zooms in; loaded in the background.
-    let detailed: Shape[] | null = null;
-    import("world-atlas/countries-50m.json").then((m) => {
+    import("world-atlas/countries-110m.json").then((m) => {
       if (disposed) return;
-      detailed = toShapes(m.default);
+      coarse = toShapes(m.default);
+      land = coarse;
       view.current.dirty = true;
-    }).catch(() => { /* Keep the coarse map if the detail chunk fails to load. */ });
+    }).catch(() => { /* Country links remain available if the map cannot load. */ });
+    // Fetch sharper borders only when a zoomed view can use them.
+    let detailed: Shape[] | null = null;
+    let requestedDetailed = false;
 
     const markerState = countries.map(() => ({ visible: false, hit: 0 }));
+    const flagSprites = new Map<string, HTMLCanvasElement>();
     const labelWidths = new Map<string, number>();
     const labelOrder = new WeakMap<Shape[], Shape[]>();
     const draw = () => {
       const v = view.current;
+      if (v.zoomTarget > 1.6 && !requestedDetailed) {
+        requestedDetailed = true;
+        import("world-atlas/countries-50m.json").then((m) => {
+          if (disposed) return;
+          detailed = toShapes(m.default);
+          view.current.dirty = true;
+        }).catch(() => { /* Keep the coarse map if the detail chunk fails to load. */ });
+      }
       const pal = PALETTES[v.dark ? "dark" : "light"];
       const R = size * GLOBE_FILL * v.zoom;
       const cx = size / 2;
@@ -237,7 +266,8 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
           labelOrder.set(land, order);
         }
         for (const { name, center, radius } of order) {
-          if (geoDistance(center, here) >= 1.35) continue;
+          const distance = geoDistance(center, here);
+          if (distance >= 1.35) continue;
           const p = projection(center);
           if (!p || p[0] < 0 || p[0] > size || p[1] < 0 || p[1] > size) continue;
           const widthKey = `${fontPx.toFixed(1)}:${name}`;
@@ -253,7 +283,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
           const box: [number, number, number, number] = [x - w / 2 - 3, y - fontPx / 2 - 1, x + w / 2 + 3, y + fontPx / 2 + 1];
           if (taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
           taken.push(box);
-          ctx.globalAlpha = labelFade * clamp((1.35 - geoDistance(center, here)) / 0.3, 0, 1);
+          ctx.globalAlpha = labelFade * clamp((1.35 - distance) / 0.3, 0, 1);
           ctx.strokeStyle = v.dark ? "rgba(10,20,40,.8)" : "rgba(255,255,255,.85)";
           ctx.fillStyle = v.dark ? "#f2f5fb" : "#1d2433";
           ctx.strokeText(name, x, y);
@@ -266,19 +296,14 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
       type Flag = { i: number; c: GlobeCountry; x: number; y: number; s: number; prio: number };
       const flags: Flag[] = [];
       countries.forEach((c, i) => {
-        const btn = hitRefs.current[i];
-        const d = geoDistance([c.lng, c.lat], here);
-        const p = d < Math.PI / 2 - 0.03 ? projection([c.lng, c.lat]) : null;
-        const onCanvas = !!p && p[0] > 0 && p[0] < size && p[1] > 0 && p[1] < size;
-        if (btn && onCanvas) {
-          btn.style.left = `${p![0]}px`;
-          btn.style.top = `${p![1]}px`;
-        }
-        if (!onCanvas) return;
+        const point: [number, number] = [c.lng, c.lat];
+        const d = geoDistance(point, here);
+        const p = d < Math.PI / 2 - 0.03 ? projection(point) : null;
+        if (!p || p[0] <= 0 || p[0] >= size || p[1] <= 0 || p[1] >= size) return;
         const sel = c.flag === v.selected;
         // Podium countries get bigger flags; flags shrink toward the limb like the land they sit on.
         const s = (c.top3 > 0 ? 13 + Math.min(c.top3, 5) * 1.2 : 11) * flagScale * (sel ? 1.5 : 1) * (0.6 + 0.4 * Math.cos(d));
-        flags.push({ i, c, x: p![0], y: p![1], s, prio: sel ? 3 : c.firsts > 0 ? 2 : c.top3 > 0 ? 1 : 0 });
+        flags.push({ i, c, x: p[0], y: p[1], s, prio: sel ? 3 : c.firsts > 0 ? 2 : c.top3 > 0 ? 1 : 0 });
       });
       // Most important flags claim space first; crowded ones (Europe, Pacific islands) appear as you zoom in.
       flags.sort((a, b) => b.prio - a.prio || b.c.top3 - a.c.top3);
@@ -290,7 +315,6 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
         if (f.prio < 2 && used.some((u) => box[0] < u[2] && box[2] > u[0] && box[1] < u[3] && box[3] > u[1])) continue;
         used.push(box);
         shown.push(f);
-
       }
       const visible = new Set(shown.map((f) => f.i));
       countries.forEach((_, i) => {
@@ -302,13 +326,16 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
         btn.setAttribute("aria-hidden", String(!visible.has(i)));
       });
       for (const f of shown) {
+        const btn = hitRefs.current[f.i];
+        if (!btn) continue;
+        const marker = markerState[f.i];
         const hit = Math.round(Math.max(24, f.s * 1.7));
-        if (markerState[f.i].hit === hit) continue;
-        markerState[f.i].hit = hit;
-        hitRefs.current[f.i]?.style.setProperty("--hit", `${hit}px`);
+        if (marker.hit !== hit) {
+          marker.hit = hit;
+          btn.style.setProperty("--hit", `${hit}px`);
+        }
+        btn.style.translate = `${f.x - hit / 2}px ${f.y - hit / 2}px`;
       }
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
       for (const f of shown.reverse()) {
         const hot = f.prio >= 2;
         if (hot) {
@@ -321,13 +348,15 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
           ctx.strokeStyle = ACCENT;
           ctx.stroke();
         }
-        ctx.font = `${hot ? f.s * 0.85 : f.s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-        ctx.shadowColor = "rgba(0,0,0,.45)";
-        ctx.shadowBlur = hot ? 0 : 3;
-        ctx.shadowOffsetY = hot ? 0 : 1;
-        ctx.fillStyle = "#000";
-        ctx.fillText(f.c.flag, f.x, f.y + f.s * 0.06);
-        ctx.shadowColor = "transparent";
+        // Reuse the rasterized emoji even as its projected size changes each frame.
+        const key = hot ? `lead:${f.c.flag}` : f.c.flag;
+        let sprite = flagSprites.get(key);
+        if (!sprite) {
+          sprite = createFlagSprite(f.c.flag, hot);
+          flagSprites.set(key, sprite);
+        }
+        const side = (hot ? f.s * 0.85 : f.s) * FLAG_SPRITE_SIZE / FLAG_FONT_SIZE;
+        ctx.drawImage(sprite, f.x - side / 2, f.y + f.s * 0.06 - side / 2, side, side);
       }
     };
 
@@ -476,7 +505,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     const dy = e.clientY - v.lastY;
     const px = dx * Math.cos(TILT) + dy * Math.sin(TILT);
     const py = -dx * Math.sin(TILT) + dy * Math.cos(TILT);
-    const radius = wrapRef.current!.clientWidth * GLOBE_FILL * v.zoom;
+    const radius = v.size * GLOBE_FILL * v.zoom;
     v.lng -= px / radius;
     v.lat = clamp(v.lat + py / radius, -1.3, 1.3);
     v.lastX = e.clientX;
@@ -514,13 +543,13 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
               onFocus={() => { setHovered(c.flag); router.prefetch(`/country/${c.code}`); }}
               onBlur={() => setHovered(null)}
               className={`marker-hit ${c.flag === selected ? "on" : ""} ${c.firsts ? "has-lead" : ""}`}
-              aria-label={`${c.name}: ${c.appearanceCount} rankings${c.firsts ? `, #1 in ${leads.map((l) => l.title).join(", ")}` : ""}. Open details`}
               ref={(el) => {
                 hitRefs.current[i] = el;
               }}
             >
+              <span className="sr-only">{c.name} · {c.appearanceCount} rankings</span>
               {c.firsts > 0 && (
-                <span className="badges">
+                <span className="badges" aria-hidden="true">
                   {leads.slice(0, 3).map((l) => (
                     <span className="badge" key={l.id}>
                       <Mark icon={l.icon} logo={l.logo} />
@@ -529,7 +558,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
                   {c.leadCount > 3 && <span className="badge more">+{c.leadCount - 3}</span>}
                 </span>
               )}
-              {(hovered === c.flag || selected === c.flag) && <span className="tip">
+              {(hovered === c.flag || selected === c.flag) && <span className="tip" aria-hidden="true">
                 <b>
                   {c.flag} {c.name}
                 </b>

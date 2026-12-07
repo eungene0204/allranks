@@ -1,12 +1,43 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-07: 공유 카드 렌더링을 `src/lib/card.tsx`(`renderCard`, Inter 글꼴을 `assets/fonts/`에서 `readFile`로 1회 로드)로 모았다. 카드 경로·OG 이미지·`/studio`(서버 페이지 + 클라이언트 `Studio`)가 같은 렌더러를 쓴다. 문구 덮어쓰기는 `studioAllowed()`(개발 또는 `STUDIO_KEY`)에서만 받는다. 브랜드 규칙은 `docs/brand-style-guide.md`.
+
+2026-12-07: 랭킹 스토리 계층 `src/lib/story.ts`(헤드라인·핵심 요약·카드/임베드 막대)와 외부 자산용 브랜드 토큰 `src/lib/brand.ts`를 추가했다. 공유 카드는 `ranking/[id]/card/route.tsx`(`next/og`), 임베드는 레이아웃을 거치지 않는 Route Handler `embed/ranking/[id]/route.ts`가 HTML을 직접 반환한다. 클라이언트 `RankingShare`가 링크 복사·카드 다운로드·임베드 코드 복사를 담당한다.
+
+2026-11-28: EF 영어능력지수 2026판 상위 10개를 기존 수동 랭킹 JSON, 출처 접근 기록, SEO 스냅샷에 추가했다.
+
+2026-11-27: 컬럼 발행일마다 기존 `YYYY-MM-DD.json`과 `YYYY-MM-DD-2.json` 두 파일을 허용한다. 홈은 최신 두 편을 표시하고 아카이브는 전체 공개 글을 유지한다.
+
+2026-11-27: 홈과 아카이브가 공유하는 컬럼 그리드는 `auto-fit`으로 빈 열을 접는다.
+
+2026-11-27: 컬럼은 `data/columns/`에서 읽는다. 홈, 아카이브, 상세, RSS와 사이트맵은 한국 시간 기준 공개일에 도달한 검증 완료 컬럼을 표시한다. 로컬 작업 트리의 첫 글은 현재 체크아웃의 검증된 WJP 랭킹 ID `rule-of-law-index-2026`을 연결한다.
+
+2026-10-29: 상관관계 섹션의 초기 HTML에는 상위 3개만 렌더링하고 나머지는 사용자 요청 시 공개 랭킹 전용 no-store API로 불러온다. ISR 응답 크기를 줄이면서 전체 비교와 출처를 유지한다.
+
+
+2026-10-28: 전체 적격 국가 지표 비교를 Vercel 프로덕션에 배포했다 (dpl_2WJMZVsQeZsYhTS4ZpRgHz729PrX). 기존 미커밋 랭킹 데이터 변경은 배포에서 제외했다.
+
+
+2026-10-28: 상관관계 비교 대상을 같은 카테고리와 고정 지표에서 모든 공개 국가 랭킹으로 확장했다. 기간·표본·분산 조건을 충족하는 모든 쌍을 절대 계수 순으로 표시하고 국가 값 매핑을 랭킹 객체별로 캐시한다. 다중 비교의 우연한 상관관계 가능성을 설명한다.
+
+
+2026-10-28: 일일 자동화 실행 스크립트가 기존 체크아웃 변경을 삭제하지 않고 보존하며, 스킬이 이전 실행의 변경을 검토·통합하도록 수정했다.
+
+2026-10-28: 록 곡 200위 목록을 Vercel 프로덕션에 배포하고 원출처 HTTP 200 접속 기록을 편집 검사에 추가했다.
+
+2026-10-28: Rolling Stone의 2026-10-27 21세기 록 곡 편집 순위 200개를 entertainment의 원출처 검증 수동 자료로 추가했다. 순위 위치를 실제 점수처럼 시각화하지 않도록 해당 목록의 방사형 차트와 값 막대를 생략하며, 제목 또는 아티스트·연도 검색을 지원한다. 원문은 2000년 곡도 포함하므로 발행처의 연도 표기를 유지한다.
+
+2026-10-28: 상관관계 분석 서버 컴포넌트·계산 모듈을 Vercel 프로덕션 `allranks.world`에 배포했다(배포 ID `dpl_2zMpazaJCDzvgxXk8DHPNvYuLnML`). HEAD 기반 별도 배포본에 분석 기능·관련 문서만 포함하여 기존 미커밋 랭킹 데이터 변경은 제외했다.
+
+2026-10-27: 공통 랭킹 상세에 `RankingCorrelations` 서버 컴포넌트와 순수 계산 모듈 `ranking-correlations.ts`를 추가했다. 공개 스냅샷의 고유 국가 코드만 일대일 매칭하고 동일 연도·월, 공통 표본 20개 이상 및 양쪽 50% 이상 포함을 요구한다. 공통 표본 내 평균 동률 순위의 Pearson 계수로 Spearman ρ를 계산한다. 고정 맥락 지표와 같은 카테고리에서 계수와 무관하게 최대 3개를 선택하여 서버 SVG 산점도·해석·표본 범위·출처 링크를 렌더링한다. 원자료와 검증 플래그는 변경하지 않았다.
+
 2026-10-23: 랭킹 상세 JSON-LD는 AllRanks를 편집 해설 작성자로 표시한다. 출처 라이선스가 확인된 자료만 `Dataset`으로 표시하며, 라이선스 미기재 자료는 `Article`에서 원출처를 직접 연결한다. 미기재 라이선스는 추정하지 않는다.
 
 2026-10-23: 모든 랭킹 상세 페이지의 본문 순서를 통일했다. 지원되는 추이 그래프·랭킹 시각화·수치 비교·전체 순위표를 해석 섹션보다 먼저 렌더링하고, 요약·포함 범위·심층 편집 해설을 그 뒤에 둔다. 출처와 방법론 문맥은 페이지 하단에 유지한다.
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-10-23 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-07 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -106,7 +137,10 @@ src/
     page.tsx                         홈 (지구본 + 랭킹 카드, 카테고리 탐색은 헤더에서 제공)
     popular/page.tsx                 전체 인기 세계 랭킹 목록
     latest/page.tsx                  전체 최신 세계 랭킹 목록
-    ranking/[id]/page.tsx            랭킹 상세
+    ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
+    ranking/[id]/card/route.tsx      랭킹 공유 카드 PNG (wide / square / portrait / story, 템플릿 bars·leader, OG 이미지 겸용)
+    studio/page.tsx                  내부 그래픽 스튜디오 (개발 또는 STUDIO_KEY에서만, noindex)
+    embed/ranking/[id]/route.ts      외부 iframe용 독립 HTML 차트 (noindex,follow, frame-ancestors *)
     category/[id]/page.tsx           카테고리별 목록
     country/[code]/page.tsx          국가 상세 (국가 한정 랭킹 + 세계 랭킹 내 순위)
     search/page.tsx, loading.tsx     검색 결과(랭킹 48개씩 페이지 분할) 및 즉시 전환용 로딩 화면
@@ -117,10 +151,15 @@ src/
     RankingCard / RankingTable / RankingViz(상단 시각화 디스패처) / RankingMap(`map`) / viz/(Treemap·Regions·Packed·Waffle·Strip·Histogram·Scatter·Diverging·Bubbles·Podium·Lollipop·Radial) / RankingInsights(표 아래 자동 해설) / RankBadge / SourceLine / Header / Mark
     CountryRegional.tsx 국가 상세의 국내 랭킹 칩 탭과 선택된 순위표(첫 순위만 초기 전달, 탭 선택 시 API 로딩)
     CountryWorldRankings.tsx 세계 순위 첫 48개만 초기 전달, 이후 페이지는 국가 API에서 조회하고 브라우저 메모리에 캐시
+    Studio.tsx          그래픽 스튜디오 편집기(Client Component): 랭킹 검색, 템플릿·규격·문구, 미리보기, 다운로드, 캡션 복사
+    RankingShare.tsx    랭킹 상세 공유 바(Client Component): 링크 복사, 카드 3종 다운로드, iframe+출처 링크 임베드 코드 복사
     SearchForm.tsx      홈·검색 결과 페이지 공유 검색 폼(Client Component). 입력 70ms 뒤 국가·랭킹 자동완성 제공. Enter/Search 제출 시 전체 검색 결과로 이동
     Header.tsx          로고·카테고리 탐색·검색 아이콘, 공용 생성 사전으로 활성 카테고리 표시
   lib/
     types.ts            웹과 스크립트가 공유하는 타입 (RankingFile 등)
+    story.ts            랭킹 헤드라인·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)
+    brand.ts            CSS 변수를 쓸 수 없는 이미지·임베드용 브랜드 색상, 카드 규격·템플릿
+    card.tsx            공유 카드 렌더러(next/og ImageResponse + Inter), studioAllowed (server-only)
     categories.ts       카테고리 정의 (7개로 통합: economy, education, tech, ai, society, energy, world)
     data.ts             JSON 로더 + 집계 (server-only)
     format.ts           값 포맷, 순위 계산, 국기 이모지
@@ -210,8 +249,8 @@ npm run agent -- run          (수동 전체 갱신+발굴; 일일 실행은 로
 - `GlobeExplorer`는 서버에서 축약한 `GlobeCountry[]`를 받는 클라이언트 컴포넌트다. 국가별 전체 랭킹 이력 대신 요약 6개·1위 배지 3개·지역 아이콘 8개와 전체 개수만 전달해 랭킹 증가에 따른 직렬화·hydration 비용을 제한한다.
 - 국기 툴팁은 `src/app/globals.css`에서 최대 360px(화면 폭이 좁으면 화면 너비에서 좌우 여백을 뺀 폭)로 제한한다. 긴 랭킹 제목이 `min-width:max-content`로 툴팁 폭을 밀어내지 않도록 최소 너비를 0으로 두고 텍스트를 말줄임 처리한다.
 - 지구본은 Canvas와 d3 orthographic 투영을 유지한다. 회전·드래그·줌 중에는 110m 지도와 완화된 투영 정밀도를 사용하고 확대 정지 상태에서는 비동기로 로드한 50m 지도로 전환한다. 투영은 캔버스 영역으로 클리핑한다.
-- 국기 라벨 정렬·문자 폭을 캐시한다. 국기 링크는 원래의 `left/top` 좌표와 Canvas 이모지 렌더링을 유지하며, 표시·히트 영역 변경만 반영한다. 숨긴 국기 링크는 키보드 탐색에서 제외한다.
-- 회전·줌 보간은 rAF 경과 시간 기준이며 휠/핀치 조작 시 자동 회전을 종료한다. 화면 밖·비활성 탭에서는 그리기를 생략한다. 지구본 영역의 터치 드래그는 브라우저 페이지 스크롤 대신 지구본 회전에 사용한다.
+- 국기 라벨 정렬·문자 폭을 캐시하고, 국기 이모지는 기본·강조 모양별로 작은 캔버스에 그려 프레임마다 재사용한다. 표시 중인 링크는 국기와 같은 투영 좌표에서 CSS `translate`로 이동하며, 숨긴 링크는 키보드 탐색에서 제외한다.
+- 회전·줌 보간은 rAF 경과 시간 기준이며 자동 회전에도 같은 프레임 주기를 적용한다. 휠/핀치 조작 시 자동 회전을 종료하고 화면 밖·비활성 탭에서는 그리기를 생략한다. 지구본 영역의 터치 드래그는 브라우저 페이지 스크롤 대신 지구본 회전에 사용한다.
 - 국가 순위 집계: 1위 횟수 → 3위 이내 횟수 → 등장 횟수 → 이름순.
 - 사이트 URL은 `src/lib/site.ts`의 `SITE_URL`(`NEXT_PUBLIC_SITE_URL`, 없으면 `https://allranks.world`)을 사이트맵과 `metadataBase`에서 사용한다. 호스팅은 Vercel.
 - 서비스 브랜드 마크는 `public/brand/logo-r-c-512.png` 한 자산을 헤더와 `src/app/icon.png` 앱 아이콘에서 공유한다. 헤더는 마크 옆에 서비스명을 표시한다.
@@ -478,3 +517,74 @@ E-E-A-T 콘텐츠 개선과 검증된 수동 랭킹 4개를 Vercel deployment `d
 ## 2026-10-25 로컬 일일 수집·배포 스킬
 
 사용자 스킬 `allranks-daily-local-deploy`를 추가했다. 로컬 AllRanks 저장소에서 자동 파이프라인 갱신과 에이전트 신규 랭킹 수집 후, 어시스턴트가 원출처를 직접 대조해 수동·에이전트 자료의 검증 책임을 수행한다. 검증된 변경만 검증·빌드 후 Vercel Production에 배포하며, 미검증 자료는 공개하지 않는다. 작업 트리 오염 시 중단하고 기존 변경을 건드리지 않는다. macOS LaunchAgent `world.allranks.daily-local-deploy`를 현지시간 00:00에 등록했다. 실행 로그는 `~/Library/Logs/allranks-daily-local-deploy.log`에 남는다. LaunchAgent는 사용자가 로그인한 세션에서 실행된다.
+
+## 2026-10-25 Codex 직접 랭킹 수집 검증
+
+일일 스킬은 별도 Anthropic 모델 대신 LaunchAgent가 시작한 Codex가 직접 후보 조사·원문 대조·JSON 등록을 수행하도록 조정했다. `npm run agent:plan`으로 기존 범위를 확인하고 새 후보는 공식 출처에서 직접 수집한다. 전체 `npm run data:update`는 3,475 파이프라인을 처리해 일일 작업에 과도하므로, 특정 자동 랭킹 갱신이 필요할 때 해당 ID만 지정한다. WJP Rule of Law Index 2026 공식 CSV에서 143개국·관할구역 전체 점수와 순서를 대조해 `rule-of-law-index-2026`을 추가했다. 연속된 기존 자동 파이프라인 시험에서는 GlobalPetrolPrices의 2026년 10월 휘발유 가격 갱신을 수집했다.
+
+## 2026-10-25 일일 수집 자동화 격리 실행
+
+일일 수집은 사용자 저장소 작업 트리와 분리된 `/Users/eugene/.codex/automations/allranks-daily-local-deploy/repo` 체크아웃에서 실행한다. 런처가 `origin/main`을 기준으로 이 전용 체크아웃을 동기화하고 Vercel 프로젝트 연결 정보를 전달한 뒤 Codex 스킬을 호출한다. 수집 결과는 검증·빌드 완료 후 `main`에 커밋·푸시하고 프로덕션 배포해 다음 날 카탈로그에 반영한다. 사용자 작업 트리의 변경은 읽거나 배포에 포함하지 않는다.
+
+## 2026-10-31 GA4 조회 CSV 분석
+
+분석 데이터 확인: GA4 CSV는 페이지 제목 기준으로 집계되어 URL별 미조회 판정에 직접 사용할 수 없다. 현재 공개 JSON 제목과 대조할 때 제목 변경·삭제·번역 및 빈 제목을 별도로 고려해야 한다. 서비스 구조와 코드는 변경하지 않았다.
+
+## 2026-10-31 Fast Origin Transfer 절감
+
+국가 페이지는 searchParams 기반 페이지네이션으로 동적 렌더링되므로 /country/:code에만 Vercel-CDN-Cache-Control: public, s-maxage=86400을 설정한다. 공개 배포 스냅샷이며 개인정보는 없다. URL별 CDN 캐시를 사용하고 배포 시 갱신한다. 사이트맵은 force-static으로 배포 시 생성한다. API·하위 공유 이미지 경로에는 이 정책을 확장하지 않는다.
+
+
+## 2026-11-04 온페이지 SEO 진단
+
+운영 HTML 및 로컬 구현 진단 완료. 대표 응답 SEO 검사 통과. 검색 빈 결과 index 허용, 상세/국가 복수 H1, 핵심 요약 위치, 구조화 데이터 작성 주체와 HTML 크기를 개선 후보로 기록했다. 기능·랭킹·배포 변경 없음. 상세: `docs/audits/2026-11-04-onpage-seo.md`, 응답 증빙: `docs/audits/2026-11-04-seo-responses.json`. 후속: 우선순위별 수정 및 배포 14일 뒤 검색 성과 비교.
+
+
+## 2026-11-04 온페이지 개선 구현
+
+완료: 내부 검색은 noindex/follow(크롤링 허용 유지), 로딩 UI의 H1 제거, 홈 주제와 브랜드 제목 명확화, 상세 요약/기준/출처를 표 위로 이동, 저장된 short 제목 우선 및 설명용 지표 접미사 정리, Dataset creator를 원 제공자로 표시하고 실제 updatedAt을 dateModified로 제공했다. Article 발행일은 근거가 없어 생성하지 않았다. 해설 lead는 실제 데이터에서 산출한 관측 결과로 시작한다. 홈 지도 110m 지형을 동적 청크로 분리하고 lead preview에서 사용하지 않는 필드를 제거했다. 공유 제목의 브랜드 중복도 방지한다.
+
+검증: 프로덕션 빌드(Next.js 보안 알림 이후 재실행) 및 타입 검사 성공. 로컬 프로덕션 seo-check 통과, 대표 4종 H1=1, 빈 검색 noindex, 표 앞 요약, Dataset creator/dateModified 검사 통과. 증빙은 docs/audits/2026-11-04-onpage-after.json 및 onpage-assertions.json. 홈 HTML 610,134바이트로 이전 운영 566,135바이트보다 크다. 기존 미배포 작업이 포함된 로컬과 운영의 비교이므로 이번 변경의 순수 증감으로 해석하지 않으며 응답 크기 개선 완료를 주장하지 않는다. 추가 분리/압축 및 모바일/CrUX 실측 필요. Next.js 16.4.0 보안 업데이트 권고가 발생했다.
+
+상태: 로컬 구현 완료, 운영 미배포. 랭킹 원장/검증 플래그를 이번 작업에서 변경하지 않음. 날짜가 확인되지 않은 Article 발행일은 미기입. GSC/네이버 계정 지표·외부 구조화 데이터 검사·모바일 화면 검증은 미수행. 배포일+14일(11월 4일 배포 시 11월 18일)에 색인 검색 URL 수, 노출/클릭/CTR과 실사용 성능을 비교한다.
+
+
+## 2026-11-04 Next.js 보안 업데이트
+
+Next.js를 16.4.0에서 16.4.3으로 고정하고 lockfile의 Next.js/env/SWC 관련 의존성을 함께 갱신했다. 별도 worktree `allranks-onpage-security`에서 현재 미커밋 온페이지 변경을 포함해 호환성을 검증한 뒤 의존성 파일만 원 작업 폴더에 반영했다.
+
+증빙: `docs/audits/2026-11-04-security-seo.json`, `docs/audits/2026-11-04-npm-audit.json`.
+
+
+## 2026-11-04 프로덕션 반영 완료
+
+온페이지 SEO·Next.js 16.4.3 변경 커밋 d7c6d26을 origin/main에 푸시하고 배포 dpl_D9JUsW6ZmXyQb1UCyRvbWF1X5mAM을 프로덕션에 반영했다. Vercel Ready 및 allranks.world 별칭 확인. 운영 seo-check 전체 통과, 홈/상세/국가/빈 검색 결과 H1 각각 1개, 빈 검색 noindex/follow와 표 앞 상세 요약 검사 통과. 배포본 3,415개 데이터 검증 오류·경고 0, 타입/빌드 통과. 새 랭킹 원장은 수정하지 않았다. 운영 증빙: docs/audits/2026-11-04-production-seo.json(원 작업 폴더). 11월 18일 검색 성과 재측정 예정이며 별도 자동 예약은 설정하지 않았다.
+
+
+## 2026-11-08 AI 랭킹 21개 추가
+
+기존 JSON 스냅샷 구조와 공개 필터를 유지하면서 AI 모델/에이전트 랭킹 21개를 entityType:product로 추가했다. 국가 집계에는 포함하지 않는다. LiveBench v2 가중평균, v1 과제→영역→종합 평균, SWE-bench 공식 제출별 해결률을 저장한다. 공식 원자료·배포 JS·SHA-256·전수 대조 기록은 docs/audits/2026-11-08-ai-rankings/에 보관한다. 클라이언트 카탈로그 재생성 완료. UI/런타임 코드는 수정하지 않았다.
+
+
+## 2026-11-08 로컬 개발 서버 복구
+
+로컬 개발 서버의 Next.js 16.4.0 프로세스와 설치된 16.4.3 패키지가 혼용되어 instrumentation 함수 오류로 HTTP 500이 발생했다. 서버 종료 후 기존 관리 프로세스가 16.4.3으로 자동 재기동하여 복구했다. 구조 및 앱 코드 변경은 없다.
+
+
+## 2026-11-08 AI 랭킹 운영 배포 완료
+
+AI 랭킹 21개/1,147개 평가 행 추가 커밋 fcb2bfe를 main에 반영하고 Vercel dpl_2XNfiiVzYdu4bGhYfaLPaLbbUVcW를 운영 배포했다. READY 및 allranks.world의 해당 배포 연결을 확인했다. 최신 main의 기존 AI 자료를 포함해 AI 카테고리는 총 35개다. 운영 신규 상세 21개 HTTP 200, 제목/1위 일치, AI 카테고리·사이트맵의 신규 ID 21개 포함, 검색 HTTP 200 및 존재하지 않는 상세 HTTP 404를 확인했다. 데이터 검증 3,440개 오류·경고 0, 타입 검사/프로덕션 빌드 통과. 이번 추가 자료에 미검증 초안은 없다. 원 작업 폴더의 다른 미완료 변경은 배포에서 제외했다. 증빙: docs/audits/2026-11-08-ai-rankings/production-http-checks.json 및 deployment.json.
+
+## 2026-11-27 검색 발견·콘텐츠 출처 아키텍처
+
+- Next.js App Router를 유지하고 16.4.6으로 패치했다. 홈·가이드·컬럼·사이트맵은 정적으로 생성하고, 일부 랭킹은 빌드 시 생성하며 나머지는 요청 시 생성한다. 국가·카테고리·검색은 페이지 번호 또는 검색어에 따라 서버에서 HTML을 렌더링한다.
+- `src/lib/seo.ts`에서 canonical, 색인 메타, 페이지 번호 검사와 사이트·조직 식별자를 관리한다. `Breadcrumbs`는 같은 링크 목록으로 화면 탐색과 JSON-LD를 만든다. 랭킹은 전체 제목을 메타에 사용하고, 출처 라이선스를 명확히 확인할 수 있는 표만 `Dataset`으로 기술한다.
+- 홈 국가 목록과 국가별 지역 랭킹 목록을 서버 HTML 링크로 제공한다. 유효한 페이지 별칭은 한 번의 308로 정규화한다. 존재하지 않는 국가·목록 페이지는 렌더를 시작하기 전에 404로 처리한다.
+- 사이트맵 날짜는 랭킹 내용 해시와 컬럼 발행일을 기준으로 한다. 가이드의 출처 검토일은 본문에 표시한다. 검색 페이지와 보조 JSON API의 색인은 각각 메타 및 응답 헤더로 제외한다.
+- 공개 응답 회귀 검사는 기존 GitHub Actions에서 실행한다. 전체 canonical URL의 HTTP·제목·설명을 확인할 때는 `SEO_CHECK_ALL=1 npm run seo:check -- <base-url>`을 사용한다. 운영 지표와 검증 범위는 [SEO·AEO·GEO 보고서](SEO-AEO-GEO-REPORT.md)에 기록한다.
+
+## 2026-11-29 AEO·GEO 인용 정보
+
+- `src/lib/insights.ts`는 표의 공통 순위·값 표시 함수를 사용해 랭킹 요약을 만든다. 상세 페이지는 지표명, 기준 기간, 핵심 결과와 출처 링크를 초기 HTML의 같은 문단에 넣는다. 검색 설명도 같은 결과 생성 함수를 사용한다.
+- `/llms.txt`는 빌드 시 생성한다. 대표 랭킹의 제목·기준 기간·출처는 공개 필터가 적용된 `getRanking()`에서 읽고, 링크는 공통 canonical 함수로 만든다. RSS와 XML 사이트맵은 `Optional`에 목록화한다.
+- 기존 HTTP 회귀 검사가 /llms.txt의 텍스트 응답, 대표 URL과 사이트맵의 일치, 미공개 랭킹 제외, 랭킹 인용 문단, 검색·사용자 요청용 AI User-Agent 6종의 응답을 검증한다.

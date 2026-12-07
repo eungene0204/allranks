@@ -9,25 +9,32 @@ import RankBadge from "./RankBadge";
 const LOG_BAR_FLOOR = 10_000_000;
 
 export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
+  const editorialSongs = r.id === "rolling-stone-best-rock-songs-21st-century-2026";
   const [filter, setFilter] = useState("");
   const [reversed, setReversed] = useState(false);
+  const [byName, setByName] = useState(false);
   const all = useMemo(() => ranked(r), [r]);
   const max = Math.max(...all.map((x) => x.value));
 
   const q = filter.trim().toLowerCase();
-  let rows = all.filter((x) => x.name.toLowerCase().includes(q));
+  let rows = all.filter((x) => `${x.name} ${x.detail ?? ""}`.toLowerCase().includes(q));
+  if (byName) rows = [...rows].sort((a, b) => a.name.localeCompare(b.name));
   if (reversed) rows = [...rows].reverse();
 
   return (
-    <>
+    <section className="ranking-full" aria-labelledby="full-ranking-title">
+      <h2 id="full-ranking-title">Full ranking · {all.length} entries</h2>
       <div className="toolbar">
         <input
           type="search"
-          placeholder="Filter by name…"
+          placeholder="Filter by name or details…"
           aria-label="Filter entries"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         />
+        <button type="button" aria-pressed={byName} onClick={() => setByName((v) => !v)}>
+          {byName ? "Sort by rank" : "Sort A–Z"}
+        </button>
         <button type="button" onClick={() => setReversed((v) => !v)}>
           ⇅ Reverse order
         </button>
@@ -61,8 +68,8 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
                 </span>
                 {x.logo && ((!r.scope && !r.entityType) || r.entityType === "bank") && <span className="muted">{x.flag}</span>}
               </th>
-              <td className="track" aria-label="Relative value">
-                <div className="fill" style={{ width: `${pct.toFixed(1)}%` }} />
+              <td className="track" aria-label={editorialSongs ? undefined : "Relative value"}>
+                {!editorialSongs && <div className="fill" style={{ width: `${pct.toFixed(1)}%` }} />}
               </td>
               <td className="val">{formatValue(r, x.value)}</td>
             </tr>
@@ -70,6 +77,7 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
         })}
         </tbody>
       </table>
-    </>
+      {q && <p className="muted" role="status">{rows.length} of {all.length} entries match.</p>}
+    </section>
   );
 }

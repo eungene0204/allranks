@@ -1,0 +1,161 @@
+{
+  "id": "eu-online-shopping-internet-users-2025",
+  "title": "Online Shopping Among Internet Users in EU Countries (2025)",
+  "category": "tech",
+  "icon": "🛒",
+  "desc": "Share of internet users aged 16 to 74 who bought or ordered goods or services online for private use during the 12 months before the 2025 survey, across all 27 EU member states.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Individuals Using the Internet for Buying Goods or Services (tin00096)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00096?lang=en&time=2025",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-commerce_statistics_for_individuals"
+    ],
+    "verified": true,
+    "note": "On 2026-11-30 (Korea time) the AllRanks assistant (Codex) matched all 27 member-state names and two-decimal values to Eurostat’s 2025 IND_TOTAL, I_BLT12 and PC_IND_ILT12 series and checked the population and recall window in the e-commerce report. This survey estimate uses only people aged 16 to 74 who used the internet in the previous 12 months as the denominator. The EU aggregate and non-members are excluded. The ranking sorts the official values descending."
+  },
+  "updatedAt": "2026-11-29T15:11:17.257640+00:00",
+  "items": [
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 95.26
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 94.42
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 91.18
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 90.14
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 88.02
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 85.18
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 83.76
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 83.75
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 83.39
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 81.04
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 80.81
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 80.34
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 77.04
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 76.05
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 75.64
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 74.12
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 73.45
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 73.15
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 72.46
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 72.41
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 72.27
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 70.77
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 67.6
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 67.25
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 63.57
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 61.72
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 57.01
+    }
+  ]
+}

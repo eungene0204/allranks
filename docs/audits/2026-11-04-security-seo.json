@@ -1,0 +1,103 @@
+{
+  "base": "http://localhost:3202",
+  "checkedAt": "2026-11-03T19:07:48.005Z",
+  "unpublishedChecked": 0,
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 609585,
+      "milliseconds": 71
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 68,
+      "milliseconds": 7
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "bytes": 1043,
+      "milliseconds": 5
+    },
+    {
+      "path": "/search?q=india",
+      "status": 200,
+      "bytes": 353014,
+      "milliseconds": 1358
+    },
+    {
+      "path": "/ranking/wbx-lp-lpi-trac-rk",
+      "status": 200,
+      "bytes": 337625,
+      "milliseconds": 90
+    },
+    {
+      "path": "/country/IN",
+      "status": 200,
+      "bytes": 174787,
+      "milliseconds": 238
+    },
+    {
+      "path": "/country/IN?page=2",
+      "status": 200,
+      "bytes": 180033,
+      "milliseconds": 27
+    },
+    {
+      "path": "/category/economy",
+      "status": 200,
+      "bytes": 118887,
+      "milliseconds": 14
+    },
+    {
+      "path": "/category/economy?page=2",
+      "status": 200,
+      "bytes": 114229,
+      "milliseconds": 10
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "bytes": 17411,
+      "milliseconds": 7
+    },
+    {
+      "path": "/methodology",
+      "status": 200,
+      "bytes": 42932,
+      "milliseconds": 6
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "bytes": 17145,
+      "milliseconds": 6
+    },
+    {
+      "path": "/latest",
+      "status": 200,
+      "bytes": 159107,
+      "milliseconds": 9
+    },
+    {
+      "path": "/popular",
+      "status": 200,
+      "bytes": 70254,
+      "milliseconds": 7
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "bytes": 433399,
+      "milliseconds": 6
+    },
+    {
+      "path": "/seo-check-nonexistent",
+      "status": 404,
+      "bytes": 10022,
+      "milliseconds": 8
+    }
+  ]
+}

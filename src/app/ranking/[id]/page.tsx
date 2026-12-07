@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbs, pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import RankingCorrelations from "@/components/RankingCorrelations";
 import RankingComparison from "@/components/RankingComparison";
 import RankingReading, { RankingCoverage } from "@/components/RankingReading";
 import { supportsSnapshotComparison } from "@/lib/ranking-content";
@@ -11,13 +12,39 @@ import RankingHistory from "@/components/RankingHistory";
 import RankingContext from "@/components/RankingContext";
 import RankingViz from "@/components/RankingViz";
 import RankingTable from "@/components/RankingTable";
+import RankingShare from "@/components/RankingShare";
 import SourceLine from "@/components/SourceLine";
 import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
 import { flagEmoji, ranked } from "@/lib/format";
-import { rankingSnippet, rankingSummary } from "@/lib/insights";
+import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insights";
+import { rankingHeadline, rankingTakeaways } from "@/lib/story";
 import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import { supportsHistory } from "@/lib/ranking-history";
+import type { Ranking } from "@/lib/types";
+
+function datasetLicense(license: string | undefined) {
+  if (license === "CC BY 4.0" || /^CC BY 4\.0 \((GeoNames|Epoch AI|Our World in Data)\)$/.test(license ?? "")) {
+    return "https://creativecommons.org/licenses/by/4.0/";
+  }
+  if (/^CC0 1\.0 \((OpenAlex|Wikidata)\)$/.test(license ?? "")) return "https://creativecommons.org/publicdomain/zero/1.0/";
+  if (license === "Open Government Licence v3.0") return "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
+  if (license === "Public domain (OurAirports)") return "https://ourairports.com/data/";
+}
+
+function rankingSchema(r: Ranking, path: string) {
+  const page = pageSchema(path, r.title);
+  const license = datasetLicense(r.source.license);
+  if (!license || !r.source.url) return { "@context": "https://schema.org", ...page };
+  const datasetId = `${page.url}#dataset`;
+  return { "@context": "https://schema.org", "@graph": [
+    { ...page, mainEntity: { "@id": datasetId } },
+    { "@type": "Dataset", "@id": datasetId, name: r.title, description: r.desc, url: page.url,
+      inLanguage: page.inLanguage, temporalCoverage: String(r.asOf ?? r.year), license, citation: r.source.url,
+      isBasedOn: { "@type": "CreativeWork", name: r.source.name, url: r.source.url },
+      publisher: page.publisher, mainEntityOfPage: { "@id": page["@id"] } },
+  ] };
+}
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -33,57 +60,61 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getRanking((await params).id);
   if (!r) notFound();
-  return pageMetadata(`${r.title} (${r.asOf ?? r.year})`, rankingSnippet(r), `/ranking/${r.id}`);
+  return pageMetadata(`${rankingSearchTitle(r)} (${r.asOf ?? r.year})`, rankingSnippet(r), `/ranking/${r.id}`, `/ranking/${r.id}/card`);
 }
 
 export default async function RankingPage({ params }: Props) {
   const r = getRanking((await params).id);
   if (!r) notFound();
   const c = getCategory(r.category)!;
-  const sample = r.source.kind === "manual" && r.source.verified === false;
+  const path = `/ranking/${r.id}`;
+  const hasHistory = supportsHistory(r);
+  const takeaways = rankingTakeaways(r);
   return (
     <>
-      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: c.name, path: `/category/${c.id}` }, { name: r.title, path: `/ranking/${r.id}` }])} />
-      {r.source.license && <JsonLd data={{ "@context": "https://schema.org", "@type": "Dataset", "@id": `${SITE_URL}/ranking/${r.id}#dataset`,
-        name: r.title, description: r.desc, url: `${SITE_URL}/ranking/${r.id}`, inLanguage: "en",
-        temporalCoverage: String(r.asOf ?? r.year), citation: r.source.url,
-        license: r.source.license,
-        isBasedOn: r.source.url ? { "@type": "CreativeWork", name: r.source.name, url: r.source.url } : undefined,
-        creator: { "@id": `${SITE_URL}/#organization` },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      }} />}
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", "@id": `${SITE_URL}/ranking/${r.id}#explanation`,
-        headline: `${r.title}: definition, interpretation and limits`, inLanguage: "en",
-        author: { "@type": "Organization", name: "AllRanks", url: `${SITE_URL}/editorial-policy` },
-        isBasedOn: r.source.license ? { "@id": `${SITE_URL}/ranking/${r.id}#dataset` }
-          : r.source.url ? { "@type": "CreativeWork", name: r.source.name, url: r.source.url } : undefined,
-        mainEntityOfPage: `${SITE_URL}/ranking/${r.id}` }} />
+      <JsonLd data={rankingSchema(r, path)} />
       <div className="page-head">
-        <div className="crumbs">
-          <Link href="/">Home</Link> / <Link href={`/category/${c.id}`}>{c.name}</Link>
-        </div>
+        <Breadcrumbs items={[{ name: c.name, path: `/category/${c.id}` }, { name: r.title, path }]} />
         <h1>{r.title}</h1>
+        <p className="ranking-dek">{rankingHeadline(r)}</p>
       </div>
-      {(r.scope || sample || (r.source.kind === "agent" && r.source.verified === false)) && <div className="meta">
-        {r.scope && (
+      {r.scope && <div className="meta">
           <Link className="chip" href={`/country/${r.scope}`}>
             {flagEmoji(r.scope)} See all of this country’s rankings →
           </Link>
-        )}
-        {sample && <span className="chip chip-warn" title="Sources are linked below; the editorial ranking has not been independently verified.">Editorial shortlist · verification pending</span>}
-        {r.source.kind === "agent" && r.source.verified === false && <span className="chip chip-warn">AI-collected · unverified</span>}
       </div>}
-      {supportsHistory(r) && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
-      <RankingViz ranking={r} />
-      {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} period={r.asOf ?? String(r.year)} />}
-      <RankingTable ranking={r} />
+      <figure className="ranking-hero">
+        <RankingViz ranking={r} />
+        <figcaption>
+          {takeaways.length > 0 && <section className="ranking-takeaways" aria-labelledby="takeaways-title">
+            <h2 id="takeaways-title">Key takeaways</h2>
+            <ul>{takeaways.map((line) => <li key={line}>{line}</li>)}</ul>
+          </section>}
+          <p className="muted ranking-hero-meta">Reference: {r.asOf ?? r.year} · Unit: {r.unit} · {r.items.length} listed entries.
+            {hasHistory && <>{" "}<a className="history-jump" href="#ranking-history-title">See how this changed year by year ↓</a></>}
+          </p>
+          <SourceLine ranking={r} />
+        </figcaption>
+      </figure>
+      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} />
       <section className="ranking-summary" aria-labelledby="ranking-summary-title">
         <h2 id="ranking-summary-title">At a glance</h2>
-        <p>{rankingSummary(r)}</p>
+        <p>
+          {rankingSummary(r)} The data come from{" "}
+          {r.source.url ? <a href={r.source.url}>{r.source.name}</a> : r.source.name}.
+        </p>
       </section>
+      {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} period={r.asOf ?? String(r.year)} />}
+      <RankingTable ranking={r} />
+      {hasHistory && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
+
+      {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <section className="ranking-summary" aria-labelledby="rock-reading-title">
+        <h2 id="rock-reading-title">How to read this list</h2>
+        <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>
+      </section>}
       <RankingCoverage ranking={r} />
+      <RankingCorrelations ranking={r} />
       <RankingReading ranking={r} />
-      <SourceLine ranking={r} />
       <RankingContext ranking={r} />
     </>
   );

@@ -1,7 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("World rankings", "Compare countries across universities, GDP, prices and more. Explore rankings with original sources and reference years.", "/");
+export const metadata = pageMetadata("World rankings – AllRanks", "Compare countries across universities, GDP, prices and more. Explore rankings with original sources and reference years.", "/");
 
+import ColumnCards from "@/components/ColumnCards";
+import { publishedColumns } from "@/lib/columns";
 import FooterFaq from "@/components/FooterFaq";
 import ReadingGuideCards from "@/components/ReadingGuideCards";
 import SearchForm from "@/components/SearchForm";
@@ -28,10 +30,10 @@ export default function HomePage() {
           <span><b>{countries.length}</b> countries</span>
         </div>
         <h1 id="home-headline">
-          <span className="hero-headline-line">No country tops</span>{" "}
-          <em>everything<span className="hero-period">.</span></em>
+          <span className="hero-headline-line">World rankings.</span>{" "}
+          <em>Compare countries<span className="hero-period">.</span></em>
         </h1>
-        <p>From universities to GDP, fuel to Big Macs.<br className="hero-copy-break" /> Discover where each country stands.</p>
+        <p>Compare countries using rankings with original sources and reference years.<br className="hero-copy-break" /> Discover where each country stands.</p>
         <div className="hero-explore-cue" aria-hidden="true">
           <span>One world. A thousand perspectives.</span>
           <span className="hero-cue-line" />
@@ -43,25 +45,39 @@ export default function HomePage() {
         appearanceCount: appearances.length,
         appearances: appearances.slice(0, 6),
         leadCount: appearances.filter((a) => a.rank === 1).length,
-        leads: appearances.filter((a) => a.rank === 1).slice(0, 3),
+        leads: appearances.filter((a) => a.rank === 1).slice(0, 3).map(({ id, title, icon, logo }) => ({ id, title, icon, logo })),
         regionalCount: regional.length,
         regionalIcons: regional.slice(0, 8).map((r) => r.icon),
       }))} />
+      <details className="ranking-directory">
+        <summary>Browse country rankings by name</summary>
+        <ul>{[...countries].sort((a, b) => a.name.localeCompare(b.name, "en")).map(({ code, name }) => (
+          <li key={code}><Link href={`/country/${code}`} prefetch={false}>{name}</Link></li>
+        ))}</ul>
+      </details>
 
       <SearchForm />
 
       <ReadingGuideCards limit={3} />
 
-      <h2 className="section">LATEST</h2>
+      <div className="reading-guides-heading columns-heading">
+        <h2 className="section">Latest rankings</h2>
+        <Link href="/latest">All latest rankings →</Link>
+      </div>
       <RandomRankingCards rankings={latestRankings.map(toRankingCard)} shuffle={false} />
 
       <h2 className="section">Popular rankings</h2>
       <RandomRankingCards rankings={popularRankings.slice(0, 15).map(toRankingCard)} limit={15} rerollOnRestore className="popular-ranking-cards" />
-      {popularRankings.length > 15 && (
-        <div className="more-rankings">
-          <Link className="more-rankings-link" href="/popular">More</Link>
+      <div className="more-rankings">
+        <Link className="more-rankings-link" href="/popular">All popular rankings</Link>
+      </div>
+      <section className="reading-guides" aria-labelledby="home-columns-title">
+        <div className="reading-guides-heading columns-heading">
+          <h2 id="home-columns-title">Columns</h2>
+          <Link href="/columns">All columns →</Link>
         </div>
-      )}
+        <ColumnCards columns={publishedColumns().slice(0, 2)} heading="h3" />
+      </section>
       <FooterFaq />
     </>
   );
