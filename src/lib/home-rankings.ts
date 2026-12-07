@@ -36,6 +36,9 @@ const POPULAR_RANKING_IDS = new Set([
 // Recently added editions may be useful on /latest even when their source data is historical.
 const RECENTLY_ADDED_LATEST_IDS = new Set(["ivy-league-admission-rates-2022"]);
 
+/** Hand-picked high-interest topics (also favoured by the daily chart picker). */
+export const isPopularRanking = (id: string) => POPULAR_RANKING_IDS.has(id);
+
 export function allLatestRankings(rankings: Ranking[], year = new Date().getFullYear()): Ranking[] {
   return rankings
     // A ranking for next year's edition can be published during the current year.

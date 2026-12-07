@@ -4,6 +4,8 @@ export const metadata = pageMetadata("World rankings – AllRanks", "Compare cou
 
 import ColumnCards from "@/components/ColumnCards";
 import { publishedColumns } from "@/lib/columns";
+import { publishedCharts } from "@/lib/charts";
+import DailyChartCard from "@/components/DailyChartCard";
 import FooterFaq from "@/components/FooterFaq";
 import ReadingGuideCards from "@/components/ReadingGuideCards";
 import SearchForm from "@/components/SearchForm";
@@ -57,6 +59,14 @@ export default function HomePage() {
       </details>
 
       <SearchForm />
+
+      {(() => { const today = publishedCharts()[0]; return today && <section className="home-daily-chart" aria-labelledby="home-daily-chart-title">
+        <div className="reading-guides-heading columns-heading">
+          <h2 id="home-daily-chart-title">Daily Chart</h2>
+          <Link href="/charts">All daily charts →</Link>
+        </div>
+        <DailyChartCard chart={today} />
+      </section>; })()}
 
       <ReadingGuideCards limit={3} />
 

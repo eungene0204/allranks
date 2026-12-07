@@ -861,3 +861,15 @@ a.pd-card:hover { border-color: var(--accent); }
 .studio-preview { position: sticky; top: 80px; }
 .studio-preview img { display: block; max-width: 100%; max-height: calc(100vh - 120px); border: 1px solid var(--line); border-radius: 8px; }
 @media (max-width: 800px) { .studio { grid-template-columns: 1fr; } .studio-preview { position: static; } }
+
+/* Daily Chart (automatic, /charts and home) */
+.home-daily-chart { margin: 28px 0; }
+.daily-chart { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.daily-chart-image img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.daily-chart-kicker { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.daily-chart h2, .daily-chart h3 { margin: 6px 0; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; text-wrap: balance; }
+.daily-chart h2 a, .daily-chart h3 a { color: var(--text); text-decoration: none; }
+.daily-chart h2 a:hover, .daily-chart h3 a:hover { color: var(--accent); }
+.daily-chart-downloads { font-size: 13px; color: var(--muted); }
+.daily-chart-list { display: grid; gap: 18px; margin-top: 16px; }
+@media (max-width: 720px) { .daily-chart { grid-template-columns: 1fr; } }

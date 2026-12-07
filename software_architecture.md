@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-07: Daily Chart 자동화를 추가했다. `src/lib/daily-chart.ts`(순수·결정적 선택 규칙, 스크립트와 사이트 공용)와 `scripts/daily-chart.mts`(prebuild에서 `ALLRANKS_DAILY_CHART=1`일 때만 `data/charts/YYYY-MM-DD.json` 생성, 그 외에는 기록 검사)를 두고, `src/lib/charts.ts`가 공개 랭킹과 조인해 홈 섹션·`/charts`·`/charts/feed.xml`에 쓴다. 자정 런처 `run.sh`가 변수를 설정한다. 상세는 `docs/daily-charts.md`.
+
 2026-12-07: 공유 카드 렌더링을 `src/lib/card.tsx`(`renderCard`, Inter 글꼴을 `assets/fonts/`에서 `readFile`로 1회 로드)로 모았다. 카드 경로·OG 이미지·`/studio`(서버 페이지 + 클라이언트 `Studio`)가 같은 렌더러를 쓴다. 문구 덮어쓰기는 `studioAllowed()`(개발 또는 `STUDIO_KEY`)에서만 받는다. 브랜드 규칙은 `docs/brand-style-guide.md`.
 
 2026-12-07: 랭킹 스토리 계층 `src/lib/story.ts`(헤드라인·핵심 요약·카드/임베드 막대)와 외부 자산용 브랜드 토큰 `src/lib/brand.ts`를 추가했다. 공유 카드는 `ranking/[id]/card/route.tsx`(`next/og`), 임베드는 레이아웃을 거치지 않는 Route Handler `embed/ranking/[id]/route.ts`가 HTML을 직접 반환한다. 클라이언트 `RankingShare`가 링크 복사·카드 다운로드·임베드 코드 복사를 담당한다.
@@ -144,6 +146,8 @@ src/
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
     ranking/[id]/card/route.tsx      랭킹 공유 카드 PNG (wide / square / portrait / story, 템플릿 bars·leader, OG 이미지 겸용)
+    charts/page.tsx                  Daily Chart 아카이브 (자동 선택, 최신순)
+    charts/feed.xml/route.ts         Daily Chart RSS (캡션 + 4:5 카드 enclosure, SNS 자동 게시용)
     studio/page.tsx                  내부 그래픽 스튜디오 (개발 또는 STUDIO_KEY에서만, noindex)
     embed/ranking/[id]/route.ts      외부 iframe용 독립 HTML 차트 (noindex,follow, frame-ancestors *)
     category/[id]/page.tsx           카테고리별 목록
@@ -164,6 +168,8 @@ src/
     types.ts            웹과 스크립트가 공유하는 타입 (RankingFile 등)
     story.ts            랭킹 헤드라인·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)
     brand.ts            CSS 변수를 쓸 수 없는 이미지·임베드용 브랜드 색상, 카드 규격·템플릿
+    daily-chart.ts      Daily Chart 선택 규칙(요일 주제·180일 중복 제외·점수, 결정적), 스크립트 공용
+    charts.ts           data/charts 기록을 공개 랭킹·헤드라인과 조인 (server-only)
     card.tsx            공유 카드 렌더러(next/og ImageResponse + Inter), studioAllowed (server-only)
     categories.ts       카테고리 정의 (7개로 통합: economy, education, tech, ai, society, energy, world)
     data.ts             JSON 로더 + 집계 (server-only)

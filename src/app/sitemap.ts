@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["/", "/popular", "/latest", "/about", "/methodology", "/privacy", "/editorial-policy", "/guides", "/columns"].map((path) => ({ url: canonicalUrl(path) })),
+    ...["/", "/popular", "/latest", "/about", "/methodology", "/privacy", "/editorial-policy", "/guides", "/columns", "/charts"].map((path) => ({ url: canonicalUrl(path) })),
     ...publishedColumns().map((column) => ({ url: canonicalUrl(columnPath(column.id)), lastModified: column.publishedOn })),
     ...READING_GUIDES.map((guide) => ({ url: canonicalUrl(`/guides/${guide.id}`) })),
     ...CATEGORIES.map((c) => ({ url: canonicalUrl(`/category/${c.id}`) })),
