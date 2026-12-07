@@ -46,8 +46,6 @@ export default function Header() {
           All<span>Ranks</span>
         </Link>
         <nav className="nav" aria-label="Main navigation">
-          <Link href="/guides" className={pathname.startsWith("/guides") ? "active" : undefined}>Reading guides</Link>
-          <Link href="/columns" className={pathname === "/columns" || pathname.startsWith("/columns/") ? "active" : undefined}>Columns</Link>
           {CATEGORIES.map((c) => (
             <Link key={c.id} href={`/category/${c.id}`} className={active === c.id ? "active" : undefined}>
               {c.icon} {c.name}
