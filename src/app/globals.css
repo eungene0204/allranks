@@ -121,6 +121,11 @@ h2.section { font-size: 20px; margin: 40px 0 14px; letter-spacing: -.02em; }
   transition: border-color .15s;
 }
 .card:hover { border-color: var(--accent); }
+/* Per-ranking cover art (src/lib/cover.ts) bleeding to the card edges above the tag. */
+.card { overflow: hidden; }
+.card-cover { display: block; margin: -18px -18px 4px; aspect-ratio: 8 / 3; background: var(--line); overflow: hidden; }
+.card-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.card:hover .card-cover img { transform: scale(1.04); }
 .ranking-card-shell { position: relative; display: flex; min-width: 0; }
 .ranking-card-shell > .card, .ranking-card-shell > .keystat { width: 100%; }
 .ranking-card-shell > .card > .tag, .ranking-card-shell .ks-label, .discovery-card > .tag { padding-right: 38px; }
@@ -835,6 +840,7 @@ a.pd-card:hover { border-color: var(--accent); }
 
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { padding: 15px; }
+  .card-cover { margin: -15px -15px 4px; }
   .explore-search { margin: 20px auto; }
   .explore-search-row { gap: 8px; }
   .explore-search input, .explore-search button { min-height: 48px; padding: 11px 12px; }

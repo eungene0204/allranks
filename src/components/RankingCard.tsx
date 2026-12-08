@@ -11,6 +11,10 @@ export default function RankingCard({ ranking: r }: { ranking: RankingCardData }
   return (
     <div className="ranking-card-shell">
       <Link className="card" href={`/ranking/${r.id}`} prefetch={false}>
+      <span className="card-cover" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG drawn per ranking, CDN-cached */}
+        <img src={`/ranking/${r.id}/cover`} alt="" width={640} height={240} loading="lazy" decoding="async" />
+      </span>
       <span className="tag">
         {r.scope && `${flagEmoji(r.scope)} `}
         {r.icon} {getCategory(r.category)?.name}

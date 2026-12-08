@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: 랭킹 카드 커버 `src/lib/cover.ts`(`rankingCoverSvg`, 640×240 SVG)와 Route Handler `ranking/[id]/cover/route.ts`(image/svg+xml, `s-maxage=86400`, noindex)를 추가했다. 모티프는 `pickViz` 결과로 고르고 점지도는 `data/countries.json` 중심점을 등장방형으로 배치한다. `RankingCard`가 `<img loading="lazy">`로 쓰고 스타일은 `globals.css`의 `.card-cover`.
+
 2026-12-08: 테마를 `prefers-color-scheme` 미디어 쿼리에서 `<html data-theme="dark">` 속성으로 바꿨다. `src/lib/theme.ts`가 저장 키·`<head>` 인라인 초기화 스크립트(`THEME_INIT_SCRIPT`, 첫 페인트 전 실행, `<html suppressHydrationWarning>`)·`setTheme`/`subscribeTheme`(MutationObserver)를 제공하고, `src/components/ThemeToggle.tsx`(`useSyncExternalStore`)가 헤더에 붙는다. `GlobeExplorer`도 같은 구독으로 팔레트를 바꾼다. 라이트 토큰은 `--bg:#f9f8f6`, `--surface:#fff`, `--text:#1e293b`.
 
 2026-12-08: `RankingHistory`가 나라별 응답을 컴포넌트 내 `Map`에 캐시하고, 로딩 중에도 이전 데이터를 `data-loading`(흐림)으로 유지한다. `useTweenedPoints`가 rAF로 선 좌표를 380ms ease-out 보간한다(연도가 다르면 새 점의 출발 y를 이전 선에서 선형 보간). SVG `preserveAspectRatio="none"` 때문에 타원이 되던 점은 `.ranking-history-dots` HTML 요소로 바꿨다.
@@ -156,6 +158,7 @@ src/
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
     ranking/[id]/card/route.tsx      랭킹 공유 카드 PNG (wide / square / portrait / story, 템플릿 bars·leader, OG 이미지 겸용)
+    ranking/[id]/cover/route.ts      랭킹 카드 커버 SVG (src/lib/cover.ts, 시각화 종류별 모티프)
     charts/page.tsx                  Daily Chart 아카이브 (자동 선택, 최신순)
     charts/feed.xml/route.ts         Daily Chart RSS (캡션 + 4:5 카드 enclosure, SNS 자동 게시용)
     studio/page.tsx                  내부 그래픽 스튜디오 (개발 또는 STUDIO_KEY에서만, noindex)
