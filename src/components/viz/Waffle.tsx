@@ -1,12 +1,13 @@
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
+import { nameInText } from "@/lib/insight-engine";
 
 // Groups of ranks, best first. The top three (the headline's subject) carry the accent; #4–10 are grey and the rest light grey.
 const GROUPS: [number, number][] = [[1, 1], [2, 3], [4, 10]];
 const SHADES = ["hl", "hl2", "g"];
 
 /** An additive total held by a few entries: 100 squares, one per percent, filled from the top rank down. */
-export default function Waffle({ ranking: r }: { ranking: Ranking; focus?: string[] }) {
+export default function Waffle({ ranking: r, focus }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r).filter((x) => x.value > 0);
   if (e.length < 5) return null;
   const total = e.reduce((s, x) => s + x.value, 0);
@@ -29,12 +30,16 @@ export default function Waffle({ ranking: r }: { ranking: Ranking; focus?: strin
   [...exact.keys()].sort((a, b) => (exact[b] % 1) - (exact[a] % 1)).forEach((i) => { if (left-- > 0) cells[i]++; });
   const squares = groups.flatMap((g, gi) => Array.from({ length: cells[gi] }, () => g.shade));
   const top3 = (sum(1, 3) / total) * 100;
+  const leadOnly = focus?.length === 1 && focus[0] === e[0].name;
 
   return (
     <figure className="viz waffle">
       <div className="wf-head">
-        <b>{Math.round(top3)}%</b>
-        <span>of the world total is held by just {e[0].name}, {e[1].name} and {e[2].name}</span>
+        {/* The chart's own title states the headline's fact: #1 alone when the headline is about #1, else the top three.
+            "Recorded total": the sum of this list's entries, which need not be a world total. */}
+        {leadOnly
+          ? <><b>{Math.round((e[0].value / total) * 100)}%</b><span>of the recorded total is held by {nameInText(e[0], r)} alone</span></>
+          : <><b>{Math.round(top3)}%</b><span>of the recorded total is held by {nameInText(e[0], r)}, {nameInText(e[1], r)} and {nameInText(e[2], r)}</span></>}
       </div>
       <div className="wf-body">
         <div className="wf-grid" role="img" aria-label={`Waffle chart: ${groups.map((g, i) => `${g.label} ${cells[i]}%`).join(", ")}.`}>

@@ -1,5 +1,8 @@
 import "server-only";
+import { readFileSync, existsSync } from "node:fs";
+import path from "node:path";
 import { countryInfo } from "./data";
+import { applyPolish, type PolishEntry } from "./headline-polish.ts";
 import { formatValue, ranked } from "./format";
 import { rankingInsights } from "./insights";
 import type { RankedEntry, Ranking } from "./types";
@@ -19,10 +22,19 @@ export type Story = {
 };
 
 const insightCache = new WeakMap<Ranking, Insight[]>();
+const POLISH_FILE = path.join(process.cwd(), "data/editorial/headline-polish.json");
+let polishCache: Record<string, PolishEntry> | undefined;
+const polishes = () => (polishCache ??= existsSync(POLISH_FILE) ? JSON.parse(readFileSync(POLISH_FILE, "utf8")) as Record<string, PolishEntry> : {});
 /** Every scored finding for this ranking, best first (src/lib/insight-engine.ts). */
 export function rankingInsightList(r: Ranking): Insight[] {
   let list = insightCache.get(r);
-  if (!list) insightCache.set(r, list = extractInsights(r, countryInfo));
+  if (!list) {
+    list = extractInsights(r, countryInfo);
+    // Language-only edits reviewed by scripts/llm-editorial.mts: same numbers and names, applied while the engine text matches.
+    const polished = list[0] && applyPolish(list[0].text, polishes()[r.id]);
+    if (polished && polished !== list[0].text) list = [{ ...list[0], text: polished }, ...list.slice(1)];
+    insightCache.set(r, list);
+  }
   return list;
 }
 

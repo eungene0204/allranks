@@ -15,6 +15,7 @@ import RankingHistory from "@/components/RankingHistory";
 import RankingContext from "@/components/RankingContext";
 import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz, { vizHighlightsFocus } from "@/components/RankingViz";
+import { pickViz } from "@/lib/viz";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
 import { anyPosterUrl } from "@/lib/poster-spec";
@@ -91,11 +92,16 @@ export default async function RankingPage({ params }: Props) {
   const story = rankingStory(r);
   const headlineScore = rankingInsightList(r)[0]?.score ?? 0;
   const headline = story.text;
-  const figure = rankingHookFigure(r);
+  // The waffle chart opens with the same share in large type; printing it twice in a row is repetition, not emphasis.
+  const best = rankingInsightList(r)[0];
+  const figure = pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share") ? undefined : rankingHookFigure(r);
   const themes = themesForRanking(r.id);
   const focus = vizHighlightsFocus(r) ? story.focus : [];
-  // The story order: Hook → Hero → Context → Discovery → Exploration → Sources & methodology. Each section adds something the
-  // previous one did not say; when a series has history, the movers (a change story) join Discovery instead of trailing the table.
+  // Three parts on one URL (no extra pages, so SEO and links are unchanged):
+  //   Story       Hook → Hero → Context (what the number is) → Discovery → Analysis (top vs bottom, different measure)
+  //   Explore     compare two entries, full table, history and movers, relations to other rankings
+  //   Methodology sources, definition, kind of number, explanation and limits
+  // Each section adds something the previous one did not say; sections with nothing to show render nothing.
   return (
     <div className="ranking-story" data-tone={tone(r)}>
       <JsonLd data={rankingSchema(r, path)} />
@@ -108,8 +114,14 @@ export default async function RankingPage({ params }: Props) {
         </h1>
         {figure && <p className="hook-figure"><strong>{figure.value}</strong><span>{figure.caption}</span></p>}
         <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
-          {hasHistory && <>{" · "}<a className="history-jump" href="#ranking-history-title">How it changed ↓</a></>}
         </p>
+        {/* Story first, then the tools: readers who want the data jump straight to it (requirement: Story vs Explore). */}
+        <nav className="story-nav" aria-label="On this page">
+          <a href="#story">Story</a>
+          <a href="#explore">Explore the data</a>
+          {hasHistory && <a href="#ranking-history-title">How it changed</a>}
+          <a href="#methodology">Sources &amp; methodology</a>
+        </nav>
       </div>
       {themes.length > 0 && <div className="meta">
         {themes.map((t) => <Link key={t.id} className="chip" href={`/themes/${t.id}`}>{t.icon} Part of the theme: {t.title} →</Link>)}
@@ -120,6 +132,7 @@ export default async function RankingPage({ params }: Props) {
           </Link>
       </div>}
       {/* When the change over time is the stronger story it leads, before the snapshot chart; it streams in (Suspense). */}
+      <span id="story" className="section-anchor" />
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="lead" headlineScore={headlineScore} /></Suspense>}
       <figure className="ranking-hero">
         <RankingViz ranking={r} />
@@ -141,11 +154,13 @@ export default async function RankingPage({ params }: Props) {
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
       <RankingTiers ranking={r} />
       <RankingDivergence ranking={r} />
-      <RankingCorrelations ranking={r} />
+      <p id="explore" className="section-eyebrow">Explore the data</p>
       {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} period={r.asOf ?? String(r.year)} />}
       <RankingTable ranking={r} />
       {hasHistory && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
       {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} />}
+      <RankingCorrelations ranking={r} />
+      <p id="methodology" className="section-eyebrow">Sources &amp; methodology</p>
       <RankingContext ranking={r} />
       <RankingReading ranking={r} />
       <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />

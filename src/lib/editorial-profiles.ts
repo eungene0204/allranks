@@ -1,5 +1,6 @@
 import type { Ranking } from "./types";
 import type { EditorialProfile } from "./editorial-types";
+import { classifySemantics, type SemanticType } from "./semantics.ts";
 
 const profiles: Record<string, Omit<EditorialProfile, "id">> = {
   "research-citations": {
@@ -370,6 +371,14 @@ const profiles: Record<string, Omit<EditorialProfile, "id">> = {
   },
 };
 
+const GENERIC = new Set(["price", "score", "ratio", "duration", "measure", "flow", "stock", "money-flow", "event-count", "share", "growth", "per-person", "economic-output", "market-value", "company-revenue", "population-count", "capacity", "density", "net-flow", "household-size"]);
+const SEMANTIC_PROFILE: Partial<Record<SemanticType, string>> = {
+  "product-price": "price", "investment-flow": "money-flow", "market-valuation": "market-value", "economic-output": "economic-output",
+  income: "compensation", wealth: "stock", "composite-score": "score", index: "score", duration: "duration", population: "population-count",
+  count: "event-count", proportion: "share", "rate-of-change": "growth", "growth-rate": "growth", density: "density", consumption: "flow",
+  production: "flow", capacity: "capacity", performance: "speed", "money-flow": "money-flow", "net-balance": "net-flow", "geographic-area": "physical-area",
+};
+
 /** Explicit semantic precedence prevents treating projections, codes or local money as a league table. */
 export function editorialProfile(r: Ranking): EditorialProfile {
   const text = `${r.title} ${r.unit} ${r.source.name}`.toLowerCase();
@@ -442,6 +451,12 @@ export function editorialProfile(r: Ranking): EditorialProfile {
     else if (/enrollment|public universities/i.test(r.title)) id = "education-count";
     else if (/USD|US\$/i.test(r.unit)) id = "money-flow";
   }
+  // The keyword rules above read single words ("index" in "Big Mac Index" made a price a score; "constant 2021 prices" made an
+  // investment a price). When the Semantic Classification Engine is confident and the keyword result is one of the generic
+  // profiles, the semantic type decides. Specific profiles (research, airports, WBL, projections…) keep their own text.
+  const sem = classifySemantics(r);
+  const semantic = SEMANTIC_PROFILE[sem.type];
+  if (semantic && sem.confidence >= 0.7 && GENERIC.has(id) && !(semantic === "speed" && !/speed|mbps/i.test(`${r.title} ${r.unit}`)) && !(id === "per-person" && sem.perCapita)) id = semantic;
   if (r.id === "gb-universities") id = "meta-ranking";
   if (r.id === "wbx-gfdd-oi-07") id = "stock";
   return { id, ...profiles[id] };

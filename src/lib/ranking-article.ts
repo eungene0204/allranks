@@ -1,6 +1,7 @@
 import { formatValue } from "./format.ts";
 import { metricReadingNotes } from "./metric-reading.ts";
 import { editorialProfile } from "./editorial-profiles.ts";
+import { classifySemantics, SEMANTIC_LABEL } from "./semantics.ts";
 import type { Ranking } from "./types";
 import type { RankingArticle, EditorialReference } from "./editorial-types";
 
@@ -19,6 +20,7 @@ const quote = (text: string) => clean(text).split(/\s+/).slice(0, 24).join(" ");
 /** Full reading article for every public dataset; observations stay separate from publisher definitions. */
 export function buildRankingArticle(r: Ranking, context: ArticleContext): RankingArticle {
   const profile = editorialProfile(r);
+  const sem = classifySemantics(r);
   const rows = [...r.items].sort((a, b) => (r.order === "asc" ? a.value - b.value : b.value - a.value) || a.name.localeCompare(b.name));
   const first = rows[0];
   if (!first) throw new Error(`Cannot write an article for empty dataset ${r.id}`);
@@ -43,8 +45,8 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   if (code && definition) sources.push({ title: `World Bank definition: ${definition.name}`, url: `https://api.worldbank.org/v2/indicator/${encodeURIComponent(code)}?format=json` });
 
   const measure = [
-    `The question here concerns “${r.title}” for ${scope}; the definition is given under Sources & methodology above.`,
-    `The printed unit is ${r.unit}; the displayed ${snapshotSource(r) ? "collection snapshot" : "reference period"} is ${period}${r.editionYear ? `, with publisher edition ${r.editionYear}` : ""}. ${definition ? `The World Bank’s indicator name is “${clean(definition.name)}”${code ? ` (${code})` : ""}. ` : ""}${profile.interpretation}`,
+    `“${r.title}” covers ${scope}, recorded in ${r.unit}${sem.type === "unclassified" ? "" : ` (kind of number: ${SEMANTIC_LABEL[sem.type].toLowerCase()})`}.`,
+    `The ${snapshotSource(r) ? "collection snapshot" : "reference period"} is ${period}${r.editionYear ? `, with publisher edition ${r.editionYear}` : ""}. ${definition ? `The World Bank’s indicator name is “${clean(definition.name)}”${code ? ` (${code})` : ""}. ` : ""}${profile.interpretation}`,
   ];
   if (definition && !definition.definition.trim()) measure.push("The publisher metadata retrieved for this indicator do not include explanatory definition text. The description above comes from the stored source-attributed snapshot; this page does not claim that a new detailed definition was independently verified.");
   if (snapshotSource(r)) measure.push(`The ${period} label identifies this collected snapshot. It should not be read as a claim that every underlying observation or indexed work originated during ${period}.`);
@@ -89,7 +91,8 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   if (r.source.note) caution.push(`Dataset-specific source note: ${clean(r.source.note)}`);
   if (!r.entityType && !r.scope && !r.multi) {
     const countries = new Set(rows.flatMap((row) => row.country ? [row.country] : []));
-    caution.push(`The table includes ${countries.size} distinct country/territory labels for this snapshot. Coverage is the set of recorded entries, not a claim that every country supplied a comparable observation. Missing values have not been set to zero.`);
+    // "Missing values are not zero" is stated once, in Sources & methodology; here only the count specific to this snapshot.
+    caution.push(`The table includes ${countries.size} distinct country/territory labels for this snapshot.`);
   } else caution.push(`The coverage for this page is exactly the ${rows.length} listed entries. It does not establish the size or completeness of the full eligible population.`);
   if (profile.id === "projection") caution.push(`The ${period} label and the horizon specified in the indicator name must be read separately. Treat the stored result as a scenario-based estimate, not as a newly observed fact about every included entry.`);
 

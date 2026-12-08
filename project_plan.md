@@ -1,3 +1,5 @@
+2026-12-08: 비주얼 스토리텔링 2차(의미·인사이트·내러티브 지능)를 진행했다. 의미 분류 엔진으로 빅맥=점수·AI 투자=가격 같은 오분류를 바로잡고, 헤드라인 상투구 비율을 74.1%에서 0%로 줄였다. 랭킹 상세를 Story/Explore/Methodology로 나누고 추천에 관계 이유를 붙였다. 이어서 교차 데이터 인사이트(홈 "Read together"), 시계열 수렴/발산·전환점, 테마 보고서 구조, Knowledge Graph 산출물, 의미 기반 검색을 더하고 저확신 분류를 356개에서 4개로 줄였다. 요구사항별 현황과 남은 일은 [docs/visual-storytelling-v2.md](docs/visual-storytelling-v2.md).
+
 # AllRanks 프로젝트 계획
 
 2026-12-08: 외부 점검에서 홈 본문에 시각화·테마·공유 장치가 잘 드러나지 않는다는 지적을 받았다. 원인은 Daily Chart와 Themes 섹션이 지구본과 국가 디렉터리(HTML 약 4만 자) 뒤에 있던 배치였다. 히어로 바로 아래로 "Today’s chart + Theme series + Follow AllRanks" 블록을 올렸다. 랭킹 카드에는 결론 한 줄을 넣었고, 랭킹·가이드·테마·컬럼 하단에 공유(링크 복사·X·LinkedIn·Reddit·Email)와 RSS 구독 블록을 붙였다.
@@ -97,6 +99,9 @@
 
 | # | 마일스톤 | 상태 | 비고 |
 | --- | --- | --- | --- |
+| 2026-12-08 | 홈 Latest discoveries·Unexpected rankings·Historical changes, 헤드라인 함의("What it means"), 측정명 없는 헤드라인 298→37, 선택적 LLM 편집 단계(`npm run editorial:llm` + `headline-polish.ts` 가드), 의미 검색 임베딩 미도입 결정(FR-135~137) |
+| 2026-12-08 | 교차 데이터 인사이트(`cross-insights.ts`, 홈 "Read together"), 시계열 수렴/발산·전환점, 테마 보고서(질문·핵심 발견·함께 읽기·출처와 한계), Knowledge Graph(`knowledge-graph.ts`, `npm run graph:export`), 의미 검색(`semantic-search.ts`), 저확신 분류 356→4, 범프 차트 모바일 넘침 수정(FR-130~134) |
+| 2026-12-08 | 의미 분류 엔진(`src/lib/semantics.ts`)과 의미 기반 헤드라인·점수·해설·추천, 랭킹 상세 Story/Explore/Methodology 구분, 빈 상관 섹션·중복 문구 제거, `insights:check` 의미·문장 품질 검사 추가(FR-125~129) |
 | 2026-12-08 | 공식 X 계정 `@allRanksx` 연결(`X_HANDLE`, `twitter:site`, Organization `sameAs`, Follow 블록 링크). 랭킹 공유 바에 `Post on X + image` 추가: 휴대폰은 4:5 카드 PNG를 공유 시트로 첨부, 데스크톱은 PNG를 클립보드에 복사하고 문구·링크가 채워진 X 작성 창을 팝업 하나로 연다. X 자동 게시(API)는 백로그. |
 | 2026-12-08 | 홈 헤더·메타·공유 이미지 문구를 비주얼 스토리텔링 톤(“See the world through its rankings.”)으로 교체. |
 | 2026-12-08 | 랭킹 카드 커버를 인포그래픽 포스터로 교체: `src/lib/poster.tsx`(next/og, Anton 글꼴, twemoji 국기, `assets/poster-art/`의 Microsoft Fluent Emoji 3D PNG 135개·MIT)와 `/ranking/<id>/poster`(인기·홈 최신 랭킹만 200). 포스터마다 오브젝트 3개를 겹치지 않게 배정하고 건물이 그려진 `coin`은 제외. 기존 데이터 모티프 커버(`cover.ts`)는 삭제. 인기 29개·최신 3개 렌더링과 홈 카드 확인. |
@@ -121,6 +126,8 @@
 | M8 | 확장: 다른 나라 지역 랭킹, 카테고리 추가, 다국어 | 🚧 진행 | 178개국 1,614개 국가 한정 랭킹. OpenAlex·GeoNames·OurAirports 공통 지표 및 2020년 이후 기존 지역 통계 복구. 신뢰 가능한 자료 기준 73개국만 10개 이상; 121개국 보강과 일부 국가 자료 발굴 계속. 다국어는 미착수 |
 
 ## 4. 백로그
+
+- 비주얼 스토리텔링 2차 남은 일([현황](docs/visual-storytelling-v2.md)): Claude API 인증 후 `npm run editorial:llm` 실제 실행·결과 검토와 `--apply` 여부 결정.
 
 - 비주얼 스토리텔링 후속: 홈·카테고리·테마 목록의 카드 문구와 X 게시 문구는 스냅샷 헤드라인(목록은 랭킹마다 원자료를 기다릴 수 없음). 시계열 요약을 데이터 갱신 때 저장하면 목록에도 쓸 수 있음.
 

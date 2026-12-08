@@ -5,6 +5,7 @@ import RegionBoxes from "./viz/RegionBoxes";
 import { profileRanking, times } from "@/lib/insight-engine";
 import { rankingDiscoveries, rankingInsightList } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
+import { classifySemantics, semanticReading } from "@/lib/semantics";
 
 // Sections 3 and 4 of the ranking story (Hook → Hero → Context → Discovery → Exploration → Sources). Each says something the
 // previous one did not: Context gives the scale to read the headline against, Discovery lists the other findings the engine
@@ -13,6 +14,10 @@ import type { Ranking } from "@/lib/types";
 /** "In context": the typical value, the middle half and the range, so the headline's number has something to be compared with. */
 export function StoryContext({ ranking: r, children }: { ranking: Ranking; children: ReactNode }) {
   const p = profileRanking(r);
+  // How to read this kind of number (src/lib/semantics.ts): said once here, instead of generic caveats in several sections.
+  const reading = semanticReading(classifySemantics(r));
+  // The headline's implication: arithmetic on the same rows (src/lib/insight-engine.ts), never an outside cause.
+  const implication = rankingInsightList(r)[0]?.implication;
   const numeric = (p.kind === "quantity" || p.kind === "level") && p.n >= 5 && p.distinct > 2;
   const fmt = (v: number) => formatValue(r, v);
   const [a] = p.entries;
@@ -24,6 +29,8 @@ export function StoryContext({ ranking: r, children }: { ranking: Ranking; child
   return <section className="ranking-summary story-context" aria-labelledby="ranking-summary-title">
     <h2 id="ranking-summary-title">In context</h2>
     {children}
+    {implication && <p className="story-implication"><strong>What it means:</strong> {implication}.</p>}
+    {reading && <p className="story-reading">{reading}</p>}
     {numeric && <dl className="story-stats">
       <div><dt>Median</dt><dd>{fmt(p.median)}</dd><span>half of the {p.n} entries are above, half below</span></div>
       <div><dt>Middle half</dt><dd>{fmt(p.q1)} <small>to</small> {fmt(p.q3)}</dd><span>from the 25th to the 75th percentile</span></div>

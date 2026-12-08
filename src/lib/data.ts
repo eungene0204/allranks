@@ -43,7 +43,7 @@ const countries = () =>
 /** Name and world region of a country code, for generated text. */
 export const countryInfo = (code: string) => {
   const c = countries().get(code);
-  return c ? { name: c.name, region: c.region ?? "" } : undefined;
+  return c ? { name: c.name, region: c.region ?? "", independent: (c as { independent?: boolean }).independent } : undefined;
 };
 
 

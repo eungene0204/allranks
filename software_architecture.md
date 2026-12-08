@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: 의미 계층. `src/lib/semantics.ts`(순수, 스크립트 공용): `classifySemantics(r)` → `Semantics`(유형 `SemanticType` 28종, 속성, `confidence`, `measure`/`priced` 명사, `evidence`), `analysisPolicy`, `semanticReading`, `SEMANTIC_LABEL`. 규칙 점수(제목·단위·정의·출처) + 관문(예/아니오·자국 통화·전망·순위) + id 재정의(`OVERRIDES`). 소비처: `insight-engine.ts`(`profileRanking`의 `kind`·`additive`, 정책 관문, `AFFINITY` 가중치, 문장 틀, `leader-share`, `nameInText`·`shareWords`), `editorial-profiles.ts`(확신 ≥0.7이면 일반 프로필을 `SEMANTIC_PROFILE`로 교정), `insights.ts`(답변 문장), `ranking-article.ts`, `RankingStory`/`RankingContext`, `viz/Waffle`(헤드라인과 같은 사실을 제목으로). `recommended-rankings.ts`는 `relationBetween(r, o)`(관계 이름·이유·점수)로 `Relation[]`을 돌려준다. 페이지는 `.story-nav`·`.section-eyebrow`로 Story/Explore/Methodology를 나눈다. `scripts/insights-check.mts`에 의미 회귀 세트·어휘·상투구·문장 틀·추천 검사. 교차 인사이트(`cross-insights.ts`, 홈 `CrossInsights`·테마 보고서), 시계열 수렴/발산·전환점(`history-insights.ts`), Knowledge Graph(`knowledge-graph.ts` + `scripts/knowledge-graph.mts`), 의미 검색(`semantic-search.ts`, `/search`의 "Related by meaning"). `themes.ts`의 `Theme.question`과 `theme-content.ts`의 `findings`·`relations`·`sources`로 테마 상세가 보고서 구조를 갖는다. 순수 모듈의 상대 import는 `.ts` 확장자를 붙인다(Node 스크립트 공용). 홈 발견 섹션은 `src/components/HomeDiscoveries.tsx`(Historical changes는 `rankingHistoryStory`를 Suspense로 스트리밍), 헤드라인 함의는 `Insight.implication`. 선택적 LLM 단계 `scripts/llm-editorial.mts`(`npm run editorial:llm`, `@anthropic-ai/sdk` 구조화 출력) → `reports/llm-editorial.json`, `--apply` 시 `data/editorial/headline-polish.json`을 `story.ts`의 `rankingInsightList`가 읽는다.
+
 2026-12-08: `src/lib/lead-story.ts`(`rankingLeadStory(r, snapshotOnly)`, server-only)를 `renderPoster`(5번째 인자)·`renderTallPoster`(4번째)·`renderCard`(`CardOptions.snapshot`)·임베드 라우트가 사용. 포스터·카드 라우트의 `?story=snapshot`, `posterUrl`/`lookPosterUrl`/`anyPosterUrl`의 `snapshot` 인자, `storyBars(r, limit, focusOverride)`, 포스터 아트 `Props.focus`. HTML 직접 라벨 `NoteLabel`/`NoteAnchor`(`viz/Annotation.tsx`, CSS `.viz-note`)를 `RankingMap`·`Strip`·`Bubbles`·`Scatter`가 공유.
 
 2026-12-08: 시계열 스토리. `src/lib/history-insights.ts`(순수, `historyStory(r, byYear, scale, name)` → `{from,to,years,count,insights,lines}`)를 `ranking-history.ts`의 `rankingHistoryStory`(React `cache`, 10초 상한, 실패 시 null)가 감싼다. 서버 async 컴포넌트 `RankingHistoryStory`(slot `lead`|`discovery`, 둘 중 하나만 렌더)를 페이지가 `<Suspense>` 두 곳에 둔다. 클라이언트 `HistoryScrolly`(IntersectionObserver로 `[data-name]` 그룹의 `.hl` 토글). 새 시각화 `viz/Bump.tsx`(넓은·좁은 두 SVG + sr-only 표), `viz/RegionBoxes.tsx`(`regionBoxes`), 공통 라벨 `viz/Annotation.tsx`. `scale.ts`에 `tickUnit`. `InsightKind`에 시계열 종류 추가. CSS 토큰 `--chart-*`, `--space-*`, `--type-*`, `--font-serif`, 페이지 래퍼 `.ranking-story[data-tone]`. `insights-check.mts`에 합성 시계열 검사.
@@ -207,6 +209,11 @@ src/
     Header.tsx          로고·카테고리 탐색·검색 아이콘, 공용 생성 사전으로 활성 카테고리 표시
   lib/
     types.ts            웹과 스크립트가 공유하는 타입 (RankingFile 등)
+    semantics.ts        의미 분류 엔진: 의미 유형·속성·확신도·분석 정책·읽는 법(순수, 스크립트 공용)
+    cross-insights.ts   교차 데이터 인사이트: 랭킹 쌍의 연관(ρ·n·기간)·패턴 이탈국·사분면 군집, 비교 가능성·안정성 관문(순수)
+    knowledge-graph.ts  Dataset Knowledge Graph: 노드·구조/개념/통계 간선, `npm run graph:export` → reports/knowledge-graph.json(순수)
+    semantic-search.ts  의미 기반 검색: 개념 사전 + TF-IDF 코사인, 일치 이유(순수)
+    headline-polish.ts  LLM 문장 수정 가드(숫자·이름 동일, 인과·가치 어휘 금지)와 저장된 수정의 적용(순수)
     insight-engine.ts   인사이트 엔진: 데이터 프로파일·후보 추출·점수(순수, 스크립트 공용)
     history-insights.ts 시계열 인사이트·범프 차트 데이터(순수, 원자료는 호출자가 전달)
     story.ts            엔진 래퍼: 헤드라인+강조 항목(`rankingStory`)·Discovery·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)

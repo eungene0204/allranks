@@ -19,11 +19,12 @@ export default function Bump(props: Props) {
   return <>
     <BumpSvg {...props} L={WIDE} />
     <BumpSvg {...props} L={COMPACT} />
-    <table className="sr-only">
+    {/* The wrapper is the 1px clipped box: a table's width can't be forced below its content, so it would widen the page on mobile. */}
+    <div className="sr-only"><table>
       <caption>Positions by year, among {count} countries compared</caption>
       <thead><tr><th scope="col">Country</th>{years.map((yr) => <th key={yr} scope="col">{yr}</th>)}</tr></thead>
       <tbody>{lines.map((l) => <tr key={l.code}><th scope="row">{l.name}</th>{l.ranks.map((k, j) => <td key={years[j]}>{k ?? "—"}</td>)}</tr>)}</tbody>
-    </table>
+    </table></div>
   </>;
 }
 

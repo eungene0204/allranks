@@ -5,6 +5,8 @@
 export type Theme = {
   id: string;
   title: string;
+  /** The question the theme report answers (data reports: key question → findings → chapters → sources and limits). */
+  question: string;
   /** One-line hook for cards. */
   dek: string;
   icon: string;
@@ -19,6 +21,7 @@ export type Theme = {
 export const THEMES: Theme[] = [
   {
     id: "ai-infrastructure",
+    question: "Where is the computing power behind AI, and what does it take to run it?",
     title: "AI infrastructure: chips, power and data centers",
     dek: "Who has the computing power behind AI, how much electricity it draws, and where the money goes.",
     icon: "🖥️",
@@ -31,6 +34,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "wealth-and-cost-of-living",
+    question: "How far apart are what countries produce per person, what people spend and what things cost?",
     title: "Wealth and the cost of living",
     dek: "Output per person, what households spend, and what everyday things cost — side by side.",
     icon: "💵",
@@ -43,6 +47,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "aging-and-work",
+    question: "How old are populations, and how many people of working age are there to support them?",
     title: "Aging populations and the labor market",
     dek: "Where populations are oldest and youngest, and how many people are working or looking for work.",
     icon: "👵",
@@ -55,6 +60,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "energy-transition",
+    question: "How much of each country’s electricity is already clean, and how much still comes from fossil fuels?",
     title: "The energy transition: power, cars and oil",
     dek: "How each country makes its electricity, how fast electric cars are selling, and who still pumps the most oil.",
     icon: "⚡",
@@ -67,6 +73,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "trade-and-globalization",
+    question: "Which economies depend most on trade and on money from abroad?",
     title: "Trade and globalization: goods, services, money",
     dek: "Who sells the most to the world, which economies depend most on trade, and how money crosses borders.",
     icon: "🚢",
@@ -79,6 +86,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "innovation-and-digital",
+    question: "Which countries turn research and connectivity into innovation output?",
     title: "Innovation and the digital economy",
     dek: "Innovation scores, internet speeds, software exports, AI use and math skills — the ingredients of a digital economy.",
     icon: "💡",

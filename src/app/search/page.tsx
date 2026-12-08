@@ -6,7 +6,8 @@ import CopyRankingLink from "@/components/CopyRankingLink";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { toRankingCard } from "@/lib/ranking-card";
 import SearchForm from "@/components/SearchForm";
-import { searchCountries, searchEntries, searchRankings } from "@/lib/data";
+import { allRankings, searchCountries, searchEntries, searchRankings } from "@/lib/data";
+import { semanticSearch } from "@/lib/semantic-search";
 import { formatValue } from "@/lib/format";
 
 type Props = { searchParams: Promise<{ q?: string | string[]; page?: string }> };
@@ -33,13 +34,16 @@ export default async function SearchPage({ searchParams }: Props) {
   const pageCount = Math.max(1, Math.ceil(rankings.length / pageSize));
   const page = pageNumber(params.page, pageCount);
   const visibleRankings = rankings.slice((page - 1) * pageSize, page * pageSize);
-  const count = countries.length + rankings.length + entries.length;
+  // Rankings that answer the query by meaning (src/lib/semantic-search.ts), minus those already matched by name.
+  const direct = new Set(rankings.map((r) => r.id));
+  const related = q ? semanticSearch(q, allRankings().filter((r) => !r.scope)).filter((h) => !direct.has(h.ranking.id)).slice(0, 6) : [];
+  const count = countries.length + rankings.length + entries.length + related.length;
   return (
     <>
       <div className="page-head">
         <div className="crumbs"><Link href="/">Home</Link> / Search</div>
         <h1>{q ? `Results for “${q}”` : "Search"}</h1>
-        {q && <p role="status" aria-live="polite">{countries.length} countries · {rankings.length} rankings · {entries.length} entries found.</p>}
+        {q && <p role="status" aria-live="polite">{countries.length} countries · {rankings.length} rankings · {entries.length} entries found{related.length > 0 ? ` · ${related.length} related by meaning` : ""}.</p>}
       </div>
       <SearchForm query={q} id="results-search" />
       {countries.length > 0 && (
@@ -65,6 +69,13 @@ export default async function SearchPage({ searchParams }: Props) {
             <span>Page {page} of {pageCount}</span>
             {page < pageCount && <Link href={`/search?q=${encodeURIComponent(q)}&page=${page + 1}`}>Next →</Link>}
           </nav>}
+        </section>
+      )}
+      {related.length > 0 && (
+        <section aria-labelledby="related-by-meaning">
+          <h2 className="section" id="related-by-meaning">Related by meaning</h2>
+          <p className="muted">Rankings about the same subject, even where the words differ. Each card says why it matched.</p>
+          <div className="cards">{related.map((h) => <div key={h.ranking.id} className="semantic-hit"><RankingCard ranking={toRankingCard(h.ranking)} /><p className="semantic-why">{h.reason}</p></div>)}</div>
         </section>
       )}
       {entries.length > 0 && (

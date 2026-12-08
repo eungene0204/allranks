@@ -23,7 +23,7 @@ export default async function ThemePage({ params }: Props) {
   const theme = getTheme((await params).id);
   if (!theme) notFound();
   const path = `/themes/${theme.id}`;
-  const { items, recurring, periods } = themeContent(theme);
+  const { items, recurring, periods, findings, relations, sources } = themeContent(theme);
   const guides = theme.guideIds.map(getReadingGuide).filter((g) => g !== undefined);
   const page = pageSchema(path, theme.title, "CollectionPage");
   return <>
@@ -34,9 +34,27 @@ export default async function ThemePage({ params }: Props) {
       <h1><span aria-hidden="true">{theme.icon}</span> {theme.title}</h1>
       <p>{theme.dek}</p>
     </div>
-    <div className="theme-intro prose">{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-      <p className="muted">Reference periods in this theme: {periods.join(", ")}. Compare rankings with care when their periods differ.</p>
-    </div>
+    <nav className="story-nav" aria-label="In this report">
+      <a href="#question">Question</a><a href="#findings">Key findings</a>{relations.length > 0 && <a href="#relations">Read together</a>}<a href="#chapters">Chapters</a><a href="#limits">Sources & limits</a>
+    </nav>
+    <section className="theme-question" id="question" aria-labelledby="theme-question-title">
+      <p className="section-eyebrow" id="theme-question-title">The question</p>
+      <p className="theme-question-text">{theme.question}</p>
+    </section>
+    <div className="theme-intro prose">{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
+    {findings.length > 0 && <section className="theme-findings" id="findings" aria-labelledby="theme-findings-title">
+      <h2 id="theme-findings-title">Key findings</h2>
+      <ol>{findings.map(({ ranking: r, insight }) => <li key={r.id}>
+        {insight.figure && <span className="theme-finding-figure">{insight.figure.value}</span>}
+        <span>{insight.text}. <Link className="muted" href={`/ranking/${r.id}`}>{r.short ?? r.title}, {r.asOf ?? r.year} →</Link></span>
+      </li>)}</ol>
+    </section>}
+    {relations.length > 0 && <section className="theme-relations" id="relations" aria-labelledby="theme-relations-title">
+      <h2 id="theme-relations-title">Read together</h2>
+      <p className="muted">Associations between chapters of this theme, computed on the countries both tables share. They describe how the lists line up, not why.</p>
+      <ul>{relations.map((x) => <li key={`${x.kind}-${x.a.id}-${x.b.id}`}>{x.text}. <span className="muted">{x.a.short ?? x.a.title} ({x.periods[0]}) · {x.b.short ?? x.b.title} ({x.periods[1]})</span></li>)}</ul>
+    </section>}
+    <h2 className="theme-chapters-title" id="chapters">Chapters</h2>
     <ol className="theme-rankings">{items.map(({ ranking: r, headline, leaders }, i) => <li key={r.id}>
       <span className="theme-step" aria-hidden="true">{i + 1}</span>
       <div>
@@ -54,6 +72,12 @@ export default async function ThemePage({ params }: Props) {
         {x.lists.map((l, i) => <span key={l.id}>{i ? ", " : ""}<Link href={`/ranking/${l.id}`}>{l.title}</Link> #{l.rank}</span>)}
       </li>)}</ul>
     </section>}
+    <section className="theme-limits" id="limits" aria-labelledby="theme-limits-title">
+      <h2 id="theme-limits-title">Sources & limits</h2>
+      <p>Reference periods: {periods.join(", ")}. Where periods differ, the chapters describe different moments and are compared with care.</p>
+      <p>Each chapter keeps its own source’s definitions and country coverage; a country missing from one table may simply not be reported there. Associations above are rank correlations on shared countries and say nothing about cause.</p>
+      <ul className="theme-sources">{sources.map((x) => <li key={x.name}>{x.url ? <a href={x.url} rel="noopener">{x.name}</a> : x.name}</li>)}</ul>
+    </section>
     {guides.length > 0 && <section className="theme-guides" aria-labelledby="theme-guides-title">
       <h2 id="theme-guides-title">Before you compare</h2>
       <ul>{guides.map((g) => <li key={g.id}><Link href={`/guides/${g.id}`}>{g.title}</Link> — {g.question}</li>)}</ul>

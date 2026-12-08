@@ -1,4 +1,4 @@
-import { headlineValue, type Insight } from "./insight-engine.ts";
+import { headlineValue, quantile, times, type Insight } from "./insight-engine.ts";
 import type { Ranking } from "./types";
 
 // Change-over-time findings for rankings whose source publishes an annual series (World Bank, Our World in Data).
@@ -112,6 +112,39 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
         text: `The median ${m1 > m0 ? "rose" : "fell"} from ${fmt(m0)} to ${fmt(m1)} (${m1 > m0 ? "+" : "−"}${moved}) between ${from} and ${r.year}`,
         focus: [], figure: { value: `${m1 > m0 ? "+" : "−"}${moved}`, caption: `median change, ${from}–${r.year}` },
         metrics: { from, m0: m0 * scale, m1: m1 * scale, n }, weight: 0.55, strength: percent ? 0.3 : Math.min(1, change / 100) }));
+    }
+  }
+  // 5. Convergence or divergence: did the gap between the high and low ends of the list (90th vs 10th percentile, same countries)
+  // narrow or widen? Quantities with a meaningful zero compare the ratio; percentages, scores and growth rates compare the gap.
+  {
+    const ends = (v: Map<string, number>) => { const xs = codes.map((c) => v.get(c)!).sort((a, b) => a - b); return [quantile(xs, 0.1), quantile(xs, 0.9)] as const; };
+    const [lo0, hi0] = ends(then), [lo1, hi1] = ends(now);
+    const ratioScale = !NO_LEVEL_CHANGE.test(`${r.title} ${r.unit}`) && r.suffix.trim() !== "%" && !/score|index|rank/i.test(`${r.unit} ${r.title}`) && lo0 > 0 && lo1 > 0;
+    const g0 = ratioScale ? hi0 / lo0 : hi0 - lo0, g1 = ratioScale ? hi1 / lo1 : hi1 - lo1;
+    const rel = g0 > 0 ? g1 / g0 - 1 : 0;
+    if (g0 > 0 && Math.abs(rel) >= 0.2 && (!ratioScale || g0 >= 1.2)) {
+      const narrowed = rel < 0;
+      const describe = (g: number) => (ratioScale ? `${times(g)} times` : r.suffix.trim() === "%" ? `${headlineValue({ ...r, prefix: "", suffix: "" }, g * scale)} percentage points` : headlineValue(r, g * scale));
+      out.push(score({ kind: narrowed ? "convergence" : "divergence",
+        text: ratioScale
+          ? `The gap has ${narrowed ? "narrowed" : "widened"}: in ${from} the country at the 90th percentile had ${describe(g0)} the value at the 10th; in ${r.year}, ${describe(g1)}`
+          : `The spread between the top and bottom tenth ${narrowed ? "narrowed" : "widened"} from ${describe(g0)} in ${from} to ${describe(g1)} in ${r.year}`,
+        focus: [], figure: { value: `${narrowed ? "−" : "+"}${Math.round(Math.abs(rel) * 100)}%`, caption: `gap between top and bottom tenth, ${from}–${r.year}` },
+        metrics: { from, g0, g1, ratio: ratioScale ? 1 : 0, n }, weight: 0.66, strength: Math.min(1, Math.abs(rel)) }));
+    }
+  }
+  // 6. Turning point: the median rose then fell (or the reverse), each leg at least 5% of the level, over years every country reports.
+  if (!NO_LEVEL_CHANGE.test(`${r.title} ${r.unit}`) && years.length >= 5) {
+    const med = years.map((y) => median(codes.map((c) => byYear.get(y)!.get(c)!)));
+    const peak = med.indexOf(Math.max(...med)), trough = med.indexOf(Math.min(...med));
+    const turn = [peak, trough].find((i) => i > 0 && i < med.length - 1);
+    if (turn !== undefined && med[turn] !== 0) {
+      const up = turn === peak;
+      const leg1 = Math.abs(med[turn] - med[0]) / Math.abs(med[turn]), leg2 = Math.abs(med.at(-1)! - med[turn]) / Math.abs(med[turn]);
+      if (leg1 >= 0.05 && leg2 >= 0.05) out.push(score({ kind: "turning-point",
+        text: `The median ${up ? "peaked" : "bottomed out"} in ${years[turn]} at ${fmt(med[turn])}, after ${up ? "rising" : "falling"} from ${fmt(med[0])} in ${years[0]}; it is ${fmt(med.at(-1)!)} in ${r.year}`,
+        focus: [], figure: { value: String(years[turn]), caption: `the year the median ${up ? "peaked" : "bottomed out"}` },
+        metrics: { from: years[0], turnYear: years[turn], mTurn: med[turn] * scale, n }, weight: 0.62, strength: Math.min(1, (leg1 + leg2) * 2) }));
     }
   }
   // The current top 10, plus every country a finding names (a climber into #17 needs its own line to be highlighted).

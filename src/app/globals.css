@@ -951,6 +951,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .also-like-tag { margin-top: 4px; color: var(--accent-solid); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .also-like-card strong { font-size: 15px; line-height: 1.35; }
 .also-like-title { color: var(--muted); font-size: 12px; }
+.also-like-why { color: var(--text); font-size: 13px; line-height: 1.35; }
 .also-like-card:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .also-like-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
 @media (max-width: 900px) { .also-like-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1074,6 +1075,13 @@ a.pd-card:hover { border-color: var(--accent); }
 .hook-meta { margin-top: 10px !important; font-size: 13px; }
 .hook-meta a { color: var(--accent); }
 .story-context { margin-top: 28px; }
+/* Story vs Explore vs Methodology on one URL: a quiet in-page nav and editorial section rules instead of boxed cards. */
+.story-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.story-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.story-nav a:hover, .story-nav a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.section-anchor { display: block; scroll-margin-top: 80px; }
+.section-eyebrow { margin: 48px 0 0 !important; padding-top: 14px; border-top: 2px solid var(--text); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text) !important; scroll-margin-top: 80px; }
+.story-reading { margin: 10px 0 0; max-width: 70ch; font-size: 15px; line-height: 1.55; color: var(--text); }
 .story-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; margin: 16px 0 0; }
 .story-stats > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .story-stats dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -1163,3 +1171,42 @@ a.pd-card:hover { border-color: var(--accent); }
   .bump-compact, .region-boxes svg.boxes-compact { display: block; max-width: 440px; }
   .history-story-lead { padding: var(--space-3); margin-inline: -4px; }
 }
+
+/* Search: rankings related by meaning (src/lib/semantic-search.ts) */
+.semantic-hit { display: flex; flex-direction: column; gap: 6px; }
+.semantic-why { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Home: cross-dataset insights (src/lib/cross-insights.ts) */
+.cross-insights { margin: 40px 0; }
+.cross-insights > .muted { max-width: 72ch; font-size: 14px; }
+.cross-insight-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.cross-insight-list > li { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.cross-insight-text { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.35; }
+.cross-insight-meta { margin: auto 0 0; font-size: 13px; color: var(--muted); }
+.xq { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; font-size: 12px; }
+.xq-cell { position: relative; padding: 6px 8px; border-radius: 4px; background: var(--chart-context-soft); color: var(--muted); overflow: hidden; }
+.xq-cell.on { background: color-mix(in srgb, var(--chart-focus) 20%, transparent); color: var(--text); }
+.xq-cell b { font-variant-numeric: tabular-nums; }
+.xq-cap { grid-column: 1 / -1; color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+/* Theme reports: question → findings → read together → chapters → sources & limits */
+.theme-question { margin: 8px 0 4px; }
+.theme-question-text { font-family: var(--font-serif); font-size: clamp(20px, 3vw, 26px); line-height: 1.3; margin: 4px 0 0; max-width: 40ch; }
+.theme-findings ol { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+.theme-findings li { display: flex; gap: 14px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; font-size: 17px; line-height: 1.4; }
+.theme-finding-figure { flex: 0 0 auto; min-width: 4.5ch; font-family: var(--font-serif); font-size: 28px; font-weight: 600; color: var(--chart-annotation); font-variant-numeric: tabular-nums; }
+.theme-relations ul, .theme-sources { padding-left: 1.2em; }
+.theme-relations li { margin: 8px 0; line-height: 1.45; }
+.theme-chapters-title { margin-top: 32px; }
+.theme-limits { margin-top: 32px; font-size: 15px; }
+
+/* Home: Latest discoveries · Unexpected rankings · Historical changes */
+.home-findings { margin: 40px 0; }
+.home-findings > .muted { max-width: 72ch; font-size: 14px; }
+.home-finding-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 0; }
+.home-finding-list > li { display: flex; gap: 16px; align-items: baseline; border-top: 1px solid var(--line); padding: 12px 0; font-size: 17px; line-height: 1.4; }
+.home-finding-list a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.home-finding-figure { flex: 0 0 5.5ch; font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--chart-annotation); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .home-finding-list > li { font-size: 16px; gap: 12px; } .home-finding-figure { flex: 0 0 auto; min-width: 3.5ch; white-space: nowrap; font-size: 20px; } }
+.story-implication { font-size: 17px; line-height: 1.5; margin: 0 0 12px; max-width: 70ch; }
+.story-implication strong { font-weight: 600; }

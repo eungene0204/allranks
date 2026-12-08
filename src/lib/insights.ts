@@ -1,3 +1,5 @@
+import { classifySemantics, LOW_CONFIDENCE } from "./semantics.ts";
+import { nameInText } from "./insight-engine.ts";
 import { editorialProfile } from "./editorial-profiles";
 import { formatValue, ranked } from "./format";
 import type { Ranking } from "./types";
@@ -128,7 +130,12 @@ function rankingFinding(r: Ranking): string {
   }
 
   const direction = r.order === "asc" ? "lowest" : "highest";
-  return `${first.name} ${tied ? "ties for" : "has"} the ${direction} listed value at ${formatValue(r, first.value)}. The table covers ${entries.length} entries and reports values in ${r.unit}.`;
+  const sem = classifySemantics(r);
+  const measure = sem.confidence >= LOW_CONFIDENCE ? sem.measure : null;
+  const among = `among ${entries.length} ${entries.length === 1 ? "entry" : "entries"} (unit: ${r.unit})`;
+  const who = nameInText(first, r);
+  return measure ? `${who} ${tied ? "ties for" : "has"} the ${direction} ${measure}, ${formatValue(r, first.value)}, ${among}.`
+    : `${who} ${tied ? "ties for first place" : "comes first"} with ${formatValue(r, first.value)}${r.order === "asc" ? ", the lowest" : ""} ${among}.`;
 }
 
 /** A complete answer that retains the metric and period when quoted on its own. */

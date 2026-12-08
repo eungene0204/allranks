@@ -4,6 +4,7 @@ import { formatValue } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 import { collectionNote, usesSnapshotYear } from "@/lib/ranking-content";
 import FreshnessBadge from "./FreshnessBadge";
+import { classifySemantics, LOW_CONFIDENCE, SEMANTIC_LABEL } from "@/lib/semantics";
 
 const MONTH = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const DAY = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -14,6 +15,7 @@ export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
   const period = r.asOf ? MONTH.format(new Date(`${r.asOf}-01T00:00:00Z`)) : String(r.year);
   const editorialSongs = r.id === "rolling-stone-best-rock-songs-21st-century-2026";
   const scope = r.scope ? countryInfo(r.scope)?.name ?? r.scope : r.entityType === "sector" ? "United States industries" : editorialSongs ? "Songs selected worldwide" : r.entityType === "product" ? "Product brands" : r.entityType === "bank" ? "Global banks" : r.entityType === "institution" ? "Global institutions" : r.entityType ? "Global entities" : "Worldwide";
+  const sem = classifySemantics(r);
   const countryCount = new Set(r.items.flatMap((item) => item.country ? [item.country] : [])).size;
   const range = r.items.reduce(({ min, max }, item) => ({
     min: Math.min(min, item.value), max: Math.max(max, item.value),
@@ -56,12 +58,17 @@ export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
         </div>
         <div>
           <dt>Ranking direction</dt>
-          <dd>{r.order === "asc" ? "Lowest value first (ascending)" : "Highest value first (descending)"}<span className="ranking-context-secondary">#1 is the {r.order === "asc" ? "lowest" : "highest"} listed value, not necessarily the best outcome.</span></dd>
+          <dd>{r.order === "asc" ? "Lowest value first (ascending)" : "Highest value first (descending)"}<span className="ranking-context-secondary">{sem.direction === "higher-is-worse" ? `#1 has the ${r.order === "asc" ? "lowest" : "highest"} value; for this measure a higher value is the worse outcome.` : sem.direction === "higher-is-better" ? `#1 has the ${r.order === "asc" ? "lowest" : "highest"} value on the publisher’s scale.` : `#1 is the ${r.order === "asc" ? "lowest" : "highest"} listed value, not necessarily the best outcome.`}</span></dd>
         </div>
+        {sem.type !== "unclassified" && <div>
+          <dt>Kind of number</dt>
+          <dd>{SEMANTIC_LABEL[sem.type]}{sem.stockOrFlow === "stock" ? " · stock (a level at one point)" : sem.stockOrFlow === "flow" ? " · flow (an amount over the period)" : ""}
+            <span className="ranking-context-secondary">{sem.confidence >= LOW_CONFIDENCE ? "Classified from the title, unit, definition and source; it decides which comparisons this page makes." : "Low-confidence classification: this page uses neutral wording and no ratio comparisons."}</span></dd>
+        </div>}
       </dl>
       <p className="ranking-context-note"><strong>What the list covers:</strong> {collectionNote(r)}</p>
       {r.source.note && <p className="ranking-context-note"><strong>Source notes:</strong> {r.source.note}</p>}
-      <p className="ranking-context-footnote">Coverage describes this list, not necessarily the full population. Missing entries do not imply a value of zero. <Link href="/methodology">Collection &amp; methodology →</Link></p>
+      <p className="ranking-context-footnote"><Link href="/methodology">Collection &amp; methodology →</Link></p>
     </section>
   );
 }

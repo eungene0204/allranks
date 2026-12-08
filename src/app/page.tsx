@@ -14,6 +14,9 @@ import { FollowBlock } from "@/components/ShareFollow";
 import SearchForm from "@/components/SearchForm";
 import GlobeExplorer from "@/components/GlobeExplorer";
 import RandomRankingCards from "@/components/RandomRankingCards";
+import CrossInsights from "@/components/CrossInsights";
+import { HistoricalChanges, LatestDiscoveries, UnexpectedRankings } from "@/components/HomeDiscoveries";
+import { Suspense } from "react";
 import { allRankings, countrySummaries } from "@/lib/data";
 import { isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
@@ -104,6 +107,12 @@ export default function HomePage() {
           <li key={code}><Link href={`/country/${code}`} prefetch={false}>{name}</Link></li>
         ))}</ul>
       </details>
+
+      <LatestDiscoveries rankings={rankings} />
+      <CrossInsights rankings={rankings} />
+      <UnexpectedRankings rankings={rankings} />
+      {/* Annual source series are fetched (cached for a day); the section streams in and is dropped if a source is slow. */}
+      <Suspense fallback={null}><HistoricalChanges rankings={rankings} /></Suspense>
 
       <ReadingGuideCards limit={3} />
 

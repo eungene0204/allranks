@@ -27,7 +27,9 @@
     "editorial:check": "node scripts/editorial-report.mts",
     "editorial:report": "node scripts/editorial-report.mts --write",
     "editorial:access": "python3 scripts/editorial-access.py",
-    "chart:daily": "node scripts/daily-chart.mts"
+    "chart:daily": "node scripts/daily-chart.mts",
+    "graph:export": "NODE_NO_WARNINGS=1 node scripts/knowledge-graph.mts",
+    "editorial:llm": "NODE_NO_WARNINGS=1 node scripts/llm-editorial.mts"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

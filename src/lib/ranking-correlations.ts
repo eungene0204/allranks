@@ -1,4 +1,4 @@
-import { editorialProfile } from "./editorial-profiles";
+import { editorialProfile } from "./editorial-profiles.ts";
 import type { Ranking } from "./types";
 
 const published = (r: Ranking) => r.source.verified !== false && (!["manual", "agent"].includes(r.source.kind) || r.source.verified === true);
