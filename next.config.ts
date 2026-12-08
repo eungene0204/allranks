@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import "./scripts/ranking-catalog.mts";
 
 const nextConfig: NextConfig = {
+  // Card posters read their fonts and Fluent Emoji images by computed path, which file tracing cannot follow.
+  outputFileTracingIncludes: {
+    "/ranking/\\[id\\]/poster": ["./assets/poster-art/**/*", "./assets/fonts/**/*"],
+  },
   async redirects() {
     return [{
       source: "/ranking/rule-of-law-index-2026",

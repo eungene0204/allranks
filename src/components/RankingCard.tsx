@@ -11,15 +11,17 @@ export default function RankingCard({ ranking: r }: { ranking: RankingCardData }
   return (
     <div className="ranking-card-shell">
       <Link className="card" href={`/ranking/${r.id}`} prefetch={false}>
-      <span className="card-cover" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG drawn per ranking, CDN-cached */}
-        <img src={`/ranking/${r.id}/cover`} alt="" width={640} height={240} loading="lazy" decoding="async" />
-      </span>
+      {r.poster && (
+        <span className="card-cover" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- infographic PNG drawn per ranking, CDN-cached */}
+          <img src={r.poster} alt="" width={960} height={576} loading="lazy" decoding="async" />
+        </span>
+      )}
       <span className="tag">
         {r.scope && `${flagEmoji(r.scope)} `}
         {r.icon} {getCategory(r.category)?.name}
       </span>
-      <h3>{r.title}</h3>
+      <h3 className="card-title" title={r.title}>{r.title}</h3>
       <FreshnessBadge year={r.year} editionYear={r.editionYear} />
       <ol>
         {r.top.map((t) => (

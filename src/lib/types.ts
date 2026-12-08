@@ -62,6 +62,8 @@ export type RankedEntry = { rank: number; name: string; country: string; flag: s
 /** Only the values rendered by a ranking preview card. */
 export type RankingCardData = Pick<Ranking, "id" | "title" | "icon" | "category" | "year" | "editionYear" | "scope" | "entityType"> & {
   entryCount: number;
+  /** Versioned poster image URL, set only for popular / latest rankings (src/lib/poster-spec.ts). */
+  poster?: string;
   top: { name: string; rank: number; flag: string; formatted: string; logo?: string }[];
 };
 
