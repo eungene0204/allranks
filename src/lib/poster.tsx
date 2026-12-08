@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { DARK, posterSpec, type Spec } from "./poster-spec";
+import { DARK, lookSpec, posterSpec, type Look, type Spec } from "./poster-spec";
 import { chartRows, PosterChart, posterRows } from "./poster-charts";
 import { storyPeriod } from "./story";
 import type { Ranking } from "./types";
@@ -60,8 +60,8 @@ function fitTitle(spec: Spec, width: number): { size: number; lines: Word[][] } 
 
 const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
-export async function renderPoster(r: Ranking, headers: Record<string, string> = {}) {
-  const s = posterSpec(r);
+export async function renderPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look) {
+  const s = look ? lookSpec(r, look) : posterSpec(r);
   if (!s) return new Response("No poster for this ranking", { status: 404 });
   const t = s.tone ?? DARK;
   const pad = 40;

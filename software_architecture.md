@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: `src/lib/poster-spec.ts`에 그리드 포스터를 추가했다: `groupLooks(rankings, taken)`(차트·`PALETTES` 8종·오브젝트를 그리드 안에서 겹치지 않게 배정, 긴 값은 bars/lollipop/leader만), `lookSpec`, `lookPosterUrl`(`?k=&p=&a=&v=`), `parseLook`(허용 목록 검증, 잘못되면 라우트가 400). `renderPoster(r, headers, look?)`와 `/ranking/<id>/poster`가 룩을 받는다. `RecommendedRankings`는 전용 포스터(`posterUrl`)를 먼저 쓰고 나머지에 룩을 배정한다.
+
 2026-12-08: `src/lib/site.ts`에 `HOME_TITLE`을 두고 홈 메타데이터와 `scripts/seo-check.mts`가 함께 쓴다. SEO 검사의 랭킹 답변·제목 기대값은 `data/rankings/*.json`에서 계산한다. `scripts/seo-ci.sh`(`npm run seo:ci`)는 GitHub Actions `seo`와 같은 순서(스냅샷 테스트 → 빌드 → `next start` → `seo:check`)를 로컬에서 실행한다.
 
 2026-12-08: `RankingCardData`(`src/lib/types.ts`)에 선택 필드 `headline`을 추가했다. `toRankingCard`가 `rankingHeadline`으로 채우고 `RankingCard`가 표시한다. 새 컴포넌트는 `src/components/ShareFollow.tsx`(서버, `ShareFollow`·`FollowBlock`)와 `src/components/CopyLinkButton.tsx`(클라이언트)다. 홈 `src/app/page.tsx`는 히어로 다음에 `home-feature`(Daily Chart + 테마 + Follow)를 렌더링하고, 기존 하단 Daily Chart·Themes 섹션은 제거했다.

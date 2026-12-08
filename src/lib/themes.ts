@@ -53,6 +53,42 @@ export const THEMES: Theme[] = [
     rankingIds: ["older-population", "elderly-population-count", "old-age-dependency", "youth-share", "working-age-share", "labor-force-participation", "female-labor-participation", "unemployment", "youth-unemployment"],
     guideIds: ["unemployment-and-job-markets"],
   },
+  {
+    id: "energy-transition",
+    title: "The energy transition: power, cars and oil",
+    dek: "How each country makes its electricity, how fast electric cars are selling, and who still pumps the most oil.",
+    icon: "⚡",
+    intro: [
+      "These rankings follow the shift in energy from several sides. The electricity rankings show what share of each country’s power generation comes from renewables, solar, wind, nuclear, coal and fossil fuels as a whole. Each is a share of generation, so a small grid and a large one can sit side by side.",
+      "Electric cars’ share of new car sales shows one part of transport, not the cars already on the road. Oil production and proven reserves are measured in barrels, not as shares, and describe supply rather than how much oil a country uses. Shares of electricity generation do not cover heating, industry or transport fuels.",
+    ],
+    rankingIds: ["renewable-electricity", "electricity-solar-share", "electricity-wind-share", "electricity-nuclear-share", "electricity-fossil-share", "electricity-coal-share", "ev-market-share", "oil-production", "oil-reserves"],
+    guideIds: [],
+  },
+  {
+    id: "trade-and-globalization",
+    title: "Trade and globalization: goods, services, money",
+    dek: "Who sells the most to the world, which economies depend most on trade, and how money crosses borders.",
+    icon: "🚢",
+    intro: [
+      "The first rankings measure trade in dollars: exports and imports of goods, and exports of services such as transport, travel and software. Trade openness then divides exports plus imports by GDP, which can put small economies ahead of large ones, and the external balance shows exports minus imports as a share of GDP.",
+      "Money also crosses borders as investment and as remittances. Foreign direct investment is a net flow in a single year and can be negative when investors withdraw more than they put in. Remittances are money workers send home; the share-of-GDP ranking shows where they matter most to the economy, which is a different list from where the largest sums arrive.",
+    ],
+    rankingIds: ["merchandise-exports", "merchandise-imports", "service-exports-bop", "trade-openness", "external-balance-gdp", "fdi-inflows", "fdi-outflows", "remittances", "remittances-gdp"],
+    guideIds: [],
+  },
+  {
+    id: "innovation-and-digital",
+    title: "Innovation and the digital economy",
+    dek: "Innovation scores, internet speeds, software exports, AI use and math skills — the ingredients of a digital economy.",
+    icon: "💡",
+    intro: [
+      "WIPO’s Global Innovation Index scores countries on many inputs and outputs; two of its pillars, human capital and research, and knowledge and technology outputs, are listed separately here. These are composite scores built from many indicators, so the overall position can hide strengths and weaknesses within it.",
+      "The other rankings are single measurements: median internet download speeds from Ookla speed tests, exports of computer and telecommunications services in dollars and as a share of service exports, the estimated share of adults using generative AI, and PISA 2025 mathematics scores for 15-year-olds. Speed tests reflect people who run them, and PISA covers participating education systems only.",
+    ],
+    rankingIds: ["global-innovation-index", "innovation-human-capital-research", "innovation-knowledge-technology", "internet-speed-fixed", "internet-speed-mobile", "ict-services-exports", "ict-service-export-share", "generative-ai-users", "math-scores"],
+    guideIds: ["internet-use-and-coverage"],
+  },
 ];
 
 export const getTheme = (id: string) => THEMES.find((theme) => theme.id === id);

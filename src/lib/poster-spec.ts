@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { allRankings } from "./data";
 import { isPopularRanking, latestHomeRankings } from "./home-rankings";
+import { formatValue, ranked } from "./format";
 import type { Ranking } from "./types";
 
 // Poster titles, colours and Fluent Emoji objects (see poster.tsx). Kept apart from the renderer so ranking cards
@@ -80,6 +81,22 @@ const KEYWORD_ART: [RegExp, string[]][] = [
   [/film|movie|box office|cinema/i, ["popcorn", "clapper-board", "movie-camera", "ticket"]],
   [/music|song|album|artist/i, ["guitar", "musical-notes", "ticket"]],
   [/game/i, ["video-game", "joystick", "puzzle-piece"]],
+  [/electric|\bpower (plant|generation|capacity|used)|energy|grid|nuclear|coal|solar|wind|renewable/i, ["high-voltage", "electric-plug", "battery", "sun", "light-bulb", "leaf-fluttering-in-wind"]],
+  [/oil|gas|fuel|gasoline|petrol|barrel/i, ["oil-drum", "fuel-pump", "fire", "droplet"]],
+  [/\bcars?\b|vehicle|automobile|\bev\b/i, ["automobile", "racing-car", "battery", "electric-plug"]],
+  [/export|import|trade|shipping|port|cargo|container/i, ["ship", "package", "delivery-truck", "globe-showing-americas", "world-map"]],
+  [/gdp|economy|income|wealth|millionaire|billionaire|rich/i, ["money-bag", "dollar-banknote", "gem-stone", "crown", "money-with-wings"]],
+  [/price|cost|inflation|spending|consum/i, ["shopping-cart", "receipt", "credit-card", "hamburger"]],
+  [/invest|fdi|remittance|reserve|debt|budget/i, ["money-with-wings", "dollar-banknote", "yen-banknote", "briefcase", "abacus"]],
+  [/population|people|aged|youth|women|female|labor|labour|employ|work/i, ["busts-in-silhouette", "people-hugging", "briefcase", "hourglass-not-done", "calendar"]],
+  [/military|arms|defen[cs]e|war/i, ["military-helmet", "shield", "military-medal"]],
+  [/internet|broadband|mobile|digital|online|website|ict|software/i, ["globe-with-meridians", "laptop", "mobile-phone", "satellite-antenna", "keyboard", "computer-mouse"]],
+  [/innovation|patent|invent/i, ["light-bulb", "rocket", "dna", "crystal-ball"]],
+  [/happiness|happy|life satisfaction/i, ["smiling-face-with-hearts", "sunflower", "balloon"]],
+  [/corruption|law|press|freedom|democracy|justice/i, ["balance-scale", "newspaper", "scroll", "key"]],
+  [/forest|protected|nature|biodivers|environment|water|emission|co2|climate|waste|pollut/i, ["leaf-fluttering-in-wind", "sunflower", "droplet", "mountain", "cloud"]],
+  [/tourism|travel|tourist/i, ["sunglasses", "airplane", "sailboat", "world-map"]],
+  [/food|agricultur|crop|farm/i, ["sunflower", "french-fries", "basket", "fish"]],
 ];
 const CATEGORY_ART: Record<string, string[]> = {
   economy: ["euro-banknote", "pound-banknote", "ledger", "rock"],
@@ -144,4 +161,79 @@ export function posterUrl(r: Ranking): string | undefined {
   if (!spec) return undefined;
   const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, spec, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
   return `/ranking/${r.id}/poster?v=${v}`;
+}
+
+// Group posters ("You may also like" and other card grids): any ranking can get a poster whose chart, colours and
+// objects are chosen for the whole grid at once, so no two cards in a row share a chart shape, palette or object.
+// The choice travels in the image URL and the route rebuilds the same spec from it.
+
+const PALETTES: Pick<Spec, "accent" | "tone">[] = [
+  { tone: NAVY, accent: "#62e8ff" }, { tone: DARK, accent: "#ffb300" }, { tone: CREAM, accent: "#d8451f" },
+  { tone: GREEN, accent: "#f4c430" }, { tone: PLUM, accent: "#c8a2ff" }, { tone: NAVY, accent: "#4fe0ae" },
+  { tone: DARK, accent: "#ff5d8f" }, { tone: PLUM, accent: "#ff7a8a" },
+];
+const ART_NAMES = new Set([...KEYWORD_ART.flatMap(([, a]) => a), ...Object.values(CATEGORY_ART).flat(), ...FALLBACK_ART]);
+const GROUP_CHARTS: ChartKind[] = ["bars", "columns", "lollipop", "rings", "leader", "podium"];
+
+export type Look = { chart: ChartKind; palette: number; art: Art };
+
+const hashOf = (text: string) => createHash("sha1").update(text).digest().readUInt32BE(0);
+
+/** Chart shapes that suit a ranking, best first. */
+function suitableCharts(r: Ranking): ChartKind[] {
+  if (r.unit === "Rank" || r.entityType === "product") return ["podium", "leader", "bars"];
+  if (r.items.some((item) => item.value < 0)) return ["leader", "bars"];
+  // Column, ring and podium labels sit side by side; long figures ("2,914,259,000") would run into each other.
+  const wide = ranked(r).slice(0, 5).some((e) => formatValue(r, e.value).length > 8);
+  if (wide) return ["bars", "lollipop", "leader"];
+  if (/%|\(0\s*[–-]\s*\d+\)/.test(r.unit)) return ["rings", "lollipop", "bars", "columns", "leader"];
+  return ["columns", "lollipop", "bars", "leader", "podium"];
+}
+
+/** Looks for a grid of rankings: chart, palette and objects differ between cards wherever the rankings allow. */
+export function groupLooks(rankings: Ranking[], taken: Spec[] = []): Map<string, Look> {
+  // Posters already in the grid with their own design count as used, so new looks avoid their chart, colours and objects.
+  const charts = new Set<ChartKind>(taken.map((s) => s.chart));
+  const palettes = new Set<number>(PALETTES.flatMap((p, i) => taken.some((s) => s.accent === p.accent) ? [i] : []));
+  const art = new Set<string>(taken.flatMap((s) => s.art));
+  const out = new Map<string, Look>();
+  for (const r of rankings) {
+    const h = hashOf(r.id);
+    const options = suitableCharts(r);
+    const chart = options.find((k) => !charts.has(k)) ?? options[h % options.length];
+    charts.add(chart);
+    const start = h % PALETTES.length;
+    const palette = [...PALETTES.keys()].map((i) => (start + i) % PALETTES.length).find((i) => !palettes.has(i)) ?? start;
+    palettes.add(palette);
+    const pool = [...new Set([...KEYWORD_ART.filter(([re]) => re.test(`${r.title} ${r.unit}`)).flatMap(([, a]) => a), ...(CATEGORY_ART[r.category] ?? []), ...FALLBACK_ART])];
+    // Rotate the topic pool by the id so neighbouring pages pick different objects for similar rankings.
+    const topical = pool.length;
+    const rotated = pool.map((_, i) => pool[(i + (h % Math.min(topical, 4))) % topical]);
+    const picked = rotated.filter((a) => !art.has(a)).slice(0, 3) as Art;
+    picked.forEach((a) => art.add(a));
+    out.set(r.id, { chart, palette, art: picked });
+  }
+  return out;
+}
+
+/** Look from a poster URL's query, or undefined when any part is not one this module could have produced. */
+export function parseLook(params: URLSearchParams): Look | undefined {
+  const chart = params.get("k") as ChartKind | null, palette = Number(params.get("p")), art = (params.get("a") ?? "").split(",");
+  if (!chart || !GROUP_CHARTS.includes(chart) || !Number.isInteger(palette) || !PALETTES[palette]) return undefined;
+  if (art.length !== 3 || !art.every((a) => ART_NAMES.has(a))) return undefined;
+  return { chart, palette, art: art as Art };
+}
+
+export function lookSpec(r: Ranking, look: Look): Spec {
+  const d = derivedSpec(r, new Set(), new Set());
+  let { a, b } = d;
+  const { under, over } = d;
+  // A one-word head ("GDP") leaves no accent half; put the qualifier ("per capita") in the accent colour instead.
+  if (!b && under && under !== r.unit) { b = under.split(/\s+[(—-]/)[0].toUpperCase(); return { ...PALETTES[look.palette], chart: look.chart, art: look.art, a, b, under: under.slice(b.length).replace(/^[\s—-]+/, "") || r.unit, over }; }
+  return { ...PALETTES[look.palette], chart: look.chart, art: look.art, a, b, under, over };
+}
+
+export function lookPosterUrl(r: Ranking, look: Look): string {
+  const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, look, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
+  return `/ranking/${r.id}/poster?k=${look.chart}&p=${look.palette}&a=${look.art.join(",")}&v=${v}`;
 }
