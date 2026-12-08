@@ -197,7 +197,9 @@
 
 | 날짜 | 변경 |
 | --- | --- |
-| 2026-12-08 | 세로형(1080×1350) 인포그래픽 포스터 `?f=tall` 추가(`src/lib/poster-tall.tsx`)와 포스터 디자인 스킬 `poster-style`(잡지형 인포그래픽 문법 7조·검수 체크리스트·백로그). 인기 랭킹 10여 개를 렌더링해 값·라벨 잘림을 확인. 랭킹 상세 공유 바 Download image에 "Poster" 링크를 달아 모든 랭킹에서 세로 포스터를 내려받게 함(전용 스펙 없으면 룩 배정). |
+| 2026-12-08 | 카드 포스터를 "이미지 자체가 차트"가 되도록 다시 디자인: 1200×720, 상위 10개 가로 막대가 캔버스 대부분을 채우고 결론 헤드라인을 제목 아래에 둠. 세로형과 막대 목록 코드를 `poster-bars.tsx`로 공유, 차트 7종 변형 삭제. "Post on X + image"가 공유 카드 대신 이 포스터를 첨부. 포스터 32종 가로·세로 64장 렌더링 확인. |
+| 2026-12-08 | `poster-generator` 스킬로 포스터 32종(가로·세로)을 다시 검수·생성: 세로형에 중앙값 행과 takeaway 콜아웃 띠 추가, 긴 이름은 글씨 축소, 가로형 버블의 최소 크기(면적 왜곡) 제거와 라벨 12자, `POSTER_STYLE` 5. `qs-universities`에 `entityType: "institution"`을 넣어 헤드라인의 "countries and territories" 오기를 바로잡음(시각화 bars 그대로). |
+| 2026-12-08 | 세로형(1080×1350) 인포그래픽 포스터 `?f=tall` 추가(`src/lib/poster-tall.tsx`)와 포스터 생성 스킬 `poster-generator`(잡지형 인포그래픽 문법 7조·검수 체크리스트·백로그). 인기 랭킹 10여 개를 렌더링해 값·라벨 잘림을 확인. 랭킹 상세 공유 바 Download image에 "Poster" 링크를 달아 모든 랭킹에서 세로 포스터를 내려받게 함(전용 스펙 없으면 룩 배정). |
 | 2026-12-08 | 순위 괴리(Same countries, different measure) 짝을 6 → 29쌍으로 확장하고 목록을 `src/lib/rank-pair-list.ts`로 분리. 기간이 다른 짝(Big Mac↔1인당 GDP, 원유 생산↔매장량)은 `mixedPeriods`로 명시하고 화면에 두 기간을 적음. `data:validate`가 짝마다 공개 여부·기간·공통 국가 20곳 이상을 검사. 홈 `/` 운영 응답(`x-vercel-cache: PRERENDER`, 최신 커밋의 테마 6개)과 1280×720·390×844 첫 화면의 Today's chart 노출을 확인. |
 | 2026-12-08 | "You may also like" 6장을 인포그래픽 포스터로 교체. 전용 포스터가 없는 랭킹은 `groupLooks`가 그리드 안에서 차트·팔레트·오브젝트가 겹치지 않게 배정하고, 긴 값은 가로형 차트로, 주제 키워드(에너지·무역·인구·환경 등 14개)로 오브젝트를 고름. |
 | 2026-12-08 | 테마 시리즈 3개 추가(총 6개): 에너지 전환(`energy-transition`), 무역과 세계화(`trade-and-globalization`), 혁신과 디지털 경제(`innovation-and-digital`), 각 9개 랭킹. 홈 테마 격자는 3×2. |
@@ -457,6 +459,10 @@
 | 2026-12-08 | 금융접근 랭킹 3개 출처 교체: GFDD.AI.01/02/25 → WDI FB.CBK.DPTR.P3/FB.CBK.BRCH.P5/FB.ATM.TOTL.P5 (사우디 175배 오류 제거, 2021 → 2024, 14·44·42 → 81·152·150개국), 지표 정의·편집 커버리지·SEO 스냅샷 갱신. |
 | 2026-12-08 | 비주얼 스토리텔링 개선: `rankingStory` 결론형 헤드라인(대륙 쏠림·중앙값 배수/차이·격차)과 강조 항목, `headlineValue`, 히어로·카드·임베드 강조색 1~3개 + 회색, strip·지도·히스토그램 직접 라벨, `radial`·`packed` → `bars`, H1 = 헤드라인(제목은 키커), `d3-hierarchy` 제거. |
 | 2026-12-08 | 자정 작업이 Codex 사용량 한도(12-12 07:33까지)로 실패해 12-08 Daily Chart를 수동 실행(`npm run chart:daily`)으로 생성·배포. |
+| 2026-12-08 | 포스터 주인공 그래픽 다양화: `poster-art.tsx`(`artKind`)로 트리맵·세계 지도·비스웜·0선 비스웜·버블·타이포·기둥·막대를 데이터 성격별로 선택, Anthropic `canvas-design` 스킬(Apache-2.0)과 OFL 폰트 Gloock·Big Shoulders 도입, `poster-generator` 스킬에 차트 매핑·예술성 기준 추가, `POSTER_STYLE` 7. |
+| 2026-12-08 | 시그니처 포스터: 순위 레이스(GDP·인구·1인당 GDP, World Bank 시계열), 세로형 바 타워 + 큰 오브젝트, 지도 바다 주석·화살표, 깅엄·가랜드 배경, 둥근 국기·지역색(`poster-feature.tsx`). `poster-generator` 스킬에 시그니처 레이아웃·창의성 규칙과 참고 관찰 추가, `POSTER_STYLE` 8. |
+| 2026-12-08 | 포스터 전체를 시그니처로 재제작: 지역색 모자이크·버블, 알약 목록, 스카이라인, 링, 포디움, 양방향 타워 추가(`poster-feature.tsx`), 스킬 표 갱신, `POSTER_STYLE` 9. 32개 랭킹 × 가로·세로 64장 렌더링 확인. |
+| 2026-12-08 | X·Open Graph 링크 미리보기를 포스터(1200×630, `?f=og`)로 교체. `Post on X + image` 링크에 포스터 버전 `?p=`를 붙여 X 미리보기 캐시를 우회. `npm run seo:ci` 통과. |
 | 2026-12-07 | 결정: 영어 단일 운영, 뉴스레터는 무료 서비스로 시작, SNS 자동 게시는 마지막 작업. |
 | 2026-12-07 | Daily Chart 자동화: `src/lib/daily-chart.ts`·`scripts/daily-chart.mts`, prebuild 연동, 홈 섹션·`/charts`·`/charts/feed.xml`, 자정 런처 `ALLRANKS_DAILY_CHART=1`. |
 | 2026-12-07 | 기획서 저장(`docs/media-plan.md`) 및 0단계: 브랜드 스타일 가이드, Inter 글꼴(OFL) 내장, story 9:16 카드, leader 템플릿, 내부 그래픽 스튜디오 `/studio`(개발·STUDIO_KEY 한정). |

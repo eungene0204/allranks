@@ -9,7 +9,7 @@ import type { Ranking } from "./types";
 // can ask for a poster's URL without loading next/og.
 
 /** Bump when the poster layout changes; part of the image URL so browsers and the CDN never show an old design. */
-const POSTER_STYLE = 4;
+const POSTER_STYLE = 9;
 
 export type Tone = { bg: string; ink: string; muted: string; track: string; dots: string; light?: boolean };
 export const DARK: Tone = { bg: "#161616", ink: "#ffffff", muted: "#a3a3a3", track: "#ffffff14", dots: "#ffffff0b" };
@@ -20,7 +20,7 @@ const PLUM: Tone = { bg: "#1c1230", ink: "#ffffff", muted: "#b5a8cc", track: "#f
 
 /** Three Fluent Emoji 3D objects (file names in assets/poster-art/): the large hero, then two smaller accents. */
 type Art = [string, string, string];
-/** Shape of the data block (see poster-charts.tsx): bars, lollipop, columns, bubbles, rings, leader or podium. */
+/** Chart shape a spec or grid look names (kept in look URLs; both posters now draw a ranked bar list, poster-bars.tsx). */
 export type ChartKind = "bars" | "lollipop" | "columns" | "bubbles" | "rings" | "leader" | "podium";
 export type Spec = { over?: string; a: string; b: string; under?: string; chart: ChartKind; art: Art; accent: string; tone?: Tone };
 
@@ -157,7 +157,9 @@ export const posterSpec = (r: Ranking): Spec | undefined => SPECS[r.id] ?? (isPo
 
 /** `/ranking/<id>/poster?v=<hash>` for rankings that have a poster; the hash changes with the design or the data.
  *  `tall` gives the 1080×1350 portrait version (poster-tall.tsx). */
-export function posterUrl(r: Ranking, format?: "tall"): string | undefined {
+export type PosterFormat = "tall" | "og";
+
+export function posterUrl(r: Ranking, format?: PosterFormat): string | undefined {
   const spec = posterSpec(r);
   if (!spec) return undefined;
   const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, spec, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
@@ -239,11 +241,12 @@ export function lookPosterUrl(r: Ranking, look: Look): string {
   return `/ranking/${r.id}/poster?k=${look.chart}&p=${look.palette}&a=${look.art.join(",")}&v=${v}`;
 }
 
-/** Portrait poster for any ranking: its own design when it has one, else a look chosen for it alone (share bar download). */
-export function tallPosterUrl(r: Ranking): string | undefined {
+/** Poster for any ranking: its own design when it has one, else a look chosen for it alone (share bar download and
+ *  the image attached to X posts). `tall` gives the 1080×1350 version. */
+export function anyPosterUrl(r: Ranking, format?: PosterFormat): string | undefined {
   if (!r.items.length) return undefined;
-  const own = posterUrl(r, "tall");
+  const own = posterUrl(r, format);
   if (own) return own;
   const look = groupLooks([r]).get(r.id);
-  return look && `${lookPosterUrl(r, look)}&f=tall`;
+  return look && `${lookPosterUrl(r, look)}${format ? `&f=${format}` : ""}`;
 }

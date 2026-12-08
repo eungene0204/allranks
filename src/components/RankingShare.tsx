@@ -10,24 +10,27 @@ const FORMATS = [
   { id: "story", label: "Story", hint: "9:16 · Stories, Shorts" },
 ] as const;
 
-/** Card attached to an X post: portrait 4:5 shows tall in the timeline, like infographic posts. */
-const X_FORMAT = "portrait";
 
 /** Share bar under the hero chart: post on X with the card attached, copy link, download branded cards and the portrait
- *  infographic poster (`poster`, from tallPosterUrl), copy an embed snippet with a credit link. */
-export default function RankingShare({ id, title, rows, summary, citation, postText, poster }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string }) {
+ *  infographic poster (`poster`; `xImage` is attached to X posts, both from anyPosterUrl), copy an embed snippet with a credit link. */
+export default function RankingShare({ id, title, rows, summary, citation, postText, poster, xImage }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string; xImage?: string }) {
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
   const [fallback, setFallback] = useState("");
   const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const path = `/ranking/${encodeURIComponent(id)}`;
   const url = `${SITE_URL}${path}`;
+  // The link posted to X carries the poster's version: X caches a URL's preview card for days, so a new poster (or
+  // new data) gets a new URL and X reads the current og:image, the poster. The page's canonical stays the plain path.
+  const posterVersion = xImage ? new URL(xImage, SITE_URL).searchParams.get("v") : null;
+  const postUrl = posterVersion ? `${url}?p=${posterVersion}` : url;
   const height = 150 + Math.min(rows, 10) * 36;
   const embed = `<iframe src="${SITE_URL}/embed${path}" title="${title.replace(/"/g, "&quot;")} – AllRanks" width="100%" height="${height}" style="border:0;max-width:720px" loading="lazy"></iframe>\n<p style="font-size:13px">Chart: <a href="${url}">${title.replace(/</g, "&lt;")}</a> · AllRanks</p>`;
 
   const image = useRef<Promise<Blob> | undefined>(undefined);
-  // Fetch the card once and reuse it, so the share sheet / clipboard call stays inside the click's user activation.
-  const loadImage = () => (image.current ??= fetch(`${path}/card?format=${X_FORMAT}`).then((res) => {
+  // Fetch the image once and reuse it, so the share sheet / clipboard call stays inside the click's user activation.
+  // The X post carries the infographic poster (the chart itself); the portrait share card is the fallback.
+  const loadImage = () => (image.current ??= fetch(xImage ?? `${path}/card?format=portrait`).then((res) => {
     if (!res.ok) throw new Error(`card ${res.status}`);
     return res.blob();
   }).catch((e) => { image.current = undefined; throw e; }));
@@ -61,13 +64,13 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
    *  Desktop: copy the PNG to the clipboard, then open the X composer with the text and link; paste the image there. */
   async function openComposer() {
     const text = postText ?? title;
-    const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(postUrl)}`;
     const touch = window.matchMedia("(pointer: coarse)").matches;
     if (touch && typeof navigator.canShare === "function") {
       try {
         const file = new File([await loadImage()], `allranks-${id}.png`, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], text: `${text}\n${url}` });
+          await navigator.share({ files: [file], text: `${text}\n${postUrl}` });
           return;
         }
       } catch (e) {
@@ -77,7 +80,7 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
     try {
       await navigator.clipboard.write([new ClipboardItem({ "image/png": loadImage() })]);
     } catch {
-      flash("Couldn’t copy the image — use Download image › Portrait, then attach it in X.", 8000);
+      flash("Couldn’t copy the image — use Download image › Poster, then attach it in X.", 8000);
       openX(intent);
       return;
     }
@@ -101,7 +104,7 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
 
   return <div className="ranking-share" aria-label="Share this ranking">
     <div className="ranking-share-row">
-      <button type="button" className="share-x" title="Opens X with the text and link; the ranking card is attached (phones) or copied to paste (desktop)"
+      <button type="button" className="share-x" title="Opens X with the text and link; the infographic poster is attached (phones) or copied to paste (desktop)"
         onPointerEnter={() => void loadImage().catch(() => {})} onFocus={() => void loadImage().catch(() => {})} onClick={postOnX}>Post on X + image</button>
       <button type="button" onClick={() => copy(url, "Link copied.")}>Copy link</button>
       {summary && <button type="button" title="Headline, top 5, period, source and link as plain text" onClick={() => copy(summary, "Summary copied.")}>Copy summary</button>}

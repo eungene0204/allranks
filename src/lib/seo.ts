@@ -9,14 +9,14 @@ export function canonicalUrl(path: string) {
   return `${SITE_URL}${path}`;
 }
 
-export function pageMetadata(title: string, description: string, path: string, image = "/share-image"): Metadata {
+export function pageMetadata(title: string, description: string, path: string, image = "/share-image", alt?: string): Metadata {
   const socialTitle = title.endsWith(" – AllRanks") ? title : `${title} – AllRanks`;
   const url = canonicalUrl(path);
   return {
     title, description, alternates: { canonical: url, types: { "application/rss+xml": `${SITE_URL}/feed.xml` } },
     robots: { index: true, follow: true },
     openGraph: { type: "website", siteName: "AllRanks", title: socialTitle, description, url, locale: "en_US",
-      images: [{ url: image, width: 1200, height: 630, alt: image === "/share-image" ? "AllRanks" : title }] },
+      images: [{ url: image, width: 1200, height: 630, alt: alt ?? (image === "/share-image" ? "AllRanks" : title) }] },
     twitter: { card: "summary_large_image", site: `@${X_HANDLE}`, creator: `@${X_HANDLE}`, title: socialTitle, description, images: [image] },
   };
 }

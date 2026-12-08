@@ -14,7 +14,7 @@ import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz from "@/components/RankingViz";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
-import { tallPosterUrl } from "@/lib/poster-spec";
+import { anyPosterUrl } from "@/lib/poster-spec";
 import SourceLine from "@/components/SourceLine";
 import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
@@ -68,7 +68,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getRanking((await params).id);
   if (!r) notFound();
-  return pageMetadata(`${rankingSearchTitle(r)} (${r.asOf ?? r.year})`, rankingSnippet(r), `/ranking/${r.id}`, `/ranking/${r.id}/card`);
+  // Link previews (X, Open Graph) show the infographic poster at 1200×630; rankings without one keep the share card.
+  const title = `${rankingSearchTitle(r)} (${r.asOf ?? r.year})`;
+  return pageMetadata(title, rankingSnippet(r), `/ranking/${r.id}`, anyPosterUrl(r, "og") ?? `/ranking/${r.id}/card`, `Infographic poster: ${title}`);
 }
 
 export default async function RankingPage({ params }: Props) {
@@ -113,7 +115,7 @@ export default async function RankingPage({ params }: Props) {
         </figcaption>
       </figure>
       <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={tallPosterUrl(r)} />
+        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r)} />
       <section className="ranking-summary" aria-labelledby="ranking-summary-title">
         <h2 id="ranking-summary-title">At a glance</h2>
         <p>

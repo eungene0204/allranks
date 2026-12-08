@@ -1,6 +1,16 @@
 # AllRanks 소프트웨어 아키텍처
 
-2026-12-08: 세로형 포스터 `src/lib/poster-tall.tsx`(`renderTallPoster`, 1080×1350)를 추가했다. 라우트 `/ranking/<id>/poster`가 `?f=tall`이면 이것을, 없으면 `renderPoster`를 쓴다. `poster.tsx`의 `artUrl`·`loadFonts`·`fitTitle(spec, width, scale)`을 공유하고, `posterUrl(r, "tall")`이 버전 주소를, `tallPosterUrl(r)`이 전용 스펙이 없는 랭킹까지 룩(`groupLooks([r])`)으로 주소를 만들어 `RankingShare`의 `poster` prop(공유 바 "Poster" 다운로드 링크)에 넘긴다. `&download=1`이면 `Content-Disposition: attachment`. 디자인 문법과 검수 절차는 `.claude/skills/poster-style/`.
+2026-12-08: 포스터 라우트에 `?f=og`(1200×630, `OG_H`) 추가, `renderPoster(r, headers, look, H)`가 높이를 받는다. 랭킹 상세 `generateMetadata`가 `anyPosterUrl(r, "og")`를 `pageMetadata`의 이미지로 넘긴다(`alt` 인자 추가). `PosterFormat = "tall" | "og"`.
+
+2026-12-08: `poster-feature.tsx`에 `PillList`, `SkylineArt`, `RingsArt`, `PodiumArt`, `DivergingTowerArt` 추가, `ArtKind`에 `rings`·`podium`·`skyline`(짧은 목록은 `shortKind`), 모자이크·버블은 국가가 2개 지역 이상이면 지역색. `POSTER_STYLE` 9.
+
+2026-12-08: `src/lib/poster-feature.tsx` 추가: `posterBump()`(원출처 `annualSeries()`에서 세 시점 상위 N, 최신 열은 JSON)과 `BumpArt`, 세로형 `TowerArt`/`towerFits`, `Flag`, `Backdrop`, `regionColor`, `callout()`(poster-tall에서 이동). 두 렌더러가 레이스를 먼저 시도하고 실패하면 `artKind` 그래픽으로 돌아간다. `POSTER_STYLE` 8.
+
+2026-12-08: `src/lib/poster-art.tsx` 추가: `artKind(r)`가 `pickViz()`로 `ArtKind`(mosaic·map·swarm·diverging·bubbles·type·hero·columns·list)를 고르고 `PosterArt`가 SVG 데이터 URL + 위치 지정 라벨로 그린다(`squarify`, `mapShapes`/`projectPoint`, `placeLabels` 재사용). 종류별 제목 서체 `TITLE_FONT`, `fitTitle`에 글자폭 인자 추가. 폰트 `Gloock`·`Big Shoulders`(OFL, `.claude/skills/canvas-design`에서 가져옴)를 `loadFonts`에 추가. `POSTER_STYLE` 7.
+
+2026-12-08: 카드 포스터 `renderPoster`를 1200×720 차트형으로 재작성했다. 두 형식이 공유하는 막대 목록은 `src/lib/poster-bars.tsx`(`barList`, `listLayout`, `BarListView`, `BarRow`)이고, 차트 7종 `src/lib/poster-charts.tsx`는 삭제했다(`ChartKind`는 룩 URL 호환용으로만 남음). `anyPosterUrl(r, format?)`(구 `tallPosterUrl`)이 전용 스펙 또는 단일 룩으로 주소를 만들고, 랭킹 상세가 `RankingShare`에 `poster`(세로)와 `xImage`(5:3)를 넘겨 X 게시 시 `xImage`를 첨부한다(없으면 `/card?format=portrait`). `POSTER_STYLE` 6.
+
+2026-12-08: 세로형 포스터 `src/lib/poster-tall.tsx`(`renderTallPoster`, 1080×1350)를 추가했다. 라우트 `/ranking/<id>/poster`가 `?f=tall`이면 이것을, 없으면 `renderPoster`를 쓴다. `poster.tsx`의 `artUrl`·`loadFonts`·`fitTitle(spec, width, scale)`을 공유하고, `posterUrl(r, "tall")`이 버전 주소를, `tallPosterUrl(r)`이 전용 스펙이 없는 랭킹까지 룩(`groupLooks([r])`)으로 주소를 만들어 `RankingShare`의 `poster` prop(공유 바 "Poster" 다운로드 링크)에 넘긴다. `&download=1`이면 `Content-Disposition: attachment`. 세로형은 상위 10 아래에 중앙값 행과 콜아웃 띠(`callout()`)를 둔다. `POSTER_STYLE` 5(버블 면적 비례·라벨 12자). 디자인 문법과 검수 절차는 `.claude/skills/poster-generator/`.
 
 2026-12-08: `src/lib/site.ts`에 `X_HANDLE`·`X_URL`을 추가해 `pageMetadata`(twitter site/creator), 레이아웃 Organization `sameAs`, `FollowBlock`이 함께 쓴다. `RankingShare`는 `postText` prop과 X 공유를 맡는다: `/ranking/<id>/card?format=portrait`를 한 번 받아 재사용하고, 터치 기기는 Web Share API(files), 그 외는 `ClipboardItem` 복사 후 `x.com/intent/post`를 이름 있는 팝업(`allranks-x-post`)으로 연다.
 
