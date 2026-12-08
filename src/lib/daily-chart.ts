@@ -81,12 +81,18 @@ const templateFor = (r: Ranking): DailyChart["template"] => (pickViz(r) === "pod
  * Today's pick: an eligible public ranking from the weekday's pillar, not featured in the last 180 days and not from
  * yesterday's category, with the best score (ties broken by a date-seeded jitter). Returns null if nothing qualifies.
  */
-export function pickDailyChart(date: string, rankings: Ranking[], history: DailyChart[]): DailyChart | null {
+/**
+ * `headlineKind` (optional): the kind of finding a ranking's headline is (src/lib/insight-engine.ts). When given, a candidate whose
+ * headline is the same kind as yesterday's ("leader-gap" two days running) is skipped, so the card's sentence pattern changes daily.
+ */
+export function pickDailyChart(date: string, rankings: Ranking[], history: DailyChart[], headlineKind?: (r: Ranking) => string | undefined): DailyChart | null {
   const today = dayNumber(date);
   const recent = new Set(history.filter((h) => today - dayNumber(h.date) < REPEAT_DAYS && h.date !== date).map((h) => h.rankingId));
   const yesterday = history.find((h) => dayNumber(h.date) === today - 1);
   const yesterdayCategory = yesterday && rankings.find((r) => r.id === yesterday.rankingId)?.category;
-  const pool = rankings.filter((r) => eligible(r) && !recent.has(r.id) && r.category !== yesterdayCategory);
+  const yesterdayRanking = yesterday && rankings.find((r) => r.id === yesterday.rankingId);
+  const yesterdayKind = yesterdayRanking && headlineKind?.(yesterdayRanking);
+  const pool = rankings.filter((r) => eligible(r) && !recent.has(r.id) && r.category !== yesterdayCategory && (!yesterdayKind || headlineKind!(r) !== yesterdayKind));
   const pillar = PILLAR_BY_WEEKDAY[weekday(date)];
   const inPillar = pillar ? pool.filter((r) => pillarOf(r.category) === pillar) : pool;
   const candidates = inPillar.length ? inPillar : pool;

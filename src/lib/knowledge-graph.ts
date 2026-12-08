@@ -3,6 +3,7 @@ import { classifySemantics, LOW_CONFIDENCE } from "./semantics.ts";
 import { relationBetween } from "./recommended-rankings.ts";
 import { compareRankings } from "./ranking-correlations.ts";
 import { THEMES } from "./themes.ts";
+import { isCountryList } from "./entity.ts";
 
 // Dataset Knowledge Graph. AllRanks' datasets as typed nodes and relations, built from what is already known about each
 // ranking (no graph database: the relations are computed from the JSON files and the semantic classifier, and exported as a
@@ -50,7 +51,7 @@ export function pairEdges(a: Ranking, b: Ranking): Edge[] {
   if (corr) {
     out.push({ from, to, rel: "correlated_with", kind: "statistical", basis: { periods: [period(a), period(b)], n: corr.count, rho: Math.round(corr.rho * 1000) / 1000 } });
   }
-  if (!a.scope && !b.scope && !a.entityType && !b.entityType && !a.multi && !b.multi) {
+  if (isCountryList(a) && isCountryList(b)) {
     const ca = new Set(a.items.flatMap((i) => (i.country ? [i.country] : [])));
     const shared = b.items.filter((i) => i.country && ca.has(i.country)).length;
     const overlap = ca.size ? shared / Math.max(ca.size, b.items.length) : 0;

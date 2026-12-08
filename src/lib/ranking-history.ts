@@ -5,6 +5,7 @@ import { cache } from "react";
 import { historyStory, type HistoryStory } from "./history-insights.ts";
 import type { Ranking } from "./types";
 import { parseCsv } from "../../scripts/lib/csv.mts";
+import { isCountryList } from "./entity.ts";
 
 type WorldBankRow = { countryiso3code: string; date: string; value: number | null };
 const countryRows = JSON.parse(readFileSync(path.join(process.cwd(), "data/countries.json"), "utf8")) as { code: string; code3: string; name: string }[];
@@ -14,7 +15,7 @@ export type HistoryPoint = { year: number; value: number; rank: number; count: n
 export type RankingHistory = { points: HistoryPoint[]; source: string; revised: boolean };
 
 export function supportsHistory(r: Ranking) {
-  if (r.scope || r.multi || r.entityType || !r.source.url) return false;
+  if (!isCountryList(r) || !r.source.url) return false;
   const url = new URL(r.source.url);
   return (url.hostname === "data.worldbank.org" && /^\/indicator\/[A-Za-z0-9.]+$/.test(url.pathname)) ||
     (url.hostname === "ourworldindata.org" && /^\/grapher\/[A-Za-z0-9-]+$/.test(url.pathname));

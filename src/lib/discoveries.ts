@@ -1,5 +1,6 @@
 import { formatValue } from "./format.ts";
 import type { Ranking } from "./types";
+import { isCountryList } from "./entity.ts";
 
 // Editorial pool: these directions have an interpretable strength. Never infer
 // desirability from order alone (e.g. high unemployment is not a strength).
@@ -28,7 +29,7 @@ export type CountryDiscovery = {
 export function countryDiscoveries(rankings: Ranking[], code: string, year = new Date().getUTCFullYear()): CountryDiscovery[] {
   const candidates: (CountryDiscovery & { positionShare: number })[] = [];
   for (const r of rankings) {
-    if (!TOPICS.has(r.id) || r.scope || r.multi || !r.source.url || r.items.length < 30) continue;
+    if (!TOPICS.has(r.id) || !isCountryList(r) || !r.source.url || r.items.length < 30) continue;
     if (r.year < year - 5 || r.year > year || r.source.verified === false) continue;
     if ((r.source.kind === "manual" || r.source.kind === "agent") && r.source.verified !== true) continue;
     if (new Set(r.items.map((item) => item.country)).size !== r.items.length) continue;

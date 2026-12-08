@@ -22,7 +22,8 @@ import { anyPosterUrl } from "@/lib/poster-spec";
 import SourceLine from "@/components/SourceLine";
 import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
-import { flagEmoji, ranked } from "@/lib/format";
+import { flagEmoji, ranked, valueDigits } from "@/lib/format";
+import { classifySemantics, LOW_CONFIDENCE } from "@/lib/semantics";
 import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insights";
 import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSummary, rankingStory } from "@/lib/story";
 import { entityNoun } from "@/lib/insight-engine";
@@ -155,10 +156,10 @@ export default async function RankingPage({ params }: Props) {
       <RankingTiers ranking={r} />
       <RankingDivergence ranking={r} />
       <p id="explore" className="section-eyebrow">Explore the data</p>
-      {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} period={r.asOf ?? String(r.year)} />}
+      {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} period={r.asOf ?? String(r.year)} />}
       <RankingTable ranking={r} />
-      {hasHistory && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
-      {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} />}
+      {hasHistory && <RankingHistory measure={classifySemantics(r).confidence >= LOW_CONFIDENCE ? classifySemantics(r).measure : null} id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
+      {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}
       <RankingCorrelations ranking={r} />
       <p id="methodology" className="section-eyebrow">Sources &amp; methodology</p>
       <RankingContext ranking={r} />

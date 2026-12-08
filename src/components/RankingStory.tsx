@@ -7,6 +7,7 @@ import { rankingDiscoveries, rankingInsightList } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { classifySemantics, semanticReading } from "@/lib/semantics";
 import { FigureMark } from "@/components/FigureMark";
+import { isCountryList } from "@/lib/entity";
 
 // Sections 3 and 4 of the ranking story (Hook → Hero → Context → Discovery → Exploration → Sources). Each says something the
 // previous one did not: Context gives the scale to read the headline against, Discovery lists the other findings the engine
@@ -41,7 +42,7 @@ export function StoryContext({ ranking: r, children }: { ranking: Ranking; child
         : leaderTile && p.kind === "quantity" && !p.additive && a.value > 0 && p.median > 0 && <div><dt>#1 vs. median</dt><dd>{times(r.order === "asc" ? p.median / a.value : a.value / p.median)}<small>×</small></dd><span>{a.name}</span></div>}
     </dl>}
     {/* Box plot by region for world country lists, unless the hero chart already shows the regional distribution. */}
-    {numeric && !r.scope && !r.multi && !r.entityType && p.n >= 30 && !["strip", "regions", "dots"].includes(pickViz(r) ?? "") && <RegionBoxes ranking={r} rows={p.entries} />}
+    {numeric && isCountryList(r) && p.n >= 30 && !["strip", "regions", "dots"].includes(pickViz(r) ?? "") && <RegionBoxes ranking={r} rows={p.entries} />}
     {skewed && <p className="story-note">The average, {fmt(p.mean)}, is {times(p.mean / p.median)}× the median: a few very large values pull it up, so the median is the better guide to a typical entry.</p>}
   </section>;
 }

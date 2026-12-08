@@ -3,6 +3,7 @@ import { ranked } from "@/lib/format";
 import { headlineValue, storyBars } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { isAdditive } from "@/lib/viz";
+import { isCountryList } from "@/lib/entity";
 
 const SHOWN = 15;
 
@@ -10,6 +11,9 @@ const SHOWN = 15;
  * Short lists and medium additive lists: horizontal bars from zero, longest first. The entries the headline is about
  * carry the accent and everything else is grey; values sit at the end of each bar, so there is no legend to look up.
  */
+/** Whether Bars draws anything: not for short lists, rank-valued lists or lists with no bar lengths (ordinal). */
+export const barsDraw = (r: Ranking) => r.items.length >= 5 && r.unit !== "Rank" && storyBars(r, SHOWN).some((b) => b.pct !== null);
+
 export default function Bars({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const all = ranked(r);
   const bars = storyBars(r, SHOWN);
@@ -17,7 +21,7 @@ export default function Bars({ ranking: r, focus = [] }: { ranking: Ranking; foc
   if (all.length < 5 || r.unit === "Rank" || bars.every((b) => b.pct === null)) return null;
   const share = isAdditive(r) && !r.items.some((i) => i.value < 0);
   const total = share ? all.reduce((s, x) => s + x.value, 0) : 0;
-  const link = !r.scope && !r.multi && !r.entityType;
+  const link = isCountryList(r);
   const highlighted = focus.length > 0 ? focus : [all[0].name];
 
   return (

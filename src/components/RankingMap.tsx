@@ -6,13 +6,14 @@ import { mapAssetUrl, mapShapes, MAP_H, MAP_W, projectPoint } from "@/lib/map";
 import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { NoteAnchor, NoteLabel } from "./viz/Annotation";
+import { isCountryList } from "@/lib/entity";
 
 const GROUPS = 5; // fifths of the list, best first; each gets a shade class s0 (strongest) … s4
 
 /** World map coloured by rank (not by raw value, so one giant like the US cannot wash out everyone else). */
 export default function RankingMap({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {
   const e = ranked(r);
-  if (r.scope || r.multi || r.entityType || e.length < 15) return null;
+  if (!isCountryList(r) || e.length < 15) return null;
 
   // Five rank groups, best first. Keep equal values together at group boundaries;
   // splitting a binary/ordinal category across shades makes its map misleading.
@@ -42,7 +43,8 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
   const sides = placeLabels(
     anchored.map(({ x, p }) => ({ x: p[0], y: p[1], r: 0, text: x.name })),
     { w: MAP_W, h: MAP_H },
-    { hideCrowded: true },
+    // 343px is the plot on a 375px phone: names near the right edge are placed to the left.
+    { hideCrowded: true, minScale: 343 / MAP_W },
   );
 
   return (

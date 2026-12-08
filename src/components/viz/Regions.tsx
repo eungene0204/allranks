@@ -2,6 +2,7 @@ import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
+import { chartCoverage } from "@/lib/viz";
 
 /** Additive totals: one 100% bar split by world region, each segment direct-labelled, with each region's top entries.
  *  Only the region of the headline's subject carries the accent; the other regions are grey. */
@@ -51,7 +52,7 @@ export default function Regions({ ranking: r, focus = [] }: { ranking: Ranking; 
           ))}
         </ul>
       </div>
-      <figcaption className="viz-cap">Share of the combined total of {formatValue(r, total)}, grouped by the world region each entry belongs to.</figcaption>
+      <figcaption className="viz-cap">Share of the combined total of {formatValue(r, total)}, grouped by the world region each entry belongs to.{chartCoverage(r).note && ` ${chartCoverage(r).note}`}</figcaption>
     </figure>
   );
 }

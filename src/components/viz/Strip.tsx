@@ -5,6 +5,7 @@ import { compact, makeScale, tickUnit } from "@/lib/scale";
 import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { NoteAnchor, NoteLabel } from "./Annotation";
+import { isCountryList, rankingEntity } from "@/lib/entity";
 
 const VW = 800; // virtual width in px used only to keep dots from overlapping
 const D = 9; // dot diameter in px
@@ -40,7 +41,7 @@ export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; fo
   const at = (v: number) => PAD + Math.min(1, Math.max(0, scale.pos(v))) * (100 - 2 * PAD);
 
   // One row per world region for countries; a single row for the parts of one country.
-  const regionOf = (code: string) => (r.scope || r.multi ? "" : countryInfo(code)?.region ?? "Other");
+  const regionOf = (code: string) => (!isCountryList(r) ? "" : countryInfo(code)?.region ?? "Other");
   const groups = new Map<string, typeof e>();
   for (const x of e) groups.set(regionOf(x.country), [...(groups.get(regionOf(x.country)) ?? []), x]);
   const rows = [...groups]
@@ -75,7 +76,7 @@ export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; fo
                 const style = { left: `${d.x}%`, top: `${-row.top + d.y - D / 2}px` };
                 const title = `${d.name}: ${fmt(d.value)} (#${d.rank})`;
                 const cls = focus.includes(d.name) ? "strip-dot hl" : "strip-dot";
-                return !r.scope && !r.multi ? (
+                return isCountryList(r) ? (
                   <Link key={d.name} className={cls} style={style} href={`/country/${d.country}`} prefetch={false} data-tip={title} aria-label={title} />
                 ) : (
                   <span key={d.name} className={cls} style={style} data-tip={title} />
@@ -99,8 +100,8 @@ export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; fo
         </div>
       </div>
       <figcaption className="viz-cap">
-        Every dot is one {r.scope || r.multi ? "entry" : "country"}{focus.length > 0 && <>; {focus.join(" and ")} {focus.length > 1 ? "are" : "is"} highlighted</>}, placed by its value ({r.unit}{scale.log ? ", logarithmic scale" : ""}); the vertical bar marks each row’s median.
-        {!r.scope && !r.multi && " Rows are world regions, ordered by their median. Hover a dot for its name."}
+        Every dot is one {rankingEntity(r).one}{focus.length > 0 && <>; {focus.join(" and ")} {focus.length > 1 ? "are" : "is"} highlighted</>}, placed by its value ({r.unit}{scale.log ? ", logarithmic scale" : ""}); the vertical bar marks each row’s median.
+        {isCountryList(r) && " Rows are world regions, ordered by their median. Hover a dot for its name."}
       </figcaption>
     </figure>
   );

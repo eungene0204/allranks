@@ -1,5 +1,6 @@
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
+import { chartCoverage } from "@/lib/viz";
 import { nameInText } from "@/lib/insight-engine";
 
 // Groups of ranks, best first. The top three (the headline's subject) carry the accent; #4–10 are grey and the rest light grey.
@@ -61,7 +62,7 @@ export default function Waffle({ ranking: r, focus }: { ranking: Ranking; focus?
         </ul>
       </div>
       <figcaption className="viz-cap">
-        Each square is 1% of the combined total of {formatValue(r, total)} ({e.length} entries), filled from the top-ranked entry down.
+        Each square is 1% of the combined total of {formatValue(r, total)} ({e.length} entries), filled from the top-ranked entry down.{chartCoverage(r).note && ` ${chartCoverage(r).note}`}
       </figcaption>
     </figure>
   );

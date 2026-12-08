@@ -1,3 +1,4 @@
+import { formatChange, parseFormatted } from "./format.ts";
 import { headlineValue, quantile, times, type Insight } from "./insight-engine.ts";
 import type { Ranking } from "./types";
 
@@ -95,6 +96,18 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
     text: `${name(faller.c)} fell from #${pThen.get(faller.c)} to #${pNow.get(faller.c)} since ${from}, the biggest drop from the top 20`,
     focus: [name(faller.c)], figure: { value: `▼${-faller.up}`, caption: `places for ${name(faller.c)} since ${from}`, label: `places down since ${from}` },
     metrics: { from, then: pThen.get(faller.c)!, now: pNow.get(faller.c)!, n }, weight: 0.68, strength: -faller.up / 30 }));
+  // 2b. A rise and a drop in the same window are one finding, drawn in two colours: the reader sees both lines at once, and the
+  // larger story (a fall from the top) is never left grey behind a climb from far down.
+  const up = out.find((i) => i.kind === "climber"), down = out.find((i) => i.kind === "faller");
+  if (up && down) {
+    out.splice(out.indexOf(up), 1); out.splice(out.indexOf(down), 1);
+    out.push(score({ kind: "movers",
+      text: `${up.focus[0]} climbed from #${up.metrics.then} to #${up.metrics.now} since ${from}, while ${down.focus[0]} fell from #${down.metrics.then} to #${down.metrics.now}`,
+      focus: [up.focus[0], down.focus[0]], tone: { [up.focus[0]]: "up", [down.focus[0]]: "down" },
+      figure: { value: `▲${up.metrics.then - up.metrics.now} ▼${down.metrics.now - down.metrics.then}`, caption: `biggest rise and drop since ${from}`, label: "places up / down" },
+      metrics: { from, upThen: up.metrics.then, upNow: up.metrics.now, downThen: down.metrics.then, downNow: down.metrics.now, n },
+      weight: Math.max(up.weight, down.weight) + 0.04, strength: Math.max(up.strength, down.strength) }));
+  }
   // 3. Turnover of the top 10.
   const newcomers = codes.filter((c) => pNow.get(c)! <= 10 && pThen.get(c)! > 10);
   if (newcomers.length >= 4) out.push(score({ kind: "turnover",
@@ -106,10 +119,13 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
     const m0 = median(codes.map((c) => then.get(c)!)), m1 = median(codes.map((c) => now.get(c)!));
     const percent = r.suffix.trim() === "%" || /score|index|rank/i.test(`${r.unit} ${r.title}`);
     if (m0 !== m1 && (percent || m0 > 0)) {
-      const change = percent ? Math.abs(m1 - m0) * scale : Math.abs(m1 / m0 - 1) * 100;
+      // The two values are printed with enough digits that a reader can recompute the change from them (format.ts formatChange);
+      // a change in points is the difference of the printed values.
+      const [s0, s1] = percent ? [fmt(m0), fmt(m1)] : formatChange(r, m0 * scale, m1 * scale);
+      const change = percent ? Math.abs(parseFormatted(s1) - parseFormatted(s0)) : Math.abs(m1 / m0 - 1) * 100;
       const moved = percent ? `${headlineValue({ ...r, prefix: "", suffix: "" }, change)}${r.suffix.trim() === "%" ? " points" : ""}` : `${Math.round(change)}%`;
       if (percent ? change > 0 : change >= 5) out.push(score({ kind: "median-trend",
-        text: `The median ${m1 > m0 ? "rose" : "fell"} from ${fmt(m0)} to ${fmt(m1)} (${m1 > m0 ? "+" : "−"}${moved}) between ${from} and ${r.year}`,
+        text: `The median ${m1 > m0 ? "rose" : "fell"} from ${s0} to ${s1} (${m1 > m0 ? "+" : "−"}${moved}) between ${from} and ${r.year}`,
         focus: [], figure: { value: `${m1 > m0 ? "+" : "−"}${moved}`, caption: `median change, ${from}–${r.year}`, label: "change in median" },
         metrics: { from, m0: m0 * scale, m1: m1 * scale, n }, weight: 0.55, strength: percent ? 0.3 : Math.min(1, change / 100) }));
     }
@@ -156,4 +172,24 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
     return { code: c, name: name(c), ranks, first: ranks[0], last: pNow.get(c)! };
   });
   return { from, to: r.year, years, count: n, insights: out.sort((a, b) => b.score - a.score), lines };
+}
+
+export type HistorySection = {
+  /** The section leads the page (right under the hook) when its best finding outscores the snapshot headline. */
+  lead: boolean;
+  /** The section's <h2>: always the conclusion the chart shows, never a topic label. */
+  title: string;
+  /** Lines the chart colours for that conclusion (the rest stay grey), and their colour when a rise and a drop are shown together. */
+  focus: string[];
+  tone?: Record<string, "up" | "down">;
+  /** Findings to step through (the first is the title's). */
+  steps: Insight[];
+};
+
+/** Title, highlighted lines and steps of the change-over-time section, from one place (src/components/RankingHistoryStory.tsx). */
+export function historySection(h: HistoryStory, headlineScore: number): HistorySection | null {
+  const [best] = h.insights;
+  if (!best) return null;
+  const steps = h.insights.filter((i) => i.score >= 0.5).slice(0, 4);
+  return { lead: best.score > headlineScore, title: best.text, focus: best.focus, tone: best.tone, steps: steps.length ? steps : [best] };
 }

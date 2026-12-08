@@ -2,6 +2,7 @@ import Link from "next/link";
 import { formatValue, ranked } from "@/lib/format";
 import { squarify } from "@/lib/treemap";
 import type { Ranking } from "@/lib/types";
+import { chartCoverage } from "@/lib/viz";
 
 const SHOWN = 40; // tiles beyond this are merged into one "Other" tile
 const W = 100;
@@ -58,6 +59,7 @@ export default function Treemap({ ranking: r, focus = [] }: { ranking: Ranking; 
       <figcaption className="viz-cap">
         Each tile’s area is its share of the combined total of {formatValue(r, total)} ({e.length} entries). {focus.length > 0 && ` Highlighted: ${focus.join(", ")}.`}
         {rest.length > 0 && ` The smallest ${rest.length} are merged into one grey tile.`}
+        {chartCoverage(r).note && ` ${chartCoverage(r).note}`}
       </figcaption>
     </figure>
   );

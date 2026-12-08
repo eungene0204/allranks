@@ -13,13 +13,15 @@ const overlaps = (a: Box, b: Box) => a.x0 < b.x1 + 2 && b.x0 < a.x1 + 2 && a.y0 
  * Each name tries right, left, above, below and takes the side that covers the fewest other names and marks.
  * With `hideCrowded`, a name that still collides with something stays hidden (null) instead of overlapping.
  * Text width is estimated (`charW` px per character) because the browser lays the text out later.
+ * `minScale` is the smallest rendered width over `bounds.w` (a 375px phone): the plot shrinks but the text does not, so the
+ * off-plot test measures each name at that scale and a name at the right edge goes left instead of past the screen.
  */
 export function placeLabels(
   marks: LabelMark[],
   bounds: { w: number; h: number },
-  opts: { charW?: number; lineH?: number; hideCrowded?: boolean } = {},
+  opts: { charW?: number; lineH?: number; hideCrowded?: boolean; minScale?: number } = {},
 ): (LabelSide | null)[] {
-  const { charW = 7, lineH = 14, hideCrowded = false } = opts;
+  const { charW = 7, lineH = 14, hideCrowded = false, minScale = 1 } = opts;
   const circles: Box[] = marks.map((d) => ({ x0: d.x - d.r, y0: d.y - d.r, x1: d.x + d.r, y1: d.y + d.r }));
   const placed: Box[] = [];
   return marks.map((d, i) => {
@@ -33,10 +35,15 @@ export function placeLabels(
     ];
     const others = circles.filter((_, j) => j !== i);
     // Off-plot sides count as collisions, as do other marks and names already placed.
-    const cost = ([, b]: [LabelSide, Box]) =>
-      (b.x0 < 0 || b.x1 > bounds.w || b.y0 < 0 || b.y1 > bounds.h ? 1 : 0) +
-      others.filter((c) => overlaps(b, c)).length +
-      placed.filter((q) => overlaps(b, q)).length;
+    const grow = w / minScale - w;
+    const offPlot = ([side, b]: [LabelSide, Box]) =>
+      (side === "l" ? b.x0 - grow : side === "r" ? b.x0 : b.x0 - grow / 2) < 0 ||
+      (side === "r" ? b.x1 + grow : side === "l" ? b.x1 : b.x1 + grow / 2) > bounds.w ||
+      b.y0 < 0 || b.y1 > bounds.h;
+    const cost = (box: [LabelSide, Box]) =>
+      (offPlot(box) ? 10 : 0) + // past the screen edge is worse than touching another mark
+      others.filter((c) => overlaps(box[1], c)).length +
+      placed.filter((q) => overlaps(box[1], q)).length;
     const pick = boxes.reduce((best, cur) => (cost(cur) < cost(best) ? cur : best));
     if (hideCrowded && cost(pick) > 0) return null;
     placed.push(pick[1]);

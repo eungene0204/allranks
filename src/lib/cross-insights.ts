@@ -2,6 +2,7 @@ import type { Ranking } from "./types";
 import { classifySemantics, LOW_CONFIDENCE } from "./semantics.ts";
 import { relationBetween } from "./recommended-rankings.ts";
 import { spearman } from "./ranking-correlations.ts";
+import { isCountryList } from "./entity.ts";
 
 // Cross-dataset insights: findings that only appear when two rankings are read together. Pure (scripts/insights-check.mts
 // re-derives every number). Each finding passes the comparability gates the requirements list before it is scored:
@@ -31,7 +32,7 @@ const GATED = new Set(["local-currency-amount", "projection", "binary-indicator"
 const period = (r: Ranking) => String(r.asOf ?? r.year);
 
 function countryMap(r: Ranking): Map<string, number> | undefined {
-  if (r.scope || r.multi || r.entityType || r.items.length < 40) return;
+  if (!isCountryList(r) || r.items.length < 40) return;
   const m = new Map<string, number>();
   for (const i of r.items) {
     if (!i.country || !Number.isFinite(i.value) || m.has(i.country)) return;

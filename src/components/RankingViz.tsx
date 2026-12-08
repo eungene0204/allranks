@@ -2,7 +2,7 @@ import TipLayer from "./TipLayer";
 import { rankingStory } from "@/lib/story";
 import { pickViz } from "@/lib/viz";
 import type { Ranking } from "@/lib/types";
-import Bars from "./viz/Bars";
+import Bars, { barsDraw } from "./viz/Bars";
 import Bubbles from "./viz/Bubbles";
 import Diverging from "./viz/Diverging";
 import Histogram from "./viz/Histogram";
@@ -28,7 +28,11 @@ export default function RankingViz({ ranking }: { ranking: Ranking }) {
 
 const FOCUS_AWARE = new Set(["map", "treemap", "bars", "waffle", "strip", "histogram", "podium"]);
 /** True when the hero chart is drawn and colours the headline's entries by name (the regions bar colours a region instead) (so a caption may say they are highlighted). */
-export const vizHighlightsFocus = (ranking: Ranking) => ranking.unit !== "rank position" && FOCUS_AWARE.has(pickViz(ranking) ?? "");
+export const vizHighlightsFocus = (ranking: Ranking) => {
+  const kind = pickViz(ranking) ?? "";
+  // "Highlighted: X" only under a chart that is drawn: Bars draws nothing for rank-valued lists.
+  return ranking.unit !== "rank position" && FOCUS_AWARE.has(kind) && (kind !== "bars" || barsDraw(ranking));
+};
 
 // Every chart colours only the entries the page headline is about (rankingStory().focus); the rest stay grey.
 function Picture({ ranking }: { ranking: Ranking }) {

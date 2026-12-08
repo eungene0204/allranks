@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { formatValue } from "@/lib/format";
+import { formatValue, type NumberFormat } from "@/lib/format";
 import type { Mover, RankingMovers as MoversResponse } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
 
-type Props = { id: string; format: Pick<Ranking, "prefix" | "suffix" | "decimals" | "unit"> };
+type Props = { id: string; format: NumberFormat };
 
 function MoverList({ title, rows, format, up }: { title: string; rows: Mover[]; format: Props["format"]; up: boolean }) {
   return <div className="movers-col">

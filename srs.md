@@ -198,6 +198,11 @@ AllRanks는 "세상의 모든 랭킹을 한곳에서" 보여주는 웹사이트�
 | FR-136 | 랭킹 Context의 "What it means"는 헤드라인 발견의 함의를 같은 행의 산술로만 말한다(1위 비중 50% 초과, 나머지 항목의 비중, 지역 밖 최고 순위). `insights:check`가 재계산한다 | ✅ |
 | FR-137 | 선택적 LLM 편집 단계(`npm run editorial:llm`): 계산된 사실로 헤드라인을 평가하고 문장만 다듬으며, 숫자·이름이 같고 인과·가치 어휘가 없는 재작성만 `data/editorial/headline-polish.json`에 저장해 엔진 원문이 같을 때만 적용한다 | 🚧 (코드·가드 완료, 실제 API 호출 미검증) |
 | FR-138 | 발견 목록의 큰 숫자(홈·테마·What stands out·시계열 스토리)에는 무엇과 비교한 숫자인지 짧은 라벨을 함께 둔다(`3.9×` / `#1 vs. #2`, `5 of 76` / `far above the rest`, `#63` / `expected ~#18`) | ✅ |
+| FR-139 | 모든 문장의 항목 명사는 `src/lib/entity.ts`(`rankingEntity`)에서 온다: 국가 목록만 "countries (and territories)", 선수·시스템·모델·곡·대학·지역 등은 각자의 명사. 국가 전용 표현(지도·대륙 차트·국가 링크)은 `isCountryList`일 때만 쓴다 | ✅ |
+| FR-140 | 숫자는 `format.ts` 단일 포맷터로 표시한다: 유효숫자 3(상위 값 구분에 필요하면 최대 5), K/M/B/T 자동, 0이 아닌 값을 0으로 쓰지 않음(하위 단위 또는 "<0.1%"), %는 정수 또는 소수 1자리, 헤드라인·표·카드가 같은 자릿수. 변화율은 표시 값에서 다시 계산된다 | ✅ |
+| FR-141 | 순서형 목록 헤드라인은 국가·지역·창작자·연대 집중도로 결론을 말하고("3 of the 10 athletes are from Cuba"), 값이 있는 랭킹은 "tops this list"를 쓰지 않는다. 시계열 섹션의 제목과 차트 강조는 `historySection` 한 함수에서 나오며 상승·하락을 두 색으로 칠한다. Daily Chart는 전날과 같은 헤드라인 종류를 고르지 않는다 | ✅ |
+| FR-142 | 최댓값이 중앙값의 50배를 넘는 분포 축은 로그축(0은 왼쪽 칸)으로 그리고(`skewScale`), 차트가 그리지 않은 항목 수는 캡션에 적는다(`chartCoverage`). 연도별 차트는 y축 눈금 3개 이상과 결론형 제목을 갖는다. `npm run story:audit`가 전수 측정한다 | ✅ |
+| FR-143 | 홈 첫 화면은 Today's chart → Latest rankings → Theme series 순서다. Latest rankings는 올해 판(또는 검증된 다음 해 판)만 AllRanks 게시일 최신순으로, 출처 사이트당 1개씩 최대 9장(모바일 6장) 보여주며 과거 자료는 넣지 않는다(`latestHomeRankings`) | ✅ |
 
 ### 3.2 데이터
 

@@ -46,7 +46,7 @@ export default function HomePage() {
       </section>
 
 
-      {/* Above the fold: today's graphic and the theme series, so the page opens on a visual story rather than a list. */}
+      {/* Above the fold: today's graphic, the latest rankings and the theme series. */}
       <section className="home-feature" aria-label="Today on AllRanks">
         {today && <div className="home-feature-chart">
           <div className="reading-guides-heading columns-heading">
@@ -55,6 +55,15 @@ export default function HomePage() {
           </div>
           <DailyChartCard chart={today} priority />
         </div>}
+        {/* Like a publisher's front page: today's graphic, then the newest rankings, before anything derived from them
+            ("Inside the newest rankings"). Current editions only, newest first (src/lib/home-rankings.ts latestHomeRankings). */}
+        <div className="home-feature-latest">
+          <div className="reading-guides-heading columns-heading">
+            <h2 id="home-latest-title">Latest rankings</h2>
+            <Link href="/latest">All latest rankings →</Link>
+          </div>
+          <RandomRankingCards rankings={latestRankings.map(toRankingCard)} shuffle={false} className="home-latest-cards" />
+        </div>
         <div className="home-feature-themes">
           <div className="reading-guides-heading columns-heading">
             <h2 id="home-themes-title">Theme series</h2>
@@ -116,11 +125,6 @@ export default function HomePage() {
 
       <ReadingGuideCards limit={3} />
 
-      <div className="reading-guides-heading columns-heading">
-        <h2 className="section">Latest rankings</h2>
-        <Link href="/latest">All latest rankings →</Link>
-      </div>
-      <RandomRankingCards rankings={latestRankings.map(toRankingCard)} shuffle={false} />
 
       <h2 className="section">Popular rankings</h2>
       <RandomRankingCards rankings={popularRankings.filter((r) => !keyIds.has(r.id)).slice(0, 15).map(toRankingCard)} limit={15} rerollOnRestore className="popular-ranking-cards" />

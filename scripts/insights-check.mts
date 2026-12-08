@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import type { Ranking } from "../src/lib/types.ts";
 import { extractInsights, discoveryInsights, type Insight } from "../src/lib/insight-engine.ts";
 import { isAdditive } from "../src/lib/viz.ts";
-import { ranked } from "../src/lib/format.ts";
+import { formatValue, parseFormatted, ranked } from "../src/lib/format.ts";
 import { checkPolish } from "../src/lib/headline-polish.ts";
 import { historyStory } from "../src/lib/history-insights.ts";
 import { classifySemantics, LOW_CONFIDENCE, type SemanticType } from "../src/lib/semantics.ts";
@@ -117,9 +117,23 @@ for (const r of rankings) {
           assert.equal(m.k, Math.max(...tally.values())); break;
         }
         case "country-concentration": {
+          // Either the whole list ("4 of the 10 athletes") or its top 10 ("Six of the top 10 ports").
           const tally = new Map<string, number>();
-          for (const x of rows) if (x.country) tally.set(x.country, (tally.get(x.country) ?? 0) + 1);
+          for (const x of m.n === 10 && /top 10/.test(i.text) ? rows.slice(0, 10) : rows) if (x.country) tally.set(x.country, (tally.get(x.country) ?? 0) + 1);
           assert.equal(m.k, Math.max(...tally.values())); break;
+        }
+        case "top-cluster": {
+          // The gap is between the values as printed, so a reader can subtract them.
+          const c = rows[2];
+          assert(close(m.gap, Math.abs(parseFormatted(formatValue(r, a.value)) - parseFormatted(formatValue(r, c.value)))), "gap between printed #1 and #3");
+          for (const x of [a, b, c]) has(formatValue(r, x.value));
+          break;
+        }
+        case "creator-concentration": assert(m.k >= 2 && m.k < rows.length, "count"); has(`${m.k} of the ${rows.length}`); break;
+        case "era-concentration": {
+          const decade = Number(/the (\d{4})s/.exec(i.text)?.[1]);
+          const k = r.items.filter((x) => { const y = /\b(19[5-9]\d|20[0-4]\d)\b/.exec(`${x.detail ?? ""} ${x.name}`); return y && Math.floor(Number(y[1]) / 10) * 10 === decade; }).length;
+          assert.equal(m.k, k); break;
         }
         case "outliers": {
           const lo = q(vals, 0.25), hi = q(vals, 0.75), iqr = hi - lo;
@@ -214,7 +228,7 @@ for (const r of rankings) {
     if (i.kind === "leader-share" && !(i.metrics.share > 0.5)) failures.push(`${where}: "more than the rest combined" with share ${i.metrics.share}`);
     if (i.kind === "concentration" && !i.implication.includes(`remaining ${100 - Math.round(i.metrics.share * 100)}%`)) failures.push(`${where}: ${i.implication}`);
     if (i.kind === "regional-cluster") {
-      const m = /Outside (?:the )?(.+?), the (?:highest|lowest) is (.+?) at #(\d+)/.exec(i.implication);
+      const m = /Outside (?:the )?(.+?), the (?:highest|lowest|first) is (.+?) at #(\d+)/.exec(i.implication);
       const sorted = [...r.items].sort((x, y) => (r.order === "asc" ? x.value - y.value : y.value - x.value));
       const region = m?.[1] === "Americas" ? "Americas" : m?.[1];
       // The named country is outside the region, no entry with a strictly better value is, and the rank is the displayed one

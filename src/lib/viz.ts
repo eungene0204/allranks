@@ -1,4 +1,5 @@
 import type { Ranking } from "./types";
+import { rankingEntity } from "./entity.ts";
 
 // Which visualization a ranking page leads with. The choice follows what the numbers *are* (see .claude/skills/ranking-viz):
 //   map        a share or rate where neighbours matter                 → choropleth
@@ -77,6 +78,20 @@ export function topShare(r: Pick<Ranking, "items">, n = 3): number {
   return total > 0 ? vs.slice(0, n).reduce((s, v) => s + v, 0) / total : 0;
 }
 
+/**
+ * Rows a share-of-the-total chart (waffle, treemap, regions bar) can draw: the positive ones. When some are zero or negative the
+ * chart says so in its caption, so its entry count and the page header's agree (requirement: one page, one dataset).
+ */
+export function chartCoverage(r: Ranking): { shown: number; excluded: number; note: string | null } {
+  const shown = r.items.filter((i) => i.value > 0).length;
+  const zero = r.items.filter((i) => i.value === 0).length, negative = r.items.length - shown - zero;
+  const { one, many } = rankingEntity(r);
+  const noun = (k: number) => `${k} ${k === 1 ? one : many}`;
+  const parts = [zero && `${noun(zero)} with a value of zero`, negative && `${noun(negative)} below zero`].filter(Boolean);
+  const note = parts.length ? `${parts.join(" and ")} ${zero + negative === 1 ? "is" : "are"} not drawn (${shown} of ${r.items.length} shown).` : null;
+  return { shown, excluded: zero + negative, note };
+}
+
 /** The visualization to show for this ranking, or null when the list is too short to draw anything useful. */
 export function pickViz(r: Ranking): VizKind | null {
   const o = VIZ_OVERRIDES[r.id];
@@ -92,7 +107,8 @@ export function pickViz(r: Ranking): VizKind | null {
     if (!additive) return "strip";
     return n < 25 ? "bars" : "treemap";
   }
-  if (r.multi) return "bubbles";
+  // Lists of things that sit in countries (universities, companies) map where they are; a short one is drawn as bars below.
+  if (r.multi || (rankingEntity(r).inCountries && n >= 15)) return "bubbles";
   if (n < 15) {
     const [a, b] = [...r.items].map((i) => i.value).sort((p, q) => (r.order === "asc" ? p - q : q - p));
     // A clear winner (at least 1.5× the runner-up, on a real quantity) deserves the big-number treatment.

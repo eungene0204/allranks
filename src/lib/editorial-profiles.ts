@@ -270,7 +270,7 @@ const profiles: Record<string, Omit<EditorialProfile, "id">> = {
   "event-count": {
     question: "How many events or units are recorded under this source definition?",
     interpretation: "A count measures the included events or units. It is different from a rate, a probability or an assessment of the impact of each event.",
-    decision: "Match the event definition and reporting window. Compare a population-adjusted measure for incidence and inspect source coverage before comparing a large and small country.",
+    decision: "Match the event definition and reporting window. Compare a population-adjusted measure for incidence and inspect source coverage before comparing entries of very different size.",
     limitation: "A count can change when reporting expands or classifications change. The stored total does not identify unreported events or establish why the difference occurred.",
   },
   "audience-total": {

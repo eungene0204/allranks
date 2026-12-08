@@ -25,6 +25,7 @@ export default function Bubbles({ ranking: r }: { ranking: Ranking }) {
   const sides = placeLabels(
     dots.map((d) => ({ x: d.p[0], y: d.p[1], r: radius(d.xs.length), text: `${d.flag} ${d.name} · ${d.xs.length}` })),
     { w: MAP_W, h: MAP_H },
+    { minScale: 343 / MAP_W },
   );
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { formatValue } from "@/lib/format";
+import { formatValue, parseFormatted, type NumberFormat } from "@/lib/format";
 import type { HistoryPoint, RankingHistory as HistoryResponse } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
 
@@ -9,12 +9,14 @@ type Props = {
   id: string;
   title: string;
   order: Ranking["order"];
-  format: Pick<Ranking, "prefix" | "suffix" | "decimals" | "unit">;
+  format: NumberFormat;
+  /** What the value is, for the title ("private AI investment"); null when it cannot be named safely. */
+  measure?: string | null;
   defaultCountry: string;
   countries: { code: string; name: string }[];
 };
 
-export default function RankingHistory({ id, title, order, format, defaultCountry, countries }: Props) {
+export default function RankingHistory({ id, title, order, format, measure, defaultCountry, countries }: Props) {
   const [country, setCountry] = useState(defaultCountry);
   const [history, setHistory] = useState<HistoryResponse | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -35,14 +37,15 @@ export default function RankingHistory({ id, title, order, format, defaultCountr
   }, [id, country]);
 
   const points = history?.points ?? [];
-  const target = chartLayout(points);
+  const { points: target, ticks } = chartLayout(points);
   const shown = useTweenedPoints(target);
   const selectedName = countries.find((entry) => entry.code === country)?.name ?? country;
 
   return (
     <section className="ranking-history" aria-labelledby="ranking-history-title">
       <div className="ranking-history-heading">
-        <div><h2 id="ranking-history-title">Year-by-year change</h2><p>Compare values and rank for the same indicator in the source’s annual series.</p></div>
+        {/* The title is the selected country's latest change, from the printed values; the generic label stays as the kicker. */}
+        <div><p className="ranking-history-kicker">Year-by-year change</p><h2 id="ranking-history-title">{points.length >= 2 ? seriesHeadline(selectedName, measure ?? null, points, format) : `${selectedName}, year by year`}</h2><p>Compare values and rank for the same indicator in the source’s annual series.</p></div>
         <label>Country or territory <select value={country} onChange={(event) => setCountry(event.target.value)}>{countries.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}</select></label>
       </div>
       {status === "loading" && !history && <p className="ranking-history-status" role="status">Loading annual data…</p>}
@@ -51,7 +54,10 @@ export default function RankingHistory({ id, title, order, format, defaultCountr
       {status !== "error" && points.length >= 2 && (
         <div className="ranking-history-body" data-loading={status === "loading" || undefined} aria-busy={status === "loading"}>
           <div className="ranking-history-chart" role="img" aria-label={`${title}: value for ${selectedName} from ${points[0].year} to ${points.at(-1)!.year}`}>
+            {/* y-axis: at least three labelled values, so the line's height can be read. */}
+            <div className="ranking-history-ticks" aria-hidden="true">{ticks.map((t) => <span key={t.value} style={{ top: `calc(${t.y} * (100% - 20px) / 100)` }}>{formatValue(format, t.value)}</span>)}</div>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {ticks.map((t) => <line key={t.value} className="grid" x1={0} x2={100} y1={t.y} y2={t.y} />)}
               <polyline points={shown.map((point) => `${point.x},${point.y}`).join(" ")} />
             </svg>
             {/* Dots are HTML so they stay round while the SVG stretches to the container. */}
@@ -81,15 +87,50 @@ export default function RankingHistory({ id, title, order, format, defaultCountr
 
 type ChartPoint = { year: number; x: number; y: number };
 
-function chartLayout(points: HistoryPoint[]): ChartPoint[] {
+const niceStep = (raw: number) => {
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+};
+
+/** Points in a 0–100 box, on a value axis widened to round ticks (at least three) so the gridlines and labels line up. */
+function chartLayout(points: HistoryPoint[]): { points: ChartPoint[]; ticks: { value: number; y: number }[] } {
+  if (!points.length) return { points: [], ticks: [] };
   const values = points.map((point) => point.value);
-  const min = Math.min(...values);
-  const span = Math.max(...values) - min || 1;
-  return points.map((point, index) => ({
-    year: point.year,
-    x: 3 + (index / Math.max(points.length - 1, 1)) * 94,
-    y: 92 - ((point.value - min) / span) * 84,
-  }));
+  const min = Math.min(...values), max = Math.max(...values);
+  let step = niceStep((max - min || Math.abs(max) || 1) / 3);
+  let lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  if ((hi - lo) / step < 2) { step /= 2; lo = Math.floor(min / step) * step; hi = Math.ceil(max / step) * step; }
+  if (hi === lo) hi = lo + step;
+  const y = (v: number) => 92 - ((v - lo) / (hi - lo)) * 84;
+  const ticks: { value: number; y: number }[] = [];
+  for (let v = lo; v <= hi + step * 1e-9; v += step) ticks.push({ value: +v.toPrecision(12), y: y(v) });
+  return {
+    points: points.map((point, index) => ({ year: point.year, x: 3 + (index / Math.max(points.length - 1, 1)) * 94, y: y(point.value) })),
+    ticks,
+  };
+}
+
+/**
+ * A conclusion for the selected country's line, from the two latest printed values: "United States: private AI investment
+ * doubled in 2025", "Japan: rose 1.2 points in 2024". Arithmetic on what the table below prints, nothing else.
+ */
+function seriesHeadline(name: string, measure: string | null, points: HistoryPoint[], format: NumberFormat): string {
+  const [prev, last] = points.slice(-2);
+  const a = parseFormatted(formatValue(format, prev.value)), b = parseFormatted(formatValue(format, last.value));
+  const subject = measure ? `${name}: ${measure}` : name;
+  const since = last.year === prev.year + 1 ? `in ${last.year}` : `from ${prev.year} to ${last.year}`;
+  if (a === b) return `${subject} was unchanged ${since}`;
+  const level = format.suffix.trim() === "%" || /score|index|rank|rate|growth|change|balance/i.test(format.unit);
+  if (level || a <= 0 || b <= 0) {
+    const diff = formatValue({ ...format, prefix: format.suffix.trim() === "%" ? "" : format.prefix, suffix: format.suffix.trim() === "%" ? "" : format.suffix }, Math.abs(b - a));
+    return `${subject} ${b > a ? "rose" : "fell"} ${diff}${format.suffix.trim() === "%" ? " points" : ""} ${since}`;
+  }
+  const ratio = b / a;
+  if (ratio >= 1.95 && ratio < 2.05) return `${subject} doubled ${since}`;
+  if (ratio >= 2.95 && ratio < 3.05) return `${subject} tripled ${since}`;
+  if (ratio > 0.49 && ratio <= 0.51) return `${subject} halved ${since}`;
+  return `${subject} ${b > a ? "rose" : "fell"} ${Math.round(Math.abs(ratio - 1) * 100)}% ${since}`;
 }
 
 /** y of the previous line at x, so new points grow out of the old shape even when the years differ. */

@@ -49,12 +49,31 @@ export function allLatestRankings(rankings: Ranking[], year = new Date().getFull
     .sort((a, b) => Number(Boolean(b.editionYear)) - Number(Boolean(a.editionYear)) || (b.asOf ?? "").localeCompare(a.asOf ?? "") || b.updatedAt.localeCompare(a.updatedAt));
 }
 
+const HOME_LATEST_MAX = 9;
+const HOME_LATEST_MIN = 6;
+const sourceFamily = (r: Ranking) => {
+  try { return new URL(r.source.url ?? "").hostname.replace(/^www\./, ""); } catch { return r.source.name; }
+};
+
+/**
+ * The home page's "Latest rankings": only current editions (the publisher's edition or reference year is this year, or a verified
+ * next-year edition — never historical data), newest on AllRanks first, at most one per source site so a batch of event rankings
+ * from one publisher (World Athletics, TOP500) does not fill the row. Up to nine; early in a year, last year's editions top it up to six.
+ */
 export function latestHomeRankings(rankings: Ranking[], year = new Date().getFullYear()): Ranking[] {
-  const mostRecentlyAdded = [...rankings]
-    .filter((ranking) => !ranking.scope)
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
-  const currentEditions = allLatestRankings(rankings, year);
-  return [...new Map([...(mostRecentlyAdded ? [mostRecentlyAdded] : []), ...currentEditions].map((ranking) => [ranking.id, ranking])).values()].slice(0, 3);
+  const current = (y: number) => allLatestRankings(rankings, y).filter((r) => !r.scope && !RECENTLY_ADDED_LATEST_IDS.has(r.id) && (r.editionYear ?? r.year) >= y);
+  const pick = (pool: Ranking[], out: Ranking[], families: Set<string>, max: number) => {
+    for (const r of [...pool].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))) {
+      if (out.length >= max) break;
+      if (out.some((o) => o.id === r.id) || families.has(sourceFamily(r))) continue;
+      families.add(sourceFamily(r));
+      out.push(r);
+    }
+    return out;
+  };
+  const families = new Set<string>();
+  const out = pick(current(year), [], families, HOME_LATEST_MAX);
+  return out.length >= HOME_LATEST_MIN ? out : pick(current(year - 1), out, families, HOME_LATEST_MIN);
 }
 
 export function popularHomeRankings(rankings: Ranking[], year = new Date().getFullYear()): Ranking[] {

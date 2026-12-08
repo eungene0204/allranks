@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { formatValue } from "@/lib/format";
+import { formatValue, type NumberFormat } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 
 type Entry = { name: string; value: number; position: number };
 type Props = {
   entries: Entry[];
-  format: Pick<Ranking, "prefix" | "suffix" | "decimals" | "unit">;
+  format: NumberFormat;
   period: string;
 };
 

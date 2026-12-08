@@ -3,6 +3,7 @@ import { nameInText } from "./insight-engine.ts";
 import { editorialProfile } from "./editorial-profiles";
 import { formatValue, ranked } from "./format";
 import type { Ranking } from "./types";
+import { isCountryList, rankingEntity } from "./entity.ts";
 
 // Plain-language highlights generated from a ranking's own numbers. Every sentence is a fact computed from the rows
 // (leaders, gaps, spread, regions); nothing is looked up elsewhere, so the text can never disagree with the table.
@@ -57,7 +58,7 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
   }
   const out: string[] = [];
   const where = r.scope ? `Within ${countryOf(r.scope)?.name ?? r.scope}, ` : "";
-  const unit = r.entityType === "sector" ? "sectors" : r.entityType === "institution" ? "institutions" : r.scope || r.multi ? "entries" : "countries and territories";
+  const unit = rankingEntity(r).many;
   // 1. Who leads.
   out.push(
     `${where}${where ? a.name : `As of ${period(r)}, ${a.name}`} ${where ? `has the ${asc ? "lowest" : "highest"} listed value in ${period(r)}` : `has the ${asc ? "lowest" : "highest"} listed value`}${asc ? " (lowest value)" : ""} with ${fmt(a.value)}, ` +
@@ -83,7 +84,7 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
   }
 
   // 4. Which parts of the world dominate the top of a world ranking.
-  if (!r.entityType && !r.scope && !r.multi && e.length >= 10) {
+  if (isCountryList(r) && e.length >= 10) {
     const regions = new Map<string, number>();
     for (const x of e.slice(0, 10)) {
       const region = countryOf(x.country)?.region;
@@ -95,7 +96,7 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
   }
 
   // 5. For lists of things (companies, cities…), which countries hold most entries.
-  if (r.multi && !r.scope && e.length >= 10) {
+  if (rankingEntity(r).inCountries && e.length >= 10) {
     const counts = new Map<string, number>();
     for (const x of e) counts.set(x.country, (counts.get(x.country) ?? 0) + 1);
     const top = [...counts].sort((p, q) => q[1] - p[1]).slice(0, 3).filter(([, n]) => n > 1);

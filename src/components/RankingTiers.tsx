@@ -1,4 +1,5 @@
 import { ranked } from "@/lib/format";
+import { skewScale } from "@/lib/scale";
 import { rankingTiers, type Tier } from "@/lib/tiers";
 import type { Ranking } from "@/lib/types";
 
@@ -8,10 +9,10 @@ const W = 640, PAD = 16, H = 96;
 function GapStrip({ r, top, bottom }: { r: Ranking; top: Tier; bottom: Tier }) {
   const rows = ranked(r);
   const values = rows.map((row) => row.value);
-  const min = Math.min(...values), max = Math.max(...values);
-  // Skewed positive totals (GDP, population) collapse on a linear axis; use a log axis for them.
-  const log = min > 0 && max / min > 100;
-  const t = (v: number) => log ? (Math.log10(v) - Math.log10(min)) / (Math.log10(max) - Math.log10(min)) : (v - min) / (max - min || 1);
+  // Skewed values (one entry over 50× the median) collapse on a linear axis: src/lib/scale.ts skewScale turns it logarithmic.
+  const scale = skewScale(values);
+  const log = scale.log;
+  const t = (v: number) => scale.pos(v);
   const x = (v: number) => PAD + t(v) * (W - 2 * PAD);
   const topSet = new Set(top.names), bottomSet = new Set(bottom.names);
   const y = 44;
@@ -32,7 +33,8 @@ function GapStrip({ r, top, bottom }: { r: Ranking; top: Tier; bottom: Tier }) {
         <text x={cx} y={i === 0 ? 13 : y + 40} textAnchor={anchor} fontSize="12" fontWeight="600" fill="currentColor">{g.label} median {g.formatted}</text>
       </g>;
     })}
-    <text x={PAD} y={H - 2} fontSize="10" opacity=".6" fill="currentColor">{log ? "Log scale · " : ""}{r.order === "asc" ? "lower ranks first" : "higher ranks first"}</text>
+    {/* The axis note sits on the side away from the bottom-median label, which shares its line. */}
+    <text x={x(bottom.median) < W / 2 ? W - PAD : PAD} textAnchor={x(bottom.median) < W / 2 ? "end" : "start"} y={H - 2} fontSize="10" opacity=".6" fill="currentColor">{log ? "Log scale · " : ""}{r.order === "asc" ? "lower ranks first" : "higher ranks first"}</text>
   </svg>;
 }
 

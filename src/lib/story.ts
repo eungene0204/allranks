@@ -6,13 +6,13 @@ import { applyPolish, type PolishEntry } from "./headline-polish.ts";
 import { formatValue, ranked } from "./format";
 import { rankingInsights } from "./insights";
 import type { RankedEntry, Ranking } from "./types";
-import { discoveryInsights, extractInsights, ORDINAL_UNIT, type Insight } from "./insight-engine.ts";
+import { discoveryInsights, extractInsights, isOrdinal, type Insight } from "./insight-engine.ts";
 
 // The "story" layer of a ranking page: a headline that says what the numbers mean, three takeaways and
 // the bars used by share cards and embeds. Like insights.ts, every word is computed from the ranking's own
 // rows, so a headline can never claim something the table does not show.
 
-export { ORDINAL_UNIT, allowsMultiple, headlineValue } from "./insight-engine.ts";
+export { ORDINAL_UNIT, allowsMultiple, headlineValue, isOrdinal } from "./insight-engine.ts";
 
 export type Story = {
   /** One-sentence conclusion, e.g. "The top 3 hold 61% of the listed total, led by China". */
@@ -66,13 +66,13 @@ export function storyBars(r: Ranking, limit: number, focusOverride?: string[]): 
   const all = ranked(r);
   const max = Math.max(...all.map((x) => x.value));
   // Editorial orders (songs, products, "rank position") carry no magnitude, so a bar would invent one.
-  const ordinal = r.unit !== "Rank" && (ORDINAL_UNIT.test(r.unit) || r.entityType === "product" || r.entityType === "language" || r.entityType === "port");
-  const bars = !ordinal && !all.some((x) => x.value < 0) && max > 0 && r.unit !== "yes/no (1=yes)";
+  // Positions ("Rank", chart position, one row per year) are not amounts: no bars, which would invent a size.
+  const bars = !isOrdinal(r) && !all.some((x) => x.value < 0) && max > 0 && r.unit !== "yes/no (1=yes)";
   const focus = focusOverride ?? rankingStory(r).focus;
   const hl = focus.length ? focus : all.slice(0, 1).map((x) => x.name);
   return all.slice(0, limit).map((x) => ({
     rank: x.rank, name: x.name, flag: x.flag, formatted: formatValue(r, x.value), hl: hl.includes(x.name),
-    pct: !bars ? null : r.unit === "Rank" ? ((all.length + 1 - x.rank) / all.length) * 100 : (x.value / max) * 100,
+    pct: !bars ? null : (x.value / max) * 100,
   }));
 }
 

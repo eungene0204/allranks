@@ -1,5 +1,6 @@
 import { editorialProfile } from "./editorial-profiles.ts";
-import { ranked } from "./format.ts";
+import { formatInText, parseFormatted, ranked, type NumberFormat } from "./format.ts";
+import { rankingEntity } from "./entity.ts";
 import type { RankedEntry, Ranking } from "./types";
 import { isAdditive, topShare } from "./viz.ts";
 import { analysisPolicy, classifySemantics, LOW_CONFIDENCE, type SemanticType } from "./semantics.ts";
@@ -23,20 +24,8 @@ const NO_MULTIPLE = /growth|change|increase|decrease|decline|inflation|interest|
 export const allowsMultiple = (r: Pick<Ranking, "unit" | "title">) =>
   !NOT_A_QUANTITY.test(`${r.unit} ${r.title}`) && !NO_MULTIPLE.test(`${r.unit} ${r.title}`);
 
-/** A value for running text: the ranking's own format, but at most three significant digits after the point ("100%", "$7,961B", "72.7%"). */
-export function headlineValue(r: Pick<Ranking, "prefix" | "suffix" | "decimals" | "unit">, v: number): string {
-  // The sign goes before the currency symbol: "−$0.2B", never "$-0.2B".
-  if (v < 0 && r.prefix) return `-${headlineValue(r, -v)}`;
-  if (r.unit === "yes/no (1=yes)") return v === 1 ? "Yes" : "No";
-  // Raw national-currency or count figures ("214,218,840,298,800") are unreadable in a sentence.
-  const big = [[1e12, "trillion"], [1e9, "billion"], [1e6, "million"]] as const;
-  const scale = !/[a-z]/i.test(r.suffix) ? big.find(([d]) => Math.abs(v) >= d) : undefined;
-  if (scale) return `${r.prefix}${headlineValue({ prefix: "", suffix: "", decimals: 2, unit: "" }, v / scale[0])} ${scale[1]}${r.suffix}`;
-  const whole = v === 0 ? 1 : Math.floor(Math.log10(Math.abs(v))) + 1;
-  let decimals = Math.min(r.decimals, Math.max(0, 3 - whole));
-  while (v !== 0 && decimals < 6 && Math.round(Math.abs(v) * 10 ** decimals) === 0) decimals++;
-  return r.prefix + v.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: decimals }) + r.suffix;
-}
+/** A value for running text: the one site formatter (src/lib/format.ts), so a headline prints the digits the table prints. */
+export const headlineValue = (r: NumberFormat, v: number): string => formatInText(r, v);
 
 /** "3.9" or "12": one decimal below ten, whole numbers above — the precision every multiple in a sentence uses. */
 export const times = (x: number) => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString("en-US");
@@ -50,23 +39,13 @@ export function quantile(sorted: number[], p: number): number {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
 }
 
-export function entityNoun(r: Ranking) {
-  if (r.entityType === "sector") return "sectors";
-  if (r.entityType === "institution") return "institutions";
-  if (r.entityType === "language") return "languages";
-  if (r.entityType === "port") return "ports";
-  if (r.entityType === "bank") return "banks";
-  if (r.entityType === "product") return "picks";
-  return r.scope || r.multi ? "entries" : "countries and territories";
-}
+/** What the rows are, plural ("countries and territories", "athletes", "universities"): src/lib/entity.ts. */
+export const entityNoun = (r: Ranking) => rankingEntity(r).many;
+/** One row, for "the typical athlete". */
+export const singularNoun = (r: Ranking) => rankingEntity(r).one;
 
-/** One entry, for "the typical country". */
-export function singularNoun(r: Ranking) {
-  const plural = entityNoun(r);
-  if (plural === "countries and territories") return "country";
-  if (plural === "entries") return r.scope ? "region" : "entry";
-  return plural.replace(/ies$/, "y").replace(/s$/, "");
-}
+/** Values that are positions or labels, not amounts (editorial picks, chart positions, "Rank", one row per year): no magnitude to compare. */
+export const isOrdinal = (r: Pick<Ranking, "unit">) => ORDINAL_UNIT.test(r.unit.trim()) || /^year$/i.test(r.unit.trim());
 
 /** What kind of number this is — decides which findings are allowed at all (requirement: no misleading arithmetic). */
 export type ValueKind =
@@ -105,7 +84,7 @@ export function profileRanking(r: Ranking): DataProfile {
   const profile = editorialProfile(r).id;
   const sem = classifySemantics(r);
   const kind: ValueKind =
-    r.entityType === "product" || r.entityType === "language" || r.entityType === "port" || ORDINAL_UNIT.test(r.unit) || ["ordinal", "product-picks", "chart"].includes(profile) && /rank|position/i.test(r.unit) ? "ordinal"
+    isOrdinal(r) || ["ordinal", "product-picks", "chart"].includes(profile) && /rank|position/i.test(r.unit) ? "ordinal"
       : r.unit === "yes/no (1=yes)" || profile === "binary" ? "binary"
         : profile === "local-currency" || sem.type === "local-currency-amount" ? "local-currency"
           // Multiples need both the unit test and the semantic one: a meaningful zero, a quantity (not a score or a change), a confident type.
@@ -133,7 +112,8 @@ export type InsightKind =
   | "ordinal" | "binary" | "local-currency" | "sign-split" | "concentration" | "leader-share" | "leader-gap" | "regional-cluster"
   // Change over time (src/lib/history-insights.ts)
   | "lead-change" | "lead-held" | "climber" | "faller" | "turnover" | "median-trend" | "convergence" | "divergence" | "turning-point"
-  | "shared-top" | "spread" | "median-multiple" | "country-concentration" | "median-gap" | "outliers" | "near-tie" | "typical";
+  | "shared-top" | "spread" | "median-multiple" | "country-concentration" | "median-gap" | "outliers" | "near-tie" | "typical"
+  | "creator-concentration" | "era-concentration" | "top-cluster" | "movers";
 
 export type Insight = {
   kind: InsightKind;
@@ -141,6 +121,8 @@ export type Insight = {
   text: string;
   /** Entries the sentence is about: charts colour these and grey out the rest. */
   focus: string[];
+  /** When a sentence names a rise and a drop, which focus entry is which (two colours, src/components/viz/Bump.tsx). */
+  tone?: Record<string, "up" | "down">;
   /** The number a reader should remember, for the hook ("4.4×", "61%"), with what it compares. */
   figure?: { value: string; caption: string; label: string };
   /** What the finding means for reading the list ("the other 50 share the remaining 31%"): arithmetic on the same rows only,
@@ -159,7 +141,7 @@ export type Insight = {
 const STRENGTH = 0.12;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const upper = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 // Country names that take "the" in running text ("the United States leads", not "United States leads").
@@ -182,8 +164,8 @@ export function shortMeasure(r: Ranking): string | null {
   return t.split(" ").map((w) => (/^[A-Z0-9&.]{2,}$|^[A-Z][a-z]*[A-Z]/.test(w) ? w : w.toLowerCase())).join(" ");
 }
 /** A name as it reads mid-sentence: "the United States", "Germany", "MIT". */
-export const nameInText = (e: Pick<RankedEntry, "name" | "country">, r: Pick<Ranking, "scope" | "multi" | "entityType">) =>
-  !r.scope && !r.multi && !r.entityType && THE.test(e.name) ? `the ${e.name}` : e.name;
+export const nameInText = (e: Pick<RankedEntry, "name" | "country">, r: Ranking) =>
+  rankingEntity(r).kind === "country" && THE.test(e.name) ? `the ${e.name}` : e.name;
 export const possessive = (name: string) => (/s$/i.test(name) ? `${name}’` : `${name}’s`);
 
 /**
@@ -215,6 +197,20 @@ export function shareWords(x: number): string {
   return hit ? (Math.abs(x - hit[0]) < 0.005 ? hit[1] : `about ${hit[1]}`) : `${Math.round(x * 100)}%`;
 }
 
+/** The artist of a song or album: "Title — Artist" in the name, or the first part of a short "Artist · 2003" detail. */
+function creatorOf(x: RankedEntry): string | undefined {
+  const dash = /\s—\s(.+?)(?:\s\(\d{4}\))?$/.exec(x.name);
+  if (dash) return dash[1].trim();
+  const d = x.detail?.split(" · ")[0]?.trim();
+  // A name may contain a dot ("Mrs.GREEN APPLE"); a sentence ("Best overall; quiet.") or a year is not a name.
+  return d && d.length <= 40 && !/;|\.\s|\.$|:\s|\d{4}|^(?:best|rank|top)\b/i.test(d) ? d : undefined;
+}
+/** A release year from the name ("… (2003)") or the detail ("Artist · 2003", "2019"). */
+function yearOf(x: RankedEntry): number | undefined {
+  const m = /\b(19[5-9]\d|20[0-4]\d)\b/.exec(`${x.detail ?? ""} ${x.name}`);
+  return m ? Number(m[1]) : undefined;
+}
+
 /** Every finding the profile supports, best first. Never empty for a ranking with at least two rows. */
 export function extractInsights(r: Ranking, countryOf: CountryLookup = () => undefined, p: DataProfile = profileRanking(r)): Insight[] {
   const e = p.entries;
@@ -232,6 +228,38 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   const one = singularNoun(r);
   const fmt = (v: number) => headlineValue(r, v);
   const nm = (x: RankedEntry) => nameInText(x, r);
+  const ent = rankingEntity(r);
+  // A sentence that opens on a name keeps the name's own case ("claude-fable-5.1 leads", "iPhone"); other openings are capitalised.
+  const lowerNames = e.filter((x) => /^[a-z]/.test(x.name)).map((x) => x.name);
+  const cap = (t: string) => (lowerNames.some((x) => t.startsWith(x)) ? t : upper(t));
+  const where = (code: string) => { const c = countryOf(code)?.name ?? code; return THE.test(c) ? `the ${c}` : c; };
+  const from = ent.kind === "person" ? "from" : "in";
+  // One country holding a large part of a list of things in countries (universities, athletes, companies).
+  const countryCluster = (weight: number) => {
+    if (!ent.inCountries || n < 10) return;
+    const counts = new Map<string, number>();
+    for (const x of e) if (x.country) counts.set(x.country, (counts.get(x.country) ?? 0) + 1);
+    const [code, k] = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] ?? ["", 0];
+    // Or one country holding most of the top 10 of a longer list ("7 of the top 10 ports are in China").
+    const top10 = new Map<string, number>();
+    for (const x of e.slice(0, 10)) if (x.country) top10.set(x.country, (top10.get(x.country) ?? 0) + 1);
+    const [code10, k10] = [...top10].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] ?? ["", 0];
+    if (n >= 20 && k10 >= 5 && k10 / 10 > (k / n) * 1.2 && !(code && k >= 3 && k / n >= 0.5)) {
+      const head = e.find((x) => x.country === code10)!;
+      add({ kind: "country-concentration",
+        text: `${upper(WORDS[k10])} of the top 10 ${what} are ${from} ${where(code10)}${head === a ? `, including #1 ${nm(a)}` : `, led by ${nm(head)} at #${head.rank}`}`,
+        focus: [head.name], figure: { value: `${k10} of 10`, caption: `top 10 ${from} ${countryOf(code10)?.name ?? code10}`, label: `top 10 ${from} ${countryOf(code10)?.name ?? code10}` },
+        metrics: { k: k10, n: 10 }, weight, strength: k10 / 10 });
+      return;
+    }
+    if (!code || k < 3 || k / n < 0.25) return;
+    const mine = e.filter((x) => x.country === code);
+    const head = mine[0];
+    add({ kind: "country-concentration",
+      text: `${k} of the ${n} ${what} are ${from} ${where(code)}${head === a ? `, including #1 ${nm(a)}` : `, led by ${nm(head)} at #${head.rank}`}`,
+      focus: [head.name], figure: { value: `${k} of ${n}`, caption: `${what} ${from} ${countryOf(code)?.name ?? code}`, label: `${from} ${countryOf(code)?.name ?? code}` },
+      metrics: { k, n }, weight, strength: k / n });
+  };
   if (!b) return [{ kind: "typical", text: r.title, focus: [a.name], metrics: {}, weight: 0, strength: 0, score: 0 }];
   const tied = p.tiedAtTop > 1;
   // The measure's name in a sentence, only when the classifier is confident ("private AI investment"); else neutral wording.
@@ -241,9 +269,51 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   const plural = !!m && (sem.type === "count" || sem.type === "population") && /s$/.test(m) && m !== "population";
   const countable = sem.type === "count" || sem.type === "population";
 
+  // A world region crowding the top ten far beyond its share of the list (countries, or things in countries).
+  const regionCluster = (weight: number) => {
+    if (!(ent.kind === "country" || ent.inCountries) || n < 30) return;
+    const ordinal = p.kind === "ordinal";
+    const top = e.slice(0, 10).map((x) => regionOf(x.country) ?? "");
+    const counts = new Map<string, number>();
+    for (const g of top) if (g) counts.set(g, (counts.get(g) ?? 0) + 1);
+    const [region, k] = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] ?? ["", 0];
+    const expected = (e.filter((x) => regionOf(x.country) === region).length / n) * 10;
+    if (!region || k < 6 || k < 2 * expected) return;
+    const place = region === "Americas" ? "the Americas" : region;
+    const top10 = e.slice(0, 10);
+    const who = ent.kind !== "country" ? what : top10.every((x) => countryOf(x.country)?.independent !== false) ? "countries" : what;
+    const which = ordinal ? `the top 10 ${who}` : `the 10 ${who} with the ${asc ? "lowest" : "highest"} ${named ?? "values"}`;
+    const value = (x: RankedEntry) => (ordinal ? "" : ` (${fmt(x.value)})`);
+    const leader = regionOf(a.country) === region ? `, led by ${nm(a)}${value(a)}` : `; ${nm(a)} is ${ordinal ? "#1" : `${asc ? "lowest" : "highest"} overall at ${fmt(a.value)}`}`;
+    const outside = e.find((x) => regionOf(x.country) !== region && regionOf(x.country));
+    add({ kind: "regional-cluster", implication: outside && regionOf(a.country) === region ? `Outside ${place}, the ${ordinal ? "first" : asc ? "lowest" : "highest"} is ${nm(outside)} at #${outside.rank}${value(outside)}` : undefined,
+      text: k === 10 ? `${cap(which)} are all in ${place}${leader}` : `${cap(WORDS[k])} of ${which} are in ${place}${leader}`,
+      focus: tied ? [a.name, b.name] : [a.name], figure: { value: `${k} of 10`, caption: `${ordinal ? "top 10" : asc ? "lowest values" : "highest values"} in ${place}`, label: `top 10 in ${place}` },
+      metrics: { k, expected }, weight, strength: (k - 6) / 4 });
+  };
+
   if (p.kind === "ordinal") {
-    add({ kind: "ordinal", text: `${cap(nm(a))} ${tied ? "shares first place" : "tops this list"} of ${n} ${what}`, focus: [a.name], metrics: { n }, weight: 1, strength: 0 });
-    return out;
+    // No magnitudes to compare: the findings are about who and when — one country, one artist or one decade holding much of the
+    // list. Only when none holds does the headline fall back to naming #1.
+    regionCluster(0.74);
+    countryCluster(0.7);
+    if (ent.kind === "title") {
+      const creators = new Map<string, RankedEntry[]>();
+      for (const x of e) { const c = creatorOf(x); if (c) creators.set(c, [...(creators.get(c) ?? []), x]); }
+      const [who, xs] = [...creators].sort((p1, p2) => p2[1].length - p1[1].length || p1[1][0].rank - p2[1][0].rank)[0] ?? ["", []];
+      if (who && xs.length >= Math.max(2, Math.ceil(n * 0.02)) && creators.size > 1 && xs.length / n >= (n <= 20 ? 0.2 : 0.02))
+        add({ kind: "creator-concentration", text: `${who} has ${xs.length} of the ${n} ${what}${xs[0] === a ? `, including #1 ${a.name}` : `, the most of any artist; the highest is ${xs[0].name} at #${xs[0].rank}`}`,
+          focus: [xs[0].name], figure: { value: `${xs.length} of ${n}`, caption: `${what} by ${who}`, label: `by ${who}` }, metrics: { k: xs.length, n }, weight: 0.68, strength: xs.length / n });
+      const decades = new Map<number, number>();
+      for (const x of e) { const y = yearOf(x); if (y) decades.set(Math.floor(y / 10) * 10, (decades.get(Math.floor(y / 10) * 10) ?? 0) + 1); }
+      const dated = [...decades.values()].reduce((s1, v) => s1 + v, 0);
+      const [dec, k] = [...decades].sort((p1, p2) => p2[1] - p1[1])[0] ?? [0, 0];
+      if (n >= 20 && dated >= 0.9 * n && decades.size > 1 && k / n >= 0.4)
+        add({ kind: "era-concentration", text: `${upper(shareWords(k / n))} of the ${n} ${what} are from the ${dec}s; #1, ${a.name}, is from ${yearOf(a)}`,
+          focus: [a.name], figure: { value: `${Math.round((k / n) * 100)}%`, caption: `of the ${what} from the ${dec}s`, label: `from the ${dec}s` }, metrics: { k, n, share: k / n }, weight: 0.6, strength: k / n });
+    }
+    add({ kind: "ordinal", text: `${cap(nm(a))} ${tied ? "shares first place" : "tops this list"} of ${n} ${what}`, focus: [a.name], metrics: { n }, weight: 0.1, strength: 0 });
+    return out.sort((x, y) => y.score - x.score);
   }
   if (p.kind === "binary") {
     const yes = p.sorted.filter((v) => v === 1).length;
@@ -285,7 +355,7 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
     if (share >= bar) {
       const top = e.slice(0, 3);
       const names = list(top.map(nm));
-      const allCountries = !r.scope && !r.multi && !r.entityType && top.every((x) => countryOf(x.country)?.name);
+      const allCountries = ent.kind === "country";
       const who = names.length <= 44 ? cap(names) : allCountries ? "Three countries" : "The top three";
       add({ kind: "concentration", text: `${who} account for ${share}% ${of}`, focus: top.map((x) => x.name),
         implication: `The other ${n - 3} ${what} share the remaining ${100 - share}%`,
@@ -313,25 +383,7 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
     focus: [], figure: { value: `${p.tiedAtTop} of ${n}`, caption: `share the ${asc ? "lowest" : "highest"} value`, label: "tied for #1" }, metrics: { tied: p.tiedAtTop, n, a: a.value, median: med },
     weight: 0.88, strength: 1 - p.tiedAtTop / n });
   // A world region crowding the top ten far beyond its share of the list.
-  if (policy.regional && !r.scope && !r.multi && !r.entityType && n >= 30) {
-    const top = e.slice(0, 10).map((x) => regionOf(x.country) ?? "");
-    const counts = new Map<string, number>();
-    for (const g of top) if (g) counts.set(g, (counts.get(g) ?? 0) + 1);
-    const [region, k] = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] ?? ["", 0];
-    const expected = (e.filter((x) => regionOf(x.country) === region).length / n) * 10;
-    if (region && k >= 6 && k >= 2 * expected) {
-      const place = region === "Americas" ? "the Americas" : region;
-      const top10 = e.slice(0, 10);
-      const who = top10.every((x) => countryOf(x.country)?.independent !== false) ? "countries" : what;
-      const which = `the 10 ${who} with the ${asc ? "lowest" : "highest"} ${named ?? "values"}`;
-      const leader = regionOf(a.country) === region ? `, led by ${nm(a)} (${fmt(a.value)})` : `; ${nm(a)} is ${asc ? "lowest" : "highest"} overall at ${fmt(a.value)}`;
-      const outside = e.find((x) => regionOf(x.country) !== region && regionOf(x.country));
-      add({ kind: "regional-cluster", implication: outside ? `Outside ${place}, the ${asc ? "lowest" : "highest"} is ${nm(outside)} at #${outside.rank} (${fmt(outside.value)})` : undefined,
-        text: k === 10 ? `${cap(which)} are all in ${place}${leader}` : `${cap(WORDS[k])} of ${which} are in ${place}${leader}`,
-        focus: leaders, figure: { value: `${k} of 10`, caption: `${asc ? "lowest" : "highest"} values in ${place}`, label: `top 10 in ${place}` },
-        metrics: { k, expected }, weight: 0.82, strength: (k - 6) / 4 });
-    }
-  }
+  if (policy.regional) regionCluster(0.82);
   // First vs last: how many times apart the two ends of the list are. Prices are compared end to end (that is the question a
   // price list answers); for other quantities spreads beyond 10× (a near-zero last entry) say more about the bottom than the top.
   if (quantity && policy.multiples && n >= 5) {
@@ -359,16 +411,8 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
       focus: leaders, figure: { value: `${x}×`, caption: `${a.name} vs. the median`, label: asc ? "median vs. #1" : "#1 vs. median" }, metrics: { multiple: mult, a: a.value, median: med },
       weight: 0.7, strength: Math.log(mult / 2) / Math.log(20) });
   }
-  // Lists of things (companies, cities): one country holding a large part of the list.
-  if (r.multi && !r.scope && n >= 10) {
-    const counts = new Map<string, number>();
-    for (const x of e) if (x.country) counts.set(x.country, (counts.get(x.country) ?? 0) + 1);
-    const [code, k] = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0] ?? ["", 0];
-    const where = countryOf(code)?.name ?? code;
-    if (code && k >= 3 && k / n >= 0.25) add({ kind: "country-concentration", text: `${k} of the ${n} entries are in ${THE.test(where) ? `the ${where}` : where}${a.country === code ? `, including ${a.name} in first place` : `; first place goes to ${a.name}`}`,
-      focus: e.filter((x) => x.country === code).slice(0, 3).map((x) => x.name), figure: { value: `${k} of ${n}`, caption: `entries in ${where}`, label: `in ${where}` },
-      metrics: { k, n }, weight: 0.68, strength: k / n });
-  }
+  // Lists of things (companies, cities, athletes): one country holding a large part of the list.
+  countryCluster(0.68);
   // Scores, percentages and indices (not totals, for the same reason as above): the leader's distance from the median, when that is a large part of the range.
   const gap = Math.abs(a.value - med), range = Math.abs(a.value - z.value);
   if (policy.medianComparison && !p.additive && range > 0 && gap / range >= 0.35) {
@@ -386,10 +430,26 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   if (n >= 15) {
     const far = asc ? p.outliersLow : p.outliersHigh;
     if (far.length >= 1 && far.length <= 5) {
-      const names = far.map(nm);
+      // Name at most three (the ones the chart colours); more are counted.
+      const shown = far.length <= 3 ? far : far.slice(0, 2);
+      const names = [...shown.map(nm), ...(far.length > 3 ? [`${far.length - 2} others`] : [])];
       add({ kind: "outliers",
         text: `${cap(list(names))} ${far.length === 1 ? "stands" : "stand"} far ${asc ? "below" : "above"} the rest: the middle half of the list runs from ${fmt(p.q1)} to ${fmt(p.q3)}`,
-        focus: far.slice(0, 3).map((x) => x.name), figure: { value: `${far.length} of ${n}`, caption: `far ${asc ? "below" : "above"} the rest`, label: `far ${asc ? "below" : "above"} the rest` }, metrics: { count: far.length, q1: p.q1, q3: p.q3 }, weight: 0.52, strength: far.length / 5 });
+        focus: shown.map((x) => x.name), figure: { value: `${far.length} of ${n}`, caption: `far ${asc ? "below" : "above"} the rest`, label: `far ${asc ? "below" : "above"} the rest` }, metrics: { count: far.length, q1: p.q1, q3: p.q3 }, weight: 0.52, strength: far.length / 5 });
+    }
+  }
+  // A photo finish among scores and levels: the first three within a sliver of the full range.
+  if (!quantity && n >= 8 && !tied) {
+    // The gap is taken between the printed values, so a reader subtracting them gets the number in the sentence.
+    const c = e[2], gap3 = Math.abs(parseFormatted(fmt(a.value)) - parseFormatted(fmt(c.value))), range = Math.abs(a.value - z.value);
+    if (range > 0 && gap3 > 0 && gap3 / range <= 0.05 && e[3]?.value !== c.value) {
+      // Printed at the values' own precision: "85.7 … 85.1" gives "0.6 points", never "0.60".
+      const places = (/\.(\d+)/.exec(fmt(a.value).replace(/,/g, ""))?.[1].length ?? 0);
+      const num = gap3.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
+      const pts = r.suffix.trim() === "%" ? `${num} percentage points` : scoreLike || /score|point/i.test(r.unit) ? `${num} points` : `${r.prefix}${num}${r.suffix}`;
+      add({ kind: "top-cluster", text: `The top three are within ${pts}: ${nm(a)} (${fmt(a.value)}), ${nm(b)} (${fmt(b.value)}) and ${nm(c)} (${fmt(c.value)})`,
+        focus: [a.name, b.name, c.name], figure: { value: pts.replace(/ (?:percentage )?points$/, " pts"), caption: "between #1 and #3", label: "#1 to #3" },
+        metrics: { gap: gap3, a: a.value, c: c.value }, weight: 0.6, strength: 1 - gap3 / range / 0.05 });
     }
   }
   add({ kind: "typical", text: `${leadClause}; the typical ${one} records ${fmt(med)}`, focus: leaders, metrics: { a: a.value, median: med }, weight: 0.1, strength: 0 });
@@ -398,7 +458,7 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
 
 // Findings that describe the same fact from different angles ("leads with 3× the runner-up" / "4× the median" / "40 points above
 // the median" all say "the leader is far ahead"): a page states each fact once.
-const FAMILY: Partial<Record<InsightKind, string>> = { "leader-share": "share", concentration: "share", "leader-gap": "leader", "median-multiple": "leader", "median-gap": "leader", "near-tie": "leader", typical: "leader" };
+const FAMILY: Partial<Record<InsightKind, string>> = { "leader-share": "share", concentration: "share", "leader-gap": "leader", "median-multiple": "leader", "median-gap": "leader", "near-tie": "leader", typical: "leader", "top-cluster": "leader", ordinal: "leader" };
 const family = (k: InsightKind) => FAMILY[k] ?? k;
 
 /** Findings for the "Discovery" section: the ones the headline does not already say, one per fact, at most `limit`. */

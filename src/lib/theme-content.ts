@@ -5,6 +5,7 @@ import { flagEmoji, formatValue, ranked } from "./format";
 import { rankingHeadline, rankingInsightList } from "./story";
 import { THEMES, type Theme } from "./themes";
 import type { Ranking } from "./types";
+import { isCountryList } from "./entity";
 
 export type ThemeRanking = { ranking: Ranking; headline: string; leaders: { name: string; flag: string; formatted: string }[] };
 export type Recurring = { code: string; name: string; flag: string; lists: { id: string; title: string; rank: number }[] };
@@ -21,7 +22,7 @@ export function themeContent(theme: Theme) {
   // Countries that appear in the first ten of several country tables in the bundle (entities and city lists excluded).
   const hits = new Map<string, Recurring>();
   for (const r of rankings) {
-    if (r.scope || r.multi || r.entityType) continue;
+    if (!isCountryList(r)) continue;
     for (const e of ranked(r).slice(0, 10)) {
       if (!e.country) continue;
       const row = hits.get(e.country) ?? { code: e.country, name: e.name, flag: flagEmoji(e.country), lists: [] };

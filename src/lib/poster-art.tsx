@@ -10,6 +10,7 @@ import { ORDINAL_UNIT, rankingStory } from "./story";
 import { squarify } from "./treemap";
 import type { RankedEntry, Ranking } from "./types";
 import { pickViz } from "./viz";
+import { isCountryList } from "./entity";
 
 // The main graphic of a poster, chosen by what the numbers are (the same reading as the page's pickViz in viz.ts and
 // the ranking-viz skill), so every poster is a chart of its own kind rather than one bar list for all:
@@ -42,7 +43,7 @@ export function artKind(r: Ranking): ArtKind {
   const positive = e.every((x) => x.value > 0);
   const longNames = e.slice(0, 10).some((x) => displayName({ ...x, formatted: "", pct: null, hl: false }).length > 22);
   switch (pickViz(r)) {
-    case "map": return !r.scope && !r.multi && !r.entityType ? "map" : "swarm";
+    case "map": return isCountryList(r) ? "map" : "swarm";
     case "treemap": case "regions": case "waffle": return positive ? "mosaic" : "list";
     case "strip": case "histogram": case "dots": case "scatter":
       if (e.length >= 12) return "swarm";

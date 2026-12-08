@@ -1,5 +1,6 @@
 import { editorialProfile } from "./editorial-profiles.ts";
 import type { Ranking } from "./types";
+import { isCountryList } from "./entity.ts";
 
 const published = (r: Ranking) => r.source.verified !== false && (!["manual", "agent"].includes(r.source.kind) || r.source.verified === true);
 const valuesCache = new WeakMap<Ranking, Map<string, number> | null>();
@@ -8,7 +9,7 @@ const valuesCache = new WeakMap<Ranking, Map<string, number> | null>();
 export function countryValues(r: Ranking): Map<string, number> | undefined {
   if (valuesCache.has(r)) return valuesCache.get(r) ?? undefined;
   // National-currency amounts have no common scale, so their order across countries is not a measurement to correlate.
-  if (!published(r) || editorialProfile(r).id === "local-currency" || r.scope || r.multi || r.entityType || r.items.length < 20) {
+  if (!published(r) || editorialProfile(r).id === "local-currency" || !isCountryList(r) || r.items.length < 20) {
     valuesCache.set(r, null);
     return;
   }

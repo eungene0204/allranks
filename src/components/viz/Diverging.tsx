@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
+import { isCountryList } from "@/lib/entity";
 
 const SIDE = 7; // rows shown from each end of the list
 
@@ -15,7 +16,7 @@ export default function Diverging({ ranking: r }: { ranking: Ranking }) {
   const neg = Math.max(0, ...rows.map((x) => -x.value));
   const zero = (neg / (pos + neg)) * 100; // % from the left where zero sits
   const below = e.filter((x) => x.value < 0).length;
-  const link = !r.scope && !r.multi;
+  const link = isCountryList(r);
 
   return (
     <figure className="viz">

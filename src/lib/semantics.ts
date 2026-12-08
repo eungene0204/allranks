@@ -1,3 +1,4 @@
+import { rankingEntity } from "./entity.ts";
 import type { Ranking } from "./types";
 
 // Semantic Data Classification Engine. A ranking's unit alone cannot say what its numbers mean ("USD" is a burger price,
@@ -199,7 +200,7 @@ const OVERRIDES: Record<string, Partial<Pick<Semantics, "type" | "measure" | "pr
   "gni-per-capita-atlas": { type: "economic-output", measure: "national income per person" },
 };
 
-const TERRITORY_SCOPE = (r: Ranking) => (r.scope ? `regions of ${r.scope}` : r.multi ? "entries in several countries" : r.entityType ? `${r.entityType}s` : "countries and territories");
+const TERRITORY_SCOPE = (r: Ranking) => (r.scope ? `${rankingEntity(r).many} in ${r.scope}` : rankingEntity(r).inCountries ? `${rankingEntity(r).many} in several countries` : rankingEntity(r).many);
 
 function currencyBasis(r: Ranking, text: string): CurrencyBasis {
   if (/\blcu\b|local currency/.test(text)) return "local-currency";

@@ -2,6 +2,7 @@ import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
 import { compact, makeScale, tickUnit } from "@/lib/scale";
 import type { Ranking } from "@/lib/types";
+import { isCountryList, rankingEntity } from "@/lib/entity";
 
 const BINS = 14;
 
@@ -49,8 +50,8 @@ export default function Histogram({ ranking: r, focus = [] }: { ranking: Ranking
         </div>
       </div>
       <figcaption className="viz-cap">
-        Bars count how many of the {e.length} {r.scope || r.multi ? "entries" : "countries"} fall in each band of {r.unit}{scale.log ? " (logarithmic bands)" : ""}. The most common band is {fmt(edge(modal))} – {fmt(edge(modal + 1))} ({peak}).
-        {!r.scope && !r.multi && ` Highest: ${e[0].name}; lowest: ${e.at(-1)!.name}${countryInfo(e.at(-1)!.country) ? "" : ""}.`}
+        Bars count how many of the {e.length} {rankingEntity(r).many} fall in each band of {r.unit}{scale.log ? " (logarithmic bands)" : ""}. The most common band is {fmt(edge(modal))} – {fmt(edge(modal + 1))} ({peak}).
+        {isCountryList(r) && ` Highest: ${e[0].name}; lowest: ${e.at(-1)!.name}${countryInfo(e.at(-1)!.country) ? "" : ""}.`}
       </figcaption>
     </figure>
   );

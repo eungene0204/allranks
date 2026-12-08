@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue } from "@/lib/format";
+import { rankingEntity } from "@/lib/entity";
 import type { Ranking } from "@/lib/types";
 import { collectionNote, usesSnapshotYear } from "@/lib/ranking-content";
 import FreshnessBadge from "./FreshnessBadge";
@@ -14,7 +15,7 @@ export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
   const urls = [...new Set([r.source.url, ...(r.source.urls ?? [])].filter((url): url is string => Boolean(url)))];
   const period = r.asOf ? MONTH.format(new Date(`${r.asOf}-01T00:00:00Z`)) : String(r.year);
   const editorialSongs = r.id === "rolling-stone-best-rock-songs-21st-century-2026";
-  const scope = r.scope ? countryInfo(r.scope)?.name ?? r.scope : r.entityType === "sector" ? "United States industries" : editorialSongs ? "Songs selected worldwide" : r.entityType === "product" ? "Product brands" : r.entityType === "bank" ? "Global banks" : r.entityType === "institution" ? "Global institutions" : r.entityType ? "Global entities" : "Worldwide";
+  const scope = r.scope ? countryInfo(r.scope)?.name ?? r.scope : r.entityType === "sector" ? "United States industries" : editorialSongs ? "Songs selected worldwide" : r.entityType === "product" ? "Worldwide" : r.entityType === "bank" ? "Global banks" : r.entityType === "institution" ? "Global institutions" : r.entityType ? "Global entities" : "Worldwide";
   const sem = classifySemantics(r);
   const countryCount = new Set(r.items.flatMap((item) => item.country ? [item.country] : [])).size;
   const range = r.items.reduce(({ min, max }, item) => ({
@@ -51,8 +52,8 @@ export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
         <div>
           <dt>Coverage &amp; value range</dt>
           <dd>
-            {scope} · {r.items.length.toLocaleString("en-US")} listed {r.entityType === "sector" ? "sectors" : r.entityType === "language" ? "languages" : r.entityType === "port" ? "ports" : editorialSongs ? "songs" : r.entityType === "product" ? "brands" : r.entityType === "bank" ? "banks" : r.entityType === "institution" ? "institutions" : r.scope || r.multi ? "entries" : "countries and territories"}
-            {r.multi && !r.scope && <span className="ranking-context-secondary">Across {countryCount} country/territory labels</span>}
+            {scope} · {r.items.length.toLocaleString("en-US")} listed {rankingEntity(r).many}
+            {rankingEntity(r).inCountries && <span className="ranking-context-secondary">Across {countryCount} country/territory labels</span>}
             {r.items.length > 0 && <span className="ranking-context-secondary">Values: {formatValue(r, range.min)} to {formatValue(r, range.max)}</span>}
           </dd>
         </div>

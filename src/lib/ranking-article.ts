@@ -4,6 +4,7 @@ import { editorialProfile } from "./editorial-profiles.ts";
 import { classifySemantics, SEMANTIC_LABEL } from "./semantics.ts";
 import type { Ranking } from "./types";
 import type { RankingArticle, EditorialReference } from "./editorial-types";
+import { isCountryList, rankingEntity } from "./entity.ts";
 
 export type PublisherDefinition = { name: string; definition: string; organization: string; topics: string[] };
 export type ArticleContext = {
@@ -31,7 +32,8 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   const fmt = (value: number) => formatValue(r, value);
   const code = r.source.url?.includes("data.worldbank.org/indicator/") ? decodeURIComponent(r.source.url.split("/indicator/")[1].split(/[?#]/)[0]) : undefined;
   const definition = code ? context.definitions.indicators[code] : undefined;
-  const scope = place ? `the included entries within ${place}` : r.entityType ? "the listed entities" : r.multi ? "the listed entries, some of which share a country label" : "the included countries and territories";
+  const ent = rankingEntity(r);
+  const scope = place ? `the included ${ent.many} within ${place}` : ent.inCountries ? `the listed ${ent.many}, some of which share a country label` : `the included ${ent.many}`;
   const isOrdinal = ["product-picks", "ordinal", "chart"].includes(profile.id) && /rank|position/i.test(r.unit);
   const distinctCount = `${number(rows.length)} entries and ${number(unique.length)} distinct stored ${isOrdinal ? "positions" : "values"}`;
   const compiled = new Date(r.updatedAt).toISOString().slice(0, 10);
@@ -89,7 +91,7 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   ];
   const caution = [profile.limitation, ...metricReadingNotes(r)];
   if (r.source.note) caution.push(`Dataset-specific source note: ${clean(r.source.note)}`);
-  if (!r.entityType && !r.scope && !r.multi) {
+  if (isCountryList(r)) {
     const countries = new Set(rows.flatMap((row) => row.country ? [row.country] : []));
     // "Missing values are not zero" is stated once, in Sources & methodology; here only the count specific to this snapshot.
     caution.push(`The table includes ${countries.size} distinct country/territory labels for this snapshot.`);

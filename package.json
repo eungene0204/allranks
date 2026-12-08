@@ -29,7 +29,8 @@
     "editorial:access": "python3 scripts/editorial-access.py",
     "chart:daily": "node scripts/daily-chart.mts",
     "graph:export": "NODE_NO_WARNINGS=1 node scripts/knowledge-graph.mts",
-    "editorial:llm": "NODE_NO_WARNINGS=1 node scripts/llm-editorial.mts"
+    "editorial:llm": "NODE_NO_WARNINGS=1 node scripts/llm-editorial.mts",
+    "story:audit": "NODE_NO_WARNINGS=1 node --import ./scripts/lib/ts-register.mjs scripts/story-audit.mts"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

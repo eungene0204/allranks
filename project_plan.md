@@ -200,12 +200,15 @@
 | 수동 데이터 부정확 | 신뢰도 하락 | AllRanks 어시스턴트가 원출처와 모든 항목·근거·순서·연도를 대조하고, 미확인 목록은 `verified:false`와 검증 대기 라벨로 유지 |
 | Next.js 16 breaking change | 코드 작성 오류 | 작업 전 `node_modules/next/dist/docs/` 확인 (AGENTS.md) |
 | 데이터 증가에 따른 빌드 시간 | 배포 지연 | 필요 시 로더 캐시/분할 검토 |
+| 원자료 이상값·누락(P2-3 점검, 2026-12-08) | 신뢰도 하락 | 데이터 변경은 승인 후. 미해결: 코소보 ISO3 `UNK`≠World Bank `XKX`로 WB 랭킹 1,152개에서 코소보 누락, 대만은 WB 미수록(38개 랭킹), 불가리아 가계소비 1인당 증가율 67.5%·그레나다 광의통화 증가율 1,169%(WB 원값과 일치, 계열 단절 의심), 말라위 휘발유 $3.24(GlobalPetrolPrices MWK 5,619 ÷ 약 1,734 MWK/USD, RBM 공시 환율과 일치) |
 | 라이선스(CC BY-SA 등) 미준수 | 법적 문제 | 출처·라이선스를 사이트에 계속 표기 |
 
 ## 6. 변경 이력
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 홈 첫 화면을 Visual Capitalist처럼 최신 우선으로: Today's chart → Latest rankings → Theme series 순서. `latestHomeRankings`는 올해 판(또는 검증된 다음 해 판)만, AllRanks 게시일 최신순, 출처 사이트당 1개로 최대 9장(연초에는 전년 판으로 6장까지 채움). 과거 자료("Historical data")·`RECENTLY_ADDED_LATEST_IDS` 예외는 홈에서 제외. 모바일은 6장. |
+| 2026-12-08 | 비주얼 스토리텔링 개선 요구사항(P0~P2): 항목 종류 `src/lib/entity.ts`(국가 아닌 목록의 "countries" 34→0), 단일 숫자 포맷(`format.ts` 유효숫자 3·K/M/B/T 자동·0 표기 금지·% 소수 1자리, 헤드라인=표 불일치 566→0), 순서형 목록의 집중도 헤드라인("tops this list" 81→28, 값 있는 랭킹 38→0), 시계열 섹션 제목=강조(`historySection`, 상승·하락 2색), 왜도 50배 초과 로그축(`skewScale`), 연도별 차트 눈금·결론 제목, 차트 제외 항목 주석(`chartCoverage`), Daily Chart 헤드라인 종류 연속 금지(60일 모의 15→0), 모바일 지도·버블 라벨 넘침 방지. 측정 `npm run story:audit`. |
 | 2026-12-08 | 발견 숫자에 비교 대상 라벨(`Insight.figure.label`, `FigureMark`) 추가, 이상값 발견에 숫자(`N of M`) 부여. 홈 "Latest discoveries"를 "Inside the newest rankings"로 바꾸고 사실 묶음(배수·점유율·지역 등)이 겹치지 않게 선택 규칙 변경(FR-135·138). |
 | 2026-12-08 | 사람용 RSS 버튼 제거: Follow 블록의 RSS 3종 버튼과 `/charts`·`/columns`의 RSS 링크를 없애고 X·Daily Chart 아카이브·Themes만 남김(10-21 푸터 RSS 제거 결정과 일치). 피드와 `<head>` 자동 발견은 유지하고 `/charts`에 `charts/feed.xml` 자동 발견 추가. |
 | 2026-12-08 | 이미지·임베드에 시계열 스토리 반영: `lead-story.ts`의 `rankingLeadStory`가 스냅샷과 시계열 중 점수가 높은 문장을 골라 포스터(가로·세로·OG 미리보기)·공유 카드·임베드 헤드라인과 강조 항목에 씀. 같은 이미지가 스냅샷 헤드라인 글 옆에 놓이는 곳(홈 카드, You may also like, Daily Chart, Studio, X 첨부)은 `?story=snapshot`으로 문장을 맞춤. 지도·분포·버블·산점도의 HTML 직접 라벨을 `viz/Annotation.tsx`의 `NoteLabel`/`NoteAnchor`로 통일(`.map-name`·`.strip-note` CSS 제거). |

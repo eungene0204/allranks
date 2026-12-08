@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FigureMark } from "@/components/FigureMark";
 
-export type ScrollyStep = { text: string; focus: string[]; figure?: { value: string; caption: string; label: string } };
+export type ScrollyStep = { text: string; focus: string[]; tone?: Record<string, "up" | "down">; figure?: { value: string; caption: string; label: string } };
 
 /**
  * Scrollytelling for a change-over-time chart (requirement 13), used only when there are at least two findings to step through.
@@ -24,7 +24,13 @@ export default function HistoryScrolly({ steps, children }: { steps: ScrollyStep
 
   useEffect(() => {
     const focus = new Set(steps[active]?.focus ?? []);
-    chart.current?.querySelectorAll<SVGGElement>("[data-name]").forEach((g) => g.classList.toggle("hl", focus.has(g.dataset.name!)));
+    const tone = steps[active]?.tone ?? {};
+    chart.current?.querySelectorAll<SVGGElement>("[data-name]").forEach((g) => {
+      const name = g.dataset.name!;
+      g.classList.toggle("hl", focus.has(name));
+      g.classList.toggle("up", tone[name] === "up");
+      g.classList.toggle("down", tone[name] === "down");
+    });
   }, [active, steps]);
 
   return <div className="scrolly">
