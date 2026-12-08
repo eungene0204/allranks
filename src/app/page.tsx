@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("World rankings – AllRanks", "Compare countries across universities, GDP, prices and more. Explore rankings with original sources and reference years.", "/");
+export const metadata = pageMetadata("See the world through its rankings – AllRanks", "World rankings drawn as maps, charts and data stories — GDP, happiness, universities, prices and more, each traced to its original source and reference year.", "/");
 
 import ColumnCards from "@/components/ColumnCards";
 import { publishedColumns } from "@/lib/columns";
@@ -32,9 +32,9 @@ export default function HomePage() {
     <>
       <section className="hero center home-hero" aria-labelledby="home-headline">
         <h1 id="home-headline">
-          World rankings. <em>Compare countries.</em>
+          See the world <em>through its rankings.</em>
         </h1>
-        <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, each with its original source and reference year.</p>
+        <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, drawn as maps, charts and stories — each traced to its original source and reference year.</p>
         <SearchForm hero />
       </section>
 

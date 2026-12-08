@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 요구사항 명세서 (SRS)
 
+2026-12-08: 홈 헤드라인과 메타·공유 이미지 문구를 비주얼 스토리텔링 성격에 맞게 바꿨다(“See the world through its rankings.”).
+
 2026-12-08: 인기·최신 랭킹 카드 상단에 인포그래픽 포스터를 넣었다(FR-108). 다른 카드는 이미지 없이 그대로다. 랭킹 카드 제목은 항상 두 줄 높이로 고정하고 넘치면 말줄임(…) 처리하며, 전체 제목은 마우스를 올리면 보인다.
 
 2026-12-08: 기본 테마를 OS 설정 추종에서 밝은 종이 톤 라이트 테마로 바꾸고, 헤더 토글로 다크 테마를 고를 수 있게 했다(FR-11).
@@ -85,7 +87,7 @@ AllRanks는 "세상의 모든 랭킹을 한곳에서" 보여주는 웹사이트�
 
 값 표시 정밀도(2026-10-19): ✅ 랭킹의 기본 소수점 자리수로 작은 비영 값이 0으로 반올림되면 표시 자리수를 필요한 만큼 늘려 최대 6자리까지 표시한다. 예를 들어 리히텐슈타인 인구 0.041 million은 `0.04M`으로 표시하며 순위와 원본 수치는 그대로 유지한다.
 
-홈 소개 제목은 “No country tops everything.”, 설명은 “From universities to GDP, fuel to Big Macs — discover where each country stands.”로 표시한다.
+홈 소개 제목은 “See the world *through its rankings.*”(뒷부분 강조색), 설명은 “{랭킹 수} rankings across {국가 수} countries, drawn as maps, charts and stories — each traced to its original source and reference year.”로 표시한다. 홈 `<title>`은 “See the world through its rankings – AllRanks”, 기본 공유 이미지(`/share-image`)도 같은 헤드라인과 “Maps · Charts · Data stories — every source cited”를 쓴다.
 
 | ID | 요구사항 | 상태 |
 | --- | --- | --- |

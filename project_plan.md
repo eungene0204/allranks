@@ -1,5 +1,7 @@
 # AllRanks 프로젝트 계획
 
+2026-12-08: 홈 헤더를 “World rankings. Compare countries.”에서 “See the world through its rankings.”로 바꾸고, 홈 메타 제목·설명과 기본 공유 이미지를 같은 톤으로 맞췄다.
+
 2026-12-08: 카드 커버를 Visual Capitalist 썸네일 같은 인포그래픽 포스터(대형 두 색 제목 + 차트 7종 중 하나 + Fluent Emoji 3D 오브젝트 3개, 포스터 간 중복 없음)로 다시 만들고, 인기·홈 최신 랭킹에만 붙였다(FR-108).
 
 2026-12-08: 데이터 저널리즘 매체(FT·Economist·OWID)처럼 밝은 종이 톤(#F9F8F6 배경, #1E293B 글자, 흰 카드)을 기본 테마로 바꾸고, 기존 다크 테마는 헤더의 해/달 토글로 선택하게 했다(선택은 localStorage에 저장).
@@ -91,6 +93,7 @@
 
 | # | 마일스톤 | 상태 | 비고 |
 | --- | --- | --- | --- |
+| 2026-12-08 | 홈 헤더·메타·공유 이미지 문구를 비주얼 스토리텔링 톤(“See the world through its rankings.”)으로 교체. |
 | 2026-12-08 | 랭킹 카드 커버를 인포그래픽 포스터로 교체: `src/lib/poster.tsx`(next/og, Anton 글꼴, twemoji 국기, `assets/poster-art/`의 Microsoft Fluent Emoji 3D PNG 135개·MIT)와 `/ranking/<id>/poster`(인기·홈 최신 랭킹만 200). 포스터마다 오브젝트 3개를 겹치지 않게 배정하고 건물이 그려진 `coin`은 제외. 기존 데이터 모티프 커버(`cover.ts`)는 삭제. 인기 29개·최신 3개 렌더링과 홈 카드 확인. |
 | 2026-12-08 | 라이트(종이 톤) 기본 테마 + 헤더 다크 모드 토글. OS 설정 추종(`prefers-color-scheme`)을 `html[data-theme]` 방식으로 교체. 데스크톱·모바일 라이트/다크 렌더링 확인. |
 | 2026-12-08 | 홈 첫 화면 재구성: 헤드라인 축소·검색창을 히어로로 이동, Key rankings 6개 + 높이 제한 지구본 2열 배치, 상단 카운터 라벨·장식 문구·지구본 1위 배지 묶음 제거, 국기 클릭 시 이동 대신 프리뷰 카드(대표 랭킹·이동 버튼) 표시. 읽기 가이드 카드의 `Read the explanation` 링크를 카드 하단에 정렬. |
