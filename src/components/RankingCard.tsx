@@ -15,7 +15,8 @@ export default function RankingCard({ ranking: r }: { ranking: RankingCardData }
           {r.poster
             // eslint-disable-next-line @next/next/no-img-element -- infographic PNG drawn per ranking, CDN-cached
             ? <img src={r.poster} alt="" width={960} height={576} loading="lazy" decoding="async" />
-            : <span className="card-cover-empty">{r.icon}</span>}
+            // Default poster for a ranking with no chart poster (no rows yet): its icon and title on the brand panel.
+            : <span className="card-cover-empty"><span className="card-cover-icon">{r.icon}</span><span className="card-cover-title">{r.title}</span></span>}
         </span>
         <span className="card-body">
           <span className="tag">

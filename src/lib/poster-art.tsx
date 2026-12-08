@@ -55,6 +55,64 @@ export function artKind(r: Ranking): ArtKind {
   }
 }
 
+export const ART_KINDS: ArtKind[] = ["mosaic", "map", "swarm", "diverging", "bubbles", "type", "hero", "columns", "rings", "podium", "skyline", "list"];
+
+/** Every chart that reads truthfully for this ranking's data, best first (artKind's pick leads). A card list chooses
+ *  among them (planArtKinds), so rankings of the same kind side by side (two score lists) get different charts.
+ *  Each alternative keeps the renderer's own constraints: a map only for country lists, columns and podiums only for
+ *  positive values with short names and short figures, areas only for additive positive totals, and negative values
+ *  only on the diverging swarm or the bar list. */
+export function artKinds(r: Ranking): ArtKind[] {
+  const first = artKind(r);
+  const e = ranked(r);
+  if (e.length < 3 || first === "skyline") return [first];
+  const positive = e.every((x) => x.value > 0);
+  const longNames = e.slice(0, 10).some((x) => displayName({ ...x, formatted: "", pct: null, hl: false }).length > 22);
+  const wide = e.slice(0, 5).some((x) => formatValue(r, x.value).length > 8);
+  const countries = isCountryList(r) && e.every((x) => x.country);
+  const columns = positive && !longNames && !wide ? ["columns" as const] : [];
+  const podium = positive && countries && !wide ? ["podium" as const] : [];
+  const alts: Record<ArtKind, ArtKind[]> = {
+    swarm: [...(countries ? ["map" as const] : []), "list", ...podium, ...columns],
+    map: [...(e.length >= 12 ? ["swarm" as const] : []), "list", ...columns],
+    mosaic: [...(positive && !longNames ? ["bubbles" as const] : []), "list", ...columns],
+    bubbles: ["mosaic", "list", ...columns],
+    diverging: ["list"],
+    type: ["list"],
+    hero: [...columns, "list"],
+    rings: [...columns, "list"],
+    podium: [...columns, "list"],
+    columns: ["list", ...podium],
+    list: [...(!isOrdinal(r) && !longNames && e.length >= 12 && positive ? ["swarm" as const] : []), ...columns],
+    skyline: [],
+  };
+  return [...new Set([first, ...alts[first]])];
+}
+
+/** Chart for each card of a list, in display order: every card keeps a chart its data allows (artKinds), and a card
+ *  avoids the charts of the two cards before it and the charts used most so far, so a list never reads as one chart. */
+export function planArtKinds(rankings: Ranking[]): Map<string, ArtKind> {
+  const out = new Map<string, ArtKind>();
+  const count = new Map<ArtKind, number>();
+  const recent: ArtKind[] = [];
+  for (const r of rankings) {
+    const options = artKinds(r);
+    const score = (k: ArtKind, i: number) => (recent.includes(k) ? 100 : 0) + (count.get(k) ?? 0) + i * 0.6;
+    const kind = options.reduce((best, k, i) => (score(k, i) < score(best, options.indexOf(best)) ? k : best), options[0]);
+    out.set(r.id, kind);
+    count.set(kind, (count.get(kind) ?? 0) + 1);
+    recent.unshift(kind);
+    recent.length = Math.min(recent.length, 2);
+  }
+  return out;
+}
+
+/** The chart a poster URL asks for (?g=), when this ranking's data allows it; else the ranking's own pick. */
+export function resolveArtKind(r: Ranking, requested?: string | null): ArtKind {
+  const options = artKinds(r);
+  return requested && options.includes(requested as ArtKind) ? (requested as ArtKind) : options[0];
+}
+
 /** Short lists: shares of a population read as dials; close scores where the order matters stand on a podium. */
 const shortKind = (r: Ranking, e: RankedEntry[]): ArtKind =>
   /^%/.test(r.unit) && e.every((x) => x.value >= 0 && x.value <= 100) ? "rings" : e.length >= 3 && e.every((x) => x.country) ? "podium" : "columns";

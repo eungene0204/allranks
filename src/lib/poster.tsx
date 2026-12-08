@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { DARK, lookSpec, posterSpec, type Look, type Spec } from "./poster-spec";
-import { artKind, PosterArt, TITLE_FONT } from "./poster-art";
+import { artKind, PosterArt, TITLE_FONT, type ArtKind } from "./poster-art";
 import { Backdrop, BumpArt, callout, posterBump } from "./poster-feature";
 import { rankingLeadStory } from "./lead-story";
 import { rankingTakeaways, storyPeriod } from "./story";
@@ -87,14 +87,14 @@ export function dekWords(text: string, focus: string[]) {
 
 /** 5:3 poster that works as the chart itself (cards and X posts): a display title, the headline, and a main graphic
  *  chosen by what the numbers are (poster-art.tsx); the topic objects stay small in the top-right corner. */
-export async function renderPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, H = POSTER_H, snapshotOnly = false) {
+export async function renderPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, H = POSTER_H, snapshotOnly = false, chart?: ArtKind) {
   const s = look ? lookSpec(r, look) : posterSpec(r);
   if (!s) return new Response("No poster for this ranking", { status: 404 });
   const t = s.tone ?? DARK;
   const pad = 44;
   const artW = 250;
   const bump = await posterBump(r, H < POSTER_H ? 5 : 6);
-  const kind = artKind(r);
+  const kind = chart ?? artKind(r);
   const face = bump ? TITLE_FONT.swarm : TITLE_FONT[kind];
   const { size, lines } = fitTitle(s, POSTER_W - pad * 2 - artW, 0.85, face.charW);
   const story = await rankingLeadStory(r, snapshotOnly);

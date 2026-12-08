@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { allRankings } from "./data";
 import { isPopularRanking, latestHomeRankings } from "./home-rankings";
 import { formatValue, ranked } from "./format";
+import { artKinds, planArtKinds } from "./poster-art";
 import type { Ranking } from "./types";
 
 // Poster titles, colours and Fluent Emoji objects (see poster.tsx). Kept apart from the renderer so ranking cards
@@ -213,7 +214,10 @@ export function groupLooks(rankings: Ranking[], taken: Spec[] = []): Map<string,
     // Rotate the topic pool by the id so neighbouring pages pick different objects for similar rankings.
     const topical = pool.length;
     const rotated = pool.map((_, i) => pool[(i + (h % Math.min(topical, 4))) % topical]);
-    const picked = rotated.filter((a) => !art.has(a)).slice(0, 3) as Art;
+    // Long lists use up every object: fill the rest from the topic pool, repeating objects from earlier cards
+    // (never within one poster), so every look has the three objects parseLook requires.
+    const fresh = rotated.filter((a) => !art.has(a)).slice(0, 3);
+    const picked = [...fresh, ...rotated.filter((a) => !fresh.includes(a))].slice(0, 3) as Art;
     picked.forEach((a) => art.add(a));
     out.set(r.id, { chart, palette, art: picked });
   }
@@ -250,4 +254,19 @@ export function anyPosterUrl(r: Ranking, format?: PosterFormat, snapshot = false
   if (own) return own;
   const look = groupLooks([r]).get(r.id);
   return look && `${lookPosterUrl(r, look, snapshot)}${format ? `&f=${format}` : ""}`;
+}
+
+/** Poster URLs for a list shown together (card lists, "You may also like"), in display order: each ranking's own
+ *  design or a look chosen for the list, plus a chart chosen for the list (?g=, planArtKinds) so neighbouring cards
+ *  differ in chart as well as colours and objects. `snapshot`: images shown beside the snapshot headline. */
+export function gridPosterUrls(rankings: Ranking[], snapshot = true): Map<string, string> {
+  const drawable = rankings.filter((r) => r.items.length);
+  const own = drawable.flatMap((r) => { const s = posterUrl(r) ? posterSpec(r) : undefined; return s ? [s] : []; });
+  const looks = groupLooks(drawable.filter((r) => !posterUrl(r)), own);
+  const charts = planArtKinds(drawable);
+  return new Map(drawable.map((r) => {
+    const base = posterUrl(r, undefined, snapshot) ?? lookPosterUrl(r, looks.get(r.id)!, snapshot);
+    const chart = charts.get(r.id);
+    return [r.id, chart && chart !== artKinds(r)[0] ? `${base}&g=${chart}` : base];
+  }));
 }

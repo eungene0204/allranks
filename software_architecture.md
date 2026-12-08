@@ -28,6 +28,8 @@
 
 2026-12-08: `src/lib/site.ts`에 `HOME_TITLE`을 두고 홈 메타데이터와 `scripts/seo-check.mts`가 함께 쓴다. SEO 검사의 랭킹 답변·제목 기대값은 `data/rankings/*.json`에서 계산한다. `scripts/seo-ci.sh`(`npm run seo:ci`)는 GitHub Actions `seo`와 같은 순서(스냅샷 테스트 → 빌드 → `next start` → `seo:check`)를 로컬에서 실행한다.
 
+2026-12-09: 목록 포스터 주소는 `poster-spec.ts`의 `gridPosterUrls(rankings)`가 만든다(전용 스펙·`groupLooks` 룩 + `poster-art.tsx`의 `planArtKinds`가 고른 차트를 `&g=<ArtKind>`로). `artKinds(r)`는 데이터가 허용하는 차트 후보, `resolveArtKind(r, g)`는 라우트의 검증. `renderPoster`·`renderTallPoster`는 마지막 인자 `chart?: ArtKind`를 받는다. `toRankingCard(r, poster?)`는 룩 대신 포스터 주소를 받는다. `groupLooks`는 오브젝트가 모자라면 앞 카드의 것을 재사용해 항상 3개를 채우고, 포스터 라우트는 잘못된 룩을 400 대신 기본 룩으로 그린다.
+
 2026-12-09: `src/lib/ranking-card.ts`에 `toRankingCards(rankings)`를 추가했다. 전용 포스터(`posterUrl`)가 없는 랭킹에 `groupLooks`로 목록 단위 룩을 골라 `lookPosterUrl`을 `poster`에 넣는다. 홈·인기·최신·카테고리·검색이 이 함수를 쓰고, `toRankingCard(r, look?)`은 홈 Key rankings에만 남았다. `RankingCard`는 `.card.card-row`(포스터 46% + `.card-body`) 구조이고, 목록 컨테이너는 `.cards.ranking-rows`(한 열, 구분선)다. `RankingCardData.top`은 Key rankings의 1위 표시와 결론이 없을 때의 대체 문구에만 쓴다.
 
 2026-12-08: `RankingCardData`(`src/lib/types.ts`)에 선택 필드 `headline`을 추가했다. `toRankingCard`가 `rankingHeadline`으로 채우고 `RankingCard`가 표시한다. 새 컴포넌트는 `src/components/ShareFollow.tsx`(서버, `ShareFollow`·`FollowBlock`)와 `src/components/CopyLinkButton.tsx`(클라이언트)다. 홈 `src/app/page.tsx`는 히어로 다음에 `home-feature`(Daily Chart + 테마 + Follow)를 렌더링하고, 기존 하단 Daily Chart·Themes 섹션은 제거했다.
@@ -192,7 +194,7 @@ src/
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
     ranking/[id]/card/route.tsx      랭킹 공유 카드 PNG (wide / square / portrait / story, 템플릿 bars·leader, OG 이미지 겸용)
-    ranking/[id]/poster/route.ts     인기·최신 랭킹 카드용 인포그래픽 포스터 PNG (src/lib/poster.tsx, ?f=tall 세로형은 poster-tall.tsx), 그 외 404
+    ranking/[id]/poster/route.ts     인기·최신 랭킹 카드용 인포그래픽 포스터 PNG (src/lib/poster.tsx, ?f=tall 세로형은 poster-tall.tsx, ?g= 목록용 차트), 그 외 404
     charts/page.tsx                  Daily Chart 아카이브 (자동 선택, 최신순)
     charts/feed.xml/route.ts         Daily Chart RSS (캡션 + 4:5 카드 enclosure, SNS 자동 게시용)
     studio/page.tsx                  내부 그래픽 스튜디오 (개발 또는 STUDIO_KEY에서만, noindex)

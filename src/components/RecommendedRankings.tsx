@@ -5,7 +5,7 @@ import { flagEmoji } from "@/lib/format";
 import { recommendedRankings } from "@/lib/recommended-rankings";
 import { relatedReadings } from "@/lib/related-readings";
 import { rankingHeadline } from "@/lib/story";
-import { groupLooks, lookPosterUrl, posterSpec, posterUrl } from "@/lib/poster-spec";
+import { gridPosterUrls } from "@/lib/poster-spec";
 import type { Ranking } from "@/lib/types";
 
 /** Visual "You may also like" grid closing a ranking page: share-card thumbnail (carrying the conclusion headline), category and title. */
@@ -15,11 +15,10 @@ export default function RecommendedRankings({ ranking: r }: { ranking: Ranking }
   const picks = relations.map((x) => x.ranking);
   const reason = new Map(relations.map((x) => [x.ranking.id, x.reason]));
   if (picks.length === 0) return null;
-  // Each card gets an infographic poster; rankings without their own design share one look plan, so the six differ.
-  const own = picks.flatMap((o) => { const s = posterUrl(o) ? posterSpec(o) : undefined; return s ? [s] : []; });
-  const looks = groupLooks(picks.filter((o) => !posterUrl(o)), own);
+  // Each card gets an infographic poster planned for the six together (design, colours and chart differ).
   // story=snapshot: the alt text and card show the snapshot headline, so the image must too.
-  const poster = (o: Ranking) => posterUrl(o, undefined, true) ?? lookPosterUrl(o, looks.get(o.id)!, true);
+  const posters = gridPosterUrls(picks);
+  const poster = (o: Ranking) => posters.get(o.id)!;
   return (
     <section className="also-like" aria-labelledby="also-like-title">
       <h2 id="also-like-title">You may also like</h2>

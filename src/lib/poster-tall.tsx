@@ -4,7 +4,7 @@ import { artUrl, dekWords, fitTitle, loadFonts } from "./poster";
 import { DARK, lookSpec, posterSpec, type Look } from "./poster-spec";
 import { SITE_URL } from "./site";
 import { barList, BarListView, listLayout } from "./poster-bars";
-import { artKind, PosterArt, TITLE_FONT } from "./poster-art";
+import { artKind, PosterArt, TITLE_FONT, type ArtKind } from "./poster-art";
 import { Backdrop, BumpArt, callout, DivergingTowerArt, posterBump, TowerArt, towerFits } from "./poster-feature";
 import { ranked } from "./format";
 import { rankingLeadStory } from "./lead-story";
@@ -24,12 +24,12 @@ const TOP_ROWS = 10;
 
 const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
-export async function renderTallPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, snapshotOnly = false) {
+export async function renderTallPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, snapshotOnly = false, chart?: ArtKind) {
   const s = look ? lookSpec(r, look) : posterSpec(r);
   if (!s) return new Response("No poster for this ranking", { status: 404 });
   const t = s.tone ?? DARK;
   const bump = await posterBump(r, 10);
-  const base = artKind(r);
+  const base = chart ?? artKind(r);
   // Signature layouts: the rank race, and the bar tower for score-like lists (the topic object drawn large over it).
   const layout = bump ? "bump" : base === "swarm" && towerFits(r) ? "tower" : base === "diverging" ? "dtower" : "art";
   const compact = layout !== "art";
