@@ -36,9 +36,12 @@ function rankInYear(values: Map<string, number>, country: string, order: Ranking
   return sorted.findIndex(([code]) => code === country) + 1;
 }
 
-export async function getRankingHistory(r: Ranking, country: string): Promise<RankingHistory | null> {
-  if (!supportsHistory(r) || !r.items.some((item) => item.country === country)) return null;
-  if (new URL(r.source.url!).hostname === "ourworldindata.org") return getOwidHistory(r, country);
+/** Every year's country values from the ranking's own source, scaled to the stored unit; null when they cannot be matched. */
+export type AnnualSeries = { byYear: Map<number, Map<string, number>>; scale: number; source: string };
+
+export async function annualSeries(r: Ranking): Promise<AnnualSeries | null> {
+  if (!supportsHistory(r)) return null;
+  if (new URL(r.source.url!).hostname === "ourworldindata.org") return owidSeries(r);
   const indicator = new URL(r.source.url!).pathname.split("/").at(-1)!;
   const currentYear = new Date().getFullYear();
   const firstYear = Math.max(1960, Math.min(r.year - 9, currentYear - 9));
@@ -61,21 +64,10 @@ export async function getRankingHistory(r: Ranking, country: string): Promise<Ra
   if (!snapshotValues) return null;
   const scale = snapshotScale(r, snapshotValues);
   if (scale === undefined) return null;
-
-  const points = [...byYear].filter(([, values]) => values.size >= 10 && values.has(country))
-    .sort(([a], [b]) => a - b).slice(-10)
-    .map(([year, values]) => {
-      const rawValue = values.get(country)!;
-      const rank = rankInYear(values, country, r.order);
-      return { year, value: rawValue * scale, rank, count: values.size };
-    });
-  const saved = r.items.find((item) => item.country === country)!;
-  const atSnapshot = points.find((point) => point.year === r.year);
-  const revised = !!atSnapshot && Math.abs(atSnapshot.value - saved.value) > Math.max(Math.abs(saved.value) * 0.005, 10 ** -r.decimals);
-  return { points, source: url, revised };
+  return { byYear, scale, source: url };
 }
 
-async function getOwidHistory(r: Ranking, country: string): Promise<RankingHistory | null> {
+async function owidSeries(r: Ranking): Promise<AnnualSeries | null> {
   const url = new URL(r.source.url!);
   url.pathname += ".csv";
   url.searchParams.set("useColumnShortNames", "true");
@@ -100,17 +92,54 @@ async function getOwidHistory(r: Ranking, country: string): Promise<RankingHisto
     const snapshotValues = byYear.get(r.year);
     const scale = snapshotValues && snapshotScale(r, snapshotValues);
     if (scale === undefined) continue;
-    const points = [...byYear].filter(([, values]) => values.size >= 10 && values.has(country))
-      .sort(([a], [b]) => a - b).slice(-10)
-      .map(([year, values]) => {
-        const rawValue = values.get(country)!;
-        const rank = rankInYear(values, country, r.order);
-        return { year, value: rawValue * scale, rank, count: values.size };
-      });
-    const saved = r.items.find((item) => item.country === country)!;
-    const atSnapshot = points.find((point) => point.year === r.year);
-    const revised = !!atSnapshot && Math.abs(atSnapshot.value - saved.value) > Math.max(Math.abs(saved.value) * 0.005, 10 ** -r.decimals);
-    return { points, source: url.toString(), revised };
+    return { byYear, scale, source: url.toString() };
   }
   return null;
+}
+
+export async function getRankingHistory(r: Ranking, country: string): Promise<RankingHistory | null> {
+  if (!supportsHistory(r) || !r.items.some((item) => item.country === country)) return null;
+  const series = await annualSeries(r);
+  if (!series) return null;
+  const { byYear, scale, source } = series;
+  const points = [...byYear].filter(([, values]) => values.size >= 10 && values.has(country))
+    .sort(([a], [b]) => a - b).slice(-10)
+    .map(([year, values]) => {
+      const rawValue = values.get(country)!;
+      const rank = rankInYear(values, country, r.order);
+      return { year, value: rawValue * scale, rank, count: values.size };
+    });
+  const saved = r.items.find((item) => item.country === country)!;
+  const atSnapshot = points.find((point) => point.year === r.year);
+  const revised = !!atSnapshot && Math.abs(atSnapshot.value - saved.value) > Math.max(Math.abs(saved.value) * 0.005, 10 ** -r.decimals);
+  return { points, source, revised };
+}
+
+export type Mover = { code: string; name: string; from: number; to: number; fromValue: number; toValue: number };
+export type RankingMovers = { from: number; to: number; count: number; risers: Mover[]; fallers: Mover[]; source: string };
+
+/**
+ * Biggest climbers and fallers between the stored year and `span` years earlier. Only countries in this table with a
+ * value in both years are ranked, so a country entering or leaving the source's coverage cannot move anyone else.
+ */
+export async function getRankingMovers(r: Ranking, span: number): Promise<RankingMovers | null> {
+  const series = await annualSeries(r);
+  if (!series) return null;
+  const { byYear, scale, source } = series;
+  const listed = new Set(r.items.flatMap((item) => item.country ? [item.country] : []));
+  const now = byYear.get(r.year), then = byYear.get(r.year - span);
+  if (!now || !then) return null;
+  const codes = [...listed].filter((code) => now.has(code) && then.has(code));
+  if (codes.length < 20) return null;
+  const positions = (values: Map<string, number>) => {
+    const sorted = [...codes].sort((a, b) => (r.order === "asc" ? values.get(a)! - values.get(b)! : values.get(b)! - values.get(a)!) ||
+      (countryNames.get(a) ?? a).localeCompare(countryNames.get(b) ?? b));
+    return new Map(sorted.map((code, i) => [code, i + 1]));
+  };
+  const [pNow, pThen] = [positions(now), positions(then)];
+  const all: Mover[] = codes.map((code) => ({ code, name: countryNames.get(code) ?? code, from: pThen.get(code)!, to: pNow.get(code)!,
+    fromValue: then.get(code)! * scale, toValue: now.get(code)! * scale }));
+  const by = (dir: 1 | -1) => all.filter((m) => dir * (m.from - m.to) > 0)
+    .sort((a, b) => dir * ((b.from - b.to) - (a.from - a.to)) || a.to - b.to).slice(0, 5);
+  return { from: r.year - span, to: r.year, count: codes.length, risers: by(1), fallers: by(-1), source };
 }

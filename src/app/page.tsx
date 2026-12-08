@@ -8,6 +8,7 @@ import { publishedCharts } from "@/lib/charts";
 import DailyChartCard from "@/components/DailyChartCard";
 import FooterFaq from "@/components/FooterFaq";
 import ReadingGuideCards from "@/components/ReadingGuideCards";
+import { publishedThemes } from "@/lib/theme-content";
 import SearchForm from "@/components/SearchForm";
 import GlobeExplorer from "@/components/GlobeExplorer";
 import RandomRankingCards from "@/components/RandomRankingCards";
@@ -83,6 +84,18 @@ export default function HomePage() {
         </div>
         <DailyChartCard chart={today} />
       </section>; })()}
+
+      <section className="home-themes" aria-labelledby="home-themes-title">
+        <div className="reading-guides-heading columns-heading">
+          <h2 id="home-themes-title">Themes</h2>
+          <Link href="/themes">All themes →</Link>
+        </div>
+        <div className="theme-grid">{publishedThemes().map((t) => <Link key={t.id} className="theme-card" href={`/themes/${t.id}`}>
+          <span className="theme-icon" aria-hidden="true">{t.icon}</span>
+          <h3>{t.title}</h3>
+          <p>{t.dek}</p>
+        </Link>)}</div>
+      </section>
 
       <ReadingGuideCards limit={3} />
 

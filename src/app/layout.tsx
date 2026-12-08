@@ -45,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <strong>AllRanks</strong> — one place for every ranking in the world.{" "}
             <nav className="footer-links" aria-label="About this site">
+              <Link href="/themes">Themes</Link>
               <Link href="/guides">Reading guides</Link>
               <Link href="/editorial-policy">Editorial policy</Link>
               <Link href="/about">About</Link>

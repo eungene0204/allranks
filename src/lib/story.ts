@@ -9,7 +9,7 @@ import { isAdditive, topShare } from "./viz";
 // the bars used by share cards and embeds. Like insights.ts, every word is computed from the ranking's own
 // rows, so a headline can never claim something the table does not show.
 
-const ORDINAL_UNIT = /^((world )?rank( position)?|chart position|1=highest performer|average league-table position)$/i;
+export const ORDINAL_UNIT = /^((world )?rank( position)?|chart position|1=highest performer|average league-table position)$/i;
 const NOT_A_QUANTITY = /rank|score|index|rating|performer|celsius|fahrenheit/i;
 
 const times = (x: number) => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toLocaleString("en-US");
@@ -39,6 +39,10 @@ export type Story = {
 // Ratios between two growth rates, returns or changes ("2.1× the growth of…") read as nonsense, so these never get "N×".
 const NO_MULTIPLE = /growth|change|increase|decrease|decline|inflation|interest|yield|return|balance/i;
 
+/** True when "A is N× B" reads sensibly for this ranking's values (totals and rates of a quantity, not scores or growth). */
+export const allowsMultiple = (r: Pick<Ranking, "unit" | "title">) =>
+  !NOT_A_QUANTITY.test(`${r.unit} ${r.title}`) && !NO_MULTIPLE.test(`${r.unit} ${r.title}`);
+
 /** A value for running text: the ranking's own format, but at most three significant digits after the point ("100%", "$7,961B", "72.7%"). */
 export function headlineValue(r: Pick<Ranking, "prefix" | "suffix" | "decimals" | "unit">, v: number): string {
   if (r.unit === "yes/no (1=yes)") return v === 1 ? "Yes" : "No";
@@ -64,7 +68,7 @@ export function rankingStory(r: Ranking): Story {
   const tied = a.value === b.value;
   const asc = r.order === "asc";
   const story = (text: string, ...focus: string[]): Story => ({ text, focus });
-  const quantity = !NOT_A_QUANTITY.test(`${r.unit} ${r.title}`) && !NO_MULTIPLE.test(`${r.unit} ${r.title}`);
+  const quantity = allowsMultiple(r);
   const med = median(e.map((x) => x.value));
 
   if (r.entityType === "product" || r.entityType === "language" || r.entityType === "port" || ORDINAL_UNIT.test(r.unit)) {
@@ -156,3 +160,23 @@ export function storyBars(r: Ranking, limit: number): StoryBar[] {
 }
 
 export const storyPeriod = (r: Ranking) => (r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition · ${r.asOf ?? r.year} data` : String(r.asOf ?? r.year));
+
+const period = (r: Ranking) => String(r.asOf ?? r.year);
+
+/** Plain-text summary for pasting into chat, docs or social posts: headline, top five, period, source and link. */
+export function rankingPlainSummary(r: Ranking, url: string, rows = 5): string {
+  const top = ranked(r).slice(0, rows).map((e) => `${e.rank}. ${e.name} — ${formatValue(r, e.value)}`);
+  return [
+    `${r.title} (${period(r)})`,
+    rankingHeadline(r) !== r.title ? rankingHeadline(r) + "." : "",
+    ...top,
+    `Unit: ${r.unit}. ${r.items.length} listed entries.`,
+    `Source: ${r.source.name}${r.source.url ? ` (${r.source.url})` : ""}`,
+    `Chart and full table: ${url}`,
+  ].filter(Boolean).join("\n");
+}
+
+/** A dataset-style citation; the access date is filled in by the browser at copy time. */
+export function rankingCitation(r: Ranking, url: string): string {
+  return `AllRanks (${new Date(r.updatedAt).getUTCFullYear() || r.year}). ${r.title}, ${period(r)} [Data set]. Compiled from ${r.source.name}. ${url}`;
+}

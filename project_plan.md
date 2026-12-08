@@ -1,5 +1,7 @@
 # AllRanks 프로젝트 계획
 
+2026-12-08: Visual Capitalist 대비 보완 5개 포인트를 [실행 계획](docs/vc-gap-plan.md)으로 정리하고 W1~W5를 구현했다. 랭킹 상세에 상위권 vs 하위권(격차 점 분포 + 대륙 구성), Copy summary·Cite 복사, 총량 vs 1인당 순위 괴리(큐레이션 6쌍), 1년·5년 순위 등락(World Bank·OWID 원자료)을 넣었다. 랭킹 묶음 `/themes`(AI 인프라, 부와 생활비, 고령화와 노동)도 추가했다. 뉴스레터는 발송 서비스 결정 대기로 보류했다.
+
 2026-12-08: 홈 헤더를 “World rankings. Compare countries.”에서 “See the world through its rankings.”로 바꾸고, 홈 메타 제목·설명과 기본 공유 이미지를 같은 톤으로 맞췄다.
 
 2026-12-08: 카드 커버를 Visual Capitalist 썸네일 같은 인포그래픽 포스터(대형 두 색 제목 + 차트 7종 중 하나 + Fluent Emoji 3D 오브젝트 3개, 포스터 간 중복 없음)로 다시 만들고, 인기·홈 최신 랭킹에만 붙였다(FR-108).
@@ -153,6 +155,8 @@
 - ⬜ 기획서 1단계(2027-01~03): Daily Chart 주 5편·Deep Dive 주 1편, SNS 2개 채널, 주간 뉴스레터
 - 🟢 시각화 확장: 국가 페이지 레이더/비교, 지원 출처의 연도별 추이 확대, 헤드라인에 전년 대비 변화 반영, 카드 템플릿에 꺾은선(Then vs Now)·지도 추가
 - 🟡 주간 핵심 차트 뉴스레터(FR-103): 메일 발송 서비스 선정, 구독 동의·개인정보 처리방침 갱신 필요
+- ⬜ 테마 확장·운영: 테마 4번째 이후 추가, 컬럼·Daily Chart가 테마를 순환하는 "테마 주간" 운영 여부 결정(`docs/vc-gap-plan.md` §3)
+- ⬜ 순위 괴리 짝 확장: CO₂ 총량↔1인당 등 같은 기준연도의 짝이 생기면 `RANK_PAIRS`에 추가
 - 🟢 시의성 주제 연결: AI 투자·반도체·국가 부채·인구 변화 이슈를 기존 랭킹과 묶은 컬럼/가이드 기획
 - 🟢 해설 확장: 국가·카테고리 페이지에도 자동 해설, 랭킹별 사람이 쓴 설명 추가
 - 🔴 AdSense: AdSense 화면의 "I've placed the code" 체크 후 Verify(라이브 사이트에 스크립트 배치 완료) → 심사 요청 → Privacy & messaging에서 EEA 동의 메시지 설정. 다른 사이트에서 'Low value content'로 반려된 사례가 있어, 순위별 해설 문장 등 독자 가치 보강 필요
@@ -188,6 +192,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | VC 대비 보완 계획(`docs/vc-gap-plan.md`) 작성 및 W1~W5 구현: `RankingTiers`(상위 10 vs 하위 10), `RankingShare`의 Copy summary·Cite, `RankingDivergence`(`src/lib/rank-pairs.ts` 6쌍), `RankingMovers`(`/api/ranking-movers/<id>?span=1|5`), 테마 묶음 `/themes`·`/themes/<id>`(`src/lib/themes.ts` 3개, 홈·푸터·사이트맵·랭킹 칩 연결, `data:validate`에서 ID 검사). 로컬 개발 서버에서 대표 랭킹 7개·테마 4쪽 HTTP 200과 데스크톱·모바일 렌더링을 확인. |
 | 2026-12-08 | 연도별 변화 차트의 나라 전환을 끊김 없는 보간 애니메이션으로 바꾸고(이전 데이터 유지·캐시), 점 왜곡을 고치고, 나라 선택 드롭다운 여백을 늘림. |
 | 2026-12-08 | 랭킹 상세 하단 "You may also like" 썸네일 카드 추천 추가(`RecommendedRankings`, `recommended-rankings.ts`). 데스크톱·모바일 렌더링 확인. |
 | 2026-12-07 | SEO 응답 검사의 RSS 항목 수 단언을 랭킹 50개 + 컬럼 20개 이하로 분리해 컬럼 추가 후 연속된 CI 실패를 해결. 워크플로의 `actions/checkout`·`actions/setup-node`를 v5로 올려 Node.js 20 사용 중단 경고 제거. |

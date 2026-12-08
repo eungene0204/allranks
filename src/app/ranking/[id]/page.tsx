@@ -19,7 +19,12 @@ import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
 import { flagEmoji, ranked } from "@/lib/format";
 import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insights";
-import { rankingHeadline, rankingTakeaways } from "@/lib/story";
+import { rankingCitation, rankingHeadline, rankingPlainSummary, rankingTakeaways } from "@/lib/story";
+import { canonicalUrl } from "@/lib/seo";
+import RankingTiers from "@/components/RankingTiers";
+import RankingDivergence from "@/components/RankingDivergence";
+import RankingMovers from "@/components/RankingMovers";
+import { themesForRanking } from "@/lib/themes";
 import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import { supportsHistory } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
@@ -72,6 +77,7 @@ export default async function RankingPage({ params }: Props) {
   const hasHistory = supportsHistory(r);
   const takeaways = rankingTakeaways(r);
   const headline = rankingHeadline(r);
+  const themes = themesForRanking(r.id);
   return (
     <>
       <JsonLd data={rankingSchema(r, path)} />
@@ -83,6 +89,9 @@ export default async function RankingPage({ params }: Props) {
           {headline !== r.title && <span className="ranking-headline">{headline}</span>}
         </h1>
       </div>
+      {themes.length > 0 && <div className="meta">
+        {themes.map((t) => <Link key={t.id} className="chip" href={`/themes/${t.id}`}>{t.icon} Part of the theme: {t.title} →</Link>)}
+      </div>}
       {r.scope && <div className="meta">
           <Link className="chip" href={`/country/${r.scope}`}>
             {flagEmoji(r.scope)} See all of this country’s rankings →
@@ -101,7 +110,7 @@ export default async function RankingPage({ params }: Props) {
           <SourceLine ranking={r} />
         </figcaption>
       </figure>
-      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} />
+      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))} />
       <section className="ranking-summary" aria-labelledby="ranking-summary-title">
         <h2 id="ranking-summary-title">At a glance</h2>
         <p>
@@ -109,9 +118,12 @@ export default async function RankingPage({ params }: Props) {
           {r.source.url ? <a href={r.source.url}>{r.source.name}</a> : r.source.name}.
         </p>
       </section>
+      <RankingTiers ranking={r} />
       {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} period={r.asOf ?? String(r.year)} />}
       <RankingTable ranking={r} />
       {hasHistory && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
+      {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} />}
+      <RankingDivergence ranking={r} />
 
       {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <section className="ranking-summary" aria-labelledby="rock-reading-title">
         <h2 id="rock-reading-title">How to read this list</h2>

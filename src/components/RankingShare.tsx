@@ -11,9 +11,10 @@ const FORMATS = [
 ] as const;
 
 /** Share bar under the hero chart: copy link, download branded cards, copy an embed snippet with a credit link. */
-export default function RankingShare({ id, title, rows }: { id: string; title: string; rows: number }) {
+export default function RankingShare({ id, title, rows, summary, citation }: { id: string; title: string; rows: number; summary?: string; citation?: string }) {
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
+  const [fallback, setFallback] = useState("");
   const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const path = `/ranking/${encodeURIComponent(id)}`;
   const url = `${SITE_URL}${path}`;
@@ -27,9 +28,11 @@ export default function RankingShare({ id, title, rows }: { id: string; title: s
     try {
       await navigator.clipboard.writeText(text);
       setStatus(done);
+      setFallback("");
     } catch {
       setStatus("Copy failed — select the text and copy it manually.");
-      setOpen(true);
+      if (text === embed) setOpen(true);
+      else setFallback(text);
     }
     timeout.current = setTimeout(() => setStatus(""), 3000);
   }
@@ -37,11 +40,14 @@ export default function RankingShare({ id, title, rows }: { id: string; title: s
   return <div className="ranking-share" aria-label="Share this ranking">
     <div className="ranking-share-row">
       <button type="button" onClick={() => copy(url, "Link copied.")}>Copy link</button>
+      {summary && <button type="button" title="Headline, top 5, period, source and link as plain text" onClick={() => copy(summary, "Summary copied.")}>Copy summary</button>}
+      {citation && <button type="button" title="Dataset citation with today’s access date" onClick={() => copy(`${citation} (accessed ${new Date().toISOString().slice(0, 10)})`, "Citation copied.")}>Cite</button>}
       <button type="button" aria-expanded={open} aria-controls="embed-code" onClick={() => setOpen((v) => !v)}>&lt;/&gt; Embed</button>
       <span className="ranking-share-label">Download image:</span>
       {FORMATS.map((f) => <a key={f.id} href={`${path}/card?format=${f.id}&download=1`} download={`allranks-${id}-${f.id}.png`} title={f.hint}>{f.label}</a>)}
       <span className="muted" role="status">{status}</span>
     </div>
+    {fallback && <textarea className="ranking-share-fallback" aria-label="Text to copy" readOnly rows={6} value={fallback} onFocus={(e) => e.currentTarget.select()} />}
     {open && <div className="ranking-embed" id="embed-code">
       <label htmlFor="embed-snippet">Paste this into your article or blog. The chart updates with the data; please keep the credit link.</label>
       <textarea id="embed-snippet" readOnly rows={4} value={embed} onFocus={(e) => e.currentTarget.select()} />
