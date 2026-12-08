@@ -991,6 +991,12 @@ a.pd-card:hover { border-color: var(--accent); }
 .divergence-slope .divergence-dim { color: var(--muted); opacity: .55; }
 .divergence-slope .divergence-hl { color: var(--accent); }
 .divergence-slope text.divergence-hl, .divergence-slope .divergence-hl text { font-weight: 700; }
+.divergence-slope-compact { display: none; }
+@media (max-width: 640px) {
+  .divergence-slope-wide { display: none; }
+  .divergence-slope-compact { display: block; max-width: 420px; }
+  .divergence-card { padding: 12px; }
+}
 
 /* Who moved up and down (RankingMovers) */
 .ranking-movers { margin: 28px 0; }

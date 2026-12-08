@@ -77,4 +77,4 @@
 
 검증 결과(2026-12-08): `npm run lint`, `npm run data:validate`(3,476개, 오류·경고 0), `npm run build` 통과. 로컬 개발 서버에서 `gdp-nominal`·`gdp-per-capita`·`older-population`·`unemployment`·`big-mac`·`ai-compute-capacity`·`military-spending-total`과 `/themes` 4쪽이 HTTP 200을 반환했다. `/api/ranking-movers/gdp-per-capita`는 1년·5년 모두 응답했다(2020→2025 상승 1위 Guyana #80→#38). 데스크톱 1280px·모바일 390px 스크린샷도 확인했다.
 
-알려진 한계: 순위 괴리의 기울기 차트는 모바일에서 글자가 7px 안팎으로 작아진다. 소국·속령이 괴리 상위에 자주 오르므로 "두 표 중 하나의 상위 20"으로 제한했다.
+2026-12-08 후속: 기울기 차트의 모바일 글자가 7px 안팎으로 작던 문제를 640px 이하 전용 간결 레이아웃(폭 360, 글자 14, 이름 12자 말줄임)으로 고쳐 390px 폰에서 약 13px로 키웠다. 알려진 한계: 소국·속령이 괴리 상위에 자주 오르므로 "두 표 중 하나의 상위 20"으로 제한했다.

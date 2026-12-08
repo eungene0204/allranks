@@ -3,33 +3,41 @@ import { getRanking } from "@/lib/data";
 import { rankingDivergences, type Divergence } from "@/lib/rank-pairs";
 import type { Ranking } from "@/lib/types";
 
-const ROW = 24, LEFT = 190, RIGHT = 470, W = 600;
+type Layout = { W: number; LEFT: number; RIGHT: number; ROW: number; font: number; head: number; chars: number };
+// Wide fills a desktop column. Compact is drawn narrower with larger type and shortened names, so that when it
+// scales down to a phone's width the labels stay around 12px instead of shrinking to 7px.
+const WIDE: Layout = { W: 600, LEFT: 190, RIGHT: 470, ROW: 24, font: 12, head: 11, chars: 40 };
+const COMPACT: Layout = { W: 360, LEFT: 132, RIGHT: 228, ROW: 28, font: 14, head: 13, chars: 12 };
+
+const clip = (text: string, n: number) => text.length > n ? `${text.slice(0, n - 1).trimEnd()}…` : text;
 
 /** Bump chart: left in this table's order, right in the paired table's order; lines show how the order reshuffles. */
-function Slope({ d, title }: { d: Divergence; title: string }) {
+function Slope({ d, title, layout: L, className }: { d: Divergence; title: string; layout: Layout; className: string }) {
   const byThere = [...d.rows].sort((a, b) => a.there - b.there || a.name.localeCompare(b.name));
   const rightIndex = new Map(byThere.map((row, i) => [row.code, i]));
   const shifts = d.rows.map((row) => Math.abs(row.here - row.there)).sort((a, b) => b - a);
   const cut = Math.max(3, shifts[Math.min(2, shifts.length - 1)] ?? 0);
-  const h = 34 + d.rows.length * ROW;
-  const y = (i: number) => 34 + i * ROW;
-  return <svg className="divergence-slope" viewBox={`0 0 ${W} ${h}`} role="img"
+  const top = L.head + 22;
+  const h = top + d.rows.length * L.ROW;
+  const y = (i: number) => top + i * L.ROW;
+  const otherName = d.other.short ?? d.other.title;
+  return <svg className={`divergence-slope ${className}`} viewBox={`0 0 ${L.W} ${h}`} role="img"
     aria-label={`Positions of ${title}'s first ${d.rows.length} entries in ${d.other.title}, among ${d.count} shared countries`}>
-    <text x={LEFT} y={14} textAnchor="end" fontSize="11" fontWeight="600" fill="currentColor">This ranking</text>
-    <text x={RIGHT} y={14} fontSize="11" fontWeight="600" fill="currentColor">{d.other.short ?? d.other.title}</text>
+    <text x={L.LEFT} y={L.head + 2} textAnchor="end" fontSize={L.head} fontWeight="600" fill="currentColor">This ranking</text>
+    <text x={L.RIGHT} y={L.head + 2} fontSize={L.head} fontWeight="600" fill="currentColor">{clip(otherName, L.chars + 4)}<title>{otherName}</title></text>
     {d.rows.map((row, i) => {
       const j = rightIndex.get(row.code)!;
       const hl = Math.abs(row.here - row.there) >= cut;
       return <g key={row.code} className={hl ? "divergence-hl" : "divergence-dim"}>
         <title>{`${row.name}: #${row.here} here (${row.value}), #${row.there} there (${row.otherValue})`}</title>
-        <text x={LEFT - 10} y={y(i) + 4} textAnchor="end" fontSize="12" fill="currentColor">{`#${row.here} ${row.name}`}</text>
-        <line x1={LEFT} y1={y(i)} x2={RIGHT} y2={y(j)} stroke="currentColor" strokeWidth={hl ? 2.5 : 1.2} />
-        <circle cx={LEFT} cy={y(i)} r="3.5" fill="currentColor" />
-        <circle cx={RIGHT} cy={y(j)} r="3.5" fill="currentColor" />
+        <text x={L.LEFT - 8} y={y(i) + L.font / 3} textAnchor="end" fontSize={L.font} fill="currentColor">{`#${row.here} ${clip(row.name, L.chars)}`}</text>
+        <line x1={L.LEFT} y1={y(i)} x2={L.RIGHT} y2={y(j)} stroke="currentColor" strokeWidth={hl ? 2.5 : 1.2} />
+        <circle cx={L.LEFT} cy={y(i)} r="3.5" fill="currentColor" />
+        <circle cx={L.RIGHT} cy={y(j)} r="3.5" fill="currentColor" />
       </g>;
     })}
-    {byThere.map((row, j) => <text key={row.code} x={RIGHT + 10} y={y(j) + 4} fontSize="12" fill="currentColor"
-      className={Math.abs(row.here - row.there) >= cut ? "divergence-hl" : "divergence-dim"}>{`#${row.there} ${row.name}`}</text>)}
+    {byThere.map((row, j) => <text key={row.code} x={L.RIGHT + 8} y={y(j) + L.font / 3} fontSize={L.font} fill="currentColor"
+      className={Math.abs(row.here - row.there) >= cut ? "divergence-hl" : "divergence-dim"}>{`#${row.there} ${clip(row.name, L.chars)}`}</text>)}
   </svg>;
 }
 
@@ -44,7 +52,8 @@ export default function RankingDivergence({ ranking: r }: { ranking: Ranking }) 
       return <article key={d.other.id} className="divergence-card">
         <h3>{d.question}: <Link href={`/ranking/${d.other.id}`} prefetch={false}>{d.other.title}</Link></h3>
         {top && <p>Among countries in the top 20 of either table, the biggest reshuffles are {d.biggest.slice(0, 3).map((x) => `${x.name} (#${x.here} here, #${x.there} there)`).join("; ")}.</p>}
-        <Slope d={d} title={r.title} />
+        <Slope d={d} title={r.title} layout={WIDE} className="divergence-slope-wide" />
+        <Slope d={d} title={r.title} layout={COMPACT} className="divergence-slope-compact" />
         <p className="comparison-note">Positions are recounted within the {d.count} countries listed in both tables for {r.asOf ?? r.year}, so they can differ from the full table. Thicker lines mark the largest moves. The two measures answer different questions; neither is the “real” ranking.</p>
       </article>;
     })}
