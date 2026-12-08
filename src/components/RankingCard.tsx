@@ -2,44 +2,34 @@ import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 import { flagEmoji } from "@/lib/format";
 import type { RankingCardData } from "@/lib/types";
-import Mark from "./Mark";
-import RankBadge from "./RankBadge";
 import CopyRankingLink from "./CopyRankingLink";
 import FreshnessBadge from "./FreshnessBadge";
 
+/** One ranking in a list: chart poster on the left, category, title and the conclusion headline on the right. */
 export default function RankingCard({ ranking: r }: { ranking: RankingCardData }) {
+  const leader = r.top[0];
   return (
     <div className="ranking-card-shell">
-      <Link className="card" href={`/ranking/${r.id}`} prefetch={false}>
-      {r.poster && (
+      <Link className="card card-row" href={`/ranking/${r.id}`} prefetch={false}>
         <span className="card-cover" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- infographic PNG drawn per ranking, CDN-cached */}
-          <img src={r.poster} alt="" width={960} height={576} loading="lazy" decoding="async" />
+          {r.poster
+            // eslint-disable-next-line @next/next/no-img-element -- infographic PNG drawn per ranking, CDN-cached
+            ? <img src={r.poster} alt="" width={960} height={576} loading="lazy" decoding="async" />
+            : <span className="card-cover-empty">{r.icon}</span>}
         </span>
-      )}
-      <span className="tag">
-        {r.scope && `${flagEmoji(r.scope)} `}
-        {r.icon} {getCategory(r.category)?.name}
-      </span>
-      <h3 className="card-title" title={r.title}>{r.title}</h3>
-      <FreshnessBadge year={r.year} editionYear={r.editionYear} />
-      {r.headline && <p className="card-headline">{r.headline}</p>}
-      <ol>
-        {r.top.map((t) => (
-          <li key={t.name}>
-            <RankBadge rank={t.rank} />
-            <span className="entry">
-              {t.logo && <Mark icon="" logo={t.logo} />}
-              <span className="entry-name" title={t.name}>{(!r.scope && !r.entityType) || r.entityType === "bank" ? t.flag : null} {t.name}</span>
-            </span>
-            <span className="v">{t.formatted}</span>
-          </li>
-        ))}
-      </ol>
-      <span className="more">
-        {r.entryCount} entries →
-      </span>
-    </Link>
+        <span className="card-body">
+          <span className="tag">
+            {r.scope && `${flagEmoji(r.scope)} `}
+            {r.icon} {getCategory(r.category)?.name}
+          </span>
+          <h3 className="card-title" title={r.title}>{r.title}</h3>
+          <p className="card-headline">{r.headline ?? (leader ? `#1 ${leader.name} · ${leader.formatted}` : "")}</p>
+          <span className="card-meta">
+            <FreshnessBadge year={r.year} editionYear={r.editionYear} />
+            <span className="more">{r.entryCount.toLocaleString("en-US")} entries →</span>
+          </span>
+        </span>
+      </Link>
       <CopyRankingLink id={r.id} title={r.title} />
     </div>
   );

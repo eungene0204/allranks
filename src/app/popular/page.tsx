@@ -4,7 +4,7 @@ import Link from "next/link";
 import RandomRankingCards from "@/components/RandomRankingCards";
 import { allRankings } from "@/lib/data";
 import { popularHomeRankings } from "@/lib/home-rankings";
-import { toRankingCard } from "@/lib/ranking-card";
+import { toRankingCards } from "@/lib/ranking-card";
 
 export const metadata: Metadata = pageMetadata('Popular rankings', 'Explore selected world rankings on widely followed topics, with sources and reference years.', '/popular');
 
@@ -19,7 +19,7 @@ export default function PopularRankingsPage() {
         <p>Selected for broad public interest and clear comparisons across countries.</p>
       </div>
       <h2 className="section">{rankings.length} rankings</h2>
-      <RandomRankingCards rankings={rankings.map(toRankingCard)} rerollOnRestore />
+      <RandomRankingCards rankings={toRankingCards(rankings)} rerollOnRestore />
     </>
   );
 }

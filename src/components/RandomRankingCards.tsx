@@ -41,7 +41,7 @@ export default function RandomRankingCards({
   }, [rankings, shuffle, rerollOnRestore]);
 
   return (
-    <div className={`cards${className ? ` ${className}` : ""}`}>
+    <div className={`cards ranking-rows${className ? ` ${className}` : ""}`}>
       {(limit === undefined ? ordered : ordered.slice(0, limit)).map((ranking) => <RankingCard key={ranking.id} ranking={ranking} />)}
     </div>
   );

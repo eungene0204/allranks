@@ -28,6 +28,8 @@
 
 2026-12-08: `src/lib/site.ts`에 `HOME_TITLE`을 두고 홈 메타데이터와 `scripts/seo-check.mts`가 함께 쓴다. SEO 검사의 랭킹 답변·제목 기대값은 `data/rankings/*.json`에서 계산한다. `scripts/seo-ci.sh`(`npm run seo:ci`)는 GitHub Actions `seo`와 같은 순서(스냅샷 테스트 → 빌드 → `next start` → `seo:check`)를 로컬에서 실행한다.
 
+2026-12-09: `src/lib/ranking-card.ts`에 `toRankingCards(rankings)`를 추가했다. 전용 포스터(`posterUrl`)가 없는 랭킹에 `groupLooks`로 목록 단위 룩을 골라 `lookPosterUrl`을 `poster`에 넣는다. 홈·인기·최신·카테고리·검색이 이 함수를 쓰고, `toRankingCard(r, look?)`은 홈 Key rankings에만 남았다. `RankingCard`는 `.card.card-row`(포스터 46% + `.card-body`) 구조이고, 목록 컨테이너는 `.cards.ranking-rows`(한 열, 구분선)다. `RankingCardData.top`은 Key rankings의 1위 표시와 결론이 없을 때의 대체 문구에만 쓴다.
+
 2026-12-08: `RankingCardData`(`src/lib/types.ts`)에 선택 필드 `headline`을 추가했다. `toRankingCard`가 `rankingHeadline`으로 채우고 `RankingCard`가 표시한다. 새 컴포넌트는 `src/components/ShareFollow.tsx`(서버, `ShareFollow`·`FollowBlock`)와 `src/components/CopyLinkButton.tsx`(클라이언트)다. 홈 `src/app/page.tsx`는 히어로 다음에 `home-feature`(Daily Chart + 테마 + Follow)를 렌더링하고, 기존 하단 Daily Chart·Themes 섹션은 제거했다.
 
 2026-12-08: VC 대비 보완(`docs/vc-gap-plan.md`). 새 모듈: `src/lib/tiers.ts` + `src/components/RankingTiers.tsx`(서버, SVG 점 분포·대륙 막대), `src/lib/rank-pairs.ts`(`rankingDivergences`; 짝 목록 `RANK_PAIRS`는 server-only 없는 `src/lib/rank-pair-list.ts`에 두고 `scripts/validate.mts`가 공개 여부·기간·공통 국가 수를 검사, `ranking-correlations.ts`의 `countryValues`·`midranks` 재사용) + `RankingDivergence.tsx`, `src/lib/themes.ts`(server-only 없음, `scripts/validate.mts`가 import해 ID 검사) + `src/lib/theme-content.ts` + `src/app/themes/page.tsx`·`[id]/page.tsx`(`dynamicParams=false`, 정적 생성). `src/lib/ranking-history.ts`는 연도별 원자료 조회를 `annualSeries()`로 분리해 `getRankingHistory`와 새 `getRankingMovers`가 함께 쓴다. 새 API `GET /api/ranking-movers/<id>?span=1|5`(s-maxage 1일)를 클라이언트 `RankingMovers.tsx`가 지연 로딩한다. `story.ts`에 `allowsMultiple`, `rankingPlainSummary`, `rankingCitation`을 추가하고 `RankingShare`가 summary·citation props를 받는다.
@@ -88,7 +90,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-08 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-09 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -120,7 +122,7 @@ Next.js App Router 페이지 (정적 생성) → 브라우저
 | 린트 | `tsc --noEmit` (`npm run lint`) |
 | 포트 | 개발/프로덕션 모두 3100 |
 
-홈은 가장 최근에 추가·갱신된 세계 랭킹을 `updatedAt` 기준으로 LATEST 첫 카드에 항상 표시하고, 나머지 자리는 현재 연도와 데이터 기준 연도(`year`) 또는 출판 판본 연도(`editionYear`)가 일치하는 랭킹 및 현재 연도에 발표된 검증된 다음 연도 판본으로 채워 최대 3개를 보여준다. 전체 최신 목록은 `/latest`에서 제공한다. `/latest`는 자동 최신 목록에 편집 등록한 최근 추가 역사 자료도 포함할 수 있다. 아이비리그 입학률 2022 랭킹은 `RECENTLY_ADDED_LATEST_IDS`에 등록하며, 실제 데이터 기준연도와 “Historical data” 배지는 유지해 최신 자료와 구분한다. 홈 LATEST에는 More 링크를 표시하지 않는다. 홈의 Popular 미리보기는 LATEST에 표시된 3개와만 중복을 제외한다. Popular rankings는 페이지뷰 분석이 없어 `lib/home-rankings.ts`의 편집 선정 목록(대중 관심도와 국가 간 비교 용이성 기준)만 사용한다. 홈에서는 방문마다 후보 중 무작위 15개를 보여주며 넓은 화면에서 한 줄에 5개, 좁은 화면에서 3·2·1개로 배치한다. `/popular` 페이지에서는 전체 선정 목록을 무작위 순서로 제공한다. 인기 랭킹과 카테고리별 랭킹 카드는 `RandomRankingCards` Client Component가 브라우저 마운트 후 Fisher–Yates 방식으로 섞는다. Popular rankings는 브라우저 뒤로가기 캐시에서 복원될 때도 다시 섞는다. LATEST 그룹은 정렬 순서를 유지한다. 서버 렌더와 hydration의 순서 불일치를 피하기 위해 첫 HTML은 입력 순서로 만들고, 무작위 표시 대상은 hydration 이후 카드 순서를 섞는다.
+홈은 가장 최근에 추가·갱신된 세계 랭킹을 `updatedAt` 기준으로 LATEST 첫 카드에 항상 표시하고, 나머지 자리는 현재 연도와 데이터 기준 연도(`year`) 또는 출판 판본 연도(`editionYear`)가 일치하는 랭킹 및 현재 연도에 발표된 검증된 다음 연도 판본으로 채워 최대 3개를 보여준다. 전체 최신 목록은 `/latest`에서 제공한다. `/latest`는 자동 최신 목록에 편집 등록한 최근 추가 역사 자료도 포함할 수 있다. 아이비리그 입학률 2022 랭킹은 `RECENTLY_ADDED_LATEST_IDS`에 등록하며, 실제 데이터 기준연도와 “Historical data” 배지는 유지해 최신 자료와 구분한다. 홈 LATEST에는 More 링크를 표시하지 않는다. 홈의 Popular 미리보기는 LATEST에 표시된 3개와만 중복을 제외한다. Popular rankings는 페이지뷰 분석이 없어 `lib/home-rankings.ts`의 편집 선정 목록(대중 관심도와 국가 간 비교 용이성 기준)만 사용한다. 홈에서는 방문마다 후보 중 무작위 15개를 보여주며 다른 카드 목록과 같은 가로 행으로 배치한다. `/popular` 페이지에서는 전체 선정 목록을 무작위 순서로 제공한다. 인기 랭킹과 카테고리별 랭킹 카드는 `RandomRankingCards` Client Component가 브라우저 마운트 후 Fisher–Yates 방식으로 섞는다. Popular rankings는 브라우저 뒤로가기 캐시에서 복원될 때도 다시 섞는다. LATEST 그룹은 정렬 순서를 유지한다. 서버 렌더와 hydration의 순서 불일치를 피하기 위해 첫 HTML은 입력 순서로 만들고, 무작위 표시 대상은 hydration 이후 카드 순서를 섞는다.
 
 2026-10-19 총기 관련 랭킹 2개를 추가했다. `scripts/topics.mts`의 OWID CSV 어댑터가 UNODC 기반 `homicide-rates-from-firearms` 및 `homicides-by-firearm` 시계열에서 최신 공통 연도 2023 자료를 가져온다. 살인율에는 히스토그램, 건수 합계에는 지역별 누적 시각화를 사용한다. 추가 총기 자료는 `scripts/sources/firearms.mts`에서 가져온다. OAS 지표 페이지에서 2024년 행만 파싱해 미주 29개국의 reported firearm-homicide counts/rates를 별도 세계 목록으로 만든다. CDC Socrata resource `489q-934x`에서는 2025년 분기별 주별 잠정률 가운데 50개 이상 주 자료가 있는 가장 최근의 12개월 기간을 고르며, 연령 보정·비보정 모두 수집한다. CDC 지표는 모든 의도의 총기 사망이며 잠정 수정될 수 있다.
 

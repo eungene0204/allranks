@@ -64,7 +64,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-08 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-09 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -207,6 +207,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-09 | 랭킹 카드 목록을 포스터 왼쪽·텍스트 오른쪽의 가로 행으로 변경(`toRankingCards`로 모든 카드에 목록 단위 포스터 룩, 상위 3개 목록 제거, 홈 Popular 5열 격자 해제). 공유 바의 X·Poster 버튼을 일반 버튼 모양으로 통일. 데스크톱·모바일 스크린샷 확인. |
 | 2026-12-08 | 홈 첫 화면을 Visual Capitalist처럼 최신 우선으로: Today's chart → Latest rankings → Theme series 순서. `latestHomeRankings`는 올해 판(또는 검증된 다음 해 판)만, AllRanks 게시일 최신순, 출처 사이트당 1개로 최대 9장(연초에는 전년 판으로 6장까지 채움). 과거 자료("Historical data")·`RECENTLY_ADDED_LATEST_IDS` 예외는 홈에서 제외. 모바일은 6장. |
 | 2026-12-08 | 비주얼 스토리텔링 개선 요구사항(P0~P2): 항목 종류 `src/lib/entity.ts`(국가 아닌 목록의 "countries" 34→0), 단일 숫자 포맷(`format.ts` 유효숫자 3·K/M/B/T 자동·0 표기 금지·% 소수 1자리, 헤드라인=표 불일치 566→0), 순서형 목록의 집중도 헤드라인("tops this list" 81→28, 값 있는 랭킹 38→0), 시계열 섹션 제목=강조(`historySection`, 상승·하락 2색), 왜도 50배 초과 로그축(`skewScale`), 연도별 차트 눈금·결론 제목, 차트 제외 항목 주석(`chartCoverage`), Daily Chart 헤드라인 종류 연속 금지(60일 모의 15→0), 모바일 지도·버블 라벨 넘침 방지. 측정 `npm run story:audit`. |
 | 2026-12-08 | 발견 숫자에 비교 대상 라벨(`Insight.figure.label`, `FigureMark`) 추가, 이상값 발견에 숫자(`N of M`) 부여. 홈 "Latest discoveries"를 "Inside the newest rankings"로 바꾸고 사실 묶음(배수·점유율·지역 등)이 겹치지 않게 선택 규칙 변경(FR-135·138). |

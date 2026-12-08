@@ -6,7 +6,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import RandomRankingCards from "@/components/RandomRankingCards";
 import { CATEGORIES, getCategory } from "@/lib/categories";
 import { rankingsIn } from "@/lib/data";
-import { toRankingCard } from "@/lib/ranking-card";
+import { toRankingCards } from "@/lib/ranking-card";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const PAGE_SIZE = 48;
@@ -52,7 +52,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       </div>
       <h2 className="section">{list.length} rankings</h2>
       {list.length === 0 && <p>Rankings in this category are coming soon.</p>}
-      <RandomRankingCards rankings={list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(toRankingCard)} shuffle={false} />
+      <RandomRankingCards rankings={toRankingCards(list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE))} shuffle={false} />
       {pages > 1 && <nav className="search-pagination" aria-label="Category pages">
         {page > 1 && <Link href={collectionPath(path, page - 1)} prefetch={false}>← Previous</Link>}
         <span>Page {page} of {pages}</span>

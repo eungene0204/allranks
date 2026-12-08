@@ -4,7 +4,7 @@ import Link from "next/link";
 import RankingCard from "@/components/RankingCard";
 import CopyRankingLink from "@/components/CopyRankingLink";
 import FreshnessBadge from "@/components/FreshnessBadge";
-import { toRankingCard } from "@/lib/ranking-card";
+import { toRankingCards } from "@/lib/ranking-card";
 import SearchForm from "@/components/SearchForm";
 import { allRankings, searchCountries, searchEntries, searchRankings } from "@/lib/data";
 import { semanticSearch } from "@/lib/semantic-search";
@@ -63,7 +63,7 @@ export default async function SearchPage({ searchParams }: Props) {
         <section>
           <h2 className="section">Rankings</h2>
           {pageCount > 1 && <p className="muted">Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, rankings.length)} of {rankings.length} rankings.</p>}
-          <div className="cards">{visibleRankings.map((r) => <RankingCard key={r.id} ranking={toRankingCard(r)} />)}</div>
+          <div className="cards ranking-rows">{toRankingCards(visibleRankings).map((c) => <RankingCard key={c.id} ranking={c} />)}</div>
           {pageCount > 1 && <nav className="search-pagination" aria-label="Ranking results pages">
             {page > 1 && <Link href={`/search?q=${encodeURIComponent(q)}&page=${page - 1}`}>← Previous</Link>}
             <span>Page {page} of {pageCount}</span>
@@ -75,7 +75,7 @@ export default async function SearchPage({ searchParams }: Props) {
         <section aria-labelledby="related-by-meaning">
           <h2 className="section" id="related-by-meaning">Related by meaning</h2>
           <p className="muted">Rankings about the same subject, even where the words differ. Each card says why it matched.</p>
-          <div className="cards">{related.map((h) => <div key={h.ranking.id} className="semantic-hit"><RankingCard ranking={toRankingCard(h.ranking)} /><p className="semantic-why">{h.reason}</p></div>)}</div>
+          <div className="cards ranking-rows">{toRankingCards(related.map((h) => h.ranking)).map((c, i) => <div key={c.id} className="semantic-hit"><RankingCard ranking={c} /><p className="semantic-why">{related[i].reason}</p></div>)}</div>
         </section>
       )}
       {entries.length > 0 && (

@@ -4,7 +4,7 @@ import Link from "next/link";
 import RandomRankingCards from "@/components/RandomRankingCards";
 import { allRankings } from "@/lib/data";
 import { allLatestRankings } from "@/lib/home-rankings";
-import { toRankingCard } from "@/lib/ranking-card";
+import { toRankingCards } from "@/lib/ranking-card";
 
 export const metadata: Metadata = pageMetadata('Latest published rankings', 'Browse rankings from the latest publication year and recently added historical editions, with sources and reference periods.', '/latest');
 
@@ -19,7 +19,7 @@ export default function LatestRankingsPage() {
         <p>World rankings from the latest publication year, plus recently added historical editions. Each ranking shows its own data reference period.</p>
       </div>
       <h2 className="section">{rankings.length} rankings</h2>
-      <RandomRankingCards rankings={rankings.map(toRankingCard)} shuffle={false} />
+      <RandomRankingCards rankings={toRankingCards(rankings)} shuffle={false} />
     </>
   );
 }

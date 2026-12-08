@@ -20,7 +20,7 @@ import { Suspense } from "react";
 import { allRankings, countrySummaries } from "@/lib/data";
 import { isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
-import { toRankingCard } from "@/lib/ranking-card";
+import { toRankingCard, toRankingCards } from "@/lib/ranking-card";
 
 const KEY_RANKING_IDS = ["gdp-nominal", "gdp-per-capita", "happiness", "big-mac", "internet-speed-fixed", "corruption-perceptions"];
 
@@ -32,7 +32,7 @@ export default function HomePage() {
   const latestRankings = latestHomeRankings(rankings);
   const popularRankings = popularHomeRankings(rankings);
   // The first screen leads with a handful of widely searched rankings; the rest stay in the popular grid below.
-  const keyRankings = KEY_RANKING_IDS.map((id) => rankings.find((r) => r.id === id)).filter((r) => r !== undefined).map(toRankingCard);
+  const keyRankings = KEY_RANKING_IDS.map((id) => rankings.find((r) => r.id === id)).filter((r) => r !== undefined).map((r) => toRankingCard(r));
   const keyIds = new Set(keyRankings.map((r) => r.id));
   const today = publishedCharts()[0];
   return (
@@ -62,7 +62,7 @@ export default function HomePage() {
             <h2 id="home-latest-title">Latest rankings</h2>
             <Link href="/latest">All latest rankings →</Link>
           </div>
-          <RandomRankingCards rankings={latestRankings.map(toRankingCard)} shuffle={false} className="home-latest-cards" />
+          <RandomRankingCards rankings={toRankingCards(latestRankings)} shuffle={false} className="home-latest-cards" />
         </div>
         <div className="home-feature-themes">
           <div className="reading-guides-heading columns-heading">
@@ -127,7 +127,7 @@ export default function HomePage() {
 
 
       <h2 className="section">Popular rankings</h2>
-      <RandomRankingCards rankings={popularRankings.filter((r) => !keyIds.has(r.id)).slice(0, 15).map(toRankingCard)} limit={15} rerollOnRestore className="popular-ranking-cards" />
+      <RandomRankingCards rankings={toRankingCards(popularRankings.filter((r) => !keyIds.has(r.id)).slice(0, 15))} limit={15} rerollOnRestore className="popular-ranking-cards" />
       <div className="more-rankings">
         <Link className="more-rankings-link" href="/popular">All popular rankings</Link>
       </div>
