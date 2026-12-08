@@ -7,6 +7,10 @@ export const ADSENSE_CLIENT = /^ca-pub-\d+$/.test(PUBLISHER) ? PUBLISHER : undef
 /** Public contact address shown on the About and Privacy pages. The environment variable overrides the default. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "allworldranks@gmail.com";
 
+/** Official X (Twitter) account. Used for twitter:site, Organization sameAs and the Follow block. */
+export const X_HANDLE = "allRanksx";
+export const X_URL = `https://x.com/${X_HANDLE}`;
+
 /** Home page <title>. scripts/seo-check.mts reads this constant, so copy changes cannot break CI. */
 export const HOME_TITLE = "See the world through its rankings – AllRanks";
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./site";
+import { SITE_URL, X_HANDLE } from "./site";
 
 export const SITE_LANGUAGE = "en";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -17,7 +17,7 @@ export function pageMetadata(title: string, description: string, path: string, i
     robots: { index: true, follow: true },
     openGraph: { type: "website", siteName: "AllRanks", title: socialTitle, description, url, locale: "en_US",
       images: [{ url: image, width: 1200, height: 630, alt: image === "/share-image" ? "AllRanks" : title }] },
-    twitter: { card: "summary_large_image", title: socialTitle, description, images: [image] },
+    twitter: { card: "summary_large_image", site: `@${X_HANDLE}`, creator: `@${X_HANDLE}`, title: socialTitle, description, images: [image] },
   };
 }
 

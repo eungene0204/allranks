@@ -10,8 +10,11 @@ const FORMATS = [
   { id: "story", label: "Story", hint: "9:16 · Stories, Shorts" },
 ] as const;
 
-/** Share bar under the hero chart: copy link, download branded cards, copy an embed snippet with a credit link. */
-export default function RankingShare({ id, title, rows, summary, citation }: { id: string; title: string; rows: number; summary?: string; citation?: string }) {
+/** Card attached to an X post: portrait 4:5 shows tall in the timeline, like infographic posts. */
+const X_FORMAT = "portrait";
+
+/** Share bar under the hero chart: post on X with the card attached, copy link, download branded cards, copy an embed snippet with a credit link. */
+export default function RankingShare({ id, title, rows, summary, citation, postText }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string }) {
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
   const [fallback, setFallback] = useState("");
@@ -21,7 +24,65 @@ export default function RankingShare({ id, title, rows, summary, citation }: { i
   const height = 150 + Math.min(rows, 10) * 36;
   const embed = `<iframe src="${SITE_URL}/embed${path}" title="${title.replace(/"/g, "&quot;")} – AllRanks" width="100%" height="${height}" style="border:0;max-width:720px" loading="lazy"></iframe>\n<p style="font-size:13px">Chart: <a href="${url}">${title.replace(/</g, "&lt;")}</a> · AllRanks</p>`;
 
+  const image = useRef<Promise<Blob> | undefined>(undefined);
+  // Fetch the card once and reuse it, so the share sheet / clipboard call stays inside the click's user activation.
+  const loadImage = () => (image.current ??= fetch(`${path}/card?format=${X_FORMAT}`).then((res) => {
+    if (!res.ok) throw new Error(`card ${res.status}`);
+    return res.blob();
+  }).catch((e) => { image.current = undefined; throw e; }));
+
   useEffect(() => () => clearTimeout(timeout.current), []);
+
+  function flash(text: string, ms = 3000) {
+    clearTimeout(timeout.current);
+    setStatus(text);
+    timeout.current = setTimeout(() => setStatus(""), ms);
+  }
+
+  /** X's own share button opens the intent in a small popup window; in a full tab, x.com draws its page composer
+   *  and a modal composer on top of it (two post boxes). One named window is reused, so repeat clicks never stack. */
+  function openX(intent: string) {
+    const w = 600, h = 720;
+    const left = Math.max(0, window.screenX + (window.outerWidth - w) / 2), top = Math.max(0, window.screenY + (window.outerHeight - h) / 2);
+    const win = window.open(intent, "allranks-x-post", `popup,width=${w},height=${h},left=${left},top=${top}`);
+    if (win) { win.opener = null; win.focus(); }
+    return win;
+  }
+
+  const posting = useRef(false);
+  async function postOnX() {
+    if (posting.current) return; // a double click must not open a second composer
+    posting.current = true;
+    try { await openComposer(); } finally { setTimeout(() => { posting.current = false; }, 1500); }
+  }
+
+  /** X web intents cannot attach images. Phones: share sheet with the PNG, text and link (pick X).
+   *  Desktop: copy the PNG to the clipboard, then open the X composer with the text and link; paste the image there. */
+  async function openComposer() {
+    const text = postText ?? title;
+    const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    if (touch && typeof navigator.canShare === "function") {
+      try {
+        const file = new File([await loadImage()], `allranks-${id}.png`, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: `${text}\n${url}` });
+          return;
+        }
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": loadImage() })]);
+    } catch {
+      flash("Couldn’t copy the image — use Download image › Portrait, then attach it in X.", 8000);
+      openX(intent);
+      return;
+    }
+    const win = openX(intent);
+    flash(win ? "Image copied — paste it into the post (⌘V / Ctrl+V)." : "Image copied — allow pop-ups for this site, then press Post on X again.", 10000);
+  }
 
   async function copy(text: string, done: string) {
     clearTimeout(timeout.current);
@@ -39,6 +100,8 @@ export default function RankingShare({ id, title, rows, summary, citation }: { i
 
   return <div className="ranking-share" aria-label="Share this ranking">
     <div className="ranking-share-row">
+      <button type="button" className="share-x" title="Opens X with the text and link; the ranking card is attached (phones) or copied to paste (desktop)"
+        onPointerEnter={() => void loadImage().catch(() => {})} onFocus={() => void loadImage().catch(() => {})} onClick={postOnX}>Post on X + image</button>
       <button type="button" onClick={() => copy(url, "Link copied.")}>Copy link</button>
       {summary && <button type="button" title="Headline, top 5, period, source and link as plain text" onClick={() => copy(summary, "Summary copied.")}>Copy summary</button>}
       {citation && <button type="button" title="Dataset citation with today’s access date" onClick={() => copy(`${citation} (accessed ${new Date().toISOString().slice(0, 10)})`, "Citation copied.")}>Cite</button>}

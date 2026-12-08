@@ -903,6 +903,8 @@ a.pd-card:hover { border-color: var(--accent); }
 .ranking-share button, .ranking-share-row > a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
 .ranking-share button:hover, .ranking-share-row > a:hover { border-color: var(--accent); color: var(--accent); }
 .ranking-share button:focus-visible, .ranking-share-row > a:focus-visible, .ranking-embed textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ranking-share button.share-x { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ranking-share button.share-x:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ranking-share-label { margin-left: 6px; color: var(--muted); }
 .ranking-embed { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; }
 .ranking-embed label { display: block; color: var(--muted); }

@@ -111,7 +111,8 @@ export default async function RankingPage({ params }: Props) {
           <SourceLine ranking={r} />
         </figcaption>
       </figure>
-      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))} />
+      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
+        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} />
       <section className="ranking-summary" aria-labelledby="ranking-summary-title">
         <h2 id="ranking-summary-title">At a glance</h2>
         <p>

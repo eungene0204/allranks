@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { canonicalUrl } from "@/lib/seo";
 import CopyLinkButton from "./CopyLinkButton";
+import { X_HANDLE, X_URL } from "@/lib/site";
 
 const FEEDS = [
   { href: "/feed.xml", label: "New rankings" },
@@ -12,8 +13,8 @@ const FEEDS = [
 export function FollowBlock({ compact = false }: { compact?: boolean }) {
   return <div className={compact ? "follow-block compact" : "follow-block"}>
     <p className="follow-title">Follow AllRanks</p>
-    <p className="muted">A new Daily Chart every day, columns on the numbers behind it, and every new ranking — by RSS, in any feed reader.</p>
-    <p className="follow-links">{FEEDS.map((f) => <a key={f.href} href={f.href}>RSS · {f.label}</a>)}
+    <p className="muted">A new Daily Chart every day, columns on the numbers behind it, and every new ranking — on X or by RSS, in any feed reader.</p>
+    <p className="follow-links"><a href={X_URL} target="_blank" rel="noopener me">X · @{X_HANDLE}</a>{FEEDS.map((f) => <a key={f.href} href={f.href}>RSS · {f.label}</a>)}
       <Link href="/charts">Daily Chart archive</Link><Link href="/themes">Themes</Link></p>
   </div>;
 }

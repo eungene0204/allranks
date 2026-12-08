@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: `src/lib/site.ts`에 `X_HANDLE`·`X_URL`을 추가해 `pageMetadata`(twitter site/creator), 레이아웃 Organization `sameAs`, `FollowBlock`이 함께 쓴다. `RankingShare`는 `postText` prop과 X 공유를 맡는다: `/ranking/<id>/card?format=portrait`를 한 번 받아 재사용하고, 터치 기기는 Web Share API(files), 그 외는 `ClipboardItem` 복사 후 `x.com/intent/post`를 이름 있는 팝업(`allranks-x-post`)으로 연다.
+
 2026-12-08: `src/lib/poster-spec.ts`에 그리드 포스터를 추가했다: `groupLooks(rankings, taken)`(차트·`PALETTES` 8종·오브젝트를 그리드 안에서 겹치지 않게 배정, 긴 값은 bars/lollipop/leader만), `lookSpec`, `lookPosterUrl`(`?k=&p=&a=&v=`), `parseLook`(허용 목록 검증, 잘못되면 라우트가 400). `renderPoster(r, headers, look?)`와 `/ranking/<id>/poster`가 룩을 받는다. `RecommendedRankings`는 전용 포스터(`posterUrl`)를 먼저 쓰고 나머지에 룩을 배정한다.
 
 2026-12-08: `src/lib/site.ts`에 `HOME_TITLE`을 두고 홈 메타데이터와 `scripts/seo-check.mts`가 함께 쓴다. SEO 검사의 랭킹 답변·제목 기대값은 `data/rankings/*.json`에서 계산한다. `scripts/seo-ci.sh`(`npm run seo:ci`)는 GitHub Actions `seo`와 같은 순서(스냅샷 테스트 → 빌드 → `next start` → `seo:check`)를 로컬에서 실행한다.
@@ -182,7 +184,7 @@ src/
     CountryRegional.tsx 국가 상세의 국내 랭킹 칩 탭과 선택된 순위표(첫 순위만 초기 전달, 탭 선택 시 API 로딩)
     CountryWorldRankings.tsx 세계 순위 첫 48개만 초기 전달, 이후 페이지는 국가 API에서 조회하고 브라우저 메모리에 캐시
     Studio.tsx          그래픽 스튜디오 편집기(Client Component): 랭킹 검색, 템플릿·규격·문구, 미리보기, 다운로드, 캡션 복사
-    RankingShare.tsx    랭킹 상세 공유 바(Client Component): 링크 복사, 카드 3종 다운로드, iframe+출처 링크 임베드 코드 복사
+    RankingShare.tsx    랭킹 상세 공유 바(Client Component): X 게시(카드 이미지 첨부/복사), 링크 복사, 카드 3종 다운로드, iframe+출처 링크 임베드 코드 복사
     SearchForm.tsx      홈·검색 결과 페이지 공유 검색 폼(Client Component). 입력 70ms 뒤 국가·랭킹 자동완성 제공. Enter/Search 제출 시 전체 검색 결과로 이동
     Header.tsx          로고·카테고리 탐색·검색 아이콘, 공용 생성 사전으로 활성 카테고리 표시
   lib/

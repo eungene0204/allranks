@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL, X_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {gaMeasurementId && /^G-[A-Z0-9]+$/.test(gaMeasurementId) ? <GoogleAnalytics measurementId={gaMeasurementId} /> : null}
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [
-          { "@type": "Organization", "@id": ORGANIZATION_ID, name: "AllRanks", url: SITE_URL, email: CONTACT_EMAIL },
+          { "@type": "Organization", "@id": ORGANIZATION_ID, name: "AllRanks", url: SITE_URL, email: CONTACT_EMAIL, sameAs: [X_URL] },
           { "@type": "WebSite", "@id": WEBSITE_ID, name: "AllRanks", url: SITE_URL, inLanguage: SITE_LANGUAGE, publisher: { "@id": ORGANIZATION_ID } },
         ] }} />
         <a className="skip-link" href="#main-content">Skip to main content</a>
