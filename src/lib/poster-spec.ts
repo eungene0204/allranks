@@ -155,12 +155,13 @@ export function allPosterSpecs(): Map<string, Spec> {
 
 export const posterSpec = (r: Ranking): Spec | undefined => SPECS[r.id] ?? (isPopularRanking(r.id) ? undefined : allPosterSpecs().get(r.id));
 
-/** `/ranking/<id>/poster?v=<hash>` for rankings that have a poster; the hash changes with the design or the data. */
-export function posterUrl(r: Ranking): string | undefined {
+/** `/ranking/<id>/poster?v=<hash>` for rankings that have a poster; the hash changes with the design or the data.
+ *  `tall` gives the 1080×1350 portrait version (poster-tall.tsx). */
+export function posterUrl(r: Ranking, format?: "tall"): string | undefined {
   const spec = posterSpec(r);
   if (!spec) return undefined;
   const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, spec, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
-  return `/ranking/${r.id}/poster?v=${v}`;
+  return `/ranking/${r.id}/poster?${format ? `f=${format}&` : ""}v=${v}`;
 }
 
 // Group posters ("You may also like" and other card grids): any ranking can get a poster whose chart, colours and
@@ -236,4 +237,13 @@ export function lookSpec(r: Ranking, look: Look): Spec {
 export function lookPosterUrl(r: Ranking, look: Look): string {
   const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, look, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
   return `/ranking/${r.id}/poster?k=${look.chart}&p=${look.palette}&a=${look.art.join(",")}&v=${v}`;
+}
+
+/** Portrait poster for any ranking: its own design when it has one, else a look chosen for it alone (share bar download). */
+export function tallPosterUrl(r: Ranking): string | undefined {
+  if (!r.items.length) return undefined;
+  const own = posterUrl(r, "tall");
+  if (own) return own;
+  const look = groupLooks([r]).get(r.id);
+  return look && `${lookPosterUrl(r, look)}&f=tall`;
 }

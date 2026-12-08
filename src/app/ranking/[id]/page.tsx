@@ -14,6 +14,7 @@ import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz from "@/components/RankingViz";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
+import { tallPosterUrl } from "@/lib/poster-spec";
 import SourceLine from "@/components/SourceLine";
 import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
@@ -112,7 +113,7 @@ export default async function RankingPage({ params }: Props) {
         </figcaption>
       </figure>
       <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} />
+        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={tallPosterUrl(r)} />
       <section className="ranking-summary" aria-labelledby="ranking-summary-title">
         <h2 id="ranking-summary-title">At a glance</h2>
         <p>

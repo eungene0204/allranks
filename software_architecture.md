@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: 세로형 포스터 `src/lib/poster-tall.tsx`(`renderTallPoster`, 1080×1350)를 추가했다. 라우트 `/ranking/<id>/poster`가 `?f=tall`이면 이것을, 없으면 `renderPoster`를 쓴다. `poster.tsx`의 `artUrl`·`loadFonts`·`fitTitle(spec, width, scale)`을 공유하고, `posterUrl(r, "tall")`이 버전 주소를, `tallPosterUrl(r)`이 전용 스펙이 없는 랭킹까지 룩(`groupLooks([r])`)으로 주소를 만들어 `RankingShare`의 `poster` prop(공유 바 "Poster" 다운로드 링크)에 넘긴다. `&download=1`이면 `Content-Disposition: attachment`. 디자인 문법과 검수 절차는 `.claude/skills/poster-style/`.
+
 2026-12-08: `src/lib/site.ts`에 `X_HANDLE`·`X_URL`을 추가해 `pageMetadata`(twitter site/creator), 레이아웃 Organization `sameAs`, `FollowBlock`이 함께 쓴다. `RankingShare`는 `postText` prop과 X 공유를 맡는다: `/ranking/<id>/card?format=portrait`를 한 번 받아 재사용하고, 터치 기기는 Web Share API(files), 그 외는 `ClipboardItem` 복사 후 `x.com/intent/post`를 이름 있는 팝업(`allranks-x-post`)으로 연다.
 
 2026-12-08: `src/lib/poster-spec.ts`에 그리드 포스터를 추가했다: `groupLooks(rankings, taken)`(차트·`PALETTES` 8종·오브젝트를 그리드 안에서 겹치지 않게 배정, 긴 값은 bars/lollipop/leader만), `lookSpec`, `lookPosterUrl`(`?k=&p=&a=&v=`), `parseLook`(허용 목록 검증, 잘못되면 라우트가 400). `renderPoster(r, headers, look?)`와 `/ranking/<id>/poster`가 룩을 받는다. `RecommendedRankings`는 전용 포스터(`posterUrl`)를 먼저 쓰고 나머지에 룩을 배정한다.
@@ -168,7 +170,7 @@ src/
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
     ranking/[id]/card/route.tsx      랭킹 공유 카드 PNG (wide / square / portrait / story, 템플릿 bars·leader, OG 이미지 겸용)
-    ranking/[id]/poster/route.ts     인기·최신 랭킹 카드용 인포그래픽 포스터 PNG (src/lib/poster.tsx), 그 외 404
+    ranking/[id]/poster/route.ts     인기·최신 랭킹 카드용 인포그래픽 포스터 PNG (src/lib/poster.tsx, ?f=tall 세로형은 poster-tall.tsx), 그 외 404
     charts/page.tsx                  Daily Chart 아카이브 (자동 선택, 최신순)
     charts/feed.xml/route.ts         Daily Chart RSS (캡션 + 4:5 카드 enclosure, SNS 자동 게시용)
     studio/page.tsx                  내부 그래픽 스튜디오 (개발 또는 STUDIO_KEY에서만, noindex)

@@ -18,23 +18,24 @@ export const POSTER_W = 960;
 export const POSTER_H = 576;
 
 const artCache = new Map<string, string>();
-function artUrl(name: string) {
+export function artUrl(name: string) {
   let url = artCache.get(name);
   if (!url) artCache.set(name, (url = `data:image/png;base64,${readFileSync(path.join(process.cwd(), "assets/poster-art", `${name}.png`)).toString("base64")}`));
   return url;
 }
 
 let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 600 | 800; style: "normal" }[]> | undefined;
-const loadFonts = () => (fonts ??= Promise.all(([
+export const loadFonts = () => (fonts ??= Promise.all(([
   ["Inter", "Inter-Regular.ttf", 400], ["Inter", "Inter-SemiBold.ttf", 600], ["Inter", "Inter-ExtraBold.ttf", 800], ["Anton", "Anton-Regular.ttf", 400],
 ] as const).map(async ([name, file, weight]) => ({
   name, weight, style: "normal" as const, data: await readFile(path.join(process.cwd(), "assets/fonts", file)),
 }))));
 
-type Word = { text: string; accent: boolean };
+export type Word = { text: string; accent: boolean };
 
-/** Largest title size (Anton capitals ≈ 0.5em wide) that fits the width in one to three lines; more lines leave room for fewer chart rows. */
-function fitTitle(spec: Spec, width: number): { size: number; lines: Word[][] } {
+/** Largest title size (Anton capitals ≈ 0.5em wide) that fits the width in one to three lines; more lines leave room for fewer chart rows.
+ *  `scale` multiplies the size steps for larger canvases (the tall poster). */
+export function fitTitle(spec: Spec, width: number, scale = 1): { size: number; lines: Word[][] } {
   const words: Word[] = [
     ...spec.a.split(" ").filter(Boolean).map((text) => ({ text, accent: false })),
     ...spec.b.split(" ").filter(Boolean).map((text) => ({ text, accent: true })),
@@ -50,12 +51,14 @@ function fitTitle(spec: Spec, width: number): { size: number; lines: Word[][] } 
     }
     return lines;
   };
-  for (let size = 108; size >= 44; size -= 4) {
+  for (let step = 108; step >= 44; step -= 4) {
+    const size = Math.round(step * scale);
     const lines = wrap(size);
-    const maxLines = size >= 84 ? 1 : size >= 60 ? 2 : 3;
+    const maxLines = step >= 84 ? 1 : step >= 60 ? 2 : 3;
     if (lines.length <= maxLines) return { size, lines };
   }
-  return { size: 44, lines: wrap(44).slice(0, 3) };
+  const size = Math.round(44 * scale);
+  return { size, lines: wrap(size).slice(0, 3) };
 }
 
 const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);

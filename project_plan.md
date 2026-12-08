@@ -197,6 +197,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 세로형(1080×1350) 인포그래픽 포스터 `?f=tall` 추가(`src/lib/poster-tall.tsx`)와 포스터 디자인 스킬 `poster-style`(잡지형 인포그래픽 문법 7조·검수 체크리스트·백로그). 인기 랭킹 10여 개를 렌더링해 값·라벨 잘림을 확인. 랭킹 상세 공유 바 Download image에 "Poster" 링크를 달아 모든 랭킹에서 세로 포스터를 내려받게 함(전용 스펙 없으면 룩 배정). |
 | 2026-12-08 | 순위 괴리(Same countries, different measure) 짝을 6 → 29쌍으로 확장하고 목록을 `src/lib/rank-pair-list.ts`로 분리. 기간이 다른 짝(Big Mac↔1인당 GDP, 원유 생산↔매장량)은 `mixedPeriods`로 명시하고 화면에 두 기간을 적음. `data:validate`가 짝마다 공개 여부·기간·공통 국가 20곳 이상을 검사. 홈 `/` 운영 응답(`x-vercel-cache: PRERENDER`, 최신 커밋의 테마 6개)과 1280×720·390×844 첫 화면의 Today's chart 노출을 확인. |
 | 2026-12-08 | "You may also like" 6장을 인포그래픽 포스터로 교체. 전용 포스터가 없는 랭킹은 `groupLooks`가 그리드 안에서 차트·팔레트·오브젝트가 겹치지 않게 배정하고, 긴 값은 가로형 차트로, 주제 키워드(에너지·무역·인구·환경 등 14개)로 오브젝트를 고름. |
 | 2026-12-08 | 테마 시리즈 3개 추가(총 6개): 에너지 전환(`energy-transition`), 무역과 세계화(`trade-and-globalization`), 혁신과 디지털 경제(`innovation-and-digital`), 각 9개 랭킹. 홈 테마 격자는 3×2. |

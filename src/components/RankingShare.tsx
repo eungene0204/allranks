@@ -13,8 +13,9 @@ const FORMATS = [
 /** Card attached to an X post: portrait 4:5 shows tall in the timeline, like infographic posts. */
 const X_FORMAT = "portrait";
 
-/** Share bar under the hero chart: post on X with the card attached, copy link, download branded cards, copy an embed snippet with a credit link. */
-export default function RankingShare({ id, title, rows, summary, citation, postText }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string }) {
+/** Share bar under the hero chart: post on X with the card attached, copy link, download branded cards and the portrait
+ *  infographic poster (`poster`, from tallPosterUrl), copy an embed snippet with a credit link. */
+export default function RankingShare({ id, title, rows, summary, citation, postText, poster }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string }) {
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
   const [fallback, setFallback] = useState("");
@@ -108,6 +109,7 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
       <button type="button" aria-expanded={open} aria-controls="embed-code" onClick={() => setOpen((v) => !v)}>&lt;/&gt; Embed</button>
       <span className="ranking-share-label">Download image:</span>
       {FORMATS.map((f) => <a key={f.id} href={`${path}/card?format=${f.id}&download=1`} download={`allranks-${id}-${f.id}.png`} title={f.hint}>{f.label}</a>)}
+      {poster && <a className="share-poster" href={`${poster}&download=1`} download={`allranks-${id}-poster.png`} title="Infographic poster · 1080×1350 (4:5) · Instagram, X, Threads">Poster</a>}
       <span className="muted" role="status">{status}</span>
     </div>
     {fallback && <textarea className="ranking-share-fallback" aria-label="Text to copy" readOnly rows={6} value={fallback} onFocus={(e) => e.currentTarget.select()} />}

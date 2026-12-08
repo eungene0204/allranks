@@ -906,6 +906,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .ranking-share button.share-x { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 .ranking-share button.share-x:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ranking-share-label { margin-left: 6px; color: var(--muted); }
+.ranking-share-row > a.share-poster { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .ranking-embed { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; }
 .ranking-embed label { display: block; color: var(--muted); }
 .ranking-embed textarea { width: 100%; margin: 8px 0; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
