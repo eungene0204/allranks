@@ -194,6 +194,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | GitHub Actions `seo` 연속 실패(5건, `f8ff346`부터) 해결: `seo-check.mts`의 하드코딩된 홈 제목·답변 문구·건수를 `HOME_TITLE` 상수와 랭킹 JSON에서 계산한 기대값으로 교체. 로컬에서 같은 검사를 돌리는 `npm run seo:ci`(`scripts/seo-ci.sh`)를 추가하고 CLAUDE.md·AGENTS.md에 푸시 전후 확인 규칙을 기록. |
 | 2026-12-08 | 홈 `home-feature`의 좌우 비대칭 2열을 위→아래 순서(오늘의 차트 전체 폭 → 테마 시리즈 3열 → Follow 한 줄)로 변경. |
 | 2026-12-08 | 홈 첫 화면 재배치(`home-feature`: 오늘의 차트·테마 시리즈·RSS 구독), 랭킹 카드 결론 한 줄(`RankingCardData.headline`), 상세·가이드·테마·컬럼 하단 `ShareFollow`(공유 + RSS). 로컬 데스크톱·모바일 렌더링 확인. |
 | 2026-12-08 | 순위 괴리 기울기 차트에 모바일 전용 간결 레이아웃(`divergence-slope-compact`, 640px 이하)을 추가해 글자를 약 7px → 13px로 키움. 데스크톱 차트는 그대로. |

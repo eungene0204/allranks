@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: `src/lib/site.ts`에 `HOME_TITLE`을 두고 홈 메타데이터와 `scripts/seo-check.mts`가 함께 쓴다. SEO 검사의 랭킹 답변·제목 기대값은 `data/rankings/*.json`에서 계산한다. `scripts/seo-ci.sh`(`npm run seo:ci`)는 GitHub Actions `seo`와 같은 순서(스냅샷 테스트 → 빌드 → `next start` → `seo:check`)를 로컬에서 실행한다.
+
 2026-12-08: `RankingCardData`(`src/lib/types.ts`)에 선택 필드 `headline`을 추가했다. `toRankingCard`가 `rankingHeadline`으로 채우고 `RankingCard`가 표시한다. 새 컴포넌트는 `src/components/ShareFollow.tsx`(서버, `ShareFollow`·`FollowBlock`)와 `src/components/CopyLinkButton.tsx`(클라이언트)다. 홈 `src/app/page.tsx`는 히어로 다음에 `home-feature`(Daily Chart + 테마 + Follow)를 렌더링하고, 기존 하단 Daily Chart·Themes 섹션은 제거했다.
 
 2026-12-08: VC 대비 보완(`docs/vc-gap-plan.md`). 새 모듈: `src/lib/tiers.ts` + `src/components/RankingTiers.tsx`(서버, SVG 점 분포·대륙 막대), `src/lib/rank-pairs.ts`(`RANK_PAIRS`, `rankingDivergences`, `ranking-correlations.ts`의 `countryValues`·`midranks` 재사용) + `RankingDivergence.tsx`, `src/lib/themes.ts`(server-only 없음, `scripts/validate.mts`가 import해 ID 검사) + `src/lib/theme-content.ts` + `src/app/themes/page.tsx`·`[id]/page.tsx`(`dynamicParams=false`, 정적 생성). `src/lib/ranking-history.ts`는 연도별 원자료 조회를 `annualSeries()`로 분리해 `getRankingHistory`와 새 `getRankingMovers`가 함께 쓴다. 새 API `GET /api/ranking-movers/<id>?span=1|5`(s-maxage 1일)를 클라이언트 `RankingMovers.tsx`가 지연 로딩한다. `story.ts`에 `allowsMultiple`, `rankingPlainSummary`, `rankingCitation`을 추가하고 `RankingShare`가 summary·citation props를 받는다.

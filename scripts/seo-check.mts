@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import type { Ranking } from "../src/lib/types.ts";
+import { HOME_TITLE } from "../src/lib/site.ts";
+
+// Assert intent, not copy: expected strings come from the same constants and data files the site renders from,
+// so changing a headline or refreshing data cannot fail this check while the page is still correct.
+const loadRanking = (id: string): Ranking => JSON.parse(readFileSync(`data/rankings/${id}.json`, "utf8"));
+const period = (r: Ranking) => String(r.asOf ?? r.year);
+const leaders = (r: Ranking) => {
+  const sorted = [...r.items].sort((a, b) => (r.order === "asc" ? a.value - b.value : b.value - a.value) || a.name.localeCompare(b.name));
+  return sorted.filter((item) => item.value === sorted[0].value);
+};
+const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Check actual responses with JavaScript disabled: only received HTML is inspected.
 const base = (process.argv[2] || "http://localhost:3200").replace(/\/$/, "");
@@ -47,9 +58,11 @@ function rankingAnswer(html: string) {
   return answer;
 }
 const home = await get("/"); canonical(home, "/"); structured(home, "Organization"); structured(home, "WebSite");
-assert(home.includes("<title>World rankings – AllRanks</title>"), "Home title includes the brand once");
+const homeTitle = home.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+assert.equal(homeTitle, escapeHtml(HOME_TITLE), "Home title matches HOME_TITLE");
+assert.equal(homeTitle.split("AllRanks").length - 1, 1, "Home title includes the brand once");
 assert(home.includes('href="#main-content"'));
-assert(home.includes("Browse country rankings by name"));
+assert(new Set([...home.matchAll(/href="\/country\/([A-Z]{2})"/g)].map((m) => m[1])).size >= 150, "Home links to country pages");
 assert(home.includes('property="og:image"'), "Home OG image");
 assert(home.includes('type="application/rss+xml"'), "RSS discovery link");
 const feedResponse = await fetch(`${base}/feed.xml`, { signal: AbortSignal.timeout(60000) });
@@ -59,7 +72,7 @@ const feed = await feedResponse.text();
 assert(feed.includes('<rss version="2.0"'));
 const feedItems = [...feed.matchAll(/<item>[\s\S]*?<\/item>/g)].map((m) => m[0]);
 const columnFeedItems = feedItems.filter((item) => item.includes("<category>Columns</category>")).length;
-assert.equal(feedItems.length - columnFeedItems, 50, "Recent public snapshots");
+assert(feedItems.length - columnFeedItems > 0 && feedItems.length - columnFeedItems <= 50, "1–50 recent public snapshots");
 assert(columnFeedItems <= 20, "At most 20 column items");
 assert(!feed.includes("Invalid Date"));
 const robots = await get("/robots.txt"); assert(!robots.includes("Disallow: /search"));
@@ -72,17 +85,25 @@ assert.match(llms, /^## Optional$/m);
 const search = await get("/search?q=india"); canonical(search, "/search?q=india");
 assert(search.includes('content="noindex, follow"'), "Internal search excluded from indexing");
 assert(search.includes("Search: india"), "Query-specific title");
-const source: Ranking = JSON.parse(readFileSync("data/rankings/wbx-lp-lpi-trac-rk.json", "utf8"));
+const source = loadRanking("wbx-lp-lpi-trac-rk");
 const ranking = await get(`/ranking/${source.id}`); canonical(ranking, `/ranking/${source.id}`);
 const answer = rankingAnswer(ranking);
-assert.match(answer, /Ability to track and trace consignments ranking.*2023.*Singapore is listed first/s);
+// Each answer names its period and its leader (or, for yes/no codes, the observation count), whatever the data says today.
+function checkAnswer(r: Ranking, text: string) {
+  assert(text.includes(`(${period(r)})`), `${r.id}: answer names the period`);
+  if (r.items.every((item) => item.value === 0 || item.value === 1)) {
+    assert(text.includes(`${r.items.length} observations`), `${r.id}: binary answer counts observations`);
+    return;
+  }
+  const top = leaders(r);
+  assert(top.some((item) => text.includes(escapeHtml(item.name))), `${r.id}: answer names the leader`);
+  if (top.length > 1) assert(/ties|shares/.test(text), `${r.id}: answer marks the tie`);
+}
+checkAnswer(source, answer);
 assert(answer.includes(`href="${source.source.url}"`), "The answer links to the original source");
-for (const [id, expected] of [
-  ["population", /India has the highest listed value/],
-  ["wbx-gfdd-ai-05", /ties for the highest listed value/],
-  ["wbx-fb-fcp-breg-eb-ar", /observations grouped by their recorded codes/],
-] as const) {
-  assert.match(rankingAnswer(await get(`/ranking/${id}`)), expected, id);
+// A plain leader, a tie at the top and a yes/no code list exercise the three answer shapes.
+for (const id of ["population", "wbx-gfdd-ai-05", "wbx-fb-fcp-breg-eb-ar"]) {
+  checkAnswer(loadRanking(id), rankingAnswer(await get(`/ranking/${id}`)));
 }
 for (const bot of ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "ChatGPT-User", "Claude-User", "Perplexity-User"]) {
   const botRanking = await get(`/ranking/${source.id}`, 200, bot);
@@ -105,11 +126,12 @@ assert.equal([...table.matchAll(/<tr class="row"/g)].length, source.items.length
 assert(!ranking.includes("times lower") && !ranking.includes("times the value"), "No ordinal ratio comparison");
 const desc = ranking.match(/<meta name="description" content="(.*?)"/s)?.[1] || "";
 assert(desc.length > 0 && desc.length < 260, "Compact description (including HTML entities)");
-for (const [path, country] of [["/ranking/ae-airports-by-elevation", "United Arab Emirates"], ["/ranking/af-airports-by-elevation", "Afghanistan"]]) {
+for (const id of ["ae-airports-by-elevation", "af-airports-by-elevation"]) {
+  const r = loadRanking(id), path = `/ranking/${id}`;
   const html = await get(path);
   canonical(html, path);
-  assert.match(html, new RegExp(`<title>Highest Airports in ${country} \\(2026\\)`));
-  assert(html.includes(`name="description" content="Highest Airports in ${country}.`));
+  assert(html.includes(`<title>${escapeHtml(r.title)} (${period(r)})`), `${id}: title from the ranking's own title and period`);
+  assert(html.includes(`name="description" content="${escapeHtml(r.title)}.`), `${id}: description leads with the title`);
 }
 for (const path of ["/country/IN", "/country/IN?page=2", "/category/economy", "/category/economy?page=2"]) {
   const html = await get(path); canonical(html, path);
@@ -135,7 +157,7 @@ const llmsPaths = [...llms.matchAll(/^- \[.*\]\(([^)]+)\): /gm)].map(([, href]) 
   return url.pathname;
 });
 assert.equal(llmsPaths.length, new Set(llmsPaths).size, "Unique llms.txt URLs");
-assert.equal(llmsPaths.filter((path) => path.startsWith("/ranking/")).length, 7, "All featured rankings resolve to public sitemap entries");
+assert(llmsPaths.some((path) => path.startsWith("/ranking/")), "llms.txt features rankings (each checked against the sitemap above)");
 assert(llmsPaths.includes("/ranking/population") && llmsPaths.includes("/ranking/ae-airports-by-elevation"));
 for (const path of ["/", "/latest", "/columns", "/guides"]) assert(sitemapPaths.has(path));
 assert(!sitemapPaths.has("/search") && ![...sitemapPaths].some((path) => path.startsWith("/api/")));

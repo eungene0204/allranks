@@ -21,6 +21,7 @@
     "prebuild": "node scripts/validate.mts && node scripts/daily-chart.mts --prebuild && node scripts/editorial-report.mts && node scripts/seo-snapshots.mts",
     "seo:snapshots": "node scripts/seo-snapshots.mts",
     "seo:check": "node scripts/seo-check.mts",
+    "seo:ci": "bash scripts/seo-ci.sh",
     "editorial:refresh": "node scripts/editorial-sources.mts",
     "editorial:check": "node scripts/editorial-report.mts",
     "editorial:report": "node scripts/editorial-report.mts --write",

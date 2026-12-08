@@ -1,6 +1,7 @@
+import { HOME_TITLE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata("See the world through its rankings – AllRanks", "World rankings drawn as maps, charts and data stories — GDP, happiness, universities, prices and more, each traced to its original source and reference year.", "/");
+export const metadata = pageMetadata(HOME_TITLE, "World rankings drawn as maps, charts and data stories — GDP, happiness, universities, prices and more, each traced to its original source and reference year.", "/");
 
 import ColumnCards from "@/components/ColumnCards";
 import { publishedColumns } from "@/lib/columns";

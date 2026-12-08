@@ -29,3 +29,4 @@
 - 웹사이트가 읽는 데이터는 `data/rankings/<id>.json` 뿐이다. 랭킹 추가 방법은 `README.md`의 "Adding a ranking" 참고.
 - **랭킹을 추가·삭제·단위 변경하거나 시각화 코드(`src/lib/viz.ts`, `src/components/viz/`, `RankingViz`/`RankingMap`)를 건드릴 때마다 `ranking-viz` 스킬(`.claude/skills/ranking-viz`)을 사용한다.** 랭킹마다 성격에 맞는 시각화가 나오는지 `npm run viz:report -- <id>` 와 스크린샷으로 확인한다.
 - 랭킹/데이터를 바꾼 뒤에는 `npm run data:validate`, 코드를 바꾼 뒤에는 `npm run lint`를 실행한다.
+- 페이지·메타데이터·피드·사이트맵을 바꾼 커밋은 푸시 전에 `npm run seo:ci`(GitHub Actions `seo`와 같은 검사, 로컬 프로덕션 빌드)를 통과시키고, 푸시 뒤 `gh run list -L 3`으로 CI 결과를 확인한다. `scripts/seo-check.mts`에 사이트 문구를 직접 적지 말고 `src/lib/site.ts` 상수나 랭킹 JSON에서 기대값을 만든다.
