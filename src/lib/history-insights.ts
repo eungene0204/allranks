@@ -72,7 +72,7 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
   // 1. A new #1.
   if (clearLead && leadNow !== leadThen) out.push(score({ kind: "lead-change",
     text: `${name(leadNow)} has overtaken ${name(leadThen)} for the ${asc ? "lowest value" : "top spot"} since ${from}; ${name(leadThen)} is now #${pNow.get(leadThen)}`,
-    focus: [name(leadNow), name(leadThen)], figure: { value: `#${pThen.get(leadNow)} → #1`, caption: `${name(leadNow)}, ${from} to ${r.year}` },
+    focus: [name(leadNow), name(leadThen)], figure: { value: `#${pThen.get(leadNow)} → #1`, caption: `${name(leadNow)}, ${from} to ${r.year}`, label: `rank since ${from}` },
     metrics: { from, nowRankOfOldLeader: pNow.get(leadThen)!, thenRankOfNewLeader: pThen.get(leadNow)!, n }, weight: 0.9, strength: pThen.get(leadNow)! / 10 }));
   else if (clearLead) {
     // The same leader in every compared year (each year recounted within the same sample).
@@ -88,18 +88,18 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
   const climber = moves.filter((m) => pNow.get(m.c)! <= 20).sort((a, b) => b.up - a.up || pNow.get(a.c)! - pNow.get(b.c)!)[0];
   if (climber && climber.up >= 5) out.push(score({ kind: "climber",
     text: `${name(climber.c)} climbed from #${pThen.get(climber.c)} to #${pNow.get(climber.c)} since ${from}, the biggest rise into the top 20`,
-    focus: [name(climber.c)], figure: { value: `▲${climber.up}`, caption: `places for ${name(climber.c)} since ${from}` },
+    focus: [name(climber.c)], figure: { value: `▲${climber.up}`, caption: `places for ${name(climber.c)} since ${from}`, label: `places up since ${from}` },
     metrics: { from, then: pThen.get(climber.c)!, now: pNow.get(climber.c)!, n }, weight: 0.72, strength: climber.up / 30 }));
   const faller = moves.filter((m) => pThen.get(m.c)! <= 20).sort((a, b) => a.up - b.up || pThen.get(a.c)! - pThen.get(b.c)!)[0];
   if (faller && faller.up <= -5) out.push(score({ kind: "faller",
     text: `${name(faller.c)} fell from #${pThen.get(faller.c)} to #${pNow.get(faller.c)} since ${from}, the biggest drop from the top 20`,
-    focus: [name(faller.c)], figure: { value: `▼${-faller.up}`, caption: `places for ${name(faller.c)} since ${from}` },
+    focus: [name(faller.c)], figure: { value: `▼${-faller.up}`, caption: `places for ${name(faller.c)} since ${from}`, label: `places down since ${from}` },
     metrics: { from, then: pThen.get(faller.c)!, now: pNow.get(faller.c)!, n }, weight: 0.68, strength: -faller.up / 30 }));
   // 3. Turnover of the top 10.
   const newcomers = codes.filter((c) => pNow.get(c)! <= 10 && pThen.get(c)! > 10);
   if (newcomers.length >= 4) out.push(score({ kind: "turnover",
     text: `${newcomers.length} of today’s ${asc ? "10 lowest" : "top 10"} were outside it in ${from}`,
-    focus: newcomers.slice(0, 3).map(name), figure: { value: `${newcomers.length} of 10`, caption: `new to the ${asc ? "lowest 10" : "top 10"} since ${from}` },
+    focus: newcomers.slice(0, 3).map(name), figure: { value: `${newcomers.length} of 10`, caption: `new to the ${asc ? "lowest 10" : "top 10"} since ${from}`, label: `new in top 10` },
     metrics: { from, newcomers: newcomers.length }, weight: 0.6, strength: newcomers.length / 10 }));
   // 4. How the typical value moved (values, not ranks). Growth rates and balances have no meaningful "level" to compare.
   if (!NO_LEVEL_CHANGE.test(`${r.title} ${r.unit}`)) {
@@ -110,7 +110,7 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
       const moved = percent ? `${headlineValue({ ...r, prefix: "", suffix: "" }, change)}${r.suffix.trim() === "%" ? " points" : ""}` : `${Math.round(change)}%`;
       if (percent ? change > 0 : change >= 5) out.push(score({ kind: "median-trend",
         text: `The median ${m1 > m0 ? "rose" : "fell"} from ${fmt(m0)} to ${fmt(m1)} (${m1 > m0 ? "+" : "−"}${moved}) between ${from} and ${r.year}`,
-        focus: [], figure: { value: `${m1 > m0 ? "+" : "−"}${moved}`, caption: `median change, ${from}–${r.year}` },
+        focus: [], figure: { value: `${m1 > m0 ? "+" : "−"}${moved}`, caption: `median change, ${from}–${r.year}`, label: "change in median" },
         metrics: { from, m0: m0 * scale, m1: m1 * scale, n }, weight: 0.55, strength: percent ? 0.3 : Math.min(1, change / 100) }));
     }
   }
@@ -129,7 +129,7 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
         text: ratioScale
           ? `The gap has ${narrowed ? "narrowed" : "widened"}: in ${from} the country at the 90th percentile had ${describe(g0)} the value at the 10th; in ${r.year}, ${describe(g1)}`
           : `The spread between the top and bottom tenth ${narrowed ? "narrowed" : "widened"} from ${describe(g0)} in ${from} to ${describe(g1)} in ${r.year}`,
-        focus: [], figure: { value: `${narrowed ? "−" : "+"}${Math.round(Math.abs(rel) * 100)}%`, caption: `gap between top and bottom tenth, ${from}–${r.year}` },
+        focus: [], figure: { value: `${narrowed ? "−" : "+"}${Math.round(Math.abs(rel) * 100)}%`, caption: `gap between top and bottom tenth, ${from}–${r.year}`, label: "top–bottom gap" },
         metrics: { from, g0, g1, ratio: ratioScale ? 1 : 0, n }, weight: 0.66, strength: Math.min(1, Math.abs(rel)) }));
     }
   }
@@ -143,7 +143,7 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
       const leg1 = Math.abs(med[turn] - med[0]) / Math.abs(med[turn]), leg2 = Math.abs(med.at(-1)! - med[turn]) / Math.abs(med[turn]);
       if (leg1 >= 0.05 && leg2 >= 0.05) out.push(score({ kind: "turning-point",
         text: `The median ${up ? "peaked" : "bottomed out"} in ${years[turn]} at ${fmt(med[turn])}, after ${up ? "rising" : "falling"} from ${fmt(med[0])} in ${years[0]}; it is ${fmt(med.at(-1)!)} in ${r.year}`,
-        focus: [], figure: { value: String(years[turn]), caption: `the year the median ${up ? "peaked" : "bottomed out"}` },
+        focus: [], figure: { value: String(years[turn]), caption: `the year the median ${up ? "peaked" : "bottomed out"}`, label: `median ${up ? "peak" : "low"}` },
         metrics: { from: years[0], turnYear: years[turn], mTurn: med[turn] * scale, n }, weight: 0.62, strength: Math.min(1, (leg1 + leg2) * 2) }));
     }
   }

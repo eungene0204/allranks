@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { FigureMark } from "@/components/FigureMark";
 
-export type ScrollyStep = { text: string; focus: string[]; figure?: { value: string; caption: string } };
+export type ScrollyStep = { text: string; focus: string[]; figure?: { value: string; caption: string; label: string } };
 
 /**
  * Scrollytelling for a change-over-time chart (requirement 13), used only when there are at least two findings to step through.
@@ -30,7 +31,7 @@ export default function HistoryScrolly({ steps, children }: { steps: ScrollyStep
     <div className="scrolly-chart" ref={chart}>{children}</div>
     <ol className="scrolly-steps">
       {steps.map((s, i) => <li key={s.text} data-step={i} ref={(el) => { stepRefs.current[i] = el; }} className={i === active ? "on" : undefined} aria-current={i === active ? "step" : undefined}>
-        {s.figure && <strong className="story-figure">{s.figure.value}</strong>}
+        {s.figure && <FigureMark className="story-figure" figure={s.figure} />}
         <span>{s.text}.</span>
       </li>)}
     </ol>

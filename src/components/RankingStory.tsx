@@ -6,6 +6,7 @@ import { profileRanking, times } from "@/lib/insight-engine";
 import { rankingDiscoveries, rankingInsightList } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { classifySemantics, semanticReading } from "@/lib/semantics";
+import { FigureMark } from "@/components/FigureMark";
 
 // Sections 3 and 4 of the ranking story (Hook → Hero → Context → Discovery → Exploration → Sources). Each says something the
 // previous one did not: Context gives the scale to read the headline against, Discovery lists the other findings the engine
@@ -52,7 +53,7 @@ export function StoryDiscoveries({ ranking: r }: { ranking: Ranking }) {
   return <section className="story-discoveries" aria-labelledby="discovery-title">
     <h2 id="discovery-title">What stands out</h2>
     <ul>{found.map((i) => <li key={i.kind}>
-      {i.figure && <strong className="story-figure">{i.figure.value}</strong>}
+      {i.figure && <FigureMark className="story-figure" figure={i.figure} />}
       <span>{i.text}.</span>
     </li>)}</ul>
   </section>;

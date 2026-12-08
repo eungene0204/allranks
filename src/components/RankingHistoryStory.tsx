@@ -2,6 +2,7 @@ import { rankingHistoryStory } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
 import HistoryScrolly from "./HistoryScrolly";
 import Bump from "./viz/Bump";
+import { FigureMark } from "@/components/FigureMark";
 
 /**
  * Change over time as part of the story (requirement 11). Rendered in two Suspense slots on the ranking page: "lead" (right
@@ -24,7 +25,7 @@ export default async function RankingHistoryStory({ ranking: r, slot, headlineSc
     {slot === "discovery" && shown.length >= 2
       ? <HistoryScrolly steps={shown.map((i) => ({ text: i.text, focus: i.focus, figure: i.figure }))}>{chart}</HistoryScrolly>
       : <figure className="history-figure">{chart}
-        <figcaption>{(leads ? shown.slice(1) : shown).map((i) => <span key={i.kind} className="history-point">{i.figure && <strong className="story-figure">{i.figure.value}</strong>}{i.text}.</span>)}</figcaption>
+        <figcaption>{(leads ? shown.slice(1) : shown).map((i) => <span key={i.kind} className="history-point">{i.figure && <FigureMark className="story-figure" figure={i.figure} />}{i.text}.</span>)}</figcaption>
       </figure>}
     <p className="comparison-note">Positions are recounted each year among the {story.count} countries in this table with a value in both {story.from} and {story.to}, so they can differ from the full table, and the rank axis is logarithmic; years in which any of them lacks a value are skipped. Rank changes and value changes are reported separately. Source: the publisher’s annual series.</p>
   </section>;

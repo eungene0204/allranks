@@ -8,6 +8,7 @@ import { getReadingGuide } from "@/lib/reading-guides";
 import { canonicalUrl, pageMetadata, pageSchema } from "@/lib/seo";
 import { publishedThemes, themeContent } from "@/lib/theme-content";
 import { getTheme } from "@/lib/themes";
+import { FigureMark } from "@/components/FigureMark";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return publishedThemes().map(({ id }) => ({ id })); }
@@ -45,7 +46,7 @@ export default async function ThemePage({ params }: Props) {
     {findings.length > 0 && <section className="theme-findings" id="findings" aria-labelledby="theme-findings-title">
       <h2 id="theme-findings-title">Key findings</h2>
       <ol>{findings.map(({ ranking: r, insight }) => <li key={r.id}>
-        {insight.figure && <span className="theme-finding-figure">{insight.figure.value}</span>}
+        {insight.figure && <FigureMark className="theme-finding-figure" figure={insight.figure} />}
         <span>{insight.text}. <Link className="muted" href={`/ranking/${r.id}`}>{r.short ?? r.title}, {r.asOf ?? r.year} →</Link></span>
       </li>)}</ol>
     </section>}

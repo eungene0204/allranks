@@ -194,9 +194,10 @@ AllRanks는 "세상의 모든 랭킹을 한곳에서" 보여주는 웹사이트�
 | FR-132 | Theme Series 상세는 보고서 구조(핵심 질문 → 핵심 발견 3개 → 함께 읽기 → 장 → 출처·한계)를 갖는다 | ✅ |
 | FR-133 | Dataset Knowledge Graph: `src/lib/knowledge-graph.ts`가 데이터셋·의미 유형·분류·출처·기간·단위·국가·테마 노드와 구조·개념·통계 간선(통계 간선은 기간·n·ρ 포함)을 만들고 `npm run graph:export`로 `reports/knowledge-graph.json`에 저장한다 | ✅ |
 | FR-134 | 검색은 이름 일치 결과 아래에 의미 기반 결과(개념 사전 + TF-IDF, 최대 6개, 일치 이유 표시)를 보인다. 임베딩 모델은 쓰지 않는다 | ✅ |
-| FR-135 | 홈에 Latest discoveries(최신 랭킹의 헤드라인 외 발견), Unexpected rankings(패턴 이탈국), Historical changes(원자료 연간 시계열 발견, 스트리밍)를 보인다 | ✅ |
+| FR-135 | 홈에 Inside the newest rankings(최신 랭킹의 헤드라인 외 발견. 최신순으로 발견이 있는 랭킹 12개를 후보로 두고 랭킹당 1줄, 배수·점유율·지역 쏠림·개수·중앙값 차이 등 사실 묶음이 줄마다 달라야 하며 묶음이 모자라면 줄을 줄인다), Unexpected rankings(패턴 이탈국), Historical changes(원자료 연간 시계열 발견, 스트리밍)를 보인다 | ✅ |
 | FR-136 | 랭킹 Context의 "What it means"는 헤드라인 발견의 함의를 같은 행의 산술로만 말한다(1위 비중 50% 초과, 나머지 항목의 비중, 지역 밖 최고 순위). `insights:check`가 재계산한다 | ✅ |
 | FR-137 | 선택적 LLM 편집 단계(`npm run editorial:llm`): 계산된 사실로 헤드라인을 평가하고 문장만 다듬으며, 숫자·이름이 같고 인과·가치 어휘가 없는 재작성만 `data/editorial/headline-polish.json`에 저장해 엔진 원문이 같을 때만 적용한다 | 🚧 (코드·가드 완료, 실제 API 호출 미검증) |
+| FR-138 | 발견 목록의 큰 숫자(홈·테마·What stands out·시계열 스토리)에는 무엇과 비교한 숫자인지 짧은 라벨을 함께 둔다(`3.9×` / `#1 vs. #2`, `5 of 76` / `far above the rest`, `#63` / `expected ~#18`) | ✅ |
 
 ### 3.2 데이터
 

@@ -127,7 +127,7 @@
 
 ## 4. 백로그
 
-- 비주얼 스토리텔링 2차 남은 일([현황](docs/visual-storytelling-v2.md)): Claude API 인증 후 `npm run editorial:llm` 실제 실행·결과 검토와 `--apply` 여부 결정.
+- (보류 메모, 지금 진행하지 않음) 비주얼 스토리텔링 2차 남은 일([현황](docs/visual-storytelling-v2.md)): Claude API 인증 후 `npm run editorial:llm` 실제 실행·결과 검토와 `--apply` 여부 결정. 사용자가 요청할 때만 착수한다.
 
 - 비주얼 스토리텔링 후속: 홈·카테고리·테마 목록의 카드 문구와 X 게시 문구는 스냅샷 헤드라인(목록은 랭킹마다 원자료를 기다릴 수 없음). 시계열 요약을 데이터 갱신 때 저장하면 목록에도 쓸 수 있음.
 
@@ -206,6 +206,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 발견 숫자에 비교 대상 라벨(`Insight.figure.label`, `FigureMark`) 추가, 이상값 발견에 숫자(`N of M`) 부여. 홈 "Latest discoveries"를 "Inside the newest rankings"로 바꾸고 사실 묶음(배수·점유율·지역 등)이 겹치지 않게 선택 규칙 변경(FR-135·138). |
 | 2026-12-08 | 사람용 RSS 버튼 제거: Follow 블록의 RSS 3종 버튼과 `/charts`·`/columns`의 RSS 링크를 없애고 X·Daily Chart 아카이브·Themes만 남김(10-21 푸터 RSS 제거 결정과 일치). 피드와 `<head>` 자동 발견은 유지하고 `/charts`에 `charts/feed.xml` 자동 발견 추가. |
 | 2026-12-08 | 이미지·임베드에 시계열 스토리 반영: `lead-story.ts`의 `rankingLeadStory`가 스냅샷과 시계열 중 점수가 높은 문장을 골라 포스터(가로·세로·OG 미리보기)·공유 카드·임베드 헤드라인과 강조 항목에 씀. 같은 이미지가 스냅샷 헤드라인 글 옆에 놓이는 곳(홈 카드, You may also like, Daily Chart, Studio, X 첨부)은 `?story=snapshot`으로 문장을 맞춤. 지도·분포·버블·산점도의 HTML 직접 라벨을 `viz/Annotation.tsx`의 `NoteLabel`/`NoteAnchor`로 통일(`.map-name`·`.strip-note` CSS 제거). |
 | 2026-12-08 | 비주얼 스토리텔링 P1·P2: 시계열 인사이트(`history-insights.ts`: 1위 교체·연속 1위·상승/하락 1위·상위 10 교체·중앙값 추이, 양 끝 연도 공통 국가로 재계산·동점은 공동 순위)가 스냅샷 헤드라인과 점수 경쟁해 이기면 Hook 아래에 범프/슬로프 차트로, 아니면 Discovery에 스크롤리텔링으로 표시(Suspense 스트리밍, 10초 상한). 지역별 박스플롯, 공통 직접 라벨 `viz/Annotation.tsx`, 차트·간격·글자 디자인 토큰, 경제·시장은 precise·사회·문화는 editorial(세리프) 톤, 분포·히스토그램 축 눈금의 단위 반복 제거. WDI 8개 랭킹의 잘못 파싱된 단위(`including construction` 등)를 `current/constant LCU`로 수정. |
