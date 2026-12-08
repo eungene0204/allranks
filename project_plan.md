@@ -194,6 +194,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 홈 `home-feature`의 좌우 비대칭 2열을 위→아래 순서(오늘의 차트 전체 폭 → 테마 시리즈 3열 → Follow 한 줄)로 변경. |
 | 2026-12-08 | 홈 첫 화면 재배치(`home-feature`: 오늘의 차트·테마 시리즈·RSS 구독), 랭킹 카드 결론 한 줄(`RankingCardData.headline`), 상세·가이드·테마·컬럼 하단 `ShareFollow`(공유 + RSS). 로컬 데스크톱·모바일 렌더링 확인. |
 | 2026-12-08 | 순위 괴리 기울기 차트에 모바일 전용 간결 레이아웃(`divergence-slope-compact`, 640px 이하)을 추가해 글자를 약 7px → 13px로 키움. 데스크톱 차트는 그대로. |
 | 2026-12-08 | VC 대비 보완 계획(`docs/vc-gap-plan.md`) 작성 및 W1~W5 구현: `RankingTiers`(상위 10 vs 하위 10), `RankingShare`의 Copy summary·Cite, `RankingDivergence`(`src/lib/rank-pairs.ts` 6쌍), `RankingMovers`(`/api/ranking-movers/<id>?span=1|5`), 테마 묶음 `/themes`·`/themes/<id>`(`src/lib/themes.ts` 3개, 홈·푸터·사이트맵·랭킹 칩 연결, `data:validate`에서 ID 검사). 로컬 개발 서버에서 대표 랭킹 7개·테마 4쪽 HTTP 200과 데스크톱·모바일 렌더링을 확인. |

@@ -1042,17 +1042,18 @@ a.pd-card:hover { border-color: var(--accent); }
 }
 
 /* Home: today's chart + theme series above the fold */
-.home-feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; margin: 8px 0 32px; align-items: start; }
+.home-feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 8px 0 32px; }
 .home-feature h2 { margin: 0; font-size: 20px; }
-.home-feature-chart .daily-chart { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.home-theme-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
-.home-theme-list a { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+.home-theme-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.home-theme-list li { display: flex; }
+.home-theme-list a { display: grid; grid-template-columns: 36px 1fr; gap: 10px; width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
 .home-theme-list a:hover { border-color: var(--accent); }
 .home-theme-list strong { display: block; font-size: 15px; line-height: 1.3; }
 .home-theme-list .muted { display: block; font-size: 13px; margin-top: 2px; }
 .home-theme-count { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--accent); }
-@media (max-width: 900px) { .home-feature { grid-template-columns: 1fr; } }
-@media (max-width: 720px) { .home-feature-chart .daily-chart { grid-template-columns: 1fr; } }
+.home-feature .follow-block.compact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.home-feature .follow-block.compact .follow-title, .home-feature .follow-block.compact .muted { margin: 0; }
+@media (max-width: 900px) { .home-theme-list { grid-template-columns: 1fr; } }
 
 /* Ranking card: the conclusion in one line */
 .card-headline { margin: 2px 0 4px; font-size: 13px; line-height: 1.4; color: var(--text); font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

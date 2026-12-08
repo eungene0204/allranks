@@ -51,7 +51,7 @@ export default function HomePage() {
           </div>
           <DailyChartCard chart={today} priority />
         </div>}
-        <div className="home-feature-side">
+        <div className="home-feature-themes">
           <div className="reading-guides-heading columns-heading">
             <h2 id="home-themes-title">Theme series</h2>
             <Link href="/themes">All themes →</Link>
@@ -62,8 +62,8 @@ export default function HomePage() {
               <span><strong>{t.title}</strong><span className="muted">{t.dek}</span><span className="home-theme-count">{themeRankings(t).length} rankings read together →</span></span>
             </Link>
           </li>)}</ol>
-          <FollowBlock compact />
         </div>
+        <FollowBlock compact />
       </section>
 
       <div className="home-explore">
