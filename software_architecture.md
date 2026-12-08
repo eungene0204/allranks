@@ -1,5 +1,7 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: 테마를 `prefers-color-scheme` 미디어 쿼리에서 `<html data-theme="dark">` 속성으로 바꿨다. `src/lib/theme.ts`가 저장 키·`<head>` 인라인 초기화 스크립트(`THEME_INIT_SCRIPT`, 첫 페인트 전 실행, `<html suppressHydrationWarning>`)·`setTheme`/`subscribeTheme`(MutationObserver)를 제공하고, `src/components/ThemeToggle.tsx`(`useSyncExternalStore`)가 헤더에 붙는다. `GlobeExplorer`도 같은 구독으로 팔레트를 바꾼다. 라이트 토큰은 `--bg:#f9f8f6`, `--surface:#fff`, `--text:#1e293b`.
+
 2026-12-08: `RankingHistory`가 나라별 응답을 컴포넌트 내 `Map`에 캐시하고, 로딩 중에도 이전 데이터를 `data-loading`(흐림)으로 유지한다. `useTweenedPoints`가 rAF로 선 좌표를 380ms ease-out 보간한다(연도가 다르면 새 점의 출발 y를 이전 선에서 선형 보간). SVG `preserveAspectRatio="none"` 때문에 타원이 되던 점은 `.ranking-history-dots` HTML 요소로 바꿨다.
 
 2026-12-08: 랭킹 상세 하단 추천 `src/components/RecommendedRankings.tsx`(서버 컴포넌트)를 `RankingContext` 뒤에 붙였다. 선택은 순수 함수 `src/lib/recommended-rankings.ts`의 `recommendedRankings(r, rankings, exclude)`가 한다(같은 분류·범위의 제목 단어 일치 + 다른 분류 인기 랭킹, FNV 해시로 결정적 순서). 썸네일은 기존 `/ranking/<id>/card`(1200×630, CDN 캐시) PNG를 `loading="lazy"`로 쓴다. 스타일은 `globals.css`의 `.also-like*`.

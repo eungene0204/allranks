@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES } from "@/lib/categories";
 import SearchForm from "@/components/SearchForm";
+import ThemeToggle from "@/components/ThemeToggle";
 import catalog from "@/generated/ranking-categories.json";
 
 const rankingCategories: Record<string, string> = catalog;
@@ -64,6 +65,7 @@ export default function Header() {
             <SearchForm compact id="header-search" />
           </div>}
         </div>
+        <ThemeToggle />
       </div>
     </header>
   );

@@ -1,10 +1,12 @@
+/* Light "paper" theme is the default; [data-theme="dark"] on <html> opts into dark (toggle in the header). */
 :root {
-  /* Neutral palette (oklch) with one warm accent */
-  --bg: oklch(100% 0 0);
-  --surface: oklch(98.5% 0 0);
-  --text: oklch(14.5% 0 0);
-  --muted: oklch(55.6% 0 0);
-  --line: oklch(92.2% 0 0);
+  color-scheme: light;
+  /* Warm off-white paper with charcoal ink and one warm accent */
+  --bg: #f9f8f6;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #5f6b7a;
+  --line: #e6e3dd;
   --accent: #e4572e;
   --accent-solid: #b83c18;
   --accent-soft: #fdf0eb;
@@ -13,20 +15,19 @@
   --silver: #8d96a3;
   --bronze: #b0703c;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.04);
+  --shadow: 0 1px 2px rgba(30,41,59,.05), 0 6px 20px rgba(30,41,59,.05);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: oklch(14.5% 0 0);
-    --surface: oklch(20.5% 0 0);
-    --text: oklch(98.5% 0 0);
-    --muted: oklch(70.8% 0 0);
-    --line: oklch(100% 0 0 / .1);
-    --accent: #ff7a52;
-    --accent-soft: #2b1c17;
-    --bar: #ff7a52;
-    --shadow: none;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(14.5% 0 0);
+  --surface: oklch(20.5% 0 0);
+  --text: oklch(98.5% 0 0);
+  --muted: oklch(70.8% 0 0);
+  --line: oklch(100% 0 0 / .1);
+  --accent: #ff7a52;
+  --accent-soft: #2b1c17;
+  --bar: #ff7a52;
+  --shadow: none;
 }
 
 * { box-sizing: border-box; }
@@ -62,6 +63,8 @@ a { color: inherit; text-decoration: none; }
 .header-search-toggle:hover, .header-search-toggle[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent); }
 .header-search-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .header-search-toggle svg { width: 22px; height: 22px; }
+.theme-toggle { flex: none; margin-left: -12px; }
+.theme-toggle svg { width: 20px; height: 20px; }
 .header-search-panel { position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; width: min(360px, calc(100vw - 32px)); padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .header-search { width: 100%; margin: 0; }
 .header-search .explore-search label { display: block; margin-bottom: 5px; font-size: 12px; }
@@ -322,6 +325,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 640px) {
   .header-row { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; }
   .header-search-wrap { margin-left: auto; }
+  .theme-toggle { margin-left: -4px; }
   .nav { order: 3; flex: 1 1 100%; min-width: 0; overflow-x: auto; justify-content: flex-start; }
   .ceo-bars { padding-inline: 10px; }
   .ceo-bar-row { grid-template-columns: minmax(0, 1fr) minmax(120px, max-content); gap: 2px 8px; padding: 5px 0; }
@@ -352,7 +356,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Ranking visualizations (treemap, distribution strip, diverging bars, bubbles, horizontal bars) */
 :root { --on-bar: #fff; --neg: #2a78d6; --gray: oklch(78% 0 0); --gray-soft: oklch(91% 0 0); --accent-ink: #b83c18; }
-@media (prefers-color-scheme: dark) { :root { --on-bar: #1a1a19; --neg: #3987e5; --gray: oklch(48% 0 0); --gray-soft: oklch(32% 0 0); --accent-ink: #ff8f6b; } }
+:root[data-theme="dark"] { --on-bar: #1a1a19; --neg: #3987e5; --gray: oklch(48% 0 0); --gray-soft: oklch(32% 0 0); --accent-ink: #ff8f6b; }
 /* One message per chart: the entries the headline names use the accent (.hl), everything else is grey. */
 .hl2 { background: color-mix(in srgb, var(--bar) 55%, var(--surface)); }
 .wf-grid i.hl, .wf-key i.hl, .rg-bar > div.hl, .rg-head i.hl { background: var(--bar); }
@@ -881,7 +885,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .ranking-hero { margin: 18px 0 0; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
 .ranking-hero figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ranking-takeaways h2 { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-solid); }
-@media (prefers-color-scheme: dark) { .ranking-takeaways h2 { color: var(--accent); } }
+:root[data-theme="dark"] .ranking-takeaways h2 { color: var(--accent); }
 .ranking-takeaways ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
 .ranking-takeaways li::marker { color: var(--accent); }
 .ranking-hero-meta { margin: 10px 0 0; font-size: 13px; }

@@ -9,6 +9,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import { feature } from "topojson-client";
 import type { CountrySummary } from "@/lib/types";
 import Mark from "./Mark";
+import { currentTheme, subscribeTheme } from "@/lib/theme";
 
 const ACCENT = "#e4572e";
 
@@ -124,9 +125,9 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setDark(mq.matches);
-    view.current.dark = mq.matches;
+    const isDark = currentTheme() === "dark";
+    setDark(isDark);
+    view.current.dark = isDark;
 
     let size = 1;
     const resize = () => {
@@ -453,15 +454,14 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
 
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
-    const onTheme = (e: MediaQueryListEvent) => setDark(e.matches);
-    mq.addEventListener("change", onTheme);
+    const unsubscribeTheme = subscribeTheme(() => setDark(currentTheme() === "dark"));
 
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
-      mq.removeEventListener("change", onTheme);
+      unsubscribeTheme();
       wrap.removeEventListener("wheel", onWheel);
       wrap.removeEventListener("gesturestart", onGestureStart);
       wrap.removeEventListener("gesturechange", onGestureChange);

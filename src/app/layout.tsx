@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { ORGANIZATION_ID, SITE_LANGUAGE, WEBSITE_ID } from "@/lib/seo";
 import "./globals.css";
 
@@ -27,7 +28,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   return (
-    <html lang={SITE_LANGUAGE}>
+    <html lang={SITE_LANGUAGE} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         {gaMeasurementId && /^G-[A-Z0-9]+$/.test(gaMeasurementId) ? <GoogleAnalytics measurementId={gaMeasurementId} /> : null}
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [
