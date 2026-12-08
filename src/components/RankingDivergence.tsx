@@ -54,7 +54,7 @@ export default function RankingDivergence({ ranking: r }: { ranking: Ranking }) 
         {top && <p>Among countries in the top 20 of either table, the biggest reshuffles are {d.biggest.slice(0, 3).map((x) => `${x.name} (#${x.here} here, #${x.there} there)`).join("; ")}.</p>}
         <Slope d={d} title={r.title} layout={WIDE} className="divergence-slope-wide" />
         <Slope d={d} title={r.title} layout={COMPACT} className="divergence-slope-compact" />
-        <p className="comparison-note">Positions are recounted within the {d.count} countries listed in both tables for {r.asOf ?? r.year}, so they can differ from the full table. Thicker lines mark the largest moves. The two measures answer different questions; neither is the “real” ranking.</p>
+        <p className="comparison-note">Positions are recounted within the {d.count} countries listed in both tables{d.periods ? ` (this table covers ${d.periods[0]}; ${d.other.title} covers ${d.periods[1]})` : ` for ${r.asOf ?? r.year}`}, so they can differ from the full table. Thicker lines mark the largest moves. The two measures answer different questions; neither is the “real” ranking.</p>
       </article>;
     })}
   </section>;

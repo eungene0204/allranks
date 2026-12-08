@@ -2,25 +2,16 @@ import "server-only";
 import { countryInfo } from "./data";
 import { formatValue } from "./format";
 import { countryValues, midranks } from "./ranking-correlations";
+import { RANK_PAIRS } from "./rank-pair-list";
 import type { Ranking } from "./types";
 
-// Hand-picked pairs where the same countries are measured two ways (a total and a per-person or share figure,
-// or two price bases). Showing where the two orders disagree is the point; nothing is combined into a score.
-
-export type RankPair = { a: string; b: string; question: string };
-
-export const RANK_PAIRS: RankPair[] = [
-  { a: "gdp-nominal", b: "gdp-per-capita", question: "Total economic size vs output per person" },
-  { a: "gdp-ppp", b: "gdp-per-capita-ppp", question: "Total size vs output per person, both at purchasing-power prices" },
-  { a: "gdp-nominal", b: "gdp-ppp", question: "Economic size at market exchange rates vs purchasing-power prices" },
-  { a: "military-spending-total", b: "military-spending", question: "Military budget in dollars vs as a share of GDP" },
-  { a: "elderly-population-count", b: "older-population", question: "Number of people aged 65+ vs their share of the population" },
-  { a: "working-age-population", b: "working-age-share", question: "Number of working-age people vs their share of the population" },
-];
+export { RANK_PAIRS, type RankPair } from "./rank-pair-list";
 
 export type Divergence = {
   other: Ranking;
   question: string;
+  /** Set when the two tables cover different periods: this table's period, then the other's. */
+  periods?: [string, string];
   count: number;
   /** This ranking's first entries, with their position in both tables (re-ranked within the shared countries). */
   rows: { code: string; name: string; here: number; there: number; value: string; otherValue: string }[];
@@ -28,13 +19,16 @@ export type Divergence = {
   biggest: { code: string; name: string; here: number; there: number }[];
 };
 
-/** The pairs this ranking belongs to, each compared over the countries both tables list for the same period. */
+/** The pairs this ranking belongs to, each compared over the countries both tables list for the same period
+ * (or for the two stated periods when the pair is marked mixedPeriods). */
 export function rankingDivergences(r: Ranking, lookup: (id: string) => Ranking | undefined, show = 15): Divergence[] {
   const out: Divergence[] = [];
   for (const pair of RANK_PAIRS) {
     const otherId = pair.a === r.id ? pair.b : pair.b === r.id ? pair.a : undefined;
     const other = otherId && lookup(otherId);
-    if (!other || other.year !== r.year || other.asOf !== r.asOf) continue;
+    if (!other) continue;
+    const samePeriod = other.year === r.year && other.asOf === r.asOf;
+    if (!samePeriod && !pair.mixedPeriods) continue;
     const left = countryValues(r), right = countryValues(other);
     if (!left || !right) continue;
     const codes = [...left.keys()].filter((code) => right.has(code));
@@ -47,7 +41,8 @@ export function rankingDivergences(r: Ranking, lookup: (id: string) => Ranking |
     const rows = [...all].sort((x, y) => x.here - y.here || x.name.localeCompare(y.name)).slice(0, show)
       .map((x) => ({ ...x, value: formatValue(r, left.get(x.code)!), otherValue: formatValue(other, right.get(x.code)!) }));
     const biggest = all.filter((x) => x.here <= 20 || x.there <= 20).sort((x, y) => Math.abs(y.here - y.there) - Math.abs(x.here - x.there) || x.name.localeCompare(y.name)).slice(0, 5);
-    out.push({ other, question: pair.question, count: codes.length, rows, biggest });
+    const period = (x: Ranking) => x.asOf ?? String(x.year);
+    out.push({ other, question: pair.question, periods: samePeriod ? undefined : [period(r), period(other)], count: codes.length, rows, biggest });
   }
   return out;
 }

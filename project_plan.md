@@ -158,7 +158,7 @@
 - 🟢 시각화 확장: 국가 페이지 레이더/비교, 지원 출처의 연도별 추이 확대, 헤드라인에 전년 대비 변화 반영, 카드 템플릿에 꺾은선(Then vs Now)·지도 추가
 - 🟡 주간 핵심 차트 뉴스레터(FR-103): 메일 발송 서비스 선정, 구독 동의·개인정보 처리방침 갱신 필요
 - 🟡 테마 확장·운영: 6개까지 추가함(2026-12-08). 남은 일은 컬럼·Daily Chart가 테마를 순환하는 "테마 주간" 운영 여부 결정(`docs/vc-gap-plan.md` §3)
-- ⬜ 순위 괴리 짝 확장: CO₂ 총량↔1인당 등 같은 기준연도의 짝이 생기면 `RANK_PAIRS`에 추가
+- ⬜ 순위 괴리 짝 추가 후보: CO₂ 총량↔1인당, 기대수명 등은 해당 랭킹이 아직 없음. 랭킹을 만들면 `src/lib/rank-pair-list.ts`에 추가
 - 🟢 시의성 주제 연결: AI 투자·반도체·국가 부채·인구 변화 이슈를 기존 랭킹과 묶은 컬럼/가이드 기획
 - 🟢 해설 확장: 국가·카테고리 페이지에도 자동 해설, 랭킹별 사람이 쓴 설명 추가
 - 🔴 AdSense: AdSense 화면의 "I've placed the code" 체크 후 Verify(라이브 사이트에 스크립트 배치 완료) → 심사 요청 → Privacy & messaging에서 EEA 동의 메시지 설정. 다른 사이트에서 'Low value content'로 반려된 사례가 있어, 순위별 해설 문장 등 독자 가치 보강 필요
@@ -194,6 +194,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 순위 괴리(Same countries, different measure) 짝을 6 → 29쌍으로 확장하고 목록을 `src/lib/rank-pair-list.ts`로 분리. 기간이 다른 짝(Big Mac↔1인당 GDP, 원유 생산↔매장량)은 `mixedPeriods`로 명시하고 화면에 두 기간을 적음. `data:validate`가 짝마다 공개 여부·기간·공통 국가 20곳 이상을 검사. 홈 `/` 운영 응답(`x-vercel-cache: PRERENDER`, 최신 커밋의 테마 6개)과 1280×720·390×844 첫 화면의 Today's chart 노출을 확인. |
 | 2026-12-08 | "You may also like" 6장을 인포그래픽 포스터로 교체. 전용 포스터가 없는 랭킹은 `groupLooks`가 그리드 안에서 차트·팔레트·오브젝트가 겹치지 않게 배정하고, 긴 값은 가로형 차트로, 주제 키워드(에너지·무역·인구·환경 등 14개)로 오브젝트를 고름. |
 | 2026-12-08 | 테마 시리즈 3개 추가(총 6개): 에너지 전환(`energy-transition`), 무역과 세계화(`trade-and-globalization`), 혁신과 디지털 경제(`innovation-and-digital`), 각 9개 랭킹. 홈 테마 격자는 3×2. |
 | 2026-12-08 | GitHub Actions `seo` 연속 실패(5건, `f8ff346`부터) 해결: `seo-check.mts`의 하드코딩된 홈 제목·답변 문구·건수를 `HOME_TITLE` 상수와 랭킹 JSON에서 계산한 기대값으로 교체. 로컬에서 같은 검사를 돌리는 `npm run seo:ci`(`scripts/seo-ci.sh`)를 추가하고 CLAUDE.md·AGENTS.md에 푸시 전후 확인 규칙을 기록. |
