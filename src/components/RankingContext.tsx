@@ -2,13 +2,13 @@ import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
-import { usesSnapshotYear } from "@/lib/ranking-content";
+import { collectionNote, usesSnapshotYear } from "@/lib/ranking-content";
 import FreshnessBadge from "./FreshnessBadge";
 
 const MONTH = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const DAY = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
-/** Dataset context shown at the bottom of a ranking page, after its results and source. */
+/** "Sources & methodology": the last section of the ranking story — source, period, definition, coverage and how to read #1. */
 export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
   const urls = [...new Set([r.source.url, ...(r.source.urls ?? [])].filter((url): url is string => Boolean(url)))];
   const period = r.asOf ? MONTH.format(new Date(`${r.asOf}-01T00:00:00Z`)) : String(r.year);
@@ -21,7 +21,7 @@ export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
 
   return (
     <section className="ranking-context" aria-labelledby="ranking-context-title">
-      <div className="ranking-context-heading"><h2 id="ranking-context-title">About this ranking</h2><FreshnessBadge year={r.year} editionYear={r.editionYear} /></div>
+      <div className="ranking-context-heading"><h2 id="ranking-context-title">Sources &amp; methodology</h2><FreshnessBadge year={r.year} editionYear={r.editionYear} /></div>
       <dl className="ranking-context-grid">
         <div>
           <dt>Source</dt>
@@ -59,6 +59,7 @@ export default function RankingContext({ ranking: r }: { ranking: Ranking }) {
           <dd>{r.order === "asc" ? "Lowest value first (ascending)" : "Highest value first (descending)"}<span className="ranking-context-secondary">#1 is the {r.order === "asc" ? "lowest" : "highest"} listed value, not necessarily the best outcome.</span></dd>
         </div>
       </dl>
+      <p className="ranking-context-note"><strong>What the list covers:</strong> {collectionNote(r)}</p>
       {r.source.note && <p className="ranking-context-note"><strong>Source notes:</strong> {r.source.note}</p>}
       <p className="ranking-context-footnote">Coverage describes this list, not necessarily the full population. Missing entries do not imply a value of zero. <Link href="/methodology">Collection &amp; methodology →</Link></p>
     </section>

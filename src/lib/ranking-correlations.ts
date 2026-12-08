@@ -1,3 +1,4 @@
+import { editorialProfile } from "./editorial-profiles";
 import type { Ranking } from "./types";
 
 const published = (r: Ranking) => r.source.verified !== false && (!["manual", "agent"].includes(r.source.kind) || r.source.verified === true);
@@ -6,7 +7,8 @@ const valuesCache = new WeakMap<Ranking, Map<string, number> | null>();
 /** Country labels on cities, companies or products are not the measured entities. */
 export function countryValues(r: Ranking): Map<string, number> | undefined {
   if (valuesCache.has(r)) return valuesCache.get(r) ?? undefined;
-  if (!published(r) || r.scope || r.multi || r.entityType || r.items.length < 20) {
+  // National-currency amounts have no common scale, so their order across countries is not a measurement to correlate.
+  if (!published(r) || editorialProfile(r).id === "local-currency" || r.scope || r.multi || r.entityType || r.items.length < 20) {
     valuesCache.set(r, null);
     return;
   }

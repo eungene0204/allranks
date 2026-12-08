@@ -6,7 +6,8 @@ import { ImageResponse } from "next/og";
 import { DARK, lookSpec, posterSpec, type Look, type Spec } from "./poster-spec";
 import { artKind, PosterArt, TITLE_FONT } from "./poster-art";
 import { Backdrop, BumpArt, callout, posterBump } from "./poster-feature";
-import { rankingStory, rankingTakeaways, storyPeriod } from "./story";
+import { rankingLeadStory } from "./lead-story";
+import { rankingTakeaways, storyPeriod } from "./story";
 import { SITE_URL } from "./site";
 import type { Ranking } from "./types";
 
@@ -86,7 +87,7 @@ export function dekWords(text: string, focus: string[]) {
 
 /** 5:3 poster that works as the chart itself (cards and X posts): a display title, the headline, and a main graphic
  *  chosen by what the numbers are (poster-art.tsx); the topic objects stay small in the top-right corner. */
-export async function renderPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, H = POSTER_H) {
+export async function renderPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, H = POSTER_H, snapshotOnly = false) {
   const s = look ? lookSpec(r, look) : posterSpec(r);
   if (!s) return new Response("No poster for this ranking", { status: 404 });
   const t = s.tone ?? DARK;
@@ -96,7 +97,7 @@ export async function renderPoster(r: Ranking, headers: Record<string, string> =
   const kind = artKind(r);
   const face = bump ? TITLE_FONT.swarm : TITLE_FONT[kind];
   const { size, lines } = fitTitle(s, POSTER_W - pad * 2 - artW, 0.85, face.charW);
-  const story = rankingStory(r);
+  const story = await rankingLeadStory(r, snapshotOnly);
   const dek = dekWords(story.text, story.focus);
   const note = callout(story.text, rankingTakeaways(r));
   const [hero, side1, side2] = s.art.map(artUrl);
@@ -131,7 +132,7 @@ export async function renderPoster(r: Ranking, headers: Record<string, string> =
           {dek.map((w, i) => <span key={i} style={{ marginRight: 7, color: w.hl ? s.accent : t.ink, fontWeight: w.hl ? 800 : 600 }}>{w.text}</span>)}
         </div>
         <div style={{ display: "flex", height: chartH, marginTop: 8 }}>
-          {bump ? <BumpArt r={r} b={bump} w={POSTER_W - pad * 2} h={chartH - 14} t={t} /> : <PosterArt kind={kind} r={r} w={POSTER_W - pad * 2} h={chartH} t={t} s={s} note={note} />}
+          {bump ? <BumpArt r={r} b={bump} w={POSTER_W - pad * 2} h={chartH - 14} t={t} /> : <PosterArt kind={kind} r={r} w={POSTER_W - pad * 2} h={chartH} t={t} s={s} note={note} focus={story.focus} />}
         </div>
         <div style={{ display: "flex", alignItems: "center", marginTop: "auto", paddingTop: 10, borderTop: `1px solid ${t.light ? "#2b1d0e22" : "#ffffff22"}`, fontSize: 16, color: t.muted }}>
           <span style={{ display: "flex", whiteSpace: "nowrap" }}>{short(`Source: ${r.source.name}`, 90)}</span>

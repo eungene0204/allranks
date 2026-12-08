@@ -5,6 +5,7 @@ import { placeLabels } from "@/lib/labels";
 import { mapAssetUrl, mapShapes, MAP_H, MAP_W, projectPoint } from "@/lib/map";
 import type { Ranking } from "@/lib/types";
 import type { CSSProperties } from "react";
+import { NoteLabel } from "./Annotation";
 
 /** Lists of things that each sit in a country (companies, cities, clusters…): one bubble per country, sized by how many entries it has. */
 export default function Bubbles({ ranking: r }: { ranking: Ranking }) {
@@ -49,9 +50,7 @@ export default function Bubbles({ ranking: r }: { ranking: Ranking }) {
               aria-label={tip}
               style={{ left: `${(x / MAP_W) * 100}%`, top: `${(y / MAP_H) * 100}%`, width: `${size}%`, "--z": dots.length - i } as CSSProperties}
             >
-              <span className={`map-name ${sides[i]}`}>
-                {d.flag} {d.name} · {d.xs.length}
-              </span>
+              {sides[i] && <NoteLabel side={sides[i]} name={`${d.flag} ${d.name} · ${d.xs.length}`} />}
             </Link>
           );
         })}

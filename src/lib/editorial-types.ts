@@ -12,6 +12,8 @@ export type RankingArticle = {
   lead: string;
   profile: string;
   sections: { title: string; paragraphs: string[] }[];
+  /** Data-specific observations behind the article (shown on the page as the story sections, not repeated in the article). */
+  findings: string[];
   references: EditorialReference[];
   definitionExcerpt?: { text: string; url: string; retrievedAt: string };
   sourceAccess?: { checkedAt: string; status?: number; error?: string };

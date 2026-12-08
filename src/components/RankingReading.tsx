@@ -4,18 +4,9 @@ import { articleContext } from "@/lib/editorial-data";
 import { buildRankingArticle } from "@/lib/ranking-article";
 import { relatedReadings } from "@/lib/related-readings";
 import { guideForRanking } from "@/lib/reading-guides";
-import { collectionNote, usesSnapshotYear } from "@/lib/ranking-content";
 import type { Ranking } from "@/lib/types";
 import { pageSchema } from "@/lib/seo";
 import JsonLd from "./JsonLd";
-
-export function RankingCoverage({ ranking: r }: { ranking: Ranking }) {
-  return <aside className="ranking-coverage" aria-labelledby="coverage-title">
-    <h2 id="coverage-title">What this comparison includes</h2>
-    <p><strong>{r.items.length} listed entries · {r.asOf ?? r.year} {usesSnapshotYear(r) ? "snapshot year" : "reference period"}.</strong> {collectionNote(r)}</p>
-    <a href="#ranking-context-title">Definition, source &amp; collection notes ↓</a>
-  </aside>;
-}
 
 export default function RankingReading({ ranking: r }: { ranking: Ranking }) {
   const article = buildRankingArticle(r, articleContext());

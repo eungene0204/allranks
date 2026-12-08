@@ -2,6 +2,7 @@ import Link from "next/link";
 import MoreCorrelations from "@/components/MoreCorrelations";
 import { allRankings, countryInfo } from "@/lib/data";
 import { countryValues, rankingCorrelations } from "@/lib/ranking-correlations";
+import { editorialProfile } from "@/lib/editorial-profiles";
 import type { Ranking } from "@/lib/types";
 
 export default function RankingCorrelations({ ranking: r }: { ranking: Ranking }) {
@@ -36,7 +37,9 @@ export default function RankingCorrelations({ ranking: r }: { ranking: Ranking }
         <p>All qualifying published country rankings are included, across categories, and ordered by absolute coefficient. These are descriptive comparisons, with no significance test or causal claim. Searching many pairs can produce apparently strong associations by chance. Coverage selection, common denominators, overlapping indicator definitions and regional differences can also produce associations. A matching snapshot label does not guarantee identical observation dates or methods.</p>
         <p>Rank association does not measure the size of value differences, predict change over time, or describe individuals within a country. Consult both tables’ source notes before interpreting the relationship.</p>
       </details>
-    </> : <p className="comparison-note">{!countryValues(r)
+    </> : <p className="comparison-note">{editorialProfile(r).id === "local-currency"
+      ? "No country correlation is calculated: each country reports in its own currency, so the amounts have no common scale to rank across borders."
+      : !countryValues(r)
       ? "No country correlation is calculated: this list does not provide at least 20 finite, uniquely identified country observations, or it compares regions, entities or selections. Country labels on cities, institutions and products cannot be treated as country measurements."
       : "No eligible comparison currently has the same stored period, at least 20 common countries, at least 50% coverage of both lists, and variation in both measures. A missing result does not mean there is no relationship."} The interpretation and source notes below describe what this list can support.</p>}
   </section>;

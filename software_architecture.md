@@ -1,5 +1,11 @@
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-08: `src/lib/lead-story.ts`(`rankingLeadStory(r, snapshotOnly)`, server-only)를 `renderPoster`(5번째 인자)·`renderTallPoster`(4번째)·`renderCard`(`CardOptions.snapshot`)·임베드 라우트가 사용. 포스터·카드 라우트의 `?story=snapshot`, `posterUrl`/`lookPosterUrl`/`anyPosterUrl`의 `snapshot` 인자, `storyBars(r, limit, focusOverride)`, 포스터 아트 `Props.focus`. HTML 직접 라벨 `NoteLabel`/`NoteAnchor`(`viz/Annotation.tsx`, CSS `.viz-note`)를 `RankingMap`·`Strip`·`Bubbles`·`Scatter`가 공유.
+
+2026-12-08: 시계열 스토리. `src/lib/history-insights.ts`(순수, `historyStory(r, byYear, scale, name)` → `{from,to,years,count,insights,lines}`)를 `ranking-history.ts`의 `rankingHistoryStory`(React `cache`, 10초 상한, 실패 시 null)가 감싼다. 서버 async 컴포넌트 `RankingHistoryStory`(slot `lead`|`discovery`, 둘 중 하나만 렌더)를 페이지가 `<Suspense>` 두 곳에 둔다. 클라이언트 `HistoryScrolly`(IntersectionObserver로 `[data-name]` 그룹의 `.hl` 토글). 새 시각화 `viz/Bump.tsx`(넓은·좁은 두 SVG + sr-only 표), `viz/RegionBoxes.tsx`(`regionBoxes`), 공통 라벨 `viz/Annotation.tsx`. `scale.ts`에 `tickUnit`. `InsightKind`에 시계열 종류 추가. CSS 토큰 `--chart-*`, `--space-*`, `--type-*`, `--font-serif`, 페이지 래퍼 `.ranking-story[data-tone]`. `insights-check.mts`에 합성 시계열 검사.
+
+2026-12-08: 스토리 계층 분리. `src/lib/insight-engine.ts`(server-only 없음, 스크립트에서 import): `profileRanking`(Data Profiler: 분위수·왜도·IQR 이상치·가산성·값 종류 `ValueKind`) → `extractInsights`(후보 `Insight{kind,text,focus,figure,metrics,weight,strength,score}`) → 점수 정렬, `discoveryInsights`(사실 계열별 1개). `story.ts`는 엔진 래퍼(`rankingStory`·`rankingInsightList`·`rankingHookFigure`·`rankingDiscoveries`, `ORDINAL_UNIT`·`headlineValue`·`allowsMultiple` 재수출). 새 `src/components/RankingStory.tsx`(`StoryContext`, `StoryDiscoveries`), `RankingViz`의 `vizHighlightsFocus`. `RankingCoverage` 삭제(내용은 `RankingContext` = Sources & methodology로), `RankingArticle`에 `findings` 필드 추가·섹션 3개. `tiers.ts`·`ranking-correlations.ts`가 `local-currency` 프로필 제외. 검증 스크립트 `scripts/insights-check.mts`(prebuild).
+
 2026-12-08: 포스터 라우트에 `?f=og`(1200×630, `OG_H`) 추가, `renderPoster(r, headers, look, H)`가 높이를 받는다. 랭킹 상세 `generateMetadata`가 `anyPosterUrl(r, "og")`를 `pageMetadata`의 이미지로 넘긴다(`alt` 인자 추가). `PosterFormat = "tall" | "og"`.
 
 2026-12-08: `poster-feature.tsx`에 `PillList`, `SkylineArt`, `RingsArt`, `PodiumArt`, `DivergingTowerArt` 추가, `ArtKind`에 `rings`·`podium`·`skyline`(짧은 목록은 `shortKind`), 모자이크·버블은 국가가 2개 지역 이상이면 지역색. `POSTER_STYLE` 9.
@@ -201,7 +207,9 @@ src/
     Header.tsx          로고·카테고리 탐색·검색 아이콘, 공용 생성 사전으로 활성 카테고리 표시
   lib/
     types.ts            웹과 스크립트가 공유하는 타입 (RankingFile 등)
-    story.ts            랭킹 헤드라인+강조 항목(`rankingStory`)·헤드라인 숫자 포맷·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)
+    insight-engine.ts   인사이트 엔진: 데이터 프로파일·후보 추출·점수(순수, 스크립트 공용)
+    history-insights.ts 시계열 인사이트·범프 차트 데이터(순수, 원자료는 호출자가 전달)
+    story.ts            엔진 래퍼: 헤드라인+강조 항목(`rankingStory`)·Discovery·핵심 요약(insights.ts 재사용)·공유용 상위 막대 계산 (server-only)
     brand.ts            CSS 변수를 쓸 수 없는 이미지·임베드용 브랜드 색상, 카드 규격·템플릿
     daily-chart.ts      Daily Chart 선택 규칙(요일 주제·180일 중복 제외·점수, 결정적), 스크립트 공용
     charts.ts           data/charts 기록을 공개 랭킹·헤드라인과 조인 (server-only)

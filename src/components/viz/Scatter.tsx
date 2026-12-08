@@ -5,6 +5,7 @@ import { compact, makeScale } from "@/lib/scale";
 import { placeLabels } from "@/lib/labels";
 import { AXIS_NAMES, VIZ_PAIRS } from "@/lib/viz";
 import type { Ranking } from "@/lib/types";
+import { NoteLabel } from "./Annotation";
 
 const LABELS = 7;
 
@@ -50,7 +51,7 @@ export default function Scatter({ ranking: r }: { ranking: Ranking }) {
             const style = { left: `${px(p.x)}%`, top: `${py(p.value)}%` };
             return (
               <Link key={p.name} className="sc-dot" style={style} href={`/country/${p.country}`} prefetch={false} data-tip={title} aria-label={title}>
-                {sideOf.get(p.name) && <span className={`map-name ${sideOf.get(p.name)}`}>{p.flag} {p.name}</span>}
+                {sideOf.get(p.name) && <NoteLabel side={sideOf.get(p.name)!} name={`${p.flag} ${p.name}`} />}
               </Link>
             );
           })}

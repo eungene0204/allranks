@@ -21,5 +21,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     "X-Robots-Tag": "noindex",
     ...(query.get("download") === "1" ? { "Content-Disposition": `attachment; filename="allranks-${r.id}-poster${format ? `-${format}` : ""}.png"` } : {}),
   };
-  return format === "tall" ? renderTallPoster(r, headers, look) : renderPoster(r, headers, look, format === "og" ? OG_H : undefined);
+  // ?story=snapshot: images shown beside the snapshot headline (home cards, "You may also like", Daily Chart) must say the same thing.
+  const snapshot = query.get("story") === "snapshot";
+  return format === "tall" ? renderTallPoster(r, headers, look, snapshot) : renderPoster(r, headers, look, format === "og" ? OG_H : undefined, snapshot);
 }

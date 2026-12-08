@@ -43,7 +43,7 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   if (code && definition) sources.push({ title: `World Bank definition: ${definition.name}`, url: `https://api.worldbank.org/v2/indicator/${encodeURIComponent(code)}?format=json` });
 
   const measure = [
-    `The question here concerns “${r.title}” for ${scope}. ${clean(r.desc)}`,
+    `The question here concerns “${r.title}” for ${scope}; the definition is given under Sources & methodology above.`,
     `The printed unit is ${r.unit}; the displayed ${snapshotSource(r) ? "collection snapshot" : "reference period"} is ${period}${r.editionYear ? `, with publisher edition ${r.editionYear}` : ""}. ${definition ? `The World Bank’s indicator name is “${clean(definition.name)}”${code ? ` (${code})` : ""}. ` : ""}${profile.interpretation}`,
   ];
   if (definition && !definition.definition.trim()) measure.push("The publisher metadata retrieved for this indicator do not include explanatory definition text. The description above comes from the stored source-attributed snapshot; this page does not claim that a new detailed definition was independently verified.");
@@ -96,13 +96,14 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   return {
     title: profile.question,
     profile: profile.id,
-    lead: `${findings[0]} Read “${r.title}” as a comparison of ${scope} under the stated ${r.unit} measure. ${profile.id === "local-currency" ? "Raw local-currency amounts do not support a common international ranking." : profile.id === "binary" ? "Its yes/no codes form groups rather than a performance ladder." : profile.id === "projection" ? "The result is conditional on projection assumptions." : "The useful conclusion depends on the definition, included entries and reference period."}`,
+    // The lead and sections explain the measure; the findings themselves are on the page above (headline, context, discovery),
+    // so they are kept only as the article's data-specific summary and are not repeated as a section.
+    lead: `Read “${r.title}” as a comparison of ${scope} under the stated ${r.unit} measure. ${profile.id === "local-currency" ? "Raw local-currency amounts do not support a common international ranking." : profile.id === "binary" ? "Its yes/no codes form groups rather than a performance ladder." : profile.id === "projection" ? "The result is conditional on projection assumptions." : "The useful conclusion depends on the definition, included entries and reference period."}`,
+    findings,
     sections: [
       { title: "What question does this measure answer?", paragraphs: measure },
-      { title: "What the included observations show", paragraphs: findings },
-      { title: "How to use the comparison", paragraphs: [profile.decision] },
+      { title: "How to use it — and its limits", paragraphs: [profile.decision, ...caution] },
       { title: "How this page was prepared", paragraphs: method },
-      { title: "Limits that matter for this dataset", paragraphs: caution },
     ],
     references: sources,
     definitionExcerpt: definition?.definition && code ? { text: quote(definition.definition) + (clean(definition.definition).split(/\s+/).length > 24 ? " …" : ""), url: `https://api.worldbank.org/v2/indicator/${encodeURIComponent(code)}?format=json`, retrievedAt: context.definitions.retrievedAt } : undefined,

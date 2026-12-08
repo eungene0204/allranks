@@ -2,6 +2,7 @@ import "server-only";
 import { countryInfo } from "./data";
 import { formatValue, ranked } from "./format";
 import { allowsMultiple, headlineValue, ORDINAL_UNIT } from "./story";
+import { editorialProfile } from "./editorial-profiles";
 import type { Ranking } from "./types";
 
 // "Top vs bottom": the gap between the first and last ten entries and where each group sits on the map.
@@ -37,7 +38,8 @@ const median = (vs: number[]) => {
 };
 
 export function supportsTiers(r: Ranking): boolean {
-  return !r.scope && !r.multi && !r.entityType && r.items.length >= 30 && r.unit !== "yes/no (1=yes)" &&
+  // Medians of amounts in different national currencies have no common scale.
+  return editorialProfile(r).id !== "local-currency" && !r.scope && !r.multi && !r.entityType && r.items.length >= 30 && r.unit !== "yes/no (1=yes)" &&
     !ORDINAL_UNIT.test(r.unit) && r.unit !== "Rank" && r.items.every((item) => item.country);
 }
 

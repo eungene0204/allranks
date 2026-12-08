@@ -25,3 +25,7 @@ export function makeScale(min: number, max: number): Scale {
 /** Compact tick label: 1.2k, 3M… (axis ticks are never in the ranking's own unit, which would be too long). */
 export const compact = (v: number) =>
   Math.abs(v) >= 1e6 ? `${+(v / 1e6).toPrecision(3)}M` : Math.abs(v) >= 1e4 ? `${+(v / 1e3).toPrecision(3)}k` : v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+/** The unit goes on the last tick only, and only when short ("%", "USD"); a long unit ("intl. USD per person") stays in the caption,
+ *  so tick labels do not repeat it and collide on narrow screens (data-ink: never repeat the axis unit on every tick). */
+export const tickUnit = (unit: string, i: number, count: number) => (i === count - 1 && unit.length <= 6 ? (unit === "%" ? "%" : ` ${unit}`) : "");

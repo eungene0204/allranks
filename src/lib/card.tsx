@@ -4,7 +4,8 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { BRAND, CARD_FORMATS, type CardFormat, type CardTemplate, rankColor } from "./brand";
 import { SITE_URL } from "./site";
-import { rankingHeadline, storyBars, storyPeriod } from "./story";
+import { rankingLeadStory } from "./lead-story";
+import { storyBars, storyPeriod } from "./story";
 import type { Ranking } from "./types";
 
 // Branded share cards (see docs/brand-style-guide.md). One renderer serves the public card route,
@@ -22,6 +23,8 @@ const loadFonts = () => (fonts ??= Promise.all(([
 export type CardOptions = {
   format: CardFormat;
   template: CardTemplate;
+  /** Keep the snapshot headline (`?story=snapshot`, for cards shown beside it, e.g. the Daily Chart). */
+  snapshot?: boolean;
   /** Studio overrides; the public route never passes these. */
   headline?: string;
   subtitle?: string;
@@ -35,11 +38,12 @@ export async function renderCard(r: Ranking, o: CardOptions, headers: Record<str
   const wide = o.format === "wide";
   const tall = o.format === "story";
   const pad = wide ? 52 : 72;
-  const headline = short(o.headline?.trim() || rankingHeadline(r), wide ? 90 : 120);
+  const lead = await rankingLeadStory(r, o.snapshot);
+  const headline = short(o.headline?.trim() || lead.text, wide ? 90 : 120);
   const subtitle = short(o.subtitle?.trim() || `${r.title} · ${r.unit}`, wide ? 95 : 70);
   const domain = SITE_URL.replace(/^https?:\/\//, "");
 
-  const body = o.template === "leader" ? <Leader r={r} wide={wide} rows={o.rows ?? (o.format === "portrait" ? 5 : o.format === "story" ? 10 : 3)} /> : <Bars r={r} wide={wide} rows={o.rows ?? CARD_FORMATS[o.format].rows} />;
+  const body = o.template === "leader" ? <Leader r={r} wide={wide} focus={lead.focus} rows={o.rows ?? (o.format === "portrait" ? 5 : o.format === "story" ? 10 : 3)} /> : <Bars r={r} wide={wide} focus={lead.focus} rows={o.rows ?? CARD_FORMATS[o.format].rows} />;
 
   return new ImageResponse(
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", padding: pad, background: BRAND.paper, color: BRAND.ink, fontFamily: "Inter" }}>
@@ -60,8 +64,8 @@ export async function renderCard(r: Ranking, o: CardOptions, headers: Record<str
   );
 }
 
-function Bars({ r, wide, rows }: { r: Ranking; wide: boolean; rows: number }) {
-  const bars = storyBars(r, rows);
+function Bars({ r, wide, rows, focus }: { r: Ranking; wide: boolean; rows: number; focus: string[] }) {
+  const bars = storyBars(r, rows, focus);
   const rowHeight = wide ? 50 : 62;
   const size = wide ? 24 : 30;
   return <div style={{ display: "flex", flexDirection: "column", flexShrink: 1, overflow: "hidden", marginTop: wide ? 22 : 36 }}>
@@ -77,8 +81,8 @@ function Bars({ r, wide, rows }: { r: Ranking; wide: boolean; rows: number }) {
 }
 
 /** Big #1 with its value, then the runners-up: for lists whose point is who leads. */
-function Leader({ r, wide, rows }: { r: Ranking; wide: boolean; rows: number }) {
-  const [first, ...rest] = storyBars(r, 1 + Math.min(rows, wide ? 3 : 14));
+function Leader({ r, wide, rows, focus }: { r: Ranking; wide: boolean; rows: number; focus: string[] }) {
+  const [first, ...rest] = storyBars(r, 1 + Math.min(rows, wide ? 3 : 14), focus);
   if (!first) return null;
   const size = wide ? 24 : 30;
   return <div style={{ display: "flex", flexDirection: wide ? "row" : "column", flexShrink: 1, overflow: "hidden", gap: wide ? 40 : 28, marginTop: wide ? 24 : 44 }}>

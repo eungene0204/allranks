@@ -122,6 +122,8 @@
 
 ## 4. 백로그
 
+- 비주얼 스토리텔링 후속: 홈·카테고리·테마 목록의 카드 문구와 X 게시 문구는 스냅샷 헤드라인(목록은 랭킹마다 원자료를 기다릴 수 없음). 시계열 요약을 데이터 갱신 때 저장하면 목록에도 쓸 수 있음.
+
 - X(@allRanksx) 자동 게시: 자정 작업에서 배포 확인 뒤 오늘의 Daily Chart를 X API로 게시(카드 이미지 첨부, 중복 방지, 키는 로컬 키체인). X 개발자 키 발급 후 진행.
 
 - ✅ 2026-10-19 최신 총기 통계 추가: OAS의 2024년 미주 총기 살인 건수·율(각 29개국, 해당 연도만)과 CDC/NCHS의 2025년 2분기 종료 최근 12개월 주별 총기 사망률(연령 보정·비보정)을 추가했다. OAS 지표는 UN-CTS 각국 신고 기반이며 CDC 수치는 잠정치·전체 총기 사망(살인·자살·사고 등)이라 총기 살인 통계와 구분한다.
@@ -197,6 +199,9 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 이미지·임베드에 시계열 스토리 반영: `lead-story.ts`의 `rankingLeadStory`가 스냅샷과 시계열 중 점수가 높은 문장을 골라 포스터(가로·세로·OG 미리보기)·공유 카드·임베드 헤드라인과 강조 항목에 씀. 같은 이미지가 스냅샷 헤드라인 글 옆에 놓이는 곳(홈 카드, You may also like, Daily Chart, Studio, X 첨부)은 `?story=snapshot`으로 문장을 맞춤. 지도·분포·버블·산점도의 HTML 직접 라벨을 `viz/Annotation.tsx`의 `NoteLabel`/`NoteAnchor`로 통일(`.map-name`·`.strip-note` CSS 제거). |
+| 2026-12-08 | 비주얼 스토리텔링 P1·P2: 시계열 인사이트(`history-insights.ts`: 1위 교체·연속 1위·상승/하락 1위·상위 10 교체·중앙값 추이, 양 끝 연도 공통 국가로 재계산·동점은 공동 순위)가 스냅샷 헤드라인과 점수 경쟁해 이기면 Hook 아래에 범프/슬로프 차트로, 아니면 Discovery에 스크롤리텔링으로 표시(Suspense 스트리밍, 10초 상한). 지역별 박스플롯, 공통 직접 라벨 `viz/Annotation.tsx`, 차트·간격·글자 디자인 토큰, 경제·시장은 precise·사회·문화는 editorial(세리프) 톤, 분포·히스토그램 축 눈금의 단위 반복 제거. WDI 8개 랭킹의 잘못 파싱된 단위(`including construction` 등)를 `current/constant LCU`로 수정. |
+| 2026-12-08 | 비주얼 스토리텔링 P0: 결정론적 인사이트 엔진 `src/lib/insight-engine.ts`(Data Profiler → 후보 추출 → 점수)로 헤드라인을 고르고, 랭킹 상세를 Hook(헤드라인+핵심 수치)→Hero→In context(중앙값·중간 50%·범위)→What stands out→탐색→Sources & methodology 순으로 재구성. Key takeaways·At a glance·What this comparison includes와 해설의 결과·사용법 섹션 중복 제거. 자국 통화(LCU) 금액의 배수·상하위 중앙값·상관 비교 차단, 총량의 "중앙값의 N배" 금지. `npm run insights:check`(prebuild)가 문장 속 수치를 원자료로 재계산해 대조. 헤드라인 475/3,476개 변경. |
 | 2026-12-08 | 카드 포스터를 "이미지 자체가 차트"가 되도록 다시 디자인: 1200×720, 상위 10개 가로 막대가 캔버스 대부분을 채우고 결론 헤드라인을 제목 아래에 둠. 세로형과 막대 목록 코드를 `poster-bars.tsx`로 공유, 차트 7종 변형 삭제. "Post on X + image"가 공유 카드 대신 이 포스터를 첨부. 포스터 32종 가로·세로 64장 렌더링 확인. |
 | 2026-12-08 | `poster-generator` 스킬로 포스터 32종(가로·세로)을 다시 검수·생성: 세로형에 중앙값 행과 takeaway 콜아웃 띠 추가, 긴 이름은 글씨 축소, 가로형 버블의 최소 크기(면적 왜곡) 제거와 라벨 12자, `POSTER_STYLE` 5. `qs-universities`에 `entityType: "institution"`을 넣어 헤드라인의 "countries and territories" 오기를 바로잡음(시각화 bars 그대로). |
 | 2026-12-08 | 세로형(1080×1350) 인포그래픽 포스터 `?f=tall` 추가(`src/lib/poster-tall.tsx`)와 포스터 생성 스킬 `poster-generator`(잡지형 인포그래픽 문법 7조·검수 체크리스트·백로그). 인기 랭킹 10여 개를 렌더링해 값·라벨 잘림을 확인. 랭킹 상세 공유 바 Download image에 "Poster" 링크를 달아 모든 랭킹에서 세로 포스터를 내려받게 함(전용 스펙 없으면 룩 배정). |

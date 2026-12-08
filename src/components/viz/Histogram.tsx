@@ -1,6 +1,6 @@
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
-import { compact, makeScale } from "@/lib/scale";
+import { compact, makeScale, tickUnit } from "@/lib/scale";
 import type { Ranking } from "@/lib/types";
 
 const BINS = 14;
@@ -43,8 +43,8 @@ export default function Histogram({ ranking: r, focus = [] }: { ranking: Ranking
           })}
         </div>
         <div className="hg-axis">
-          {scale.ticks.filter((t) => scale.pos(t) >= 0 && scale.pos(t) <= 1).map((t) => (
-            <span key={t} style={{ left: `${scale.pos(t) * 100}%` }}>{compact(t)} {r.unit}</span>
+          {scale.ticks.filter((t) => scale.pos(t) >= 0 && scale.pos(t) <= 1).map((t, i, all) => (
+            <span key={t} style={{ left: `${scale.pos(t) * 100}%` }}>{compact(t)}{tickUnit(r.unit, i, all.length)}</span>
           ))}
         </div>
       </div>

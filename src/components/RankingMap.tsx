@@ -5,6 +5,7 @@ import { placeLabels } from "@/lib/labels";
 import { mapAssetUrl, mapShapes, MAP_H, MAP_W, projectPoint } from "@/lib/map";
 import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
+import { NoteAnchor, NoteLabel } from "./viz/Annotation";
 
 const GROUPS = 5; // fifths of the list, best first; each gets a shade class s0 (strongest) … s4
 
@@ -75,9 +76,9 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
           const hl = focus.includes(x.name);
           const side = sides[i] || (hl ? (p[0] > MAP_W * 0.7 ? "l" : "r") : null);
           return side ? (
-            <span key={x.country} className="map-anchor" style={{ left: `${(p[0] / MAP_W) * 100}%`, top: `${(p[1] / MAP_H) * 100}%` }}>
-              <span className={`map-name ${side}${hl ? " hl" : ""}`}>{x.name}{hl && <> {headlineValue(r, x.value)}</>}</span>
-            </span>
+            <NoteAnchor key={x.country} left={`${(p[0] / MAP_W) * 100}%`} top={`${(p[1] / MAP_H) * 100}%`}>
+              <NoteLabel side={side} hl={hl} name={x.name} value={hl ? headlineValue(r, x.value) : undefined} />
+            </NoteAnchor>
           ) : null;
         })}
       </div>

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
-import { compact, makeScale } from "@/lib/scale";
+import { compact, makeScale, tickUnit } from "@/lib/scale";
 import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
+import { NoteAnchor, NoteLabel } from "./Annotation";
 
 const VW = 800; // virtual width in px used only to keep dots from overlapping
 const D = 9; // dot diameter in px
@@ -81,9 +82,9 @@ export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; fo
                 );
               })}
               {row.dots.filter((d) => focus.includes(d.name)).map((d) => (
-                <span key={`note-${d.name}`} className={`strip-note ${d.x > 62 ? "l" : "r"}`} style={{ left: `${d.x}%`, top: `${-row.top + d.y}px` }} aria-hidden="true">
-                  <b>{d.name}</b> {headlineValue(r, d.value)}
-                </span>
+                <NoteAnchor key={`note-${d.name}`} left={`${d.x}%`} top={`${-row.top + d.y}px`}>
+                  <NoteLabel side={d.x > 62 ? "l" : "r"} hl gap={9} name={d.name} value={headlineValue(r, d.value)} />
+                </NoteAnchor>
               ))}
             </div>
           </div>
@@ -91,8 +92,8 @@ export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; fo
         <div className="strip-row strip-axis">
           <div className="strip-label" />
           <div className="strip-plot">
-            {scale.ticks.map((t) => (
-              <span key={t} style={{ left: `${at(t)}%` }}>{compact(t)} {r.unit}</span>
+            {scale.ticks.map((t, i, all) => (
+              <span key={t} style={{ left: `${at(t)}%` }}>{compact(t)}{tickUnit(r.unit, i, all.length)}</span>
             ))}
           </div>
         </div>

@@ -371,7 +371,6 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .wf-grid i.g, .wf-key i.g { background: var(--gray-soft); }
 .rg-bar > div.g, .rg-head i.g { background: var(--gray); }
 .rank-map use.hl { stroke: var(--text); stroke-width: 1.6; }
-.map-name.hl { font-size: 12px; font-weight: 700; color: var(--accent-ink); z-index: 2; }
 
 .hb { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .hb li { display: grid; grid-template-columns: 2em minmax(110px, 220px) 1fr; gap: 10px; align-items: center; font-size: 14px; }
@@ -411,10 +410,6 @@ a.tm-tile:hover, a.tm-tile:focus-visible { outline: 2px solid var(--text); outli
   background: var(--gray); box-shadow: 0 0 0 1.5px var(--surface);
 }
 .strip-dot.hl { width: 11px; height: 11px; margin: -1px 0 0 -5.5px; background: var(--bar); z-index: 2; }
-.strip-note { position: absolute; z-index: 3; translate: 0 -50%; white-space: nowrap; font-size: 12px; color: var(--text); pointer-events: none; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); }
-.strip-note.r { margin-left: 9px; }
-.strip-note.l { translate: -100% -50%; margin-left: -9px; }
-.strip-note b { color: var(--accent-ink); }
 a.strip-dot:hover, a.strip-dot:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; z-index: 2; }
 .strip-axis .strip-plot { height: 18px; border: 0; }
 .strip-axis span { position: absolute; top: 0; translate: -50% 0; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -463,18 +458,21 @@ a.strip-dot:hover, a.strip-dot:focus-visible { outline: 2px solid var(--text); o
 .bb-plot { position: relative; aspect-ratio: 2 / 1; }
 .bb-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* Name labels for maps and plots. src/lib/labels.ts picks the side (r/l/t/b) per mark so names do not cover each other. */
-.map-anchor { position: absolute; width: 0; height: 0; }
-.map-name { position: absolute; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--text); pointer-events: none; text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg); }
-.map-name.r { left: calc(100% + 5px); top: 50%; translate: 0 -50%; }
-.map-name.l { right: calc(100% + 5px); top: 50%; translate: 0 -50%; }
-.map-name.t { bottom: calc(100% + 4px); left: 50%; translate: -50% 0; }
-.map-name.b { top: calc(100% + 4px); left: 50%; translate: -50% 0; }
+/* Direct labels for HTML charts (viz/Annotation.tsx NoteLabel/NoteAnchor): beside the parent mark, or a zero-size anchor point. */
+.viz-note-anchor { position: absolute; width: 0; height: 0; }
+.viz-note { --note-gap: 5px; position: absolute; z-index: 2; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--text); pointer-events: none; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 3px var(--surface); }
+.viz-note.r { left: calc(100% + var(--note-gap)); top: 50%; translate: 0 -50%; }
+.viz-note.l { right: calc(100% + var(--note-gap)); top: 50%; translate: 0 -50%; }
+.viz-note.t { bottom: calc(100% + var(--note-gap)); left: 50%; translate: -50% 0; }
+.viz-note.b { top: calc(100% + var(--note-gap)); left: 50%; translate: -50% 0; }
+.viz-note.hl { z-index: 3; font-size: 12px; }
+.viz-note.hl b { color: var(--chart-annotation); font-weight: 700; }
 .rank-map-plot { position: relative; aspect-ratio: 2 / 1; }
 .rank-map-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .bubbles use { fill: color-mix(in srgb, var(--text) 7%, var(--bg)); stroke: var(--bg); stroke-width: .5; vector-effect: non-scaling-stroke; }
 .bb-dot { position: absolute; translate: -50% -50%; aspect-ratio: 1 / 1; border-radius: 50%; box-sizing: border-box; background: color-mix(in srgb, var(--bar) 75%, transparent); border: 1.5px solid var(--bar); z-index: var(--z); }
 .bb-dot:hover, .bb-dot:focus-visible { outline: none; border-color: var(--text); border-width: 2.5px; z-index: 50; }
-/* Bubble = a link box sized in % of the map; its name label is placed by src/lib/labels.ts (see .map-name). */
+/* Bubble = a link box sized in % of the map; its name label is placed by src/lib/labels.ts (see .viz-note). */
 a.map-key:hover { color: var(--text); text-decoration: underline; }
 
 @media (max-width: 640px) {
@@ -785,10 +783,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .reading-article .prose { max-width: none; }
 .editorial-byline, .page-head .editorial-byline { font-size: 13px; color: var(--muted); }
 .guide-answer { font-size: 19px; line-height: 1.65; }
-.ranking-coverage { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; margin: 20px 0; }
-.ranking-coverage h2 { margin: 0 0 8px; font-size: 16px; }
-.ranking-coverage p { margin: 0 0 8px; font-size: 14px; max-width: 95ch; }
-.ranking-coverage a, .ranking-reading a, .reading-article .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ranking-reading a, .reading-article .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .ranking-reading { margin: 28px 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); max-width: 85ch; }
 .ranking-reading h2 { font-size: 24px; line-height: 1.3; }
 .ranking-reading h3 { font-size: 17px; }
@@ -886,16 +881,14 @@ a.pd-card:hover { border-color: var(--accent); }
 .correlation-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
 .correlation-card svg { display: block; width: 100%; max-width: 320px; margin: 12px auto; color: var(--accent); }
 
-/* Ranking story layout: headline → hero chart + takeaways → share/embed → full table */
+/* Ranking story layout: Hook (headline + key figure) → Hero chart → Context → Discovery → Exploration (table, history) → Sources.
+   Type roles: the headline carries the page; the key figure is the largest number on it; units sit smaller than the numbers they
+   qualify; every figure uses tabular numerals so columns and stat tiles align. */
 .page-head .ranking-kicker { display: block; margin-bottom: 10px; font-size: clamp(14px, 1.8vw, 16px); font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
 .page-head .ranking-kicker::before { content: ""; display: inline-block; width: 8px; height: .9em; margin-right: 8px; background: var(--accent); vertical-align: -1px; border-radius: 2px; }
 .page-head .ranking-headline { display: block; max-width: 30ch; text-wrap: balance; }
 .ranking-hero { margin: 18px 0 0; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
 .ranking-hero figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-.ranking-takeaways h2 { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-solid); }
-:root[data-theme="dark"] .ranking-takeaways h2 { color: var(--accent); }
-.ranking-takeaways ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
-.ranking-takeaways li::marker { color: var(--accent); }
 .ranking-hero-meta { margin: 10px 0 0; font-size: 13px; }
 .ranking-hero .source { margin-top: 4px; }
 .ranking-share { margin: 12px 0 4px; }
@@ -1072,3 +1065,101 @@ a.pd-card:hover { border-color: var(--accent); }
 .follow-links a:hover, .follow-links button:hover { border-color: var(--accent); color: var(--accent); }
 .follow-links a:focus-visible, .follow-links button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 720px) { .share-follow { grid-template-columns: 1fr; } }
+
+/* Story sections (src/components/RankingStory.tsx) */
+.hook-figure { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 14px 0 0 !important; color: var(--text) !important; }
+.hook-figure strong { font-size: clamp(34px, 6vw, 52px); line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--accent-solid); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .hook-figure strong { color: var(--accent); }
+.hook-figure span { font-size: 15px; color: var(--muted); max-width: 28ch; }
+.hook-meta { margin-top: 10px !important; font-size: 13px; }
+.hook-meta a { color: var(--accent); }
+.story-context { margin-top: 28px; }
+.story-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; margin: 16px 0 0; }
+.story-stats > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.story-stats dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.story-stats dd { margin: 4px 0 2px; font-size: 22px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.story-stats dd small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.story-stats span { display: block; font-size: 12px; color: var(--muted); }
+.story-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
+.story-discoveries { margin: 28px 0; }
+.story-discoveries h2 { margin: 0 0 10px; }
+.story-discoveries ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.story-discoveries li { display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; }
+.story-figure { flex: none; min-width: 4.5ch; font-size: 22px; font-weight: 800; color: var(--accent-solid); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .story-figure { color: var(--accent); }
+
+/* ── Data-visualization design system (requirement 9) ──────────────────────────────────────────────────────────────────────
+   Colour carries meaning, never rank: --chart-focus marks what the headline is about, --chart-context everything else,
+   --chart-neg values below zero. A high rank is not "good", so no green/red for position. */
+:root {
+  --chart-focus: var(--accent); --chart-context: var(--gray); --chart-context-soft: var(--gray-soft);
+  --chart-annotation: var(--accent-ink); --chart-neg: var(--neg); --chart-grid: var(--line);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --type-display: clamp(28px, 4.5vw, 40px); --type-figure: clamp(34px, 6vw, 52px); --type-h2: 22px; --type-body: 16px; --type-label: 12px; --type-note: 12px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+.viz-label { font-size: var(--type-label); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.viz-label.hl { fill: var(--chart-annotation); font-weight: 700; }
+.viz-sub { fill: var(--muted); font-weight: 400; font-size: 11px; }
+.viz-callout line { stroke: var(--chart-context); stroke-width: 1; }
+.viz-callout.hl line { stroke: var(--chart-annotation); }
+.bump-grid line { stroke: var(--chart-grid); stroke-dasharray: 2 3; }
+.bump, .region-boxes svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bump-line path { fill: none; stroke: var(--chart-context); stroke-width: 1.6; transition: stroke .3s, stroke-width .3s; }
+.bump-line circle { fill: var(--chart-context); }
+.bump-line .viz-label { transition: fill .3s; }
+.bump-line.hl path { stroke: var(--chart-focus); stroke-width: 3.2; }
+.bump-line.hl circle { fill: var(--chart-focus); }
+.bump-line.hl .viz-label { fill: var(--chart-annotation); font-weight: 700; }
+.bump-line .bump-start { display: none; }
+.bump-line.hl .bump-start { display: inline; }
+.box rect { fill: var(--chart-context-soft); stroke: var(--chart-context); }
+.box .box-whisker { stroke: var(--chart-context); }
+.box .box-median { stroke: var(--text); stroke-width: 2.5; }
+.box.hl rect { fill: color-mix(in srgb, var(--chart-focus) 22%, transparent); stroke: var(--chart-focus); }
+.box.hl .box-whisker, .box.hl .box-median { stroke: var(--chart-annotation); }
+.region-boxes { margin: var(--space-5) 0 0; }
+.region-boxes figcaption { margin-top: var(--space-2); font-size: var(--type-note); color: var(--muted); }
+
+/* Change over time (RankingHistoryStory) + scrollytelling */
+.history-story { margin: var(--space-6) 0; }
+.history-story-lead { margin-top: var(--space-5); padding: var(--space-4); border: 1px solid var(--line); border-top: 4px solid var(--chart-focus); border-radius: var(--radius); background: var(--surface); }
+.story-eyebrow { margin: 0 0 var(--space-1); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--chart-annotation); font-variant-numeric: tabular-nums; }
+.history-story h2 { margin: 0 0 var(--space-4); max-width: 36ch; text-wrap: balance; }
+.history-figure { margin: 0; }
+.history-figure figcaption { margin-top: var(--space-3); display: grid; gap: var(--space-2); font-size: 15px; }
+.history-point { display: flex; gap: var(--space-3); align-items: baseline; }
+.history-point .story-figure { font-size: 18px; min-width: 5.5ch; }
+.scrolly { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
+.scrolly-chart { position: sticky; top: 76px; }
+.scrolly-steps { list-style: none; margin: 0; padding: 8vh 0 12vh; display: grid; gap: 22vh; }
+.scrolly-steps li { display: flex; gap: var(--space-3); align-items: baseline; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--line); background: var(--bg); border-radius: 0 10px 10px 0; opacity: .5; transition: opacity .3s, border-color .3s; }
+.scrolly-steps li.on { opacity: 1; border-left-color: var(--chart-focus); }
+@media (max-width: 800px) {
+  .scrolly { grid-template-columns: 1fr; }
+  .scrolly-chart { top: 56px; z-index: 1; background: var(--surface); padding-bottom: var(--space-2); }
+  .scrolly-steps { padding: var(--space-4) 0; gap: 40vh; }
+  .scrolly-steps li { opacity: 1; position: relative; z-index: 2; box-shadow: var(--shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrolly-chart { position: static; }
+  .scrolly-steps { gap: var(--space-3); padding: var(--space-3) 0; }
+  .scrolly-steps li { opacity: 1; }
+  .bump-line path, .bump-line .viz-label, .scrolly-steps li { transition: none; }
+}
+
+/* Typography by kind of data (requirement 8) */
+.ranking-story[data-tone="editorial"] .ranking-headline { font-family: var(--font-serif); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+.ranking-story[data-tone="editorial"] .history-story h2, .ranking-story[data-tone="editorial"] .story-discoveries li span { font-family: var(--font-serif); }
+.ranking-story[data-tone="editorial"] .story-discoveries li span { font-size: 17px; }
+.ranking-story[data-tone="precise"] .ranking-headline { font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.ranking-story[data-tone="precise"] .ranking-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+.ranking-story[data-tone="precise"] .hook-figure strong, .ranking-story[data-tone="precise"] .story-stats dd { font-feature-settings: "tnum", "zero"; }
+.bump, .region-boxes svg { max-width: 760px; }
+.bump-compact, .region-boxes svg.boxes-compact { display: none; }
+@media (max-width: 640px) {
+  .bump-wide, .region-boxes svg.boxes-wide { display: none; }
+  .bump-compact, .region-boxes svg.boxes-compact { display: block; max-width: 440px; }
+  .history-story-lead { padding: var(--space-3); margin-inline: -4px; }
+}

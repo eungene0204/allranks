@@ -7,7 +7,8 @@ import { barList, BarListView, listLayout } from "./poster-bars";
 import { artKind, PosterArt, TITLE_FONT } from "./poster-art";
 import { Backdrop, BumpArt, callout, DivergingTowerArt, posterBump, TowerArt, towerFits } from "./poster-feature";
 import { ranked } from "./format";
-import { rankingStory, rankingTakeaways, storyPeriod } from "./story";
+import { rankingLeadStory } from "./lead-story";
+import { rankingTakeaways, storyPeriod } from "./story";
 import type { Ranking } from "./types";
 
 // Tall (4:5) poster for feeds that favour portrait images: the same spec as the landscape card (poster.tsx), laid out
@@ -23,7 +24,7 @@ const TOP_ROWS = 10;
 
 const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
-export async function renderTallPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look) {
+export async function renderTallPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, snapshotOnly = false) {
   const s = look ? lookSpec(r, look) : posterSpec(r);
   if (!s) return new Response("No poster for this ranking", { status: 404 });
   const t = s.tone ?? DARK;
@@ -35,7 +36,7 @@ export async function renderTallPoster(r: Ranking, headers: Record<string, strin
   const face = layout === "bump" || layout === "dtower" ? TITLE_FONT.swarm : layout === "tower" ? TITLE_FONT.mosaic : TITLE_FONT[base];
   const objW = compact ? 190 : 0;
   const { size, lines } = fitTitle(s, TALL_W - PAD * 2 - objW, 1.5, face.charW);
-  const story = rankingStory(r);
+  const story = await rankingLeadStory(r, snapshotOnly);
   const dek = dekWords(story.text, story.focus);
   const [hero, side1, side2] = s.art.map(artUrl);
 

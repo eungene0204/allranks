@@ -58,7 +58,8 @@ export function artKind(r: Ranking): ArtKind {
 const shortKind = (r: Ranking, e: RankedEntry[]): ArtKind =>
   /^%/.test(r.unit) && e.every((x) => x.value >= 0 && x.value <= 100) ? "rings" : e.length >= 3 && e.every((x) => x.country) ? "podium" : "columns";
 
-type Props = { r: Ranking; w: number; h: number; t: Tone; s: Spec; note?: string };
+/** `focus`: entries the poster's dek is about (lead-story.ts), so the art accents the same ones; defaults to the snapshot headline. */
+type Props = { r: Ranking; w: number; h: number; t: Tone; s: Spec; note?: string; focus?: string[] };
 
 const svg = (w: number, h: number, body: string) =>
   `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`).toString("base64")}`;
@@ -66,8 +67,8 @@ const short = (text: string, max: number) => (text.length > max ? `${text.slice(
 const nameOf = (x: RankedEntry) => x.name.replace(/ — .*$/, "");
 const hex = (a: number) => Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
 /** Entries the headline is about (or #1), which take the accent. */
-const focusOf = (r: Ranking) => {
-  const f = rankingStory(r).focus;
+const focusOf = (r: Ranking, override?: string[]) => {
+  const f = override ?? rankingStory(r).focus;
   return new Set(f.length ? f : ranked(r).slice(0, 1).map((x) => x.name));
 };
 
@@ -88,7 +89,7 @@ function Tag({ x, y, anchor = "l", children, style }: { x: number; y: number; an
 
 // ── mosaic ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
-function Mosaic({ r, w, h, t, s }: Props) {
+function Mosaic({ r, w, h, t, s, focus: focusIn }: Props) {
   const e = ranked(r).filter((x) => x.value > 0);
   const total = e.reduce((a, x) => a + x.value, 0);
   const head = e.slice(0, 16);
@@ -98,7 +99,7 @@ function Mosaic({ r, w, h, t, s }: Props) {
   const items: { value: number; item: Item }[] = head.map((x) => ({ value: x.value, item: x }));
   if (restSum > 0) items.push({ value: restSum, item: { rank: 0, name: `${rest.length} others`, country: "", flag: "", value: restSum, others: rest.length } });
   const tiles = squarify(items, w, h);
-  const focus = focusOf(r);
+  const focus = focusOf(r, focusIn);
   const gap = 3;
   const shade = (i: number) => (t.light ? "#2b1d0e" : "#ffffff") + hex(0.16 - Math.min(i, 12) * 0.008);
   // Tiles take their world region (where the total sits is the message); without countries, #1 takes the accent.
@@ -214,7 +215,7 @@ function swarm(xs: number[], rad: number, maxRows: number): number[] | null {
   return rows;
 }
 
-function Swarm({ r, w, h, t, s, diverging }: Props & { diverging?: boolean }) {
+function Swarm({ r, w, h, t, s, diverging, focus: focusIn }: Props & { diverging?: boolean }) {
   const e = ranked(r);
   const vs = e.map((x) => x.value);
   const min = Math.min(...vs, diverging ? 0 : Infinity), max = Math.max(...vs, diverging ? 0 : -Infinity);
@@ -240,7 +241,7 @@ function Swarm({ r, w, h, t, s, diverging }: Props & { diverging?: boolean }) {
   }
   rows ??= order.map(() => 0);
   const pos = new Map(order.map((x, k) => [x, { px: X(x.value), py: cy + rows[k] * rad * 2.1 }]));
-  const focus = focusOf(r);
+  const focus = focusOf(r, focusIn);
   const neg = t.light ? "#c0392b" : "#ff6b6b";
   const top = new Set(e.slice(0, 10).map((x) => x.name));
   const dots = e.map((x) => {
@@ -287,7 +288,7 @@ function Swarm({ r, w, h, t, s, diverging }: Props & { diverging?: boolean }) {
 
 // ── bubbles ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-function Bubbles({ r, w, h, t, s }: Props) {
+function Bubbles({ r, w, h, t, s, focus: focusIn }: Props) {
   const e = ranked(r).filter((x) => x.value > 0).slice(0, 24);
   const maxV = e[0].value;
   const sumRel = e.reduce((a, x) => a + x.value / maxV, 0);
@@ -305,7 +306,7 @@ function Bubbles({ r, w, h, t, s }: Props) {
     }
     if (spot) placed.push({ ...spot, rr, e: x });
   }
-  const focus = focusOf(r);
+  const focus = focusOf(r, focusIn);
   const regions = [...new Set(placed.map((p) => regionOf(p.e.country)).filter(Boolean))].sort();
   const byRegion = placed.every((p) => p.e.country) && regions.length >= 2;
   const body = placed.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.rr.toFixed(1)}" fill="${byRegion ? regionColor(regionOf(p.e.country), t) + (i < 3 ? "" : "cc") : focus.has(p.e.name) ? s.accent : i < 3 ? s.accent + "aa" : (t.light ? "#2b1d0e" : "#ffffff") + hex(0.14 + 0.1 * (1 - i / placed.length))}"${i === 0 ? ` stroke="${t.ink}" stroke-width="3"` : ""}/>`).join("");
@@ -373,13 +374,13 @@ function Hero({ r, w, h, t, s }: Props) {
 
 // ── columns ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-function Columns({ r, w, h, t, s }: Props) {
+function Columns({ r, w, h, t, s, focus: focusIn }: Props) {
   const e = ranked(r).slice(0, 10);
   const max = Math.max(...e.map((x) => x.value));
   const colW = w / e.length;
   const top = 40, bottom = 64;
   const H = h - top - bottom;
-  const focus = focusOf(r);
+  const focus = focusOf(r, focusIn);
   const grey = (t.light ? "#2b1d0e" : "#ffffff") + "33";
   const body = e.map((x, i) => {
     const ch = Math.max(4, (x.value / max) * H);

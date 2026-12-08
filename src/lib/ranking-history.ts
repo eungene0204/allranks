@@ -1,6 +1,8 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { cache } from "react";
+import { historyStory, type HistoryStory } from "./history-insights.ts";
 import type { Ranking } from "./types";
 import { parseCsv } from "../../scripts/lib/csv.mts";
 
@@ -143,3 +145,19 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
     .sort((a, b) => dir * ((b.from - b.to) - (a.from - a.to)) || a.to - b.to).slice(0, 5);
   return { from: r.year - span, to: r.year, count: codes.length, risers: by(1), fallers: by(-1), source };
 }
+
+/**
+ * The change-over-time story for a ranking page, or null when the source has no comparable annual series. Never throws and
+ * never waits more than 10 s: the page streams this part (Suspense), and a slow or failing source only drops the section.
+ * Deduplicated per request with React `cache`, so the lead slot and the Discovery slot share one fetch.
+ */
+export const rankingHistoryStory = cache(async (r: Ranking): Promise<HistoryStory | null> => {
+  if (!supportsHistory(r)) return null;
+  try {
+    const series = await Promise.race([annualSeries(r), new Promise<null>((resolve) => setTimeout(() => resolve(null), 10000))]);
+    if (!series) return null;
+    return historyStory(r, series.byYear, series.scale, (code) => countryNames.get(code) ?? code);
+  } catch {
+    return null;
+  }
+});

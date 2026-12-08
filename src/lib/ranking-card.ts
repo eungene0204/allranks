@@ -11,7 +11,7 @@ export function toRankingCard(ranking: Ranking): RankingCardData {
     id, title, icon, category, year, editionYear, scope, entityType,
     entryCount: ranking.items.length,
     ...(rankingHeadline(ranking) !== ranking.title ? { headline: rankingHeadline(ranking) } : {}),
-    ...(posterUrl(ranking) ? { poster: posterUrl(ranking) } : {}),
+    ...(posterUrl(ranking) ? { poster: posterUrl(ranking, undefined, true) } : {}),
     top: ranked(ranking).slice(0, 3).map(({ name, rank, flag, logo, value }) => ({
       name, rank, flag, logo, formatted: formatValue(ranking, value),
     })),

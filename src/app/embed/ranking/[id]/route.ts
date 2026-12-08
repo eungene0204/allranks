@@ -1,7 +1,8 @@
 import { BRAND } from "@/lib/brand";
 import { getRanking } from "@/lib/data";
 import { canonicalUrl } from "@/lib/seo";
-import { rankingHeadline, storyBars, storyPeriod } from "@/lib/story";
+import { rankingLeadStory } from "@/lib/lead-story";
+import { storyBars, storyPeriod } from "@/lib/story";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -16,7 +17,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const rows = Math.min(20, Math.max(3, Number(new URL(request.url).searchParams.get("rows")) || 10));
   const url = canonicalUrl(`/ranking/${r.id}`);
   const link = `${url}?utm_source=embed&utm_medium=iframe`;
-  const bars = storyBars(r, rows).map((b) => `<li${b.hl ? ' class="hl"' : ""}>
+  const lead = await rankingLeadStory(r);
+  const bars = storyBars(r, rows, lead.focus).map((b) => `<li${b.hl ? ' class="hl"' : ""}>
       <span class="rk">${b.rank}</span>
       <span class="nm">${b.flag ? `${b.flag} ` : ""}${esc(b.name)}</span>
       <span class="tr">${b.pct === null ? "" : `<i style="width:${Math.max(b.pct, 1.5).toFixed(1)}%"></i>`}</span>
@@ -39,7 +41,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-si
 @media (max-width:420px){li{grid-template-columns:24px minmax(0,1fr) auto}.tr{display:none}}
 </style></head><body><div class="c">
 <div class="k"><span>ALLRANKS</span><span>${esc(storyPeriod(r))}</span></div>
-<h1>${esc(rankingHeadline(r))}</h1>
+<h1>${esc(lead.text)}</h1>
 <p>${esc(r.title)} · ${esc(r.unit)}</p>
 <ol>${bars}</ol>
 <footer><span>Source: ${r.source.url ? `<a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a>` : esc(r.source.name)}</span>

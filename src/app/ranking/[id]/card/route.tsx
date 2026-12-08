@@ -16,6 +16,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   return renderCard(r, {
     format,
     template: cardTemplate(q.get("template")),
+    snapshot: q.get("story") === "snapshot",
     ...(studio ? { headline: q.get("headline")?.slice(0, 160), subtitle: q.get("sub")?.slice(0, 160), rows: rows >= 1 && rows <= 20 ? rows : undefined } : {}),
   }, {
     "Cache-Control": studio && q.has("headline") ? "private, no-store" : "public, max-age=3600, s-maxage=86400",

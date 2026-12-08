@@ -43,7 +43,8 @@ export default function Studio({ ranking: r, studioKey }: { ranking?: StudioRank
 
   const cardUrl = useMemo(() => (fmt: string, download = false) => {
     if (!r) return "";
-    const p = new URLSearchParams({ format: fmt, template });
+    // The editor's default headline is the snapshot one (studio/page.tsx), so the preview must not switch to a change story.
+    const p = new URLSearchParams({ format: fmt, template, story: "snapshot" });
     if (headline.trim() && headline !== r.headline) p.set("headline", headline.trim());
     if (subtitle.trim() && subtitle !== r.subtitle) p.set("sub", subtitle.trim());
     if (rows !== "") p.set("rows", String(rows));

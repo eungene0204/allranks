@@ -19,7 +19,7 @@ export function publishedCharts() {
     const ranking = chart.date <= today ? getRanking(chart.rankingId) : undefined;
     if (!ranking || !eligible(ranking)) return [];
     const card = (format: "wide" | "square" | "portrait" | "story") =>
-      `/ranking/${encodeURIComponent(ranking.id)}/card?format=${format}&template=${chart.template}`;
+      `/ranking/${encodeURIComponent(ranking.id)}/card?format=${format}&template=${chart.template}&story=snapshot`;
     return [{ ...chart, ranking, headline: rankingHeadline(ranking), pillarName: PILLARS[chart.pillar].name, card, url: `${SITE_URL}/ranking/${encodeURIComponent(ranking.id)}` }];
   });
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import RankingHistoryStory from "@/components/RankingHistoryStory";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata, pageSchema } from "@/lib/seo";
@@ -6,12 +8,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import RankingCorrelations from "@/components/RankingCorrelations";
 import RankingComparison from "@/components/RankingComparison";
-import RankingReading, { RankingCoverage } from "@/components/RankingReading";
+import RankingReading from "@/components/RankingReading";
+import { StoryContext, StoryDiscoveries } from "@/components/RankingStory";
 import { supportsSnapshotComparison } from "@/lib/ranking-content";
 import RankingHistory from "@/components/RankingHistory";
 import RankingContext from "@/components/RankingContext";
 import RecommendedRankings from "@/components/RecommendedRankings";
-import RankingViz from "@/components/RankingViz";
+import RankingViz, { vizHighlightsFocus } from "@/components/RankingViz";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
 import { anyPosterUrl } from "@/lib/poster-spec";
@@ -20,7 +23,8 @@ import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
 import { flagEmoji, ranked } from "@/lib/format";
 import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insights";
-import { rankingCitation, rankingHeadline, rankingPlainSummary, rankingTakeaways } from "@/lib/story";
+import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSummary, rankingStory } from "@/lib/story";
+import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
 import RankingTiers from "@/components/RankingTiers";
 import ShareFollow from "@/components/ShareFollow";
@@ -30,6 +34,11 @@ import { themesForRanking } from "@/lib/themes";
 import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import { supportsHistory } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
+
+// Typography follows the kind of data (requirement 8): markets and economic figures read "precise" (tabular, compact, sans),
+// society and culture read "editorial" (serif display headline). The history block adds its own timeline styling.
+const PRECISE = new Set(["economy", "markets", "energy", "tech", "ai"]);
+const tone = (r: Ranking) => (PRECISE.has(r.category) ? "precise" : "editorial");
 
 function datasetLicense(license: string | undefined) {
   if (license === "CC BY 4.0" || /^CC BY 4\.0 \((GeoNames|Epoch AI|Our World in Data)\)$/.test(license ?? "")) {
@@ -79,19 +88,28 @@ export default async function RankingPage({ params }: Props) {
   const c = getCategory(r.category)!;
   const path = `/ranking/${r.id}`;
   const hasHistory = supportsHistory(r);
-  const takeaways = rankingTakeaways(r);
-  const headline = rankingHeadline(r);
+  const story = rankingStory(r);
+  const headlineScore = rankingInsightList(r)[0]?.score ?? 0;
+  const headline = story.text;
+  const figure = rankingHookFigure(r);
   const themes = themesForRanking(r.id);
+  const focus = vizHighlightsFocus(r) ? story.focus : [];
+  // The story order: Hook → Hero → Context → Discovery → Exploration → Sources & methodology. Each section adds something the
+  // previous one did not say; when a series has history, the movers (a change story) join Discovery instead of trailing the table.
   return (
-    <>
+    <div className="ranking-story" data-tone={tone(r)}>
       <JsonLd data={rankingSchema(r, path)} />
-      <div className="page-head">
+      <div className="page-head story-hook">
         <Breadcrumbs items={[{ name: c.name, path: `/category/${c.id}` }, { name: r.title, path }]} />
         {/* The conclusion is the headline; the ranking's own title stays inside the H1 as its kicker, so the topic keywords remain. */}
         <h1 className="ranking-h1">
           <span className="ranking-kicker">{r.title}</span>
           {headline !== r.title && <span className="ranking-headline">{headline}</span>}
         </h1>
+        {figure && <p className="hook-figure"><strong>{figure.value}</strong><span>{figure.caption}</span></p>}
+        <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
+          {hasHistory && <>{" · "}<a className="history-jump" href="#ranking-history-title">How it changed ↓</a></>}
+        </p>
       </div>
       {themes.length > 0 && <div className="meta">
         {themes.map((t) => <Link key={t.id} className="chip" href={`/themes/${t.id}`}>{t.icon} Part of the theme: {t.title} →</Link>)}
@@ -101,45 +119,37 @@ export default async function RankingPage({ params }: Props) {
             {flagEmoji(r.scope)} See all of this country’s rankings →
           </Link>
       </div>}
+      {/* When the change over time is the stronger story it leads, before the snapshot chart; it streams in (Suspense). */}
+      {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="lead" headlineScore={headlineScore} /></Suspense>}
       <figure className="ranking-hero">
         <RankingViz ranking={r} />
         <figcaption>
-          {takeaways.length > 0 && <section className="ranking-takeaways" aria-labelledby="takeaways-title">
-            <h2 id="takeaways-title">Key takeaways</h2>
-            <ul>{takeaways.map((line) => <li key={line}>{line}</li>)}</ul>
-          </section>}
-          <p className="muted ranking-hero-meta">Reference: {r.asOf ?? r.year} · Unit: {r.unit} · {r.items.length} listed entries.
-            {hasHistory && <>{" "}<a className="history-jump" href="#ranking-history-title">See how this changed year by year ↓</a></>}
-          </p>
+          {focus.length > 0 && <p className="ranking-hero-meta">Highlighted: {focus.join(", ")}. Every other entry is grey.</p>}
           <SourceLine ranking={r} />
         </figcaption>
       </figure>
       <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r)} />
-      <section className="ranking-summary" aria-labelledby="ranking-summary-title">
-        <h2 id="ranking-summary-title">At a glance</h2>
+        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r, undefined, true)} />
+      <StoryContext ranking={r}>
         <p>
           {rankingSummary(r)} The data come from{" "}
           {r.source.url ? <a href={r.source.url}>{r.source.name}</a> : r.source.name}.
         </p>
-      </section>
+        {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
+      </StoryContext>
+      <StoryDiscoveries ranking={r} />
+      {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
       <RankingTiers ranking={r} />
+      <RankingDivergence ranking={r} />
+      <RankingCorrelations ranking={r} />
       {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} period={r.asOf ?? String(r.year)} />}
       <RankingTable ranking={r} />
       {hasHistory && <RankingHistory id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
       {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit }} />}
-      <RankingDivergence ranking={r} />
-
-      {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <section className="ranking-summary" aria-labelledby="rock-reading-title">
-        <h2 id="rock-reading-title">How to read this list</h2>
-        <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>
-      </section>}
-      <RankingCoverage ranking={r} />
-      <RankingCorrelations ranking={r} />
-      <RankingReading ranking={r} />
       <RankingContext ranking={r} />
+      <RankingReading ranking={r} />
       <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />
       <RecommendedRankings ranking={r} />
-    </>
+    </div>
   );
 }

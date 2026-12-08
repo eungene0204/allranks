@@ -159,11 +159,12 @@ export const posterSpec = (r: Ranking): Spec | undefined => SPECS[r.id] ?? (isPo
  *  `tall` gives the 1080×1350 portrait version (poster-tall.tsx). */
 export type PosterFormat = "tall" | "og";
 
-export function posterUrl(r: Ranking, format?: PosterFormat): string | undefined {
+/** `snapshot`: for images shown next to the snapshot headline as text (see lead-story.ts). */
+export function posterUrl(r: Ranking, format?: PosterFormat, snapshot = false): string | undefined {
   const spec = posterSpec(r);
   if (!spec) return undefined;
   const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, spec, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
-  return `/ranking/${r.id}/poster?${format ? `f=${format}&` : ""}v=${v}`;
+  return `/ranking/${r.id}/poster?${format ? `f=${format}&` : ""}${snapshot ? "story=snapshot&" : ""}v=${v}`;
 }
 
 // Group posters ("You may also like" and other card grids): any ranking can get a poster whose chart, colours and
@@ -236,17 +237,17 @@ export function lookSpec(r: Ranking, look: Look): Spec {
   return { ...PALETTES[look.palette], chart: look.chart, art: look.art, a, b, under, over };
 }
 
-export function lookPosterUrl(r: Ranking, look: Look): string {
+export function lookPosterUrl(r: Ranking, look: Look, snapshot = false): string {
   const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, look, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
-  return `/ranking/${r.id}/poster?k=${look.chart}&p=${look.palette}&a=${look.art.join(",")}&v=${v}`;
+  return `/ranking/${r.id}/poster?k=${look.chart}&p=${look.palette}&a=${look.art.join(",")}${snapshot ? "&story=snapshot" : ""}&v=${v}`;
 }
 
 /** Poster for any ranking: its own design when it has one, else a look chosen for it alone (share bar download and
  *  the image attached to X posts). `tall` gives the 1080×1350 version. */
-export function anyPosterUrl(r: Ranking, format?: PosterFormat): string | undefined {
+export function anyPosterUrl(r: Ranking, format?: PosterFormat, snapshot = false): string | undefined {
   if (!r.items.length) return undefined;
-  const own = posterUrl(r, format);
+  const own = posterUrl(r, format, snapshot);
   if (own) return own;
   const look = groupLooks([r]).get(r.id);
-  return look && `${lookPosterUrl(r, look)}${format ? `&f=${format}` : ""}`;
+  return look && `${lookPosterUrl(r, look, snapshot)}${format ? `&f=${format}` : ""}`;
 }

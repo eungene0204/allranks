@@ -43,6 +43,19 @@ description: 랭킹 페이지 상단 시각화(지도·트리맵·대륙별 막�
 (`per day`·`per year`는 총량의 기간 표기라 무시). 판정이 틀리면 **단위 문자열 규칙(`TOTAL`/`RATIO`/`MONEY`/`PER_THOUSAND`)을 고친다** — 같은 예외가 여럿이면 규칙, 한 건이면 `VIZ_OVERRIDES`.
 `scatter` 짝은 `VIZ_PAIRS`(id → x축 랭킹 id)에만 손으로 등록하며 **현재 비어 있다**. 랭킹 페이지는 그 랭킹 자신의 값을 그려야 하므로(인터넷 이용률 페이지에 GDP 축이 나오면 주제에서 벗어난다) 사용자가 요청하지 않는 한 쌍을 추가하지 않는다. 등록했다면 짝 랭킹이 사라질 때 그림도 사라지니 함께 확인한다.
 
+## 대표 차트 밖의 보조 차트 (pickViz가 고르지 않음)
+
+| 차트 | 컴포넌트 | 나오는 조건 | 위치 |
+| --- | --- | --- | --- |
+| 범프/슬로프 | `viz/Bump.tsx` (+ `HistoryScrolly` 스크롤리텔링) | `supportsHistory` 랭킹에서 원자료 연도별 시계열의 비교 가능한 연도가 있을 때. 두 연도뿐이면 자연히 슬로프 차트 | 변화 인사이트 점수가 스냅샷 헤드라인보다 높으면 Hook 바로 아래(정적 차트), 아니면 Discovery(스크롤리텔링) |
+| 지역별 박스플롯 | `viz/RegionBoxes.tsx` | 세계 국가 랭킹, 30개 이상, 양적·수준 값, 대표 차트가 `strip`·`regions`·`dots`가 아닐 때(이미 지역 분포를 보여 주므로) | In context |
+| 순위 괴리 슬로프 | `RankingDivergence.tsx` | `RANK_PAIRS` 큐레이션 쌍 | Discovery |
+
+- SVG 텍스트 차트는 **넓은(680)·좁은(360~380) 두 레이아웃**을 그리고 640px에서 CSS로 바꾼다(모바일에서 글자 ~12px 유지).
+- 직접 라벨은 `viz/Annotation.tsx`를 쓴다: SVG 차트는 `Label`·`Callout`·`spread`, HTML 차트(지도·분포·버블·산점도)는 `NoteLabel`(마크 안) + `NoteAnchor`(점 좌표). 강조 상태는 마크 그룹의 `.hl` 클래스로 둔다(스크롤리텔링이 옮길 수 있게).
+- 축 눈금에 단위를 반복하지 않는다: `tickUnit()`(src/lib/scale.ts)이 짧은 단위만 마지막 눈금에 붙이고 나머지는 캡션에 둔다.
+- 색 토큰: `--chart-focus`(헤드라인 대상), `--chart-context`(나머지), `--chart-annotation`(강조 글자), `--chart-neg`. 순위가 높다고 긍정색을 쓰지 않는다.
+
 ## 절차
 
 1. **랭킹의 성격을 먼저 말로 적는다.** "이 숫자의 요점은 비중 / 지리 패턴 / 분포 / 방향성 / 집중도 / 리더 중 무엇인가?"

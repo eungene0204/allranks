@@ -19,7 +19,8 @@ for (const r of rankings.filter(isPublic)) {
   if (r.id === "internet-users") r.title = "Internet Use by Country";
   const article = buildRankingArticle(r, context);
   const paragraphs = article.sections.flatMap((section) => section.paragraphs);
-  if (article.sections.length < 5 || paragraphs.some((paragraph) => !paragraph.trim())) failures.push(`${r.id}: incomplete explanation`);
+  // Measure, use & limits, preparation: the findings live in the page's story sections (article.findings).
+  if (article.sections.length < 3 || paragraphs.some((paragraph) => !paragraph.trim())) failures.push(`${r.id}: incomplete explanation`);
   if (!article.references.length || !article.references.some((source) => source.url === r.source.url)) failures.push(`${r.id}: source attribution missing`);
   if (!paragraphs.some((paragraph) => paragraph.includes(r.title))) failures.push(`${r.id}: indicator-specific context missing`);
   if (!paragraphs.some((paragraph) => paragraph.includes(r.unit))) failures.push(`${r.id}: unit missing`);
@@ -27,7 +28,7 @@ for (const r of rankings.filter(isPublic)) {
     const code = decodeURIComponent(r.source.url.split("/indicator/")[1].split(/[?#]/)[0]);
     if (!definitions.indicators[code]) failures.push(`${r.id}: official indicator metadata missing for ${code}`);
   } else if (!article.sourceAccess) failures.push(`${r.id}: source accessibility record missing`);
-  const body = paragraphs.join("\n");
+  const body = [...paragraphs, ...article.findings].join("\n");
   const hash = createHash("sha256").update(body).digest("hex");
   if (hashes.has(hash)) failures.push(`${r.id}: identical article body to ${hashes.get(hash)}`);
   hashes.set(hash, r.id);

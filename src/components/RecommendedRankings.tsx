@@ -16,7 +16,8 @@ export default function RecommendedRankings({ ranking: r }: { ranking: Ranking }
   // Each card gets an infographic poster; rankings without their own design share one look plan, so the six differ.
   const own = picks.flatMap((o) => { const s = posterUrl(o) ? posterSpec(o) : undefined; return s ? [s] : []; });
   const looks = groupLooks(picks.filter((o) => !posterUrl(o)), own);
-  const poster = (o: Ranking) => posterUrl(o) ?? lookPosterUrl(o, looks.get(o.id)!);
+  // story=snapshot: the alt text and card show the snapshot headline, so the image must too.
+  const poster = (o: Ranking) => posterUrl(o, undefined, true) ?? lookPosterUrl(o, looks.get(o.id)!, true);
   return (
     <section className="also-like" aria-labelledby="also-like-title">
       <h2 id="also-like-title">You may also like</h2>

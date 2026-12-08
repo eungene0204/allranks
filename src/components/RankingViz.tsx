@@ -26,6 +26,10 @@ export default function RankingViz({ ranking }: { ranking: Ranking }) {
   );
 }
 
+const FOCUS_AWARE = new Set(["map", "treemap", "bars", "waffle", "strip", "histogram", "podium"]);
+/** True when the hero chart is drawn and colours the headline's entries by name (the regions bar colours a region instead) (so a caption may say they are highlighted). */
+export const vizHighlightsFocus = (ranking: Ranking) => ranking.unit !== "rank position" && FOCUS_AWARE.has(pickViz(ranking) ?? "");
+
 // Every chart colours only the entries the page headline is about (rankingStory().focus); the rest stay grey.
 function Picture({ ranking }: { ranking: Ranking }) {
   const { focus } = rankingStory(ranking);
