@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ShareFollow from "@/components/ShareFollow";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -80,6 +81,7 @@ export default async function ColumnPage({ params }: Props) {
           <p><Link href="/editorial-policy">Editorial process and corrections</Link></p>
         </div>
       </article>
+      <ShareFollow path={path} title={column.title} />
     </>
   );
 }

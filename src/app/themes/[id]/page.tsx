@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import ShareFollow from "@/components/ShareFollow";
 import { getReadingGuide } from "@/lib/reading-guides";
 import { canonicalUrl, pageMetadata, pageSchema } from "@/lib/seo";
 import { publishedThemes, themeContent } from "@/lib/theme-content";
@@ -57,6 +58,7 @@ export default async function ThemePage({ params }: Props) {
       <h2 id="theme-guides-title">Before you compare</h2>
       <ul>{guides.map((g) => <li key={g.id}><Link href={`/guides/${g.id}`}>{g.title}</Link> — {g.question}</li>)}</ul>
     </section>}
+    <ShareFollow path={path} title={theme.title} />
     <p className="source"><Link href="/themes">All themes →</Link></p>
   </>;
 }

@@ -23,6 +23,7 @@ export default function RankingCard({ ranking: r }: { ranking: RankingCardData }
       </span>
       <h3 className="card-title" title={r.title}>{r.title}</h3>
       <FreshnessBadge year={r.year} editionYear={r.editionYear} />
+      {r.headline && <p className="card-headline">{r.headline}</p>}
       <ol>
         {r.top.map((t) => (
           <li key={t.name}>

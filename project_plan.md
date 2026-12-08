@@ -1,5 +1,7 @@
 # AllRanks 프로젝트 계획
 
+2026-12-08: 외부 점검에서 홈 본문에 시각화·테마·공유 장치가 잘 드러나지 않는다는 지적을 받았다. 원인은 Daily Chart와 Themes 섹션이 지구본과 국가 디렉터리(HTML 약 4만 자) 뒤에 있던 배치였다. 히어로 바로 아래로 "Today’s chart + Theme series + Follow AllRanks" 블록을 올렸다. 랭킹 카드에는 결론 한 줄을 넣었고, 랭킹·가이드·테마·컬럼 하단에 공유(링크 복사·X·LinkedIn·Reddit·Email)와 RSS 구독 블록을 붙였다.
+
 2026-12-08: Visual Capitalist 대비 보완 5개 포인트를 [실행 계획](docs/vc-gap-plan.md)으로 정리하고 W1~W5를 구현했다. 랭킹 상세에 상위권 vs 하위권(격차 점 분포 + 대륙 구성), Copy summary·Cite 복사, 총량 vs 1인당 순위 괴리(큐레이션 6쌍), 1년·5년 순위 등락(World Bank·OWID 원자료)을 넣었다. 랭킹 묶음 `/themes`(AI 인프라, 부와 생활비, 고령화와 노동)도 추가했다. 뉴스레터는 발송 서비스 결정 대기로 보류했다.
 
 2026-12-08: 홈 헤더를 “World rankings. Compare countries.”에서 “See the world through its rankings.”로 바꾸고, 홈 메타 제목·설명과 기본 공유 이미지를 같은 톤으로 맞췄다.
@@ -192,6 +194,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 홈 첫 화면 재배치(`home-feature`: 오늘의 차트·테마 시리즈·RSS 구독), 랭킹 카드 결론 한 줄(`RankingCardData.headline`), 상세·가이드·테마·컬럼 하단 `ShareFollow`(공유 + RSS). 로컬 데스크톱·모바일 렌더링 확인. |
 | 2026-12-08 | 순위 괴리 기울기 차트에 모바일 전용 간결 레이아웃(`divergence-slope-compact`, 640px 이하)을 추가해 글자를 약 7px → 13px로 키움. 데스크톱 차트는 그대로. |
 | 2026-12-08 | VC 대비 보완 계획(`docs/vc-gap-plan.md`) 작성 및 W1~W5 구현: `RankingTiers`(상위 10 vs 하위 10), `RankingShare`의 Copy summary·Cite, `RankingDivergence`(`src/lib/rank-pairs.ts` 6쌍), `RankingMovers`(`/api/ranking-movers/<id>?span=1|5`), 테마 묶음 `/themes`·`/themes/<id>`(`src/lib/themes.ts` 3개, 홈·푸터·사이트맵·랭킹 칩 연결, `data:validate`에서 ID 검사). 로컬 개발 서버에서 대표 랭킹 7개·테마 4쪽 HTTP 200과 데스크톱·모바일 렌더링을 확인. |
 | 2026-12-08 | 연도별 변화 차트의 나라 전환을 끊김 없는 보간 애니메이션으로 바꾸고(이전 데이터 유지·캐시), 점 왜곡을 고치고, 나라 선택 드롭다운 여백을 늘림. |

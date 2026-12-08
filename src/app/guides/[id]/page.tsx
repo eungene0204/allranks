@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import EconomicComparison from "@/components/EconomicComparison";
 import JsonLd from "@/components/JsonLd";
+import ShareFollow from "@/components/ShareFollow";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { allRankings, getRanking } from "@/lib/data";
 import { GUIDE_REVIEWED_AT, READING_GUIDES, getReadingGuide, guideForRanking } from "@/lib/reading-guides";
@@ -47,5 +48,6 @@ export default async function GuidePage({ params }: Props) {
         <p>Found a problem? <Link href="/about#contact">Send the page, the disputed statement and a supporting source.</Link></p>
       </div>
     </article>
+    <ShareFollow path={path} title={guide.title} />
   </>;
 }

@@ -22,6 +22,7 @@ import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insigh
 import { rankingCitation, rankingHeadline, rankingPlainSummary, rankingTakeaways } from "@/lib/story";
 import { canonicalUrl } from "@/lib/seo";
 import RankingTiers from "@/components/RankingTiers";
+import ShareFollow from "@/components/ShareFollow";
 import RankingDivergence from "@/components/RankingDivergence";
 import RankingMovers from "@/components/RankingMovers";
 import { themesForRanking } from "@/lib/themes";
@@ -133,6 +134,7 @@ export default async function RankingPage({ params }: Props) {
       <RankingCorrelations ranking={r} />
       <RankingReading ranking={r} />
       <RankingContext ranking={r} />
+      <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />
       <RecommendedRankings ranking={r} />
     </>
   );

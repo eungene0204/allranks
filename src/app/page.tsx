@@ -8,7 +8,8 @@ import { publishedCharts } from "@/lib/charts";
 import DailyChartCard from "@/components/DailyChartCard";
 import FooterFaq from "@/components/FooterFaq";
 import ReadingGuideCards from "@/components/ReadingGuideCards";
-import { publishedThemes } from "@/lib/theme-content";
+import { publishedThemes, themeRankings } from "@/lib/theme-content";
+import { FollowBlock } from "@/components/ShareFollow";
 import SearchForm from "@/components/SearchForm";
 import GlobeExplorer from "@/components/GlobeExplorer";
 import RandomRankingCards from "@/components/RandomRankingCards";
@@ -29,6 +30,7 @@ export default function HomePage() {
   // The first screen leads with a handful of widely searched rankings; the rest stay in the popular grid below.
   const keyRankings = KEY_RANKING_IDS.map((id) => rankings.find((r) => r.id === id)).filter((r) => r !== undefined).map(toRankingCard);
   const keyIds = new Set(keyRankings.map((r) => r.id));
+  const today = publishedCharts()[0];
   return (
     <>
       <section className="hero center home-hero" aria-labelledby="home-headline">
@@ -37,6 +39,31 @@ export default function HomePage() {
         </h1>
         <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, drawn as maps, charts and stories — each traced to its original source and reference year.</p>
         <SearchForm hero />
+      </section>
+
+
+      {/* Above the fold: today's graphic and the theme series, so the page opens on a visual story rather than a list. */}
+      <section className="home-feature" aria-label="Today on AllRanks">
+        {today && <div className="home-feature-chart">
+          <div className="reading-guides-heading columns-heading">
+            <h2 id="home-daily-chart-title">Today’s chart</h2>
+            <Link href="/charts">All daily charts →</Link>
+          </div>
+          <DailyChartCard chart={today} priority />
+        </div>}
+        <div className="home-feature-side">
+          <div className="reading-guides-heading columns-heading">
+            <h2 id="home-themes-title">Theme series</h2>
+            <Link href="/themes">All themes →</Link>
+          </div>
+          <ol className="home-theme-list">{publishedThemes().map((t) => <li key={t.id}>
+            <Link href={`/themes/${t.id}`}>
+              <span className="theme-icon" aria-hidden="true">{t.icon}</span>
+              <span><strong>{t.title}</strong><span className="muted">{t.dek}</span><span className="home-theme-count">{themeRankings(t).length} rankings read together →</span></span>
+            </Link>
+          </li>)}</ol>
+          <FollowBlock compact />
+        </div>
       </section>
 
       <div className="home-explore">
@@ -76,26 +103,6 @@ export default function HomePage() {
           <li key={code}><Link href={`/country/${code}`} prefetch={false}>{name}</Link></li>
         ))}</ul>
       </details>
-
-      {(() => { const today = publishedCharts()[0]; return today && <section className="home-daily-chart" aria-labelledby="home-daily-chart-title">
-        <div className="reading-guides-heading columns-heading">
-          <h2 id="home-daily-chart-title">Daily Chart</h2>
-          <Link href="/charts">All daily charts →</Link>
-        </div>
-        <DailyChartCard chart={today} />
-      </section>; })()}
-
-      <section className="home-themes" aria-labelledby="home-themes-title">
-        <div className="reading-guides-heading columns-heading">
-          <h2 id="home-themes-title">Themes</h2>
-          <Link href="/themes">All themes →</Link>
-        </div>
-        <div className="theme-grid">{publishedThemes().map((t) => <Link key={t.id} className="theme-card" href={`/themes/${t.id}`}>
-          <span className="theme-icon" aria-hidden="true">{t.icon}</span>
-          <h3>{t.title}</h3>
-          <p>{t.dek}</p>
-        </Link>)}</div>
-      </section>
 
       <ReadingGuideCards limit={3} />
 
