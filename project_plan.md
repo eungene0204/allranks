@@ -199,6 +199,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-08 | 사람용 RSS 버튼 제거: Follow 블록의 RSS 3종 버튼과 `/charts`·`/columns`의 RSS 링크를 없애고 X·Daily Chart 아카이브·Themes만 남김(10-21 푸터 RSS 제거 결정과 일치). 피드와 `<head>` 자동 발견은 유지하고 `/charts`에 `charts/feed.xml` 자동 발견 추가. |
 | 2026-12-08 | 이미지·임베드에 시계열 스토리 반영: `lead-story.ts`의 `rankingLeadStory`가 스냅샷과 시계열 중 점수가 높은 문장을 골라 포스터(가로·세로·OG 미리보기)·공유 카드·임베드 헤드라인과 강조 항목에 씀. 같은 이미지가 스냅샷 헤드라인 글 옆에 놓이는 곳(홈 카드, You may also like, Daily Chart, Studio, X 첨부)은 `?story=snapshot`으로 문장을 맞춤. 지도·분포·버블·산점도의 HTML 직접 라벨을 `viz/Annotation.tsx`의 `NoteLabel`/`NoteAnchor`로 통일(`.map-name`·`.strip-note` CSS 제거). |
 | 2026-12-08 | 비주얼 스토리텔링 P1·P2: 시계열 인사이트(`history-insights.ts`: 1위 교체·연속 1위·상승/하락 1위·상위 10 교체·중앙값 추이, 양 끝 연도 공통 국가로 재계산·동점은 공동 순위)가 스냅샷 헤드라인과 점수 경쟁해 이기면 Hook 아래에 범프/슬로프 차트로, 아니면 Discovery에 스크롤리텔링으로 표시(Suspense 스트리밍, 10초 상한). 지역별 박스플롯, 공통 직접 라벨 `viz/Annotation.tsx`, 차트·간격·글자 디자인 토큰, 경제·시장은 precise·사회·문화는 editorial(세리프) 톤, 분포·히스토그램 축 눈금의 단위 반복 제거. WDI 8개 랭킹의 잘못 파싱된 단위(`including construction` 등)를 `current/constant LCU`로 수정. |
 | 2026-12-08 | 비주얼 스토리텔링 P0: 결정론적 인사이트 엔진 `src/lib/insight-engine.ts`(Data Profiler → 후보 추출 → 점수)로 헤드라인을 고르고, 랭킹 상세를 Hook(헤드라인+핵심 수치)→Hero→In context(중앙값·중간 50%·범위)→What stands out→탐색→Sources & methodology 순으로 재구성. Key takeaways·At a glance·What this comparison includes와 해설의 결과·사용법 섹션 중복 제거. 자국 통화(LCU) 금액의 배수·상하위 중앙값·상관 비교 차단, 총량의 "중앙값의 N배" 금지. `npm run insights:check`(prebuild)가 문장 속 수치를 원자료로 재계산해 대조. 헤드라인 475/3,476개 변경. |

@@ -18,7 +18,6 @@ export default function ColumnsPage() {
         <div className="crumbs"><Link href="/">Home</Link> / Columns</div>
         <h1>Columns</h1>
         <p>AllRanks explains what published rankings show and how their methods affect the comparison.</p>
-        <p><Link href="/columns/feed.xml">Subscribe via RSS</Link></p>
       </header>
       <ColumnCards columns={publishedColumns()} heading="h2" />
     </>
