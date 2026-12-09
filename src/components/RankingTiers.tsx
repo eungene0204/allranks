@@ -1,4 +1,5 @@
 import { ranked } from "@/lib/format";
+import { rankingEntity } from "@/lib/entity";
 import { skewScale } from "@/lib/scale";
 import { rankingTiers, type Tier } from "@/lib/tiers";
 import type { Ranking } from "@/lib/types";
@@ -63,6 +64,6 @@ export default function RankingTiers({ ranking: r }: { ranking: Ranking }) {
       <RegionBar tier={p.top} size={p.size} />
       <RegionBar tier={p.bottom} size={p.size} />
     </div>
-    <p className="comparison-note">Medians of the first and last {p.size} of {p.total} listed entries, from the table below. Regions are continents from AllRanks’ country list. First place follows the table’s sort order, which is not always the better outcome, and position alone does not explain why a country is there.</p>
+    <p className="comparison-note">Medians of the first and last {p.size} of {p.total} listed {rankingEntity(r).many}, from the table below. Regions are continents from AllRanks’ country list. First place follows the table’s sort order, which is not always the better outcome, and position alone does not explain why a country is there.</p>
   </section>;
 }

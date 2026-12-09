@@ -92,12 +92,19 @@ export function chartCoverage(r: Ranking): { shown: number; excluded: number; no
   return { shown, excluded: zero + negative, note };
 }
 
+export const ORDINAL_UNIT = /^((world )?rank( position)?|chart position|1=highest performer|average league-table position)$/i;
+/** Values that are positions or labels, not amounts (editorial picks, chart positions, "Rank", one row per year): no magnitude to compare. */
+export const isOrdinal = (r: Pick<Ranking, "unit">) => ORDINAL_UNIT.test(r.unit.trim()) || /^year$/i.test(r.unit.trim());
+
 /** The visualization to show for this ranking, or null when the list is too short to draw anything useful. */
 export function pickViz(r: Ranking): VizKind | null {
   const o = VIZ_OVERRIDES[r.id];
   if (o) return o;
   const n = r.items.length;
   if (n < 5) return null;
+  // Positions are not amounts: no bar, dot or area may give them a length. The table carries the order; a long list of things
+  // in countries still gets the "where the entries are" bubbles (a count per country, not a size from the rank).
+  if (isOrdinal(r)) return (r.multi || rankingEntity(r).inCountries) && n >= 15 ? "bubbles" : null;
   if (r.entityType) return "bars";
   if (VIZ_PAIRS[r.id] && !r.scope && !r.multi) return "scatter";
   if (r.items.some((i) => i.value < 0)) return n >= 10 ? "diverging" : null;

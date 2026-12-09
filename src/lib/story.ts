@@ -6,7 +6,7 @@ import { applyPolish, type PolishEntry } from "./headline-polish.ts";
 import { formatValue, ranked } from "./format";
 import { rankingInsights } from "./insights";
 import type { RankedEntry, Ranking } from "./types";
-import { discoveryInsights, extractInsights, isOrdinal, type Insight } from "./insight-engine.ts";
+import { discoveryInsights, entityNoun, extractInsights, isOrdinal, type Insight } from "./insight-engine.ts";
 
 // The "story" layer of a ranking page: a headline that says what the numbers mean, three takeaways and
 // the bars used by share cards and embeds. Like insights.ts, every word is computed from the ranking's own
@@ -87,7 +87,7 @@ export function rankingPlainSummary(r: Ranking, url: string, rows = 5): string {
     `${r.title} (${period(r)})`,
     rankingHeadline(r) !== r.title ? rankingHeadline(r) + "." : "",
     ...top,
-    `Unit: ${r.unit}. ${r.items.length} listed entries.`,
+    `Unit: ${r.unit}. ${r.items.length} listed ${entityNoun(r)}.`,
     `Source: ${r.source.name}${r.source.url ? ` (${r.source.url})` : ""}`,
     `Chart and full table: ${url}`,
   ].filter(Boolean).join("\n");

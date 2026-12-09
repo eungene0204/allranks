@@ -1,3 +1,4 @@
+import { rankingEntity } from "@/lib/entity";
 import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
@@ -39,7 +40,7 @@ export default function Regions({ ranking: r, focus = [] }: { ranking: Ranking; 
               <div className="rg-head">
                 <i className={tone(p.name)} />
                 <b>{p.name}</b>
-                <span className="muted">{fmtPct(p.value)} · {p.xs.length} {p.xs.length === 1 ? "entry" : "entries"}</span>
+                <span className="muted">{fmtPct(p.value)} · {p.xs.length} {p.xs.length === 1 ? rankingEntity(r).one : rankingEntity(r).many}</span>
               </div>
               <div className="rg-top">
                 {p.xs.slice(0, 3).map((x) => (

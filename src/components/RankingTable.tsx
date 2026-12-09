@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { currentPin, subscribePin } from "@/lib/pin";
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 import Mark from "./Mark";
@@ -9,12 +10,15 @@ import RankBadge from "./RankBadge";
 const LOG_BAR_FLOOR = 10_000_000;
 const INITIAL_ROWS = 20;
 
-export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
+/** `noun`: what the rows are, plural (src/lib/entity.ts), passed from the server so the client bundle skips the country list. */
+export default function RankingTable({ ranking: r, noun = "entries" }: { ranking: Ranking; noun?: string }) {
   const [filter, setFilter] = useState("");
   const [reversed, setReversed] = useState(false);
   const [byName, setByName] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const all = useMemo(() => ranked(r), [r]);
+  // The reader's pinned country (PinCountry) stays visible, outlined, even while the table is collapsed to its first rows.
+  const pin = useSyncExternalStore(subscribePin, currentPin, () => "");
   const max = Math.max(...all.map((x) => x.value));
 
   const positionOnly = r.unit === "rank position";
@@ -28,7 +32,7 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
 
   return (
     <section className="ranking-full" aria-labelledby="full-ranking-title">
-      <h2 id="full-ranking-title">Full ranking · {all.length} entries</h2>
+      <h2 id="full-ranking-title">Full ranking · {all.length} {all.length === 1 ? "entry" : noun}</h2>
       <div className="toolbar">
         <input
           type="search"
@@ -61,7 +65,7 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
                   (Math.log10(max) - Math.log10(LOG_BAR_FLOOR))) * 100
               : (x.value / max) * 100;
           return (
-            <tr className={positionOnly ? "row row-position-only" : "row"} key={x.name} hidden={collapsed && i >= INITIAL_ROWS}>
+            <tr className={positionOnly ? "row row-position-only" : "row"} key={x.name} hidden={collapsed && i >= INITIAL_ROWS && !(pin && x.country === pin)} data-country={x.country || undefined}>
               <td><RankBadge rank={x.rank} /></td>
               <th scope="row" className="name">
                 {x.logo ? <Mark icon="" logo={x.logo} /> : ((!r.scope && !r.entityType) || r.entityType === "bank") && <span>{x.flag}</span>}
@@ -69,7 +73,7 @@ export default function RankingTable({ ranking: r }: { ranking: Ranking }) {
                   <span className="name-text" title={x.name}>
                     {x.name}
                   </span>
-                  {x.detail && <span className="muted row-detail">{x.detail}</span>}
+                  {x.detail && <span className="muted row-detail" title={x.detail}>{x.detail}</span>}
                 </span>
                 {x.logo && ((!r.scope && !r.entityType) || r.entityType === "bank") && <span className="muted">{x.flag}</span>}
               </th>

@@ -29,6 +29,8 @@ import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSum
 import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
 import RankingTiers from "@/components/RankingTiers";
+import PinCountry from "@/components/PinCountry";
+import { rankingGlance } from "@/lib/glance";
 import ShareFollow from "@/components/ShareFollow";
 import RankingDivergence from "@/components/RankingDivergence";
 import RankingMovers from "@/components/RankingMovers";
@@ -91,6 +93,7 @@ export default async function RankingPage({ params }: Props) {
   const path = `/ranking/${r.id}`;
   const hasHistory = supportsHistory(r);
   const story = rankingStory(r);
+  const glance = rankingGlance(r);
   const headlineScore = rankingInsightList(r)[0]?.score ?? 0;
   const headline = story.text;
   // The waffle chart opens with the same share in large type; printing it twice in a row is repetition, not emphasis.
@@ -116,6 +119,13 @@ export default async function RankingPage({ params }: Props) {
         {figure && <p className="hook-figure"><strong>{figure.value}</strong><span>{figure.caption}</span></p>}
         <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
         </p>
+        {/* At a glance: #1, the median and the gap, then the reader's pinned country on the same terms (src/lib/glance.ts). */}
+        {glance && <dl className="glance" aria-label="At a glance">
+          <div><dt>#1</dt><dd>{glance.leader.value}</dd><span>{glance.leader.name}</span></div>
+          <div><dt>Median</dt><dd>{glance.median}</dd><span>half of the {glance.n} {glance.noun} are above, half below</span></div>
+          <div><dt>Gap</dt><dd className="glance-gap">{glance.gap}</dd><span>{glance.gapLabel}</span></div>
+        </dl>}
+        {glance?.rows && <PinCountry rows={glance.rows} n={glance.n} noun={glance.noun} />}
         {/* Story first, then the tools: readers who want the data jump straight to it (requirement: Story vs Explore). */}
         <nav className="story-nav" aria-label="On this page">
           <a href="#story">Story</a>
@@ -157,7 +167,7 @@ export default async function RankingPage({ params }: Props) {
       <RankingDivergence ranking={r} />
       <p id="explore" className="section-eyebrow">Explore the data</p>
       {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} period={r.asOf ?? String(r.year)} />}
-      <RankingTable ranking={r} />
+      <RankingTable ranking={r} noun={entityNoun(r)} />
       {hasHistory && <RankingHistory measure={classifySemantics(r).confidence >= LOW_CONFIDENCE ? classifySemantics(r).measure : null} id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
       {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}
       <RankingCorrelations ranking={r} />

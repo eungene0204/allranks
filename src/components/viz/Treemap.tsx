@@ -3,6 +3,7 @@ import { formatValue, ranked } from "@/lib/format";
 import { squarify } from "@/lib/treemap";
 import type { Ranking } from "@/lib/types";
 import { chartCoverage } from "@/lib/viz";
+import { rankingEntity } from "@/lib/entity";
 
 const SHOWN = 40; // tiles beyond this are merged into one "Other" tile
 const W = 100;
@@ -31,16 +32,20 @@ export default function Treemap({ ranking: r, focus = [] }: { ranking: Ranking; 
           // The entries the headline is about carry the accent; every other tile stays grey.
           const shade = t.other ? "none" : focus.includes(t.name) ? "hl" : "";
           const style = { left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${wp}%`, height: `${hp}%` };
-          const label = wp >= 5.5 && hp >= 9;
+          // A name is drawn only where it fits whole (13px bold ≈ 7.8px a character, plus padding): on every screen when it fits a
+          // 343px phone plot, on wide screens only (.wide-only) when it fits a 600px plot, otherwise not at all (the tooltip has it).
+          const need = ((!r.scope && t.flag ? 3 : 0) + t.name.length) * 7.8 + 16;
+          const fits = (px: number) => (wp / 100) * px >= need;
+          const label = wp >= 5.5 && hp >= 9 && fits(600);
           const body = (
             <>
               {label ? (
                 <>
-                  <b>{!r.scope && t.flag ? `${t.flag} ` : ""}{t.name}</b>
-                  {hp >= 20 && wp >= 8 && <span>{pct(t.value)}</span>}
+                  <b className={fits(343) ? undefined : "wide-only"}>{!r.scope && t.flag ? `${t.flag} ` : ""}{t.name}</b>
+                  {hp >= 20 && wp >= 8 && <span className={fits(343) ? undefined : "wide-only"}>{pct(t.value)}</span>}
                 </>
               ) : (
-                wp >= 3.5 && hp >= 7 && !r.scope && t.flag && <b>{t.flag}</b>
+                wp >= 3.5 && hp >= 7 && !r.scope && t.flag && (wp / 100) * 600 >= 30 && <b className={(wp / 100) * 343 >= 30 ? undefined : "wide-only"}>{t.flag}</b>
               )}
             </>
           );
@@ -57,7 +62,8 @@ export default function Treemap({ ranking: r, focus = [] }: { ranking: Ranking; 
         })}
       </div>
       <figcaption className="viz-cap">
-        Each tile’s area is its share of the combined total of {formatValue(r, total)} ({e.length} entries). {focus.length > 0 && ` Highlighted: ${focus.join(", ")}.`}
+        {/* "Highlighted: …" is said once, under the chart (src/app/ranking/[id]/page.tsx). */}
+        Each tile’s area is its share of the combined total of {formatValue(r, total)}{chartCoverage(r).note ? "" : ` (${e.length} ${rankingEntity(r).many})`}.
         {rest.length > 0 && ` The smallest ${rest.length} are merged into one grey tile.`}
         {chartCoverage(r).note && ` ${chartCoverage(r).note}`}
       </figcaption>

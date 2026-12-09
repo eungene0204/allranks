@@ -22,10 +22,6 @@ export function StoryContext({ ranking: r, children }: { ranking: Ranking; child
   const implication = rankingInsightList(r)[0]?.implication;
   const numeric = (p.kind === "quantity" || p.kind === "level") && p.n >= 5 && p.distinct > 2;
   const fmt = (v: number) => formatValue(r, v);
-  const [a] = p.entries;
-  // The "#1 vs. median" tile only when no headline or Discovery line already compares the leader with the median.
-  const shown = [rankingInsightList(r)[0], ...rankingDiscoveries(r)].map((i) => i?.kind);
-  const leaderTile = !shown.some((k) => k === "median-multiple" || k === "median-gap");
   // A mean far above the median means a few very large values: say which figure describes a typical entry.
   const skewed = numeric && p.kind === "quantity" && p.median > 0 && p.mean / p.median >= 1.5;
   return <section className="ranking-summary story-context" aria-labelledby="ranking-summary-title">
@@ -34,12 +30,10 @@ export function StoryContext({ ranking: r, children }: { ranking: Ranking; child
     {implication && <p className="story-implication"><strong>What it means:</strong> {implication}.</p>}
     {reading && <p className="story-reading">{reading}</p>}
     {numeric && <dl className="story-stats">
-      <div><dt>Median</dt><dd>{fmt(p.median)}</dd><span>half of the {p.n} entries are above, half below</span></div>
       <div><dt>Middle half</dt><dd>{fmt(p.q1)} <small>to</small> {fmt(p.q3)}</dd><span>from the 25th to the 75th percentile</span></div>
       <div><dt>Full range</dt><dd>{fmt(p.min)} <small>to</small> {fmt(p.max)}</dd><span>lowest to highest listed value</span></div>
-      {p.top3Share > 0
-        ? <div><dt>Top 3 share</dt><dd>{Math.round(p.top3Share * 100)}<small>%</small></dd><span>of the listed total</span></div>
-        : leaderTile && p.kind === "quantity" && !p.additive && a.value > 0 && p.median > 0 && <div><dt>#1 vs. median</dt><dd>{times(r.order === "asc" ? p.median / a.value : a.value / p.median)}<small>×</small></dd><span>{a.name}</span></div>}
+      {/* #1, the median and the gap between them are in the "At a glance" strip at the top (src/lib/glance.ts). */}
+      {p.top3Share > 0 && <div><dt>Top 3 share</dt><dd>{Math.round(p.top3Share * 100)}<small>%</small></dd><span>of the listed total</span></div>}
     </dl>}
     {/* Box plot by region for world country lists, unless the hero chart already shows the regional distribution. */}
     {numeric && isCountryList(r) && p.n >= 30 && !["strip", "regions", "dots"].includes(pickViz(r) ?? "") && <RegionBoxes ranking={r} rows={p.entries} />}

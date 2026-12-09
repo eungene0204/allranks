@@ -1,3 +1,4 @@
+import { rankingEntity } from "@/lib/entity";
 import Link from "next/link";
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
@@ -39,7 +40,7 @@ export default function Diverging({ ranking: r }: { ranking: Ranking }) {
         })}
       </div>
       <figcaption className="viz-cap">
-        The {Math.min(SIDE, order.length)} highest and {Math.min(SIDE, order.length)} lowest of {e.length} entries; {below === 0 ? "none is below zero" : `${below} ${below === 1 ? "is" : "are"} below zero`}. Bars to the left of the line are negative.
+        The {Math.min(SIDE, order.length)} highest and {Math.min(SIDE, order.length)} lowest of {e.length} {rankingEntity(r).many}; {below === 0 ? "none is below zero" : `${below} ${below === 1 ? "is" : "are"} below zero`}. Bars to the left of the line are negative.
       </figcaption>
     </figure>
   );

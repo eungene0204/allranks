@@ -1,5 +1,6 @@
 import { formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
+import { rankingEntity } from "@/lib/entity";
 import { chartCoverage } from "@/lib/viz";
 import { nameInText } from "@/lib/insight-engine";
 
@@ -62,7 +63,7 @@ export default function Waffle({ ranking: r, focus }: { ranking: Ranking; focus?
         </ul>
       </div>
       <figcaption className="viz-cap">
-        Each square is 1% of the combined total of {formatValue(r, total)} ({e.length} entries), filled from the top-ranked entry down.{chartCoverage(r).note && ` ${chartCoverage(r).note}`}
+        Each square is 1% of the combined total of {formatValue(r, total)}{chartCoverage(r).note ? "" : ` (${e.length} ${rankingEntity(r).many})`}, filled from the top-ranked entry down.{chartCoverage(r).note && ` ${chartCoverage(r).note}`}
       </figcaption>
     </figure>
   );

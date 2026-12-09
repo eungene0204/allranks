@@ -40,10 +40,13 @@ export async function renderCard(r: Ranking, o: CardOptions, headers: Record<str
   const pad = wide ? 52 : 72;
   const lead = await rankingLeadStory(r, o.snapshot);
   const headline = short(o.headline?.trim() || lead.text, wide ? 90 : 120);
-  const subtitle = short(o.subtitle?.trim() || `${r.title} · ${r.unit}`, wide ? 95 : 70);
+  // Wraps to a second line rather than cutting the unit mid-word; the cap only guards against runaway titles.
+  const subtitle = short(o.subtitle?.trim() || `${r.title} · ${r.unit}`, wide ? 95 : 130);
+  // A subtitle past ~62 characters wraps on the 1080px formats: one bar row gives up its room so nothing is squeezed.
+  const twoLineSub = !wide && subtitle.length > 62;
   const domain = SITE_URL.replace(/^https?:\/\//, "");
 
-  const body = o.template === "leader" ? <Leader r={r} wide={wide} focus={lead.focus} rows={o.rows ?? (o.format === "portrait" ? 5 : o.format === "story" ? 10 : 3)} /> : <Bars r={r} wide={wide} focus={lead.focus} rows={o.rows ?? CARD_FORMATS[o.format].rows} />;
+  const body = o.template === "leader" ? <Leader r={r} wide={wide} focus={lead.focus} rows={o.rows ?? (o.format === "portrait" ? 5 : o.format === "story" ? 10 : 3)} /> : <Bars r={r} wide={wide} focus={lead.focus} rows={o.rows ?? CARD_FORMATS[o.format].rows - (twoLineSub ? 1 : 0)} />;
 
   return new ImageResponse(
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", padding: pad, background: BRAND.paper, color: BRAND.ink, fontFamily: "Inter" }}>

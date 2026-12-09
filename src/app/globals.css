@@ -162,6 +162,16 @@ h2.section { font-size: 20px; margin: 40px 0 14px; letter-spacing: -.02em; }
 .card-row .card-body > .tag { padding-right: 0; min-height: 0; }
 .card.card-row h3.card-title { font-size: 26px; line-height: 1.2; height: auto; -webkit-line-clamp: 3; line-clamp: 3; letter-spacing: -.015em; transition: color .15s; }
 .card-row .card-headline { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--muted); -webkit-line-clamp: 3; line-clamp: 3; }
+.card-top3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13px; }
+.card-top3 li { display: grid; grid-template-columns: 1.4em minmax(0, 13em) minmax(40px, 1fr) auto; align-items: center; gap: 8px; color: var(--muted); }
+.card-top3 li:not(:has(.ct-track)) { grid-template-columns: 1.4em minmax(0, 1fr) auto; }
+.card-top3 .ct-rank { text-align: right; font-variant-numeric: tabular-nums; }
+.card-top3 .ct-name { overflow-wrap: anywhere; line-height: 1.25; color: var(--text); }
+.card-top3 .ct-track { height: 8px; }
+.card-top3 .ct-track i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--gray); }
+.card-top3 li.hl .ct-track i { background: var(--bar); }
+.card-top3 li.hl .ct-name { font-weight: 700; }
+.card-top3 .ct-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); white-space: nowrap; }
 .card-row .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .card-row .card-meta .freshness-badge { align-self: center; }
 @media (max-width: 640px) {
@@ -324,7 +334,9 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .row:first-child { border-top: 0; }
 .row .name { font-weight: 600; display: flex; gap: 8px; align-items: center; min-width: 0; }
 .row .name-block { display: grid; min-width: 0; line-height: 1.25; }
-.row .name-text, .row .name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The entry's name wraps instead of being cut (a long university or company name is the row's point); the detail line stays one line. */
+.row .name-text { white-space: normal; overflow-wrap: anywhere; }
 .row .row-detail { font-size: 12px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row .track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .row .fill { height: 100%; background: var(--bar); border-radius: 99px; transition: width .4s; }
@@ -399,7 +411,8 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .hb { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .hb li { display: grid; grid-template-columns: 2em minmax(110px, 220px) 1fr; gap: 10px; align-items: center; font-size: 14px; }
 .hb-rank { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-.hb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Names wrap instead of being cut: the highlighted entry is the one a reader must be able to read in full. */
+.hb-name { line-height: 1.2; overflow-wrap: anywhere; }
 .hb-name a:hover { text-decoration: underline; }
 .hb-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .hb-track i { display: block; height: 14px; border-radius: 0 3px 3px 0; background: var(--gray); flex: none; }
@@ -490,6 +503,8 @@ a.strip-dot:hover, a.strip-dot:focus-visible { outline: 2px solid var(--text); o
 .viz-note.t { bottom: calc(100% + var(--note-gap)); left: 50%; translate: -50% 0; }
 .viz-note.b { top: calc(100% + var(--note-gap)); left: 50%; translate: -50% 0; }
 .viz-note.hl { z-index: 3; font-size: 12px; }
+/* Names placed only for a wide plot (src/lib/labels.ts placeLabelsResponsive) would collide on a phone. */
+@media (max-width: 640px) { .viz-note.wide-only, .tm-tile .wide-only { display: none; } }
 .viz-note.hl b { color: var(--chart-annotation); font-weight: 700; }
 .rank-map-plot { position: relative; aspect-ratio: 2 / 1; }
 .rank-map-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -1241,3 +1256,33 @@ a.pd-card:hover { border-color: var(--accent); }
 .home-finding-list > li:has(.figure-mark), .theme-findings li:has(.figure-mark) { align-items: flex-start; }
 .story-implication { font-size: 17px; line-height: 1.5; margin: 0 0 12px; max-width: 70ch; }
 .story-implication strong { font-weight: 600; }
+
+/* At a glance (src/lib/glance.ts): #1, the median and the gap, under the headline. */
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; max-width: 760px; }
+.glance > div { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.glance dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.glance dd { margin: 3px 0 2px; font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.glance dd.glance-gap { font-size: 16px; }
+.glance span { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .glance { grid-template-columns: minmax(0, 1fr); gap: 8px; } .glance > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); column-gap: 10px; align-items: baseline; } .glance span { grid-column: 2; } }
+
+/* The reader's pinned country (src/components/PinCountry.tsx): an outline in the chart and table, never the accent colour. */
+.pin-country { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; max-width: 760px; font-size: 14px; }
+.pin-country label { display: flex; align-items: center; gap: 8px; }
+.pin-label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.pin-country select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); max-width: 15em; }
+.pin-result { margin: 0 !important; flex: 1 1 18em; line-height: 1.45; }
+.pin-clear { margin-left: 8px; font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+/* Hero view tabs (src/components/HeroTabs.tsx). */
+.hero-tablist { display: flex; gap: 4px; margin: 0 0 12px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); width: fit-content; max-width: 100%; overflow-x: auto; }
+.hero-tablist button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.hero-tablist button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.hero-tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hero-table table { width: 100%; max-width: 640px; }
+.hero-table th, .hero-table td { padding: 7px 10px; text-align: left; border-top: 1px solid var(--line); font-size: 14px; }
+.hero-table thead th { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+.hero-table tbody th { font-weight: 500; }
+.hero-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-table tr.hl th, .hero-table tr.hl td { font-weight: 700; }
+.hero-table tr.hl th { color: var(--chart-annotation, var(--accent)); }

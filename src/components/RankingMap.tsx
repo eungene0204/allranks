@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { countryCoords } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
-import { placeLabels } from "@/lib/labels";
+import { placeLabelsResponsive } from "@/lib/labels";
 import { mapAssetUrl, mapShapes, MAP_H, MAP_W, projectPoint } from "@/lib/map";
 import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
@@ -40,11 +40,11 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
     const p = c && projectPoint(c.lat, c.lng);
     return p ? [{ x, p }] : [];
   });
-  const sides = placeLabels(
+  // 343px is the plot on a 375px phone: names that only fit on a wide map are hidden there. The headline's subject is always labelled.
+  const sides = placeLabelsResponsive(
     anchored.map(({ x, p }) => ({ x: p[0], y: p[1], r: 0, text: x.name })),
     { w: MAP_W, h: MAP_H },
-    // 343px is the plot on a 375px phone: names near the right edge are placed to the left.
-    { hideCrowded: true, minScale: 343 / MAP_W },
+    { minScale: 343 / MAP_W, wideScale: 600 / MAP_W, keep: (i) => focus.includes(anchored[i].x.name) },
   );
 
   return (
@@ -76,10 +76,10 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
         {anchored.map(({ x, p }, i) => {
           // The headline's subject is always labelled, with its value, even where the map is crowded.
           const hl = focus.includes(x.name);
-          const side = sides[i] || (hl ? (p[0] > MAP_W * 0.7 ? "l" : "r") : null);
+          const { side, wide } = sides[i];
           return side ? (
             <NoteAnchor key={x.country} left={`${(p[0] / MAP_W) * 100}%`} top={`${(p[1] / MAP_H) * 100}%`}>
-              <NoteLabel side={side} hl={hl} name={x.name} value={hl ? headlineValue(r, x.value) : undefined} />
+              <NoteLabel side={side} hl={hl} wideOnly={wide} name={x.name} value={hl ? headlineValue(r, x.value) : undefined} />
             </NoteAnchor>
           ) : null;
         })}

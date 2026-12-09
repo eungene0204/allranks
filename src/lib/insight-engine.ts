@@ -2,7 +2,8 @@ import { editorialProfile } from "./editorial-profiles.ts";
 import { formatInText, parseFormatted, ranked, type NumberFormat } from "./format.ts";
 import { rankingEntity } from "./entity.ts";
 import type { RankedEntry, Ranking } from "./types";
-import { isAdditive, topShare } from "./viz.ts";
+import { isAdditive, isOrdinal, ORDINAL_UNIT, topShare } from "./viz.ts";
+export { isOrdinal, ORDINAL_UNIT };
 import { analysisPolicy, classifySemantics, LOW_CONFIDENCE, type SemanticType } from "./semantics.ts";
 
 // The deterministic story engine behind every ranking headline, hook figure and "Discovery" line.
@@ -15,7 +16,6 @@ import { analysisPolicy, classifySemantics, LOW_CONFIDENCE, type SemanticType } 
 
 export type CountryLookup = (code: string) => { name: string; region: string; independent?: boolean } | undefined;
 
-export const ORDINAL_UNIT = /^((world )?rank( position)?|chart position|1=highest performer|average league-table position)$/i;
 const NOT_A_QUANTITY = /rank|score|index|rating|performer|celsius|fahrenheit/i;
 // Ratios between two growth rates, returns or changes ("2.1× the growth of…") read as nonsense, so these never get "N×".
 const NO_MULTIPLE = /growth|change|increase|decrease|decline|inflation|interest|yield|return|balance/i;
@@ -44,8 +44,6 @@ export const entityNoun = (r: Ranking) => rankingEntity(r).many;
 /** One row, for "the typical athlete". */
 export const singularNoun = (r: Ranking) => rankingEntity(r).one;
 
-/** Values that are positions or labels, not amounts (editorial picks, chart positions, "Rank", one row per year): no magnitude to compare. */
-export const isOrdinal = (r: Pick<Ranking, "unit">) => ORDINAL_UNIT.test(r.unit.trim()) || /^year$/i.test(r.unit.trim());
 
 /** What kind of number this is — decides which findings are allowed at all (requirement: no misleading arithmetic). */
 export type ValueKind =

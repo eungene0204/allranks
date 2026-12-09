@@ -21,6 +21,7 @@ description: 랭킹 페이지 상단 시각화(지도·트리맵·대륙별 막�
 | --- | --- | --- | --- | --- |
 | 1 | `VIZ_OVERRIDES`에 id가 있음 | 지정값 | 규칙으로 못 잡는 예외 | – |
 | 2 | 5개 미만 | 없음 | | |
+| 2 | 값이 순위·차트 위치·연도(`isOrdinal`) | 없음, 나라 중복 목록 15개 이상만 `bubbles` | 순위는 크기가 아니므로 막대·점·면적이 길이를 지어낸다. 표와 쏠림 요약으로 보여준다 | qs-universities, billboard |
 | 3 | `VIZ_PAIRS`에 id가 있음 (세계) | `scatter` | 관련 있는 두 랭킹을 한 화면에 — 관계와 예외 국가가 보임 | life-expectancy ↔ gdp-per-capita |
 | 4 | 값이 0 아래로 내려감 (≥10개) | `diverging` | 0 기준 방향성. 위·아래 극단 7개씩 | inflation, net-migration |
 | 5 | `scope`(지역 랭킹): 8개 미만 | 없음 | 비교할 항목이 너무 적음 | |
@@ -42,6 +43,10 @@ description: 랭킹 페이지 상단 시각화(지도·트리맵·대륙별 막�
 "합산 가능"은 `isAdditive(unit)`: 단위에 billion/million/tonnes/people… 가 있고 `per`·`%`·`rate`·`years`·`index` 등 비율 표지가 없어야 한다
 (`per day`·`per year`는 총량의 기간 표기라 무시). 판정이 틀리면 **단위 문자열 규칙(`TOTAL`/`RATIO`/`MONEY`/`PER_THOUSAND`)을 고친다** — 같은 예외가 여럿이면 규칙, 한 건이면 `VIZ_OVERRIDES`.
 `scatter` 짝은 `VIZ_PAIRS`(id → x축 랭킹 id)에만 손으로 등록하며 **현재 비어 있다**. 랭킹 페이지는 그 랭킹 자신의 값을 그려야 하므로(인터넷 이용률 페이지에 GDP 축이 나오면 주제에서 벗어난다) 사용자가 요청하지 않는 한 쌍을 추가하지 않는다. 등록했다면 짝 랭킹이 사라질 때 그림도 사라지니 함께 확인한다.
+
+## 히어로 탭 (`RankingViz.tsx`의 `heroViews`)
+
+대표 차트가 첫 탭이고, 같은 행에 정직한 보기만 뒤에 붙는다: 막대(`barsDraw` — 순위·음수·예/아니오 제외, 대표가 이미 bars·podium이면 생략) → 지도(값이 있는 국가 목록 10개 이상, 대표가 map이면 생략) → 표(Top 10). 대표 차트가 없으면 탭도 없다. 기준 국가 Pin(`PinCountry`)은 `a[href="/country/XX"]`와 `tr[data-country]`에 테두리를 그리므로, 새 시각화도 국가 마크를 `/country/` 링크로 감싸면 Pin이 자동으로 적용된다.
 
 ## 대표 차트 밖의 보조 차트 (pickViz가 고르지 않음)
 

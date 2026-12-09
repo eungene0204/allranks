@@ -66,7 +66,9 @@ export type RankingCardData = Pick<Ranking, "id" | "title" | "icon" | "category"
   headline?: string;
   /** Versioned poster image URL, set only for popular / latest rankings (src/lib/poster-spec.ts). */
   poster?: string;
-  top: { name: string; rank: number; flag: string; formatted: string; logo?: string }[];
+  /** The first three rows. `pct`: bar length as a share of #1's value (null for positions, negatives or yes/no: no bar);
+   *  `hl`: the headline's entry, drawn in the accent; `formatted` is empty when the value is only a position. */
+  top: { name: string; rank: number; flag: string; formatted: string; logo?: string; pct: number | null; hl: boolean }[];
 };
 
 /** One row per ranking: the country's best position there, who holds it, and how many entries it has in it. */

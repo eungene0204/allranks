@@ -102,7 +102,7 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
     const top = [...counts].sort((p, q) => q[1] - p[1]).slice(0, 3).filter(([, n]) => n > 1);
     if (top.length) {
       const part = ([code, n]: [string, number]) => `${countryOf(code)?.name ?? code} (${n})`;
-      out.push(`${part(top[0]).replace(/ \((\d+)\)$/, " leads with $1")} of the ${e.length} entries${top.length > 1 ? `, followed by ${list(top.slice(1).map(part))}` : ""}.`);
+      out.push(`${part(top[0]).replace(/ \((\d+)\)$/, " leads with $1")} of the ${e.length} ${rankingEntity(r).many}${top.length > 1 ? `, followed by ${list(top.slice(1).map(part))}` : ""}.`);
     }
   }
 

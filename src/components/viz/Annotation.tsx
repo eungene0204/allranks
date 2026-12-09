@@ -42,8 +42,9 @@ export function spread(ys: number[], gap: number, min: number, max: number): num
 
 export type NoteSide = "r" | "l" | "t" | "b";
 
-export function NoteLabel({ side, hl = false, name, value, gap }: { side: NoteSide; hl?: boolean; name: ReactNode; value?: string; gap?: number }) {
-  return <span className={`viz-note ${side}${hl ? " hl" : ""}`} style={gap === undefined ? undefined : ({ "--note-gap": `${gap}px` } as React.CSSProperties)}>
+/** `wideOnly`: the label fits only on a wide screen (src/lib/labels.ts placeLabelsResponsive) and is hidden on a phone. */
+export function NoteLabel({ side, hl = false, name, value, gap, wideOnly = false }: { side: NoteSide; hl?: boolean; name: ReactNode; value?: string; gap?: number; wideOnly?: boolean }) {
+  return <span className={`viz-note ${side}${hl ? " hl" : ""}${wideOnly ? " wide-only" : ""}`} style={gap === undefined ? undefined : ({ "--note-gap": `${gap}px` } as React.CSSProperties)}>
     {hl ? <b>{name}</b> : name}{value && <> {value}</>}
   </span>;
 }

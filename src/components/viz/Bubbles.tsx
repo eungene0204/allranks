@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { countryInfo, countryCoords } from "@/lib/data";
 import { ranked } from "@/lib/format";
-import { placeLabels } from "@/lib/labels";
+import { placeLabelsResponsive } from "@/lib/labels";
 import { mapAssetUrl, mapShapes, MAP_H, MAP_W, projectPoint } from "@/lib/map";
 import type { Ranking } from "@/lib/types";
 import type { CSSProperties } from "react";
@@ -22,10 +22,11 @@ export default function Bubbles({ ranking: r }: { ranking: Ranking }) {
   if (dots.length < 2) return null;
   const radius = (n: number) => 5 + 7 * Math.sqrt(n);
   const lead = dots.slice(0, 6);
-  const sides = placeLabels(
+  // Crowded names stay hover-only (the legend below lists the six largest); names that fit only on a wide map hide on a phone.
+  const sides = placeLabelsResponsive(
     dots.map((d) => ({ x: d.p[0], y: d.p[1], r: radius(d.xs.length), text: `${d.flag} ${d.name} · ${d.xs.length}` })),
     { w: MAP_W, h: MAP_H },
-    { minScale: 343 / MAP_W },
+    { minScale: 343 / MAP_W, wideScale: 600 / MAP_W, keep: (i) => i === 0 },
   );
 
   return (
@@ -51,7 +52,7 @@ export default function Bubbles({ ranking: r }: { ranking: Ranking }) {
               aria-label={tip}
               style={{ left: `${(x / MAP_W) * 100}%`, top: `${(y / MAP_H) * 100}%`, width: `${size}%`, "--z": dots.length - i } as CSSProperties}
             >
-              {sides[i] && <NoteLabel side={sides[i]} name={`${d.flag} ${d.name} · ${d.xs.length}`} />}
+              {sides[i].side && <NoteLabel side={sides[i].side!} wideOnly={sides[i].wide} name={`${d.flag} ${d.name} · ${d.xs.length}`} />}
             </Link>
           );
         })}
