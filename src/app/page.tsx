@@ -5,7 +5,7 @@ export const metadata = pageMetadata(HOME_TITLE, "World rankings drawn as maps, 
 
 import { columnDateLabel, columnPath, publishedColumns } from "@/lib/columns";
 import RankingCard from "@/components/RankingCard";
-import { FrontFeature, FrontLabel, FrontLead, FrontRow } from "@/components/HomeFront";
+import { FrontFeature, FrontLabel, FrontLead, FrontRow, FrontTile } from "@/components/HomeFront";
 import { publishedCharts } from "@/lib/charts";
 import FooterFaq from "@/components/FooterFaq";
 import ReadingGuideCards from "@/components/ReadingGuideCards";
@@ -54,22 +54,23 @@ export default function HomePage() {
         <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, drawn as maps, charts and stories — each traced to its original source and reference year.</p>
       </section>
 
-      {/* Three columns: the newest rankings, today's chart as the lead story, and the popular ones. */}
+      {/* Two parts: today's chart as the lead with two more stories under it, and a numbered "Latest" index beside it;
+          the popular rankings run underneath as a strip of tiles. */}
       <section className="front" aria-label="Front page">
-        <div className="front-col front-latest" aria-labelledby="home-latest-title">
-          <FrontLabel id="home-latest-title" title="Latest" href="/latest" />
-          {latestCards[0] && <FrontLead r={latestCards[0]} />}
-          <ol className="front-list">{latestCards.slice(1, 6).map((r) => <FrontRow key={r.id} r={r} />)}</ol>
-        </div>
-        <div className="front-col front-main" aria-labelledby="home-daily-chart-title">
+        <div className="front-main" aria-labelledby="home-daily-chart-title">
           <FrontLabel id="home-daily-chart-title" title="Today’s chart" href="/charts" more="All daily charts" />
           {today ? <FrontFeature chart={today} /> : latestCards[6] && <FrontLead r={latestCards[6]} />}
           <ol className="front-list">{latestCards.slice(today ? 6 : 7, 9).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
         </div>
-        <div className="front-col front-popular" aria-labelledby="home-popular-title">
-          <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
-          <ol className="front-list">{popularCards.map((r) => <FrontRow key={r.id} r={r} />)}</ol>
+        <div className="front-latest" aria-labelledby="home-latest-title">
+          <FrontLabel id="home-latest-title" title="Latest" href="/latest" />
+          <ol className="front-list front-index">{latestCards.slice(0, 6).map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
         </div>
+      </section>
+
+      <section className="popular-strip" aria-labelledby="home-popular-title">
+        <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
+        <ol className="tile-grid">{popularCards.map((r, i) => <FrontTile key={r.id} r={r} n={i + 1} />)}</ol>
       </section>
 
       {/* The series band: theme reports, read across several rankings. */}

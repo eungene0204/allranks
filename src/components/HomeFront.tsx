@@ -10,11 +10,11 @@ import type { RankingCardData } from "@/lib/types";
 
 const DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-/** A section label on a rule, with an optional "all" link. */
+/** A section label: an accent tab, a serif title and an optional "all" link. */
 export function FrontLabel({ id, title, href, more = "All" }: { id: string; title: string; href?: string; more?: string }) {
   return (
     <div className="front-label">
-      <h2 id={id}>{title}</h2>
+      <h2 id={id}><span className="front-label-tab" aria-hidden="true" />{title}</h2>
       {href && <Link href={href}>{more} →</Link>}
     </div>
   );
@@ -55,15 +55,29 @@ export function FrontLead({ r }: { r: RankingCardData }) {
 }
 
 /** A list item: small poster on the left, category and title on the right. `wide` gives the poster more room. */
-export function FrontRow({ r, wide = false }: { r: RankingCardData; wide?: boolean }) {
+export function FrontRow({ r, wide = false, n }: { r: RankingCardData; wide?: boolean; n?: number }) {
   return (
     <li className={wide ? "front-row wide" : "front-row"}>
       <Link href={`/ranking/${r.id}`} prefetch={false}>
+        {n !== undefined && <span className="front-num" aria-hidden="true">{String(n).padStart(2, "0")}</span>}
         <Poster r={r} />
         <span className="front-row-text">
           <Kicker r={r} />
           <h3>{r.title}</h3>
         </span>
+      </Link>
+    </li>
+  );
+}
+
+/** A popular ranking as a tile: poster on top with its place in the popularity order stamped on the corner. */
+export function FrontTile({ r, n }: { r: RankingCardData; n: number }) {
+  return (
+    <li className="front-tile">
+      <Link href={`/ranking/${r.id}`} prefetch={false}>
+        <span className="front-tile-img"><Poster r={r} /><span className="front-stamp" aria-hidden="true">No. {n}</span></span>
+        <Kicker r={r} />
+        <h3>{r.title}</h3>
       </Link>
     </li>
   );
