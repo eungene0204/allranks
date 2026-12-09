@@ -261,11 +261,32 @@ export function anyPosterUrl(r: Ranking, format?: PosterFormat, snapshot = false
  *  differ in chart as well as colours and objects. `snapshot`: images shown beside the snapshot headline. */
 export function gridPosterUrls(rankings: Ranking[], snapshot = true): Map<string, string> {
   const drawable = rankings.filter((r) => r.items.length);
-  const own = drawable.flatMap((r) => { const s = posterUrl(r) ? posterSpec(r) : undefined; return s ? [s] : []; });
-  const looks = groupLooks(drawable.filter((r) => !posterUrl(r)), own);
   const charts = planArtKinds(drawable);
+  // A ranking keeps its own design unless the card before it has the same background (two AI
+  // rankings, say, both drawn in the AI category's plum): then it takes a look whose background differs from both neighbours.
+  const colours = (s: Pick<Spec, "accent" | "tone">) => (s.tone ?? DARK).bg;
+  const own = new Map(drawable.flatMap((r) => { const s = posterUrl(r) ? posterSpec(r) : undefined; return s ? [[r.id, s] as const] : []; }));
+  const keep = new Set<string>();
+  let prev: string | undefined;
+  for (const r of drawable) {
+    const s = own.get(r.id);
+    const c = s && colours(s);
+    if (c && c !== prev) keep.add(r.id);
+    prev = c ?? "look";
+  }
+  const looks = groupLooks(drawable.filter((r) => !keep.has(r.id)), drawable.flatMap((r) => keep.has(r.id) ? [own.get(r.id)!] : []));
+  // Neighbours' colours win over the grid-wide spread: a look never matches the card above or below it.
+  const shown: (string | undefined)[] = drawable.map((r) => keep.has(r.id) ? colours(own.get(r.id)!) : undefined);
+  drawable.forEach((r, i) => {
+    const look = looks.get(r.id);
+    if (!look) return;
+    const near = new Set([shown[i - 1], shown[i + 1]]);
+    const palette = [...PALETTES.keys()].map((k) => (look.palette + k) % PALETTES.length).find((k) => !near.has(colours(PALETTES[k]))) ?? look.palette;
+    looks.set(r.id, { ...look, palette });
+    shown[i] = colours(PALETTES[palette]);
+  });
   return new Map(drawable.map((r) => {
-    const base = posterUrl(r, undefined, snapshot) ?? lookPosterUrl(r, looks.get(r.id)!, snapshot);
+    const base = keep.has(r.id) ? posterUrl(r, undefined, snapshot)! : lookPosterUrl(r, looks.get(r.id)!, snapshot);
     const chart = charts.get(r.id);
     return [r.id, chart && chart !== artKinds(r)[0] ? `${base}&g=${chart}` : base];
   }));

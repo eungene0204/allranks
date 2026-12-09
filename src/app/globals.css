@@ -172,6 +172,8 @@ h2.section { font-size: 20px; margin: 40px 0 14px; letter-spacing: -.02em; }
 .card-top3 .ct-track i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--gray); }
 .card-top3 li.hl .ct-track i { background: var(--bar); }
 .card-top3 li.hl .ct-name { font-weight: 700; }
+.card-top3:has(.ct-gap) li { grid-template-columns: 1.4em minmax(0, 1fr) auto 4.5em; }
+.card-top3 .ct-gap { font-size: .92em; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .card-top3 .ct-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); white-space: nowrap; }
 .card-row .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .card-row .card-meta .freshness-badge { align-self: center; }
@@ -1289,7 +1291,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .hero-table tr.hl th { color: var(--chart-annotation, var(--accent)); }
 
 /* Home front page (src/components/HomeFront.tsx): a publisher's layout — intro line, three columns, series band, feed + sidebar. */
-.home-intro { padding: 4px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.home-intro { padding: 4px 0 8px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
 .home-intro h1 { margin: 0; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; letter-spacing: -.03em; }
 .home-intro h1 em { font-style: normal; color: var(--accent); }
 .home-intro p { margin: 0; font-size: 14px; color: var(--muted); max-width: 46em; }
