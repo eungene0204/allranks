@@ -60,7 +60,7 @@ export type Ranking = RankingFile;
 export type RankedEntry = { rank: number; name: string; country: string; flag: string; value: number; logo?: string; detail?: string };
 
 /** Only the values rendered by a ranking preview card. */
-export type RankingCardData = Pick<Ranking, "id" | "title" | "icon" | "category" | "year" | "editionYear" | "scope" | "entityType"> & {
+export type RankingCardData = Pick<Ranking, "id" | "title" | "icon" | "category" | "year" | "editionYear" | "scope" | "entityType" | "updatedAt"> & {
   entryCount: number;
   /** One-sentence conclusion from the ranking's rows (src/lib/story.ts), omitted when it would only repeat the title. */
   headline?: string;

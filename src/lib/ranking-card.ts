@@ -7,10 +7,10 @@ import type { Ranking, RankingCardData } from "./types";
 /** Format previews before crossing the server/client boundary. `poster` defaults to the ranking's own design;
  *  toRankingCards gives every card a poster chosen for the whole list so neighbouring cards differ. */
 export function toRankingCard(ranking: Ranking, poster = posterUrl(ranking, undefined, true)): RankingCardData {
-  const { id, title, icon, category, year, editionYear, scope, entityType } = ranking;
+  const { id, title, icon, category, year, editionYear, scope, entityType, updatedAt } = ranking;
   const bars = storyBars(ranking, 3);
   return {
-    id, title, icon, category, year, editionYear, scope, entityType,
+    id, title, icon, category, year, editionYear, scope, entityType, updatedAt,
     entryCount: ranking.items.length,
     ...(rankingHeadline(ranking) !== ranking.title ? { headline: rankingHeadline(ranking) } : {}),
     ...(poster ? { poster } : {}),

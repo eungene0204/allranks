@@ -46,13 +46,7 @@ export default function Header() {
           <img src="/brand/logo-r-c-512.png" alt="" width={36} height={36} />
           All<span>Ranks</span>
         </Link>
-        <nav className="nav" aria-label="Main navigation">
-          {CATEGORIES.map((c) => (
-            <Link key={c.id} href={`/category/${c.id}`} className={active === c.id ? "active" : undefined}>
-              {c.icon} {c.name}
-            </Link>
-          ))}
-        </nav>
+        <span className="header-spacer" />
         <div className="header-search-wrap" ref={searchWrap}>
           <button className="header-search-toggle" type="button" aria-label={searchOpen ? "Close search" : "Open search"}
             aria-expanded={searchOpen} aria-controls="header-search-panel" onClick={() => setSearchOpen((open) => !open)}>
@@ -66,6 +60,16 @@ export default function Header() {
           </div>}
         </div>
         <ThemeToggle />
+      </div>
+      {/* Second row: the categories, like a publisher's section bar; scrolls sideways on a phone. */}
+      <div className="header-cats">
+        <nav className="nav wrap" aria-label="Main navigation">
+          {CATEGORIES.map((c) => (
+            <Link key={c.id} href={`/category/${c.id}`} className={active === c.id ? "active" : undefined}>
+              {c.name}
+            </Link>
+          ))}
+        </nav>
       </div>
     </header>
   );
