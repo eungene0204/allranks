@@ -19,6 +19,8 @@ export default function PinCountry({ rows, n, noun }: { rows: PinRow[]; n: numbe
       {row && (
         <style>{`.ranking-hero a[href="/country/${row.code}"]{outline:2px solid var(--text);outline-offset:1px;border-radius:3px}
 .ranking-hero a[href="/country/${row.code}"] use{stroke:var(--text);stroke-width:2.5px}
+.ranking-tiers circle[data-country="${row.code}"]{stroke:var(--text);stroke-width:2.5px;r:7px}
+.divergence-slope [data-country="${row.code}"]{opacity:1;font-weight:700}.divergence-slope g[data-country="${row.code}"] line{stroke-width:3.5px}
 .ranking-hero .hb li:has(a[href="/country/${row.code}"]),.ranking-full tr[data-country="${row.code}"],.hero-table tr[data-country="${row.code}"]{outline:2px solid var(--text);outline-offset:-2px;border-radius:4px}`}</style>
       )}
       <label>

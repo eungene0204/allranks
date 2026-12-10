@@ -15,6 +15,9 @@ import { crossInsights } from "../src/lib/cross-insights.ts";
 import { isPopularRanking } from "../src/lib/home-rankings.ts";
 import { THEMES } from "../src/lib/themes.ts";
 import { RANK_PAIRS } from "../src/lib/rank-pair-list.ts";
+import { narrativeEdges, nextQuestions } from "../src/lib/narrative-graph.ts";
+import { moverLabels } from "../src/lib/mover-labels.ts";
+import { compareRankings } from "../src/lib/ranking-correlations.ts";
 
 const read = <T,>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 const countries = new Map(read<{ code: string; name: string; region: string }[]>("data/countries.json").map((c) => [c.code, c]));
@@ -289,6 +292,49 @@ for (const r of rankings) {
     if (x.kind === "pattern-breaker" && !(x.text.includes(`#${x.metrics.ra} `) && x.text.includes(`#${x.metrics.rb} `))) failures.push(`${where}: ranks not in text: ${x.text}`);
   }
   console.log(`Cross-dataset insights: ${found.length} findings (${found.filter((x) => x.kind === "pattern-breaker").length} pattern breakers) from ${pool.length} rankings.`);
+}
+// Direction (src/lib/semantics.ts) and the movers' wording (src/lib/mover-labels.ts): a harm word inside a response to it is not
+// "more is worse", ranks where 1 is best invert, and "moved up" is called worse only where #1 is the bad end.
+{
+  const DIRECTION: Record<string, string> = {
+    unemployment: "higher-is-worse", "gun-homicide-rate": "higher-is-worse", happiness: "higher-is-better", "rule-of-law-index-2026": "higher-is-better",
+    "firms-monitoring-emissions": "neutral", "firms-energy-management": "neutral", "refugees-hosted": "neutral", "wbx-lp-lpi-ovrl-rk-lb": "higher-is-worse",
+  };
+  for (const [id, want] of Object.entries(DIRECTION)) {
+    const r = rankings.find((x) => x.id === id);
+    if (r && classifySemantics(r).direction !== want) failures.push(`direction ${id}: ${classifySemantics(r).direction}, expected ${want}`);
+  }
+  const cases: [Parameters<typeof moverLabels>[0], RegExp][] = [
+    [{ order: "desc", direction: "higher-is-worse" }, /^Worsened/], [{ order: "asc", direction: "higher-is-worse" }, /^Improved/],
+    [{ order: "desc", direction: "higher-is-better" }, /^Improved/], [{ order: "asc", direction: "higher-is-better" }, /^Worsened/],
+    [{ order: "desc", direction: "neutral" }, /^Moved up/],
+  ];
+  for (const [input, want] of cases) if (!want.test(moverLabels(input).up)) failures.push(`mover labels ${JSON.stringify(input)}: "${moverLabels(input).up}"`);
+}
+// Narrative Graph (src/lib/narrative-graph.ts): every "Next question" edge carries its evidence, statistical edges are recomputed,
+// questions stay questions without causal wording, and the cards on one page ask different kinds of question. Checked on the
+// popular rankings, the semantic gold set and every curated pair (the full catalogue takes too long for prebuild).
+{
+  const ids = new Set([...Object.keys(GOLD), ...RANK_PAIRS.flatMap((p) => [p.a, p.b]), ...rankings.filter((r) => isPopularRanking(r.id)).map((r) => r.id)]);
+  let edges = 0;
+  for (const r of rankings.filter((x) => ids.has(x.id))) {
+    const picks = nextQuestions(narrativeEdges(r, rankings));
+    if (new Set(picks.map((e) => e.type)).size !== picks.length) failures.push(`next questions ${r.id}: repeated relation type`);
+    for (const e of picks) {
+      edges++; checked++;
+      const where = `next question ${r.id} → ${e.to.id} (${e.type})`;
+      if (!e.reason || !e.question.endsWith("?")) failures.push(`${where}: missing reason or not a question`);
+      if (CAUSAL.test(e.question) || CAUSAL.test(e.reason.replace("an association, not a cause", "")) || JUDGEMENT.test(e.question)) failures.push(`${where}: causal or value wording`);
+      if ((e.to.scope ?? "") !== (r.scope ?? "")) failures.push(`${where}: crosses scope`);
+      if (e.type === "CORRELATES") {
+        const c = compareRankings(r, e.to);
+        if (!c || Math.abs(c.rho - e.basis!.rho) > 1e-9 || Math.abs(c.rho) < 0.6 || Math.abs(c.rho) > 0.9 || c.count < 30) failures.push(`${where}: ρ ${e.basis?.rho} not recomputed`);
+        if (!/association, not a cause/.test(e.reason)) failures.push(`${where}: correlation not labelled as association`);
+      }
+      if (e.type === "RANK_REVERSAL" && !(e.basis && e.basis.rho < 0.5 && RANK_PAIRS.some((p) => [p.a, p.b].includes(r.id) && [p.a, p.b].includes(e.to.id)))) failures.push(`${where}: not a curated pair with ρ < 0.5`);
+    }
+  }
+  console.log(`Narrative graph: ${edges} next-question edges across ${ids.size} rankings.`);
 }
 // Narrative variety: the share of headlines built on the same sentence frame (names and numbers removed). Reported, and a
 // frame used by more than a quarter of numeric headlines fails: the page would read machine-made.

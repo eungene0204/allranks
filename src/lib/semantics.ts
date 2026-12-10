@@ -115,7 +115,13 @@ const RULES: Rule[] = [
 ];
 
 // Words in the title that mark "more is worse" and "more is better". Anything else stays neutral: #1 is only the first row.
-const WORSE = /homicide|murder|death|mortality|poverty|unemploy|inflation|\bdebt\b|emission|pollution|crime|stunting|undernourish|obesity|suicide|corruption risk|hunger|deficit|disaster|conflict|refugees|displaced|accidents|smok|malaria|hiv|tuberculosis|wasting|inequality|gini|out-of-school|child marriage|violence|dropout|vulnerab|risk index|waste\b|loss\b/;
+// Debt, deficits, inflation and displacement (host or origin?) are left neutral: how much is too much depends on the economy, and a debt *asset* is not harm.
+const WORSE = /homicide|murder|death|mortality|poverty|unemploy|emission|pollution|crime|stunting|undernourish|obesity|suicide|corruption risk|hunger|disaster|conflict|accidents|smok|malaria|hiv|tuberculosis|wasting|inequality|gini|out-of-school|child marriage|violence|dropout|vulnerab|risk index|waste\b|loss\b/;
+// A harm word inside a response to it ("the law addresses domestic violence", "firms tracking their emissions", "countries
+// hosting refugees", plastic waste traded) does not make more of the measure worse: such titles stay neutral.
+const RESPONSE = /\bratio of\b|(?<!rule of )\blaw\b|waste (?:exports|imports)|legislation|enforce|services|mechanism|\bplan\b|strategy|polic(?:y|ies)|rating|monitor|tracking|cutting|reduc|standards|hosting|awareness|access to justice|management/;
+/** Ranks where 1 is the best performer: a larger value is a worse position whatever the measure. */
+const BEST_IS_ONE = /1\s*=\s*highest|1=highest/;
 const BETTER = /happiness|freedom|literacy|life expectancy|human development|innovation|competitiveness|ease of|performance index|press freedom|\bpeace\b|democracy|rule of law|safety|access to|internet speed|\bsharp rating/;
 
 /** Explicit decisions for rankings whose title alone misleads a rule, plus nicer measure nouns for headline subjects. */
@@ -296,7 +302,8 @@ function classify(r: Ranking): Semantics {
   const stockOrFlow: Semantics["stockOrFlow"] = ["market-valuation", "wealth", "population", "count", "geographic-area"].includes(type) ? "stock"
     : ["investment-flow", "economic-output", "income", "consumption", "production", "money-flow", "frequency", "net-balance"].includes(type) ? "flow"
       : type === "unclassified" || gated ? "none" : "state";
-  const direction: Direction = o?.direction ?? (WORSE.test(title) ? "higher-is-worse" : BETTER.test(title) ? "higher-is-better" : "neutral");
+  const titled: Direction = RESPONSE.test(title) ? "neutral" : WORSE.test(title) ? "higher-is-worse" : BETTER.test(title) ? "higher-is-better" : "neutral";
+  const direction: Direction = o?.direction ?? (BEST_IS_ONE.test(`${title} ${unit}`) && titled === "higher-is-better" ? "higher-is-worse" : titled);
   const measure = confidence >= LOW_CONFIDENCE ? o?.measure ?? (gated ? null : nounFromTitle(r.title)) : o?.measure ?? null;
   return {
     type, unit: r.unit,

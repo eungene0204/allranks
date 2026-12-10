@@ -118,6 +118,10 @@ export async function getRankingHistory(r: Ranking, country: string): Promise<Ra
   return { points, source, revised };
 }
 
+/** Movers recount positions among at least 20 listed countries; shorter lists (e.g. a top 10) can never show any. */
+const MOVERS_MIN = 20;
+export const supportsMovers = (r: Ranking) => supportsHistory(r) && new Set(r.items.flatMap((i) => (i.country ? [i.country] : []))).size >= MOVERS_MIN;
+
 export type Mover = { code: string; name: string; from: number; to: number; fromValue: number; toValue: number };
 export type RankingMovers = { from: number; to: number; count: number; risers: Mover[]; fallers: Mover[]; source: string };
 
@@ -130,10 +134,17 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
   if (!series) return null;
   const { byYear, scale, source } = series;
   const listed = new Set(r.items.flatMap((item) => item.country ? [item.country] : []));
-  const now = byYear.get(r.year), then = byYear.get(r.year - span);
-  if (!now || !then) return null;
-  const codes = [...listed].filter((code) => now.has(code) && then.has(code));
-  if (codes.length < 20) return null;
+  const now = byYear.get(r.year);
+  if (!now) return null;
+  // The exact comparison year can be missing or thin in the source; the nearest earlier year with enough shared countries
+  // stands in (up to 2 years further back for 1 year, 3 for 5), and the response says which year was used.
+  let fromYear = 0, then: Map<string, number> | undefined, codes: string[] = [];
+  for (let back = span; back <= span + (span === 1 ? 2 : 3); back++) {
+    const candidate = byYear.get(r.year - back);
+    const shared = candidate ? [...listed].filter((code) => now.has(code) && candidate.has(code)) : [];
+    if (shared.length >= MOVERS_MIN) { fromYear = r.year - back; then = candidate; codes = shared; break; }
+  }
+  if (!then) return null;
   const positions = (values: Map<string, number>) => {
     const sorted = [...codes].sort((a, b) => (r.order === "asc" ? values.get(a)! - values.get(b)! : values.get(b)! - values.get(a)!) ||
       (countryNames.get(a) ?? a).localeCompare(countryNames.get(b) ?? b));
@@ -144,7 +155,7 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
     fromValue: then.get(code)! * scale, toValue: now.get(code)! * scale }));
   const by = (dir: 1 | -1) => all.filter((m) => dir * (m.from - m.to) > 0)
     .sort((a, b) => dir * ((b.from - b.to) - (a.from - a.to)) || a.to - b.to).slice(0, 5);
-  return { from: r.year - span, to: r.year, count: codes.length, risers: by(1), fallers: by(-1), source };
+  return { from: fromYear, to: r.year, count: codes.length, risers: by(1), fallers: by(-1), source };
 }
 
 /**

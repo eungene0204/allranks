@@ -22,7 +22,7 @@ function GapStrip({ r, top, bottom }: { r: Ranking; top: Tier; bottom: Tier }) {
     <line x1={PAD} x2={W - PAD} y1={y} y2={y} stroke="currentColor" opacity=".2" />
     {rows.map((row) => {
       const hl = topSet.has(row.name) ? "top" : bottomSet.has(row.name) ? "bottom" : "";
-      return <circle key={row.name} cx={x(row.value)} cy={y} r={hl ? 5 : 3.5} className={hl ? `tiers-dot-${hl}` : "tiers-dot"}>
+      return <circle key={row.name} data-country={row.country} cx={x(row.value)} cy={y} r={hl ? 5 : 3.5} className={hl ? `tiers-dot-${hl}` : "tiers-dot"}>
         <title>{`#${row.rank} ${row.name}`}</title>
       </circle>;
     })}

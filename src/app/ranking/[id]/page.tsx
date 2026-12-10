@@ -29,6 +29,9 @@ import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSum
 import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
 import RankingTiers from "@/components/RankingTiers";
+import { Bridge, StoryResolution } from "@/components/RankingNarrative";
+import StoryMetrics from "@/components/StoryMetrics";
+import { rankingNarrative } from "@/lib/narrative";
 import PinCountry from "@/components/PinCountry";
 import { rankingGlance } from "@/lib/glance";
 import ShareFollow from "@/components/ShareFollow";
@@ -36,7 +39,7 @@ import RankingDivergence from "@/components/RankingDivergence";
 import RankingMovers from "@/components/RankingMovers";
 import { themesForRanking } from "@/lib/themes";
 import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
-import { supportsHistory } from "@/lib/ranking-history";
+import { supportsHistory, supportsMovers } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
 
 // Typography follows the kind of data (requirement 8): markets and economic figures read "precise" (tabular, compact, sans),
@@ -68,6 +71,12 @@ function rankingSchema(r: Ranking, path: string) {
 }
 
 type Props = { params: Promise<{ id: string }> };
+
+/** Direction for the movers' wording, only when the semantic classifier is confident (src/lib/semantics.ts). */
+function moverMeaning(r: Ranking) {
+  const s = classifySemantics(r);
+  return s.confidence >= LOW_CONFIDENCE ? { direction: s.direction } : {};
+}
 
 // Prebuild home selections; other valid rankings are rendered and cached on first request.
 export const dynamicParams = true;
@@ -101,6 +110,8 @@ export default async function RankingPage({ params }: Props) {
   const figure = pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share") ? undefined : rankingHookFigure(r);
   const themes = themesForRanking(r.id);
   const focus = vizHighlightsFocus(r) ? story.focus : [];
+  // Bridges, resolution and next questions (src/lib/narrative.ts): one argument from hook to next question.
+  const arc = rankingNarrative(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
   //   Story       Hook → Hero → Context (what the number is) → Discovery → Analysis (top vs bottom, different measure)
   //   Explore     compare two entries, full table, history and movers, relations to other rankings
@@ -109,6 +120,7 @@ export default async function RankingPage({ params }: Props) {
   return (
     <div className="ranking-story" data-tone={tone(r)}>
       <JsonLd data={rankingSchema(r, path)} />
+      <StoryMetrics kind="ranking" id={r.id} />
       <div className="page-head story-hook">
         <Breadcrumbs items={[{ name: c.name, path: `/category/${c.id}` }, { name: r.title, path }]} />
         {/* The conclusion is the headline; the ranking's own title stays inside the H1 as its kicker, so the topic keywords remain. */}
@@ -154,6 +166,7 @@ export default async function RankingPage({ params }: Props) {
       </figure>
       <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
         postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r, undefined, true)} />
+      <Bridge text={arc.bridges.context} />
       <StoryContext ranking={r}>
         <p>
           {rankingSummary(r)} The data come from{" "}
@@ -161,21 +174,27 @@ export default async function RankingPage({ params }: Props) {
         </p>
         {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
       </StoryContext>
+      <Bridge text={arc.bridges.discovery} />
       <StoryDiscoveries ranking={r} />
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
+      <Bridge text={arc.bridges.contrast} />
       <RankingTiers ranking={r} />
+      <Bridge text={arc.bridges.revelation} />
       <RankingDivergence ranking={r} />
+      <StoryResolution resolution={arc.resolution} next={arc.next} />
+      <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>
+      <Bridge text={arc.bridges.explore} />
       {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} period={r.asOf ?? String(r.year)} />}
       <RankingTable ranking={r} noun={entityNoun(r)} />
       {hasHistory && <RankingHistory measure={classifySemantics(r).confidence >= LOW_CONFIDENCE ? classifySemantics(r).measure : null} id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
-      {hasHistory && <RankingMovers id={r.id} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}
+      {supportsMovers(r) && <RankingMovers id={r.id} order={r.order} {...moverMeaning(r)} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}
       <RankingCorrelations ranking={r} />
       <p id="methodology" className="section-eyebrow">Sources &amp; methodology</p>
       <RankingContext ranking={r} />
       <RankingReading ranking={r} />
       <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />
-      <RecommendedRankings ranking={r} />
+      <RecommendedRankings ranking={r} exclude={arc.next.map((e) => e.to.id)} />
     </div>
   );
 }

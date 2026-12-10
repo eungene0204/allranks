@@ -1051,6 +1051,10 @@ a.pd-card:hover { border-color: var(--accent); }
 .movers-delta { font-weight: 700; font-variant-numeric: tabular-nums; }
 .movers-delta.up { color: var(--accent); }
 .movers-delta.down { color: var(--muted); }
+.movers-key { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+/* With a known direction the column title carries the verdict; a thin top rule marks which column is which. */
+.movers-col[data-tone] h3 { padding-top: 6px; border-top: 3px solid var(--gray, var(--line)); }
+.movers-col[data-tone="good"] h3 { border-top-color: var(--text); }
 
 /* Themes */
 .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 12px 0 28px; }
@@ -1132,6 +1136,20 @@ a.pd-card:hover { border-color: var(--accent); }
 .story-stats dd small { font-size: 13px; font-weight: 500; color: var(--muted); }
 .story-stats span { display: block; font-size: 12px; color: var(--muted); }
 .story-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
+/* Narrative bridges and the end of the story (src/lib/narrative.ts, src/components/RankingNarrative.tsx). */
+.story-bridge { margin: 28px 0 -8px; max-width: 62ch; font-family: var(--font-serif); font-size: 18px; line-height: 1.5; font-style: italic; color: var(--muted); }
+.section-eyebrow + .story-bridge { margin: 12px 0 8px; }
+.story-resolution { margin: 36px 0 8px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.story-resolution h2 { margin: 0 0 10px; }
+.resolution-points { margin: 0 0 4px; padding-left: 1.3em; display: grid; gap: 6px; font-size: 17px; line-height: 1.5; max-width: 70ch; }
+.next-questions-title { margin: 20px 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.next-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.next-questions a { display: grid; gap: 4px; height: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); text-decoration: none; background: var(--bg); }
+.next-questions a:hover, .next-questions a:focus-visible { border-color: var(--text); }
+.next-questions strong { font-size: 16px; line-height: 1.35; }
+.next-question-tag { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-solid, var(--accent)); }
+.next-question-target { font-size: 13px; font-weight: 600; }
+.next-question-why { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 .story-discoveries { margin: 28px 0; }
 .story-discoveries h2 { margin: 0 0 10px; }
 .story-discoveries ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

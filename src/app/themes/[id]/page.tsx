@@ -9,6 +9,7 @@ import { canonicalUrl, pageMetadata, pageSchema } from "@/lib/seo";
 import { publishedThemes, themeContent } from "@/lib/theme-content";
 import { getTheme } from "@/lib/themes";
 import { FigureMark } from "@/components/FigureMark";
+import StoryMetrics from "@/components/StoryMetrics";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return publishedThemes().map(({ id }) => ({ id })); }
@@ -30,6 +31,7 @@ export default async function ThemePage({ params }: Props) {
   return <>
     <JsonLd data={{ "@context": "https://schema.org", ...page,
       hasPart: items.map(({ ranking }) => ({ "@type": "WebPage", name: ranking.title, url: canonicalUrl(`/ranking/${ranking.id}`) })) }} />
+    <StoryMetrics kind="theme" id={theme.id} />
     <div className="page-head">
       <Breadcrumbs items={[{ name: "Themes", path: "/themes" }, { name: theme.title, path }]} />
       <h1><span aria-hidden="true">{theme.icon}</span> {theme.title}</h1>
@@ -59,7 +61,7 @@ export default async function ThemePage({ params }: Props) {
     <ol className="theme-rankings">{items.map(({ ranking: r, headline, leaders }, i) => <li key={r.id}>
       <span className="theme-step" aria-hidden="true">{i + 1}</span>
       <div>
-        <h2><Link href={`/ranking/${r.id}`}>{r.icon} {r.title}</Link></h2>
+        <h2><Link href={`/ranking/${r.id}`} data-track="next_story" data-relation="THEME_CHAPTER">{r.icon} {r.title}</Link></h2>
         <p className="theme-headline">{headline !== r.title ? headline : r.desc}</p>
         <p className="theme-leaders">{leaders.map((l) => <span key={l.name}>{l.flag} {l.name} <b>{l.formatted}</b></span>)}</p>
         <p className="muted">{r.unit} · {r.asOf ?? r.year} · {r.items.length} entries · {r.source.name}</p>
@@ -73,6 +75,7 @@ export default async function ThemePage({ params }: Props) {
         {x.lists.map((l, i) => <span key={l.id}>{i ? ", " : ""}<Link href={`/ranking/${l.id}`}>{l.title}</Link> #{l.rank}</span>)}
       </li>)}</ul>
     </section>}
+    <span data-story-end aria-hidden="true" />
     <section className="theme-limits" id="limits" aria-labelledby="theme-limits-title">
       <h2 id="theme-limits-title">Sources & limits</h2>
       <p>Reference periods: {periods.join(", ")}. Where periods differ, the chapters describe different moments and are compared with care.</p>

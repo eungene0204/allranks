@@ -28,7 +28,7 @@ function Slope({ d, title, layout: L, className }: { d: Divergence; title: strin
     {d.rows.map((row, i) => {
       const j = rightIndex.get(row.code)!;
       const hl = Math.abs(row.here - row.there) >= cut;
-      return <g key={row.code} className={hl ? "divergence-hl" : "divergence-dim"}>
+      return <g key={row.code} data-country={row.code} className={hl ? "divergence-hl" : "divergence-dim"}>
         <title>{`${row.name}: #${row.here} here (${row.value}), #${row.there} there (${row.otherValue})`}</title>
         <text x={L.LEFT - 8} y={y(i) + L.font / 3} textAnchor="end" fontSize={L.font} fill="currentColor">{`#${row.here} ${clip(row.name, L.chars)}`}</text>
         <line x1={L.LEFT} y1={y(i)} x2={L.RIGHT} y2={y(j)} stroke="currentColor" strokeWidth={hl ? 2.5 : 1.2} />
@@ -36,7 +36,7 @@ function Slope({ d, title, layout: L, className }: { d: Divergence; title: strin
         <circle cx={L.RIGHT} cy={y(j)} r="3.5" fill="currentColor" />
       </g>;
     })}
-    {byThere.map((row, j) => <text key={row.code} x={L.RIGHT + 8} y={y(j) + L.font / 3} fontSize={L.font} fill="currentColor"
+    {byThere.map((row, j) => <text key={row.code} data-country={row.code} x={L.RIGHT + 8} y={y(j) + L.font / 3} fontSize={L.font} fill="currentColor"
       className={Math.abs(row.here - row.there) >= cut ? "divergence-hl" : "divergence-dim"}>{`#${row.there} ${clip(row.name, L.chars)}`}</text>)}
   </svg>;
 }

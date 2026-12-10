@@ -9,9 +9,9 @@ import { gridPosterUrls } from "@/lib/poster-spec";
 import type { Ranking } from "@/lib/types";
 
 /** Visual "You may also like" grid closing a ranking page: share-card thumbnail (carrying the conclusion headline), category and title. */
-export default function RecommendedRankings({ ranking: r }: { ranking: Ranking }) {
+export default function RecommendedRankings({ ranking: r, exclude = [] }: { ranking: Ranking; exclude?: string[] }) {
   const rankings = allRankings();
-  const relations = recommendedRankings(r, rankings, relatedReadings(r, rankings).map((o) => o.id));
+  const relations = recommendedRankings(r, rankings, [...relatedReadings(r, rankings).map((o) => o.id), ...exclude]);
   const picks = relations.map((x) => x.ranking);
   const reason = new Map(relations.map((x) => [x.ranking.id, x.reason]));
   if (picks.length === 0) return null;
@@ -25,7 +25,7 @@ export default function RecommendedRankings({ ranking: r }: { ranking: Ranking }
       <ul className="also-like-grid">
         {picks.map((o) => (
             <li key={o.id}>
-              <Link href={`/ranking/${o.id}`} prefetch={false} className="also-like-card">
+              <Link href={`/ranking/${o.id}`} prefetch={false} className="also-like-card" data-track="related_ranking">
                 {/* eslint-disable-next-line @next/next/no-img-element -- the branded card PNG is already sized and CDN-cached */}
                 <img src={poster(o)} alt={`${o.title}: ${rankingHeadline(o)}`} width={960} height={576} loading="lazy" decoding="async" />
                 <span className="also-like-tag">{o.scope && `${flagEmoji(o.scope)} `}{getCategory(o.category)?.name}</span>

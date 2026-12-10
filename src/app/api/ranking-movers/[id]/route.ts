@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRanking } from "@/lib/data";
-import { getRankingMovers, supportsHistory } from "@/lib/ranking-history";
+import { getRankingMovers, supportsMovers } from "@/lib/ranking-history";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const ranking = getRanking((await params).id);
   const span = Number(request.nextUrl.searchParams.get("span") ?? "1");
-  if (!ranking || !supportsHistory(ranking) || ![1, 5].includes(span))
+  if (!ranking || !supportsMovers(ranking) || ![1, 5].includes(span))
     return NextResponse.json({ error: "Ranking not found" }, { status: 404 });
   try {
     const movers = await getRankingMovers(ranking, span);
