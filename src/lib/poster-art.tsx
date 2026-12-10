@@ -337,7 +337,16 @@ function Swarm({ r, w, h, t, s, diverging, focus: focusIn }: Props & { diverging
         <span style={{ display: "flex", fontWeight: 800, color: isNeg ? neg : s.accent }}>{formatValue(r, c.x.value)}</span>
       </Tag>;
     })}
-    <Tag x={Math.min(w - 90, Math.max(90, X(med)))} y={axisY + 18} anchor="c" style={{ fontSize: 14, color: t.muted }}>{`Median ${formatValue(r, med)}`}</Tag>
+    {(() => {
+      // The median label sits on the axis row unless it would run into the min/max tick labels (a skewed field puts
+      // the median right next to one end); then it drops to the row below, on the left where the footnote is not.
+      const label = `Median ${formatValue(r, med)}`;
+      const half = label.length * 4.2 + 6;
+      const mx = Math.min(w - 90, Math.max(90, X(med)));
+      const tickW = (v: number) => formatValue(r, v).length * 8.6 + 10;
+      const clash = mx - half < X(min) + tickW(min) || mx + half > X(max) - tickW(max);
+      return <Tag x={clash ? Math.max(half, Math.min(mx, w * 0.55)) : mx} y={clash ? h - 4 : axisY + 18} anchor="c" style={{ fontSize: 14, color: t.muted }}>{label}</Tag>;
+    })()}
     {ticks.map((v, i) => i === 1 && diverging ? null : <Tag key={i} x={X(v)} y={axisY + 18} anchor={i === 0 ? "l" : "r"} style={{ fontSize: 15, fontWeight: 600, color: t.muted }}>{formatValue(r, v)}</Tag>)}
     <Tag x={w} y={h - 4} anchor="r" style={{ fontSize: 13, color: t.muted }}>{`Each dot is one of ${e.length}${log ? " · log scale" : ""}`}</Tag>
   </Canvas>;

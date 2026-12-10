@@ -1,0 +1,26 @@
+{
+  "id": "big-mac",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "How to Read Burger Prices",
+      "position": "first",
+      "paragraphs": [
+        "The Economist converts the local price of a Big Mac into US dollars at the market exchange rate. In July 2026 a Big Mac cost $6.22 in the United States, against $9.04 in Switzerland and $2.42 in Taiwan.",
+        "The idea is purchasing-power parity: in the long run the same burger should cost the same everywhere. By that yardstick the Swiss franc looks about 45% overvalued against the dollar and the Taiwan dollar about 61% undervalued.",
+        "Cheap burgers often mean lower wages and local costs, not a mispriced currency. That is why The Economist also publishes a GDP-adjusted index, which allows for differences in GDP per person. Big Mac prices come from McDonald’s and local reporting, and exchange rates from Refinitiv Datastream."
+      ],
+      "sources": [
+        {
+          "title": "The Economist — Big Mac index data and methodology (GitHub)",
+          "url": "https://github.com/TheEconomist/big-mac-data"
+        },
+        {
+          "title": "The Economist — Big Mac raw index (CSV)",
+          "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv"
+        }
+      ]
+    }
+  ]
+}

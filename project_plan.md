@@ -1,3 +1,5 @@
+2026-12-10: 랭킹 상세 맨 위(H1 바로 아래)에 인포그래픽 포스터를 둔다. 넓은 화면은 가로형 1200×720을 본문 폭 전체로, 640px 이하는 세로형 1080×1350으로 보여 준다(FR-158). 가로형 비스웜에서 중앙값 라벨이 최솟값·최댓값 라벨과 겹치면 한 줄 아래로 내리고 `POSTER_STYLE`을 10으로 올렸다. 해설 노트 17개를 추가해 76개가 됐다(FR-157): 원출처가 막힌 OECD·IEA·ILO는 공식 PDF·보도자료, Forbes·QS는 Wikipedia 요약으로 확인했다. 인터넷 속도는 Ookla 원페이지(2026-10), 방문 많은 웹사이트는 Similarweb 원페이지(2026-11)를 1순위로 읽고 Wikipedia는 대체 경로로 둔다. 인플레이션은 IMF WEO(2026-10, 실측값만)로 바꿔 World Bank에 2025년 값이 없던 미국·아르헨티나·베네수엘라·수단·짐바브웨 등이 들어왔다(168 → 185개국). TOP500 국가별 시스템 수를 2026-11 목록으로 갱신했고, 룩셈부르크 태양광·풍력 비중이 같은 것은 원자료의 0.01 TWh 반올림 때문으로 확인했다.
+
 2026-12-09: 카드 목록에서 같은 배경의 포스터가 연달아 나오지 않게 하고, 값이 서로 가까운 Top 3는 같은 길이의 막대 대신 1위와의 차이를 보이게 했다. 홈 소개 아래 구분선을 뺐다.
 
 2026-12-09: 카드와 상세 페이지 탐색을 보강했다. 카드에 Top 3 비례 막대, 상세 상단에 1위·중위값·격차와 기준 국가 Pin, 히어로에 대표 차트·막대·지도·표 탭을 넣었다. 비주얼 스토리텔링 후속으로 순위값 랭킹의 막대·점 41개를 없애고, 모바일 지도 라벨 겹침과 이름 잘림, 캡션의 일반 명사("entries")를 고쳤다. `story:audit` 지표는 모두 0을 유지했다.
@@ -131,7 +133,7 @@
 
 ## 4. 백로그
 
-- 해설 "왜" 노트(FR-157, 수작업): 인기 랭킹 33개 중 20개, 테마 랭킹 46개 중 14개, 카테고리 대표 5개(government-debt, refugees-hosted/origin, arms-exports/imports), fdi-inflows/outflows, current-account-balance, beer-alcohol-per-adult, LiveBench 16개 완료(59개). 카테고리 보류: forest-area-total(FAO 보고서가 JS 렌더링), gun-homicide-rate/count(UNODC 404, OWID 해설 없음), remittances(최신 World Bank 브리프 미확인). 테마 보류: remittances·remittances-gdp(최신 World Bank 브리프 미확인), fdi-inflows·fdi-outflows(UNCTAD PDF 본문 추출 실패), ev-market-share(IEA 403). 데이터 확인 필요: OWID 원자료의 룩셈부르크 2025 태양광·풍력 비중이 30.519로 동일(원자료 오류 의심), TOP500은 2026-11 목록이 나와 갱신 대상. 원출처가 자동 접근을 막아 보류(접근 가능한 공식 사본이나 사용자가 제공한 원문이 있으면 진행): billionaires(Forbes), nobel-laureates(nobelprize.org), math-scores(OECD), qs-universities(QS), internet-speed-fixed·mobile(Ookla), big-mac(Economist), top-websites(Similarweb), inflation(World Bank 국가 페이지·지표 페이지 403), unemployment(ILOSTAT 403, Stats SA 빈 페이지). 다음 단계는 인기 외 랭킹(테마·카테고리 대표) 확대와 시계열 랭킹의 "Who Is Rising?" 섹션.
+- 해설 "왜" 노트(FR-157, 수작업): 76개 완료. 인기 20, 테마 14, 카테고리 대표 5, fdi·경상수지·맥주, LiveBench 16, 2026-12-10 추가 17개(billionaires, nobel-laureates, math-scores, qs-universities, internet-speed-fixed·mobile, big-mac, top-websites, inflation, unemployment, remittances·remittances-gdp·remittances-paid, ev-market-share, forest-area-total, gun-homicide-rate·count). 남은 보류: fdi-inflows·fdi-outflows 테마 노트 보강(UNCTAD PDF 본문 추출 실패). 근거가 Wikipedia 요약뿐인 billionaires·qs-universities는 원출처 접근이 열리면 원문으로 다시 확인한다. 다음 단계는 인기 외 랭킹(테마·카테고리 대표) 확대와 시계열 랭킹의 "Who Is Rising?" 섹션.
 
 - 서사 연속성 후속(FR-154~155): GA에서 새 이벤트(`story_complete`·`next_story_click` 등) 수신 확인과 기준선 기록(적용 전후 Story Completion·Next Story CTR 비교), 테마 시리즈 스크롤리텔링(sticky 차트·단계별 강조·reduced motion), 페이지·챕터 이동 시 선택 국가를 비국가 차트(테마 챕터 목록)에도 표시. COMPLEMENTS 간선이 대부분(3,480개 중 3,123개 랭킹에 등장)이라 의미 관계 규칙을 넓히는 일도 남아 있다.
 
@@ -215,6 +217,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-10 | 랭킹 상세 맨 위 포스터(가로형 데스크톱·세로형 모바일, FR-158), 해설 노트 17개 추가(76개), 인터넷 속도(Ookla)·방문 웹사이트(Similarweb)를 원페이지 우선으로, 인플레이션을 IMF WEO로 전환(185개국), TOP500 국가별 2026-11 갱신, 비스웜 중앙값 라벨 겹침 수정(`POSTER_STYLE` 10) |
 | 2026-12-10 | 순위 변동("Who moved up and down")과 시계열 변화 스토리를 성격에 맞는 랭킹에만 표시: `src/lib/change-fit.ts`로 성장률·예/아니오·자국 통화·전망치·면적·0을 오가는 순 흐름·동점 많은 점수를 제외하고, 순위 상관 ρ<0.6이거나 3계단 이상 이동이 없으면 숨김(대상 1,515 → 774개) |
 | 2026-12-10 | 랭킹마다 대표 차트 아래 "Key Takeaways"와 숨은 정보 해설 추가(`src/lib/explainer.ts`): 목록 단절, 지역 쏠림, 인구 대비 과대 대표, 1인당 GDP와의 관계·예외, 인구로 나눈 순위, 총량 집중도, 중간권 민감도. 차트를 다시 읽는 1~3위 나열은 넣지 않음. 출처 검증 편집 노트(`data/editorial/explainers/`) 구조와 총 59개(IMF·UNHCR API·SIPRI·UNCTAD·LiveBench 포함, Epoch AI·TOP500·WIPO·Ember·EIA·UN WPP·Microsoft AI 보고서 포함, THE·WHR·TI·RSF·Ember/OWID·Eurostat/CSO·UN WUP/WPP·World Bank·UBS·SIPRI·EIA·ITU·CTBUH·GlobalPetrolPrices·Fortune·WIN 원문 대조). "The short version"·In context 수치 카드 제거, 중복 제거, 개수 지표 "Larger countries" 문구 수정. |
 | 2026-12-10 | 순위 등락 문구: 칸 제목을 "목록에서 올라감/내려감"과 #1 의미 안내로 바꾸고, 방향을 확신할 때만 Improved/Worsened(개선 칸 먼저). `semantics.ts`의 제목 기반 방향 추정 오류 수정(대응·정책 제목, 부채·인플레이션·실향민, 1=최고 순위값; 방향 지정 98 → 68개), `insights-check`에 방향·등락 문구 검사 추가. |

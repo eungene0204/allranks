@@ -4,6 +4,7 @@ import { owid } from "./sources/owid.mts";
 import { gasoline } from "./sources/globalpetrolprices.mts";
 import { equilarCeoPay } from "./sources/equilar.mts";
 import { wikipediaSpeed } from "./sources/wikipedia-speed.mts";
+import { ooklaSpeed } from "./sources/ookla.mts";
 import {
   usAirports, usCities, usCollegeEndowment, usCompanies, usGdp, usGunDeathRate, usGunOwnership, usHomicideRate,
   usHouseholdIncome, usLifeExpectancy, usNationalParks, usPopulationDensity, usPoverty, usPublicEnrollment,
@@ -11,10 +12,11 @@ import {
 } from "./sources/wikipedia-us.mts";
 import { scorecard } from "./sources/college-scorecard.mts";
 import { worldBank } from "./sources/worldbank.mts";
+import { imfWeo } from "./sources/imf-weo.mts";
 import { rsfPressFreedom } from "./sources/rsf.mts";
 import { corruptionPerceptions } from "./sources/cpi.mts";
 import { lloydsContainerPorts } from "./sources/ports.mts";
-import { billionaires, coffee, largestCities, millionaires, nobelLaureates, oilReserves, topWebsites, wine } from "./sources/wikipedia-world.mts";
+import { billionaires, coffee, largestCities, millionaires, nobelLaureates, oilReserves, similarwebTopWebsites, topWebsites, wine } from "./sources/wikipedia-world.mts";
 import { REGIONAL } from "./regional/index.mts";
 import { TOPICS } from "./topics.mts";
 import { ODDITIES } from "./oddities.mts";
@@ -142,7 +144,9 @@ export const PIPELINES: Pipeline[] = [
       desc: "Median download speed of home broadband connections, measured by Ookla Speedtest.",
       unit: "Mbps (median download)", prefix: "", suffix: " Mbps", decimals: 1, order: "desc",
     },
-    fetch: wikipediaSpeed("Fixed broadband"),
+    // Ookla publishes monthly; the Wikipedia mirror lags by months, so read speedtest.net first.
+    fetch: ooklaSpeed("fixed"),
+    fallbacks: [wikipediaSpeed("Fixed broadband")],
   },
   {
     meta: {
@@ -150,7 +154,8 @@ export const PIPELINES: Pipeline[] = [
       desc: "Median download speed on mobile networks, measured by Ookla Speedtest.",
       unit: "Mbps (median download)", prefix: "", suffix: " Mbps", decimals: 1, order: "desc",
     },
-    fetch: wikipediaSpeed("Mobile connection"),
+    fetch: ooklaSpeed("mobile"),
+    fallbacks: [wikipediaSpeed("Mobile connection")],
   },
   // More World Bank indicators — topics popular with data-journalism rankings (wealth, tax, tourism, climate…).
   ...worldBankRankings(),
@@ -184,7 +189,9 @@ export const PIPELINES: Pipeline[] = [
   },
   {
     meta: { id: "top-websites", title: "Most Visited Websites", category: "tech", icon: "🖥️", desc: "The most visited websites in the world, ranked by Similarweb traffic. Shown with the country of the owner.", unit: "Rank", prefix: "#", suffix: "", decimals: 0, order: "asc", multi: true },
-    fetch: topWebsites(),
+    // similarweb.com updates on the 1st of each month; the Wikipedia copy lags, so it is the fallback.
+    fetch: similarwebTopWebsites(),
+    fallbacks: [topWebsites()],
   },
   {
     meta: { id: "oil-reserves", title: "Largest Proven Oil Reserves", category: "world", icon: "🛢️", desc: "Proven crude oil reserves in billions of barrels.", unit: "billion barrels", prefix: "", suffix: "B", decimals: 1, order: "desc" },
@@ -271,7 +278,16 @@ function worldBankRankings(): Pipeline[] {
     wb("gdp-per-capita", "Richest Countries by GDP per Capita", "economy", "💎", "Economic output per person in current US dollars.", "USD per person", "$", "", 0, "NY.GDP.PCAP.CD"),
     wb("gdp-per-capita-ppp", "GDP per Capita (Purchasing Power)", "economy", "🛒", "Output per person adjusted for what a dollar buys locally (international dollars).", "intl. USD per person", "$", "", 0, "NY.GDP.PCAP.PP.CD"),
     wb("tax-revenue", "Most Taxed Countries", "economy", "🧾", "Government tax revenue as a share of GDP.", "% of GDP", "", "%", 1, "GC.TAX.TOTL.GD.ZS", { minCountries: 80 }),
-    wb("inflation", "Highest Inflation", "economy", "📈", "Yearly change in consumer prices.", "% per year", "", "%", 1, "FP.CPI.TOTL.ZG", { minCountries: 120 }),
+    {
+      // IMF WEO covers economies the World Bank series leaves blank for the latest year (Argentina, Venezuela, Sudan,
+      // Zimbabwe, the United States in 2025); the World Bank indicator, itself built from IMF data, is the fallback.
+      ...wb("inflation", "Highest Inflation", "economy", "📈", "Yearly change in consumer prices.", "% per year", "", "%", 1, "FP.CPI.TOTL.ZG", { minCountries: 120 }),
+      fetch: imfWeo({
+        indicator: "PCPIPCH", name: "IMF World Economic Outlook — Inflation, average consumer prices (annual % change)",
+        note: "Annual average change in consumer prices. A few countries report on a fiscal year (Iran: March to March; India: April to March), which the IMF maps to a calendar year.",
+      }),
+      fallbacks: [worldBank({ indicator: "FP.CPI.TOTL.ZG", minCountries: 120 })],
+    },
     wb("unemployment", "Highest Unemployment", "economy", "📉", "Share of the labour force without work (ILO estimate).", "% of labour force", "", "%", 1, "SL.UEM.TOTL.ZS", { minCountries: 120 }),
     wb("health-spending", "Health Spending", "society", "🏥", "Total health expenditure as a share of GDP.", "% of GDP", "", "%", 1, "SH.XPD.CHEX.GD.ZS"),
     wb("fertility-rate", "Highest Fertility Rates", "society", "👶", "Average number of children per woman.", "births per woman", "", "", 2, "SP.DYN.TFRT.IN"),

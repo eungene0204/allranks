@@ -112,6 +112,8 @@ export default async function RankingPage({ params }: Props) {
   const focus = vizHighlightsFocus(r) ? story.focus : [];
   // Bridges, resolution and next questions (src/lib/narrative.ts): one argument from hook to next question.
   const arc = rankingNarrative(r);
+  const poster = anyPosterUrl(r, "tall");
+  const widePoster = anyPosterUrl(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
   //   Story       Hook → Hero → Context (what the number is) → Discovery → Analysis (top vs bottom, different measure)
   //   Explore     compare two entries, full table, history and movers, relations to other rankings
@@ -128,6 +130,17 @@ export default async function RankingPage({ params }: Props) {
           <span className="ranking-kicker">{r.title}</span>
           {headline !== r.title && <span className="ranking-headline">{headline}</span>}
         </h1>
+        {/* The infographic poster leads the page, as on an editorial infographic site: headline, then the picture.
+            Wide screens get the 1200×720 landscape poster across the full column (a portrait one that wide would be
+            taller than the screen); phones get the 1080×1350 portrait poster, the same image as the share bar's download. */}
+        {widePoster && poster && <figure className="ranking-poster">
+          <a href={widePoster} title="Open the full-size poster">
+            <picture>
+              <source media="(max-width: 640px)" srcSet={poster} width={1080} height={1350} />
+              <img src={widePoster} width={1200} height={720} alt={`Infographic: ${r.title}${headline !== r.title ? `. ${headline}` : ""}`} loading="eager" fetchPriority="high" decoding="async" />
+            </picture>
+          </a>
+        </figure>}
         {figure && <p className="hook-figure"><strong>{figure.value}</strong><span>{figure.caption}</span></p>}
         <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
         </p>
@@ -173,7 +186,7 @@ export default async function RankingPage({ params }: Props) {
         {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
       </>} />
       <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r, undefined, true)} />
+        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} xImage={anyPosterUrl(r, undefined, true)} />
       <StoryContext ranking={r} bridge={arc.bridges.context} />
       <Bridge text={arc.bridges.discovery} />
       <StoryDiscoveries ranking={r} exclude={arc.shown} />

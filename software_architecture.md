@@ -1,3 +1,5 @@
+2026-12-10: 랭킹 상세 `page.tsx`가 H1 아래 `.ranking-poster`에 `<picture>`(≤640px `anyPosterUrl(r, "tall")`, 그 외 `anyPosterUrl(r)`)를 둔다. `poster-art.tsx` `Swarm`의 중앙값 라벨은 최솟값·최댓값 눈금과 겹치면 아래 줄로 내려가고 `POSTER_STYLE` 10. 새 소스 어댑터: `scripts/sources/ookla.mts`(`ooklaSpeed`, speedtest.net 페이지에 박힌 `var results` JSON의 `fixedMedian`·`mobileMedian`), `scripts/sources/imf-weo.mts`(`imfWeo`, IMF SDMX 2.1 `IMF.RES,WEO` 전 국가, `LATEST_ACTUAL_ANNUAL_DATA`·회계연도 매핑으로 실측값만, `WBG`→PSE·`KOS`→Kosovo), `wikipedia-world.mts`의 `similarwebTopWebsites`(similarweb.com 순위 + Wikipedia 표의 도메인별 이름·소유 국가, 같은 이름의 미러 도메인은 `이름 (도메인)`). `registry.mts`에서 internet-speed-fixed·mobile, top-websites, inflation은 이 어댑터가 1순위이고 기존 Wikipedia·World Bank 어댑터는 `fallbacks`다.
+
 2026-12-10: 헤드라인·강조 단일화. `insight-engine.ts`: `medianOf`(모든 표면의 중앙값 정의), `leaders`(공동 1위 최대 3개)를 `focus`로 쓰고, 가중치는 `regional-cluster` 0.88·`country-concentration` 0.8로 올리고 `median-multiple`은 0.2·50배 미만만 낸다. 헤드라인용 짧은 명사 `crowd`. `story.ts`: `storyFocus(r, focus)`(focus가 비면 공동 1위 전부)를 `rankingStory`·`storyBars`·`poster-art.tsx`가 공용. `poster-bars.tsx`·`poster-art.tsx`·`viz/Strip`·`viz/Histogram`의 자체 중앙값을 `medianOf`로 교체. `RankingViz.tsx`: `heroKind(r)`(지도 기본 → 막대, 예외는 지역 쏠림 헤드라인·`VIZ_OVERRIDES`·강조 항목이 상위 15 밖일 때). `poster.tsx`: `fitConclusion`·`Conclusion`(큰 글씨 = 결론 문장), `fitTitle`은 더 쓰지 않는다. `scripts/regional/institutions.mts`의 `isNonUniversity`를 `openalex.mts`가 쓴다(100건 조회 후 50개로 자름).
 
 2026-12-09: `poster-spec.ts`의 `gridPosterUrls`는 앞 카드와 배경색(`tone.bg`)이 같은 전용 포스터를 룩으로 바꾸고, 룩의 팔레트는 앞뒤 카드와 겹치지 않게 고른다. `RankingCardData.top[]`에 `gap?`(Top 3가 모두 1위의 90% 이상일 때 `pct`는 null, 1위와의 차이 문자열)를 추가했고 `ranking-card.ts`의 `gapToLeader`가 인쇄된 값으로 계산한다. `RankingCard`의 Top 3는 `CardTop3`로 분리해 내보낸다.
@@ -202,7 +204,7 @@ scripts/
   lib/check.mts             랭킹 1개 구조 검사 (validate.mts와 에이전트가 공유)
   viz-report.mts            랭킹별 시각화 선택 보고 (`npm run viz:report [-- <id>…]`)
   map-codes.mts             지도 도형 이름 → ISO 코드 매핑(data/map-codes.json) 생성 (`npm run data:map`)
-  sources/                  소스 어댑터: worldbank, owid(Our World in Data CSV, 연도·분기 `day` 열 지원, `exclude`), epoch(Epoch AI GPU 클러스터 CSV: 국가별 개수·H100 환산 연산력·전력, 대형 클러스터; 'Superseded by' 행은 이중 집계 방지를 위해 제외), bigmac, cpi(Transparency International CPI CSV mirror), rsf(공식 페이지에서 최신 연판 CSV 발견), wikipedia-world, wikipedia-topics(wikiCountries 팩토리), wikipedia-us, wikipedia-speed
+  sources/                  소스 어댑터: worldbank, owid(Our World in Data CSV, 연도·분기 `day` 열 지원, `exclude`), epoch(Epoch AI GPU 클러스터 CSV: 국가별 개수·H100 환산 연산력·전력, 대형 클러스터; 'Superseded by' 행은 이중 집계 방지를 위해 제외), bigmac, cpi(Transparency International CPI CSV mirror), rsf(공식 페이지에서 최신 연판 CSV 발견), wikipedia-world, wikipedia-topics(wikiCountries 팩토리), wikipedia-us, wikipedia-speed, ookla(Speedtest Global Index 원페이지), imf-weo(IMF WEO SDMX, 실측값만)
 src/
   lib/site.ts                        배포 환경변수(ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL)
   app/

@@ -1,5 +1,6 @@
 import { findTable, parseNum, wikiHtml, wikiTables } from "../lib/wikipedia.mts";
 import type { WikiTable } from "../lib/wikipedia.mts";
+import { getText } from "../lib/http.mts";
 import type { Ctx, Fetched, Item } from "../lib/types.mts";
 
 // Worldwide rankings whose numbers have no free API (wealth, Nobel prizes, websites, cities, commodities).
@@ -105,6 +106,51 @@ export const topWebsites = () => async (ctx: Ctx): Promise<Fetched> => {
   return {
     year: when?.year ?? thisYear(), ...(when ? { asOf: when.asOf } : {}),
     source: { kind: "wikipedia", name: "Similarweb traffic ranking (via Wikipedia)", url: wiki(title), license: LICENSE },
+    items,
+  };
+};
+
+/**
+ * Similarweb's own top-50 ranking (updated on the 1st of each month), read from similarweb.com, which is usually a
+ * month ahead of the Wikipedia copy. Similarweb gives only domains, so site names and owner countries come from the
+ * Wikipedia table, matched by domain; a domain Wikipedia does not list is reported and left out, never guessed.
+ */
+export const similarwebTopWebsites = () => async (ctx: Ctx): Promise<Fetched> => {
+  const url = "https://www.similarweb.com/top-websites/";
+  const html = await getText(url);
+  const month = html.match(/top 50 most visited websites for (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/);
+  if (!month) throw new Error("Similarweb page no longer states the ranking month — layout changed");
+  const asOf = `${month[2]}-${String(MONTHS.indexOf(month[1]) + 1).padStart(2, "0")}`;
+  const ranks = [...html.matchAll(/<span class="tw-table__rank">(\d+)<\/span>[\s\S]*?<span class="tw-table__domain">([^<]+)<\/span>/g)]
+    .map((m) => ({ rank: Number(m[1]), domain: m[2].trim().toLowerCase() }));
+  if (ranks.length < 40) throw new Error(`only ${ranks.length} Similarweb rows — layout changed`);
+
+  const title = "List of most-visited websites";
+  const t = findTable(await tablesOf(title), "Website", "Domain name", "Similarweb");
+  const owners = new Map<string, { name: string; country: string }>();
+  for (const r of t.rows.slice(1)) {
+    const c = ctx.countries.byName(clean(r[r.length - 1]));
+    if (clean(r[0]) && c) owners.set(clean(r[1]).toLowerCase(), { name: clean(r[0]), country: c.code });
+  }
+  const items: Item[] = [];
+  const unmatched: string[] = [];
+  for (const { rank, domain } of ranks) {
+    const o = owners.get(domain);
+    // Mirror domains of one site (e.g. xhamster.com and xhamster46.desi) are ranked separately: keep both, named by domain.
+    if (o) items.push({ name: items.some((i) => i.name === o.name) ? `${o.name} (${domain})` : o.name, country: o.country, value: rank, detail: domain });
+    else unmatched.push(`#${rank} ${domain}`);
+  }
+  if (unmatched.length) console.warn(`  ! Similarweb: no owner on Wikipedia for ${unmatched.length} domain(s): ${unmatched.join(", ")}`);
+  return {
+    year: +month[2],
+    asOf,
+    source: {
+      kind: "api",
+      name: "Similarweb Top Websites Ranking",
+      url,
+      license: "© Similarweb; site names and owner countries from Wikipedia (CC BY-SA 4.0)",
+      note: "Ranks are Similarweb's worldwide web-traffic ranks; app traffic is not counted. Sites whose owner country is not documented on Wikipedia are left out, so a few ranks may be missing.",
+    },
     items,
   };
 };

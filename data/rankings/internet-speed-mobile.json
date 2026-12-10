@@ -10,494 +10,480 @@
   "decimals": 1,
   "order": "desc",
   "year": 2026,
-  "asOf": "2026-03",
+  "asOf": "2026-10",
   "source": {
-    "kind": "wikipedia",
-    "name": "Ookla Speedtest Global Index (via Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/List_of_countries_by_Internet_connection_speeds",
-    "license": "CC BY-SA 4.0 (Wikipedia); underlying data © Ookla"
+    "kind": "api",
+    "name": "Ookla Speedtest Global Index",
+    "url": "https://www.speedtest.net/global-index",
+    "license": "© Ookla; country medians as published on the Speedtest Global Index",
+    "note": "Median download speed over a rolling three months ending in the Index month."
   },
-  "updatedAt": "2026-10-13T17:19:43.841Z",
+  "updatedAt": "2026-12-10T12:39:35.773Z",
   "items": [
     {
       "name": "United Arab Emirates",
       "country": "AE",
-      "value": 644.66
+      "value": 689.9
     },
     {
       "name": "Qatar",
       "country": "QA",
-      "value": 576.06
+      "value": 533.32
     },
     {
       "name": "Kuwait",
       "country": "KW",
-      "value": 372.76
-    },
-    {
-      "name": "Bahrain",
-      "country": "BH",
-      "value": 274.94
-    },
-    {
-      "name": "Brazil",
-      "country": "BR",
-      "value": 265.79
-    },
-    {
-      "name": "South Korea",
-      "country": "KR",
-      "value": 265.2
-    },
-    {
-      "name": "Brunei",
-      "country": "BN",
-      "value": 253.69
-    },
-    {
-      "name": "Saudi Arabia",
-      "country": "SA",
-      "value": 226.53
-    },
-    {
-      "name": "Bulgaria",
-      "country": "BG",
-      "value": 221.03
-    },
-    {
-      "name": "United States",
-      "country": "US",
-      "value": 213.29
-    },
-    {
-      "name": "Vietnam",
-      "country": "VN",
-      "value": 200.54
-    },
-    {
-      "name": "Singapore",
-      "country": "SG",
-      "value": 197.89
-    },
-    {
-      "name": "Denmark",
-      "country": "DK",
-      "value": 192.16
-    },
-    {
-      "name": "Estonia",
-      "country": "EE",
-      "value": 188.58
-    },
-    {
-      "name": "Cambodia",
-      "country": "KH",
-      "value": 181.12
-    },
-    {
-      "name": "Netherlands",
-      "country": "NL",
-      "value": 178
-    },
-    {
-      "name": "Luxembourg",
-      "country": "LU",
-      "value": 173.19
-    },
-    {
-      "name": "Oman",
-      "country": "OM",
-      "value": 169.87
-    },
-    {
-      "name": "Norway",
-      "country": "NO",
-      "value": 167.28
-    },
-    {
-      "name": "North Macedonia",
-      "country": "MK",
-      "value": 166.15
-    },
-    {
-      "name": "Serbia",
-      "country": "RS",
-      "value": 164.6
-    },
-    {
-      "name": "Finland",
-      "country": "FI",
-      "value": 164
-    },
-    {
-      "name": "Sweden",
-      "country": "SE",
-      "value": 161.7
-    },
-    {
-      "name": "Georgia",
-      "country": "GE",
-      "value": 161.23
-    },
-    {
-      "name": "Latvia",
-      "country": "LV",
-      "value": 157.04
-    },
-    {
-      "name": "China",
-      "country": "CN",
-      "value": 156.98
-    },
-    {
-      "name": "Malaysia",
-      "country": "MY",
-      "value": 153.2
-    },
-    {
-      "name": "France",
-      "country": "FR",
-      "value": 152.5
-    },
-    {
-      "name": "Kosovo",
-      "country": "XK",
-      "value": 151.95
-    },
-    {
-      "name": "Slovenia",
-      "country": "SI",
-      "value": 145.54
-    },
-    {
-      "name": "Greece",
-      "country": "GR",
-      "value": 144.4
-    },
-    {
-      "name": "Croatia",
-      "country": "HR",
-      "value": 138.9
-    },
-    {
-      "name": "Thailand",
-      "country": "TH",
-      "value": 137.98
-    },
-    {
-      "name": "Portugal",
-      "country": "PT",
-      "value": 137.64
-    },
-    {
-      "name": "Belgium",
-      "country": "BE",
-      "value": 134.77
-    },
-    {
-      "name": "Lithuania",
-      "country": "LT",
-      "value": 134.23
-    },
-    {
-      "name": "India",
-      "country": "IN",
-      "value": 126.73
-    },
-    {
-      "name": "Switzerland",
-      "country": "CH",
-      "value": 124.08
-    },
-    {
-      "name": "Poland",
-      "country": "PL",
-      "value": 122.33
-    },
-    {
-      "name": "New Zealand",
-      "country": "NZ",
-      "value": 122.18
-    },
-    {
-      "name": "Slovakia",
-      "country": "SK",
-      "value": 122.09
-    },
-    {
-      "name": "Taiwan",
-      "country": "TW",
-      "value": 117.38
-    },
-    {
-      "name": "Australia",
-      "country": "AU",
-      "value": 116.84
-    },
-    {
-      "name": "Austria",
-      "country": "AT",
-      "value": 114.61
-    },
-    {
-      "name": "Canada",
-      "country": "CA",
-      "value": 110.92
-    },
-    {
-      "name": "Türkiye",
-      "country": "TR",
-      "value": 110.4
-    },
-    {
-      "name": "Montenegro",
-      "country": "ME",
-      "value": 104.59
-    },
-    {
-      "name": "Cyprus",
-      "country": "CY",
-      "value": 104.48
-    },
-    {
-      "name": "Czechia",
-      "country": "CZ",
-      "value": 101.52
-    },
-    {
-      "name": "Azerbaijan",
-      "country": "AZ",
-      "value": 95.43
-    },
-    {
-      "name": "Kazakhstan",
-      "country": "KZ",
-      "value": 93.68
-    },
-    {
-      "name": "Hungary",
-      "country": "HU",
-      "value": 93.03
-    },
-    {
-      "name": "Italy",
-      "country": "IT",
-      "value": 92.81
-    },
-    {
-      "name": "Spain",
-      "country": "ES",
-      "value": 92.32
-    },
-    {
-      "name": "Hong Kong",
-      "country": "HK",
-      "value": 89.43
-    },
-    {
-      "name": "Romania",
-      "country": "RO",
-      "value": 87.32
-    },
-    {
-      "name": "Chile",
-      "country": "CL",
-      "value": 82.21
-    },
-    {
-      "name": "Ireland",
-      "country": "IE",
-      "value": 79.12
-    },
-    {
-      "name": "Morocco",
-      "country": "MA",
-      "value": 77.54
-    },
-    {
-      "name": "Armenia",
-      "country": "AM",
-      "value": 77.5
-    },
-    {
-      "name": "United Kingdom",
-      "country": "GB",
-      "value": 75.91
+      "value": 413.91
     },
     {
       "name": "Germany",
       "country": "DE",
-      "value": 74.58
+      "value": 289.4
     },
     {
-      "name": "Japan",
-      "country": "JP",
-      "value": 70.28
+      "name": "Brazil",
+      "country": "BR",
+      "value": 272.75
     },
     {
-      "name": "Costa Rica",
-      "country": "CR",
-      "value": 69.43
+      "name": "South Korea",
+      "country": "KR",
+      "value": 248.95
     },
     {
-      "name": "South Africa",
-      "country": "ZA",
-      "value": 68.09
+      "name": "Bahrain",
+      "country": "BH",
+      "value": 247.19
     },
     {
-      "name": "Israel",
-      "country": "IL",
-      "value": 65.96
+      "name": "Saudi Arabia",
+      "country": "SA",
+      "value": 222.53
     },
     {
-      "name": "Iraq",
-      "country": "IQ",
-      "value": 64.74
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 212.48
     },
     {
-      "name": "Algeria",
-      "country": "DZ",
-      "value": 64.05
+      "name": "United States",
+      "country": "US",
+      "value": 198.64
     },
     {
-      "name": "Ecuador",
-      "country": "EC",
-      "value": 62.93
+      "name": "Vietnam",
+      "country": "VN",
+      "value": 196.17
     },
     {
-      "name": "Argentina",
-      "country": "AR",
-      "value": 62.64
+      "name": "Kosovo",
+      "country": "XK",
+      "value": 190.83
     },
     {
-      "name": "Indonesia",
-      "country": "ID",
-      "value": 62.09
+      "name": "North Macedonia",
+      "country": "MK",
+      "value": 186.7
     },
     {
-      "name": "Moldova",
-      "country": "MD",
-      "value": 61.14
+      "name": "Denmark",
+      "country": "DK",
+      "value": 173.29
     },
     {
-      "name": "Guatemala",
-      "country": "GT",
-      "value": 58.38
+      "name": "Singapore",
+      "country": "SG",
+      "value": 169.5
     },
     {
-      "name": "Philippines",
-      "country": "PH",
-      "value": 58.24
+      "name": "Oman",
+      "country": "OM",
+      "value": 169.16
     },
     {
-      "name": "Suriname",
-      "country": "SR",
-      "value": 57.83
+      "name": "Malaysia",
+      "country": "MY",
+      "value": 169.05
     },
     {
-      "name": "Iran",
-      "country": "IR",
-      "value": 57.23
+      "name": "Serbia",
+      "country": "RS",
+      "value": 166.77
     },
     {
-      "name": "Sri Lanka",
-      "country": "LK",
-      "value": 57.14
+      "name": "China",
+      "country": "CN",
+      "value": 163.34
     },
     {
-      "name": "Uzbekistan",
-      "country": "UZ",
-      "value": 55.19
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 159.99
     },
     {
-      "name": "Tunisia",
-      "country": "TN",
-      "value": 52.84
+      "name": "Estonia",
+      "country": "EE",
+      "value": 159.92
     },
     {
-      "name": "Kyrgyzstan",
-      "country": "KG",
-      "value": 52.64
+      "name": "Sweden",
+      "country": "SE",
+      "value": 153.49
+    },
+    {
+      "name": "New Zealand",
+      "country": "NZ",
+      "value": 153.47
+    },
+    {
+      "name": "Norway",
+      "country": "NO",
+      "value": 149.67
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 148.88
+    },
+    {
+      "name": "Georgia",
+      "country": "GE",
+      "value": 148.47
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 147.97
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 143.86
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 140.89
+    },
+    {
+      "name": "Albania",
+      "country": "AL",
+      "value": 138.64
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 136.4
+    },
+    {
+      "name": "Türkiye",
+      "country": "TR",
+      "value": 135.49
+    },
+    {
+      "name": "Cambodia",
+      "country": "KH",
+      "value": 134.87
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 133.71
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 133.63
+    },
+    {
+      "name": "Thailand",
+      "country": "TH",
+      "value": 133.31
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 131.38
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 130
+    },
+    {
+      "name": "Switzerland",
+      "country": "CH",
+      "value": 129.39
+    },
+    {
+      "name": "India",
+      "country": "IN",
+      "value": 128.61
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 127.93
+    },
+    {
+      "name": "Australia",
+      "country": "AU",
+      "value": 123.32
+    },
+    {
+      "name": "Dominican Republic",
+      "country": "DO",
+      "value": 121.3
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 119.37
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 118.15
+    },
+    {
+      "name": "Taiwan",
+      "country": "TW",
+      "value": 111.07
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 108.65
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 99.85
+    },
+    {
+      "name": "Azerbaijan",
+      "country": "AZ",
+      "value": 96.17
+    },
+    {
+      "name": "Kazakhstan",
+      "country": "KZ",
+      "value": 96.17
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 96.04
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 93.78
+    },
+    {
+      "name": "Hong Kong",
+      "country": "HK",
+      "value": 92.98
+    },
+    {
+      "name": "Canada",
+      "country": "CA",
+      "value": 91.45
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 88.67
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 86.37
+    },
+    {
+      "name": "Chile",
+      "country": "CL",
+      "value": 85.51
     },
     {
       "name": "Ukraine",
       "country": "UA",
-      "value": 51.61
+      "value": 83.78
     },
     {
-      "name": "Nigeria",
-      "country": "NG",
-      "value": 50.53
+      "name": "United Kingdom",
+      "country": "GB",
+      "value": 81.69
     },
     {
-      "name": "Egypt",
-      "country": "EG",
-      "value": 49.42
+      "name": "Ireland",
+      "country": "IE",
+      "value": 80.93
     },
     {
-      "name": "Kenya",
-      "country": "KE",
-      "value": 48.78
+      "name": "Algeria",
+      "country": "DZ",
+      "value": 79.64
     },
     {
-      "name": "Jordan",
-      "country": "JO",
-      "value": 45.86
+      "name": "Armenia",
+      "country": "AM",
+      "value": 75.66
     },
     {
-      "name": "Colombia",
-      "country": "CO",
-      "value": 45.09
+      "name": "Indonesia",
+      "country": "ID",
+      "value": 74.07
     },
     {
-      "name": "Laos",
-      "country": "LA",
-      "value": 44.63
+      "name": "Israel",
+      "country": "IL",
+      "value": 74.04
     },
     {
-      "name": "Mexico",
-      "country": "MX",
-      "value": 44.08
+      "name": "Iraq",
+      "country": "IQ",
+      "value": 72.77
     },
     {
-      "name": "Honduras",
-      "country": "HN",
-      "value": 42.77
+      "name": "Ecuador",
+      "country": "EC",
+      "value": 72.76
     },
     {
-      "name": "Bangladesh",
-      "country": "BD",
-      "value": 42.45
+      "name": "Costa Rica",
+      "country": "CR",
+      "value": 72.46
     },
     {
-      "name": "El Salvador",
-      "country": "SV",
-      "value": 40.97
+      "name": "Morocco",
+      "country": "MA",
+      "value": 70.39
     },
     {
-      "name": "Lebanon",
-      "country": "LB",
-      "value": 40.62
+      "name": "Argentina",
+      "country": "AR",
+      "value": 69.82
+    },
+    {
+      "name": "Japan",
+      "country": "JP",
+      "value": 69.48
+    },
+    {
+      "name": "Uzbekistan",
+      "country": "UZ",
+      "value": 69.19
+    },
+    {
+      "name": "Moldova",
+      "country": "MD",
+      "value": 68.35
+    },
+    {
+      "name": "Philippines",
+      "country": "PH",
+      "value": 68.32
+    },
+    {
+      "name": "South Africa",
+      "country": "ZA",
+      "value": 68.27
+    },
+    {
+      "name": "Guatemala",
+      "country": "GT",
+      "value": 67.32
     },
     {
       "name": "Peru",
       "country": "PE",
-      "value": 40.02
+      "value": 63.1
+    },
+    {
+      "name": "Sri Lanka",
+      "country": "LK",
+      "value": 56.82
+    },
+    {
+      "name": "Tunisia",
+      "country": "TN",
+      "value": 55.1
+    },
+    {
+      "name": "Egypt",
+      "country": "EG",
+      "value": 53.47
+    },
+    {
+      "name": "Kyrgyzstan",
+      "country": "KG",
+      "value": 50.95
+    },
+    {
+      "name": "Jordan",
+      "country": "JO",
+      "value": 50.02
+    },
+    {
+      "name": "Colombia",
+      "country": "CO",
+      "value": 49.93
+    },
+    {
+      "name": "Mexico",
+      "country": "MX",
+      "value": 47.69
+    },
+    {
+      "name": "Laos",
+      "country": "LA",
+      "value": 46.22
+    },
+    {
+      "name": "Honduras",
+      "country": "HN",
+      "value": 45.74
+    },
+    {
+      "name": "Nigeria",
+      "country": "NG",
+      "value": 44.65
+    },
+    {
+      "name": "Kenya",
+      "country": "KE",
+      "value": 42.83
+    },
+    {
+      "name": "Lebanon",
+      "country": "LB",
+      "value": 40.54
+    },
+    {
+      "name": "Bangladesh",
+      "country": "BD",
+      "value": 40.44
+    },
+    {
+      "name": "El Salvador",
+      "country": "SV",
+      "value": 39.85
     },
     {
       "name": "Panama",
       "country": "PA",
-      "value": 33.26
+      "value": 37.52
+    },
+    {
+      "name": "Pakistan",
+      "country": "PK",
+      "value": 32.45
     },
     {
       "name": "Tanzania",
       "country": "TZ",
-      "value": 32.34
-    },
-    {
-      "name": "Belarus",
-      "country": "BY",
-      "value": 29.89
+      "value": 31.48
     },
     {
       "name": "Venezuela",
@@ -505,39 +491,34 @@
       "value": 29.39
     },
     {
-      "name": "Bosnia and Herzegovina",
-      "country": "BA",
-      "value": 28.41
-    },
-    {
-      "name": "Syria",
-      "country": "SY",
-      "value": 28.27
-    },
-    {
-      "name": "Pakistan",
-      "country": "PK",
-      "value": 26.46
-    },
-    {
-      "name": "Paraguay",
-      "country": "PY",
-      "value": 26.22
-    },
-    {
-      "name": "Libya",
-      "country": "LY",
-      "value": 22.89
-    },
-    {
-      "name": "Afghanistan",
-      "country": "AF",
-      "value": 15.91
+      "name": "Nicaragua",
+      "country": "NI",
+      "value": 29.18
     },
     {
       "name": "Bolivia",
       "country": "BO",
-      "value": 15.24
+      "value": 26.99
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "country": "BA",
+      "value": 26.74
+    },
+    {
+      "name": "Paraguay",
+      "country": "PY",
+      "value": 25.54
+    },
+    {
+      "name": "Libya",
+      "country": "LY",
+      "value": 20.57
+    },
+    {
+      "name": "Afghanistan",
+      "country": "AF",
+      "value": 20.32
     }
   ]
 }

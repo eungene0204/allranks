@@ -1119,6 +1119,12 @@ a.pd-card:hover { border-color: var(--accent); }
 .hook-figure strong { font-size: clamp(34px, 6vw, 52px); line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--accent-solid); font-variant-numeric: tabular-nums; }
 :root[data-theme="dark"] .hook-figure strong { color: var(--accent); }
 .hook-figure span { font-size: 15px; color: var(--muted); max-width: 28ch; }
+/* Infographic poster at the top of a ranking page: the landscape poster (5:3) across the full column on wide
+   screens, the portrait poster (4:5) on phones. Width and height come from the <img>/<source> attributes. */
+.ranking-poster { margin: 18px 0 0; }
+.ranking-poster a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .12); }
+.ranking-poster img { display: block; width: 100%; height: auto; background: var(--surface); }
+@media (max-width: 640px) { .ranking-poster { margin-inline: -4px; } }
 .hook-meta { margin-top: 10px !important; font-size: 13px; }
 .hook-meta a { color: var(--accent); }
 .story-context { margin-top: 28px; }

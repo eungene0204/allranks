@@ -11,14 +11,15 @@
   "order": "asc",
   "multi": true,
   "year": 2026,
-  "asOf": "2026-08",
+  "asOf": "2026-11",
   "source": {
-    "kind": "wikipedia",
-    "name": "Similarweb traffic ranking (via Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/List_of_most-visited_websites",
-    "license": "CC BY-SA 4.0 (Wikipedia); underlying data © the cited publisher"
+    "kind": "api",
+    "name": "Similarweb Top Websites Ranking",
+    "url": "https://www.similarweb.com/top-websites/",
+    "license": "© Similarweb; site names and owner countries from Wikipedia (CC BY-SA 4.0)",
+    "note": "Ranks are Similarweb's worldwide web-traffic ranks; app traffic is not counted. Sites whose owner country is not documented on Wikipedia are left out, so a few ranks may be missing."
   },
-  "updatedAt": "2026-10-13T18:51:32.431Z",
+  "updatedAt": "2026-12-10T12:41:04.282Z",
   "items": [
     {
       "name": "Google Search",
@@ -57,28 +58,28 @@
       "detail": "x.com"
     },
     {
-      "name": "Reddit",
-      "country": "US",
-      "value": 7,
-      "detail": "reddit.com"
-    },
-    {
-      "name": "Microsoft Bing",
-      "country": "US",
-      "value": 8,
-      "detail": "bing.com"
-    },
-    {
       "name": "TikTok",
       "country": "CN",
-      "value": 9,
+      "value": 7,
       "detail": "tiktok.com"
     },
     {
       "name": "WhatsApp",
       "country": "US",
-      "value": 10,
+      "value": 8,
       "detail": "whatsapp.com"
+    },
+    {
+      "name": "Microsoft Bing",
+      "country": "US",
+      "value": 9,
+      "detail": "bing.com"
+    },
+    {
+      "name": "Reddit",
+      "country": "US",
+      "value": 10,
+      "detail": "reddit.com"
     },
     {
       "name": "Wikipedia",
@@ -87,58 +88,58 @@
       "detail": "wikipedia.org"
     },
     {
-      "name": "Yahoo Japan",
-      "country": "JP",
-      "value": 12,
-      "detail": "yahoo.co.jp"
-    },
-    {
       "name": "Amazon",
       "country": "US",
-      "value": 13,
+      "value": 12,
       "detail": "amazon.com"
     },
     {
-      "name": "Yahoo!",
-      "country": "US",
-      "value": 14,
-      "detail": "yahoo.com"
+      "name": "Yahoo Japan",
+      "country": "JP",
+      "value": 13,
+      "detail": "yahoo.co.jp"
     },
     {
       "name": "Yandex",
       "country": "RU",
-      "value": 15,
+      "value": 14,
       "detail": "yandex.ru"
     },
     {
       "name": "Gemini",
       "country": "US",
-      "value": 16,
+      "value": 15,
       "detail": "gemini.google.com"
+    },
+    {
+      "name": "Yahoo!",
+      "country": "US",
+      "value": 16,
+      "detail": "yahoo.com"
+    },
+    {
+      "name": "Microsoft 365",
+      "country": "US",
+      "value": 17,
+      "detail": "cloud.microsoft"
     },
     {
       "name": "LinkedIn",
       "country": "US",
-      "value": 17,
-      "detail": "linkedin.com"
-    },
-    {
-      "name": "Baidu",
-      "country": "CN",
       "value": 18,
-      "detail": "baidu.com"
-    },
-    {
-      "name": "Netflix",
-      "country": "US",
-      "value": 19,
-      "detail": "netflix.com"
+      "detail": "linkedin.com"
     },
     {
       "name": "Pinterest",
       "country": "US",
-      "value": 20,
+      "value": 19,
       "detail": "pinterest.com"
+    },
+    {
+      "name": "Baidu",
+      "country": "CN",
+      "value": 20,
+      "detail": "baidu.com"
     },
     {
       "name": "Naver",
@@ -147,76 +148,76 @@
       "detail": "naver.com"
     },
     {
-      "name": "Microsoft 365",
+      "name": "Claude",
       "country": "US",
       "value": 22,
-      "detail": "cloud.microsoft"
+      "detail": "claude.ai"
+    },
+    {
+      "name": "Netflix",
+      "country": "US",
+      "value": 23,
+      "detail": "netflix.com"
     },
     {
       "name": "Outlook.com",
       "country": "US",
-      "value": 23,
+      "value": 24,
       "detail": "live.com"
     },
     {
       "name": "Bilibili",
       "country": "CN",
-      "value": 24,
-      "detail": "bilibili.com"
-    },
-    {
-      "name": "Pornhub",
-      "country": "CA",
       "value": 25,
-      "detail": "pornhub.com"
-    },
-    {
-      "name": "Temu",
-      "country": "CN",
-      "value": 26,
-      "detail": "temu.com"
+      "detail": "bilibili.com"
     },
     {
       "name": "xHamster",
       "country": "CY",
-      "value": 27,
+      "value": 26,
       "detail": "xhamster.com"
     },
     {
       "name": "Twitch",
       "country": "US",
-      "value": 28,
+      "value": 27,
       "detail": "twitch.tv"
     },
     {
-      "name": "Dzen News",
-      "country": "RU",
-      "value": 29,
-      "detail": "dzen.ru"
+      "name": "Temu",
+      "country": "CN",
+      "value": 28,
+      "detail": "temu.com"
     },
     {
-      "name": "bet.br",
-      "country": "BR",
-      "value": 30,
-      "detail": "bet.br"
+      "name": "Pornhub",
+      "country": "CA",
+      "value": 29,
+      "detail": "pornhub.com"
     },
     {
       "name": "Microsoft",
       "country": "US",
-      "value": 31,
+      "value": 30,
       "detail": "microsoft.com"
     },
     {
-      "name": "Weather.com",
-      "country": "US",
-      "value": 32,
-      "detail": "weather.com"
+      "name": "Dzen News",
+      "country": "RU",
+      "value": 31,
+      "detail": "dzen.ru"
     },
     {
       "name": "VK",
       "country": "RU",
-      "value": 33,
+      "value": 32,
       "detail": "vk.ru"
+    },
+    {
+      "name": "Canva",
+      "country": "AU",
+      "value": 33,
+      "detail": "canva.com"
     },
     {
       "name": "XVideos",
@@ -225,100 +226,88 @@
       "detail": "xvideos.com"
     },
     {
-      "name": "Claude",
+      "name": "Weather.com",
       "country": "US",
       "value": 35,
-      "detail": "claude.ai"
+      "detail": "weather.com"
     },
     {
-      "name": "Canva",
-      "country": "AU",
-      "value": 36,
-      "detail": "canva.com"
-    },
-    {
-      "name": "Samsung",
-      "country": "KR",
-      "value": 37,
-      "detail": "samsung.com"
-    },
-    {
-      "name": "Fandom",
+      "name": "The New York Times",
       "country": "US",
-      "value": 38,
-      "detail": "fandom.com"
-    },
-    {
-      "name": "Yahoo! News Japan",
-      "country": "JP",
-      "value": 39,
-      "detail": "news.yahoo.co.jp"
+      "value": 36,
+      "detail": "nytimes.com"
     },
     {
       "name": "Stripchat",
       "country": "CY",
-      "value": 40,
+      "value": 37,
       "detail": "stripchat.com"
     },
     {
-      "name": "DuckDuckGo",
+      "name": "Yahoo! News Japan",
+      "country": "JP",
+      "value": 38,
+      "detail": "news.yahoo.co.jp"
+    },
+    {
+      "name": "GitHub",
+      "country": "US",
+      "value": 39,
+      "detail": "github.com"
+    },
+    {
+      "name": "xHamster (xhamster46.desi)",
+      "country": "IN",
+      "value": 40,
+      "detail": "xhamster46.desi"
+    },
+    {
+      "name": "ESPN",
       "country": "US",
       "value": 41,
-      "detail": "duckduckgo.com"
+      "detail": "espn.com"
+    },
+    {
+      "name": "Brave",
+      "country": "US",
+      "value": 43,
+      "detail": "brave.com"
+    },
+    {
+      "name": "Samsung",
+      "country": "KR",
+      "value": 44,
+      "detail": "samsung.com"
     },
     {
       "name": "Mail.ru",
       "country": "RU",
-      "value": 42,
+      "value": 45,
       "detail": "mail.ru"
     },
     {
       "name": "Globo",
       "country": "BR",
-      "value": 43,
+      "value": 46,
       "detail": "globo.com"
     },
     {
-      "name": "Booking.com",
-      "country": "NL",
-      "value": 44,
-      "detail": "booking.com"
+      "name": "DuckDuckGo",
+      "country": "US",
+      "value": 47,
+      "detail": "duckduckgo.com"
+    },
+    {
+      "name": "Fandom",
+      "country": "US",
+      "value": 48,
+      "detail": "fandom.com"
     },
     {
       "name": "Telegram",
       "country": "AE",
-      "value": 45,
-      "detail": "t.me"
-    },
-    {
-      "name": "eBay",
-      "country": "US",
-      "value": 46,
-      "detail": "ebay.com"
-    },
-    {
-      "name": "Brave",
-      "country": "US",
-      "value": 47,
-      "detail": "brave.com"
-    },
-    {
-      "name": "Discord",
-      "country": "US",
-      "value": 48,
-      "detail": "discord.com"
-    },
-    {
-      "name": "IMDb",
-      "country": "US",
       "value": 49,
-      "detail": "imdb.com"
-    },
-    {
-      "name": "GitHub",
-      "country": "US",
-      "value": 50,
-      "detail": "github.com"
+      "detail": "t.me"
     }
   ]
 }
