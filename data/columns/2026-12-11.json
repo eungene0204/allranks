@@ -1,0 +1,85 @@
+{
+  "id": "eu-housing-cost-overburden-greece-2025",
+  "title": "Greece's Housing Cost Burden Is Three and a Half Times the EU Rate",
+  "summary": "In 2025, 7.6% of people in the EU lived in households spending more than 40% of disposable income on housing, down from 8.2% in 2024. Greece stood at 26.4%, about 3.5 times the EU rate and 24.0 percentage points above Cyprus, the lowest at 2.4%.",
+  "edition": "Eurostat EU-SILC 2025, 8 December 2026 dataset update",
+  "sourceReview": "On 2026-12-11 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country values, flags and the EU aggregate against the Eurostat API, checked the 2024 values and the poverty-status breakdown in the same dataset, and confirmed the 40% definition on the Eurostat glossary.",
+  "rankingIds": [
+    "eu-housing-cost-overburden-2025"
+  ],
+  "table": {
+    "caption": "Share of the population living in households where housing costs exceed 40% of disposable income, 2024 and 2025. Lower is better. Slovakia's 2025 value has a break in series.",
+    "headers": [
+      "Area",
+      "2024",
+      "2025"
+    ],
+    "rows": [
+      [
+        "Cyprus",
+        "2.4%",
+        "2.4%"
+      ],
+      [
+        "Croatia",
+        "3.7%",
+        "3.2%"
+      ],
+      [
+        "Hungary",
+        "9.0%",
+        "5.3%"
+      ],
+      [
+        "European Union",
+        "8.2%",
+        "7.6%"
+      ],
+      [
+        "Germany",
+        "12.0%",
+        "11.2%"
+      ],
+      [
+        "Greece",
+        "28.9%",
+        "26.4%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "One country stands far apart",
+      "paragraphs": [
+        "Cyprus had the lowest housing cost overburden rate in 2025 at 2.4%, followed by Croatia at 3.2% and Slovenia and Slovakia at 3.5%. At the other end, Greece reached 26.4%. The next highest, Denmark at 14.7%, was 11.7 points lower, and Germany followed at 11.2%.",
+        "Greece's rate is 3.47 times the EU figure of 7.6%. It did fall by 2.5 points from 28.9% in 2024, but no other member state was within 10 points of it."
+      ]
+    },
+    {
+      "title": "The burden falls on low-income households",
+      "paragraphs": [
+        "The same dataset splits the population at the at-risk-of-poverty threshold, 60% of national median equivalised income. Among people below it, 29.0% across the EU were overburdened in 2025, against 3.4% of people above it. In Greece the figures were 82.6% and 12.7%.",
+        "The EU rate eased by 0.6 points from 2024. Hungary showed the largest fall, from 9.0% to 5.3%; Slovakia's apparent drop coincides with a break in series and should not be read as a like-for-like change."
+      ]
+    },
+    {
+      "title": "How to read the measure",
+      "paragraphs": [
+        "Eurostat counts the costs of the right to live in a dwelling: utilities such as water, electricity, gas and heating, mandatory charges, regular maintenance and repairs, taxes, structural insurance and, for owners, mortgage interest. Housing allowances are deducted from both costs and income. A household just over the 40% line counts the same as one far above it, so the rate measures how many people are stretched, not how severely.",
+        "Denmark, Luxembourg and Slovakia carry break-in-series flags for 2025 and Lithuania's value is provisional. The rate for women was 8.0% and for men 7.1%."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-11",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat housing cost overburden rate API (ilc_lvho07a)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?lang=en&time=2025&freq=A&unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T"
+    },
+    {
+      "title": "Eurostat glossary: Housing cost overburden rate",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Housing_cost_overburden_rate"
+    }
+  ]
+}

@@ -106,7 +106,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-10 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-11 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -851,3 +851,9 @@ The RSS feed lists recent verified columns alongside ranking updates. Column tim
 - Rank all 27 EU members by the 2025 employment rate of people aged 20–64, and by tertiary attainment of people aged 25–34.
 - Rank all 27 EU members by the 2025 share of early leavers from education and training from lowest to highest (`order: "asc"`), disclosing Eurostat's reliability and definition flags.
 - Publish two verified columns for each of December 9 and 10 on AI use by firm size and on the gaps to the 78% employment, under-9% early leaving and 45% tertiary attainment targets.
+
+## 2026-12-11 EU housing costs and youth NEET
+
+- Rank all 27 EU members by the 2025 housing cost overburden rate from lowest to highest, disclosing break-in-series and provisional flags.
+- Rank all 27 EU members by the 2025 share of people aged 15–29 neither in employment nor in education or training from lowest to highest, against the 9% 2030 target.
+- Publish two verified December 11 columns on Greece's housing cost burden and on the labour-status composition of NEETs.

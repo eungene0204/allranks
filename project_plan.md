@@ -72,7 +72,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-10 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-11 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -221,6 +221,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-11 | 자정 작업(Claude Code 폴백): Eurostat 2025 주거비 과부담률·청년 NEET률 랭킹 2개(`eu-housing-cost-overburden-2025`, `eu-neet-rate-15-29-2025`), 12-11 컬럼 2편, Daily Chart(`military-spending`)를 검증 후 게시. EU 랭킹 수 17 → 19. |
 | 2026-12-10 | 외부 리뷰 반영: 코소보 `XKX` 매핑 수정(세계 랭킹 7 → 455), 공동 1위 헤드라인·Key Takeaways 문장 개선, Wikipedia 경유 출처의 원출판사 표기, 랭킹 바이라인·JSON-LD author, 지구본 숨김 국가 텍스트 제거, 선택적 뉴스레터 폼 |
 | 2026-12-10 | 랭킹 상세 맨 위 포스터(가로형 데스크톱·세로형 모바일, FR-158), 해설 노트 17개 추가(76개), 인터넷 속도(Ookla)·방문 웹사이트(Similarweb)를 원페이지 우선으로, 인플레이션을 IMF WEO로 전환(185개국), TOP500 국가별 2026-11 갱신, 비스웜 중앙값 라벨 겹침 수정(`POSTER_STYLE` 10) |
 | 2026-12-10 | 순위 변동("Who moved up and down")과 시계열 변화 스토리를 성격에 맞는 랭킹에만 표시: `src/lib/change-fit.ts`로 성장률·예/아니오·자국 통화·전망치·면적·0을 오가는 순 흐름·동점 많은 점수를 제외하고, 순위 상관 ρ<0.6이거나 3계단 이상 이동이 없으면 숨김(대상 1,515 → 774개) |
@@ -983,3 +984,11 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Filled both column slots for 12-09 and 12-10. Recomputed the AI gap by enterprise size and the distances to the 78%, 9% and 45% EU 2030 targets. Reconciled the early-leaver country count (18) with Eurostat's April 2026 article (17).
 - Wrote Daily Charts for 12-09 (`nobel-laureates`) and 12-10 (`renewable-electricity`).
 - Data validation passed for 3,480 rankings and the columns with zero errors or warnings. Type checking, the production build and `seo:ci` passed. Local HTTP checks matched all 108 rendered rows and verified the four column URLs, archive, RSS, sitemap and both chart surfaces.
+
+## 2026-12-11 daily collection
+
+- Codex was blocked; the Claude Code fallback ran the job.
+- Verified 54 national observations and both EU aggregates against filtered and full Eurostat API extracts, including flags, for the 2025 housing cost overburden rate (`ilc_lvho07a`, 8 December 2026 update) and the NEET rate of people aged 15–29 (`edat_lfse_20`).
+- Filled both 12-11 column slots: Greece's housing cost burden against the EU rate and the poverty split, and the unemployed/inactive split of NEETs against the 9% 2030 target. Reconciled the April 2026 article's 12.0% NEET rate for young women with the October 2026 value (12.1%).
+- The build wrote the Daily Chart for 12-11 (`military-spending`).
+- Known, pre-existing: titles that already contain a year render as "(2025) (2025)" in `<title>`, and the poster subtitle shows "In EU Countries ()" for EU snapshots. Not changed in this data run.

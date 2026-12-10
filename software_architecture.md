@@ -114,7 +114,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-10 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-11 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -869,3 +869,7 @@ The verified digital skills and waste generation snapshots use manual JSON with 
 ## 2026-12-09 and 2026-12-10 daily ranking snapshots
 
 The four Eurostat snapshots use manual JSON with parameterized API source URLs and nine new source-access records. The early-leavers ranking is the first EU snapshot with ascending order. The daily job's Claude Code fallback in `run.sh` now ends CLI options with `--` so the variadic `--add-dir` cannot consume the prompt.
+
+## 2026-12-11 daily ranking snapshots
+
+The two Eurostat snapshots (housing cost overburden, youth NEET rate) use manual JSON with parameterized API source URLs, ascending order and four new source-access records. Both daily columns link to their snapshots through the existing Korea-date publication flow.

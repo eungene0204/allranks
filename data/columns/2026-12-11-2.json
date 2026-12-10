@@ -1,0 +1,74 @@
+{
+  "id": "eu-youth-neet-2030-target-2025",
+  "title": "Most of the EU's NEET Young Adults Are Outside the Labour Force, Not Unemployed",
+  "summary": "In 2025, 11.0% of EU residents aged 15–29 were neither in employment nor in education or training, 2.0 points above the 2030 target of 9%. About three-fifths of them were outside the labour force rather than unemployed, and only eight member states were already below the target.",
+  "edition": "Eurostat EU Labour Force Survey 2025, 30 October 2026 dataset update",
+  "sourceReview": "On 2026-12-11 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country values, flags and the EU aggregate against the Eurostat API, checked the labour-status, willingness-to-work and sex breakdowns and the 2024 values in the same dataset, and confirmed the 9% target and the 11.0% EU figure in the Eurostat article.",
+  "rankingIds": [
+    "eu-neet-rate-15-29-2025"
+  ],
+  "table": {
+    "caption": "Share of people aged 15–29 neither in employment nor in education or training in 2025, total and split by labour status. Components are rounded separately and may not add up exactly.",
+    "headers": [
+      "Area",
+      "NEET rate",
+      "Unemployed",
+      "Outside labour force"
+    ],
+    "rows": [
+      [
+        "Netherlands",
+        "5.3%",
+        "1.8%",
+        "3.4%"
+      ],
+      [
+        "European Union",
+        "11.0%",
+        "4.2%",
+        "6.8%"
+      ],
+      [
+        "Romania",
+        "19.2%",
+        "5.6%",
+        "13.7%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Eight countries have already met the goal",
+      "paragraphs": [
+        "The Netherlands had the lowest NEET rate at 5.3%, followed by Sweden at 5.9% and Slovenia at 7.6%. Czechia, Portugal, Ireland, Malta and Denmark were also below 9%. Romania had the highest rate at 19.2%, 13.9 points above the Netherlands, with Bulgaria at 13.8% and Greece at 13.6% next.",
+        "The EU rate edged down from 11.2% in 2024 to 11.0%. Lithuania fell by 2.3 points to 12.4%, Cyprus by 2.1 points to 10.6% and Italy by 1.9 points to 13.3%. Malta rose by 1.3 points to 8.5%, still below the target."
+      ]
+    },
+    {
+      "title": "Inactivity, not unemployment, is the larger part",
+      "paragraphs": [
+        "Of the 11.0% EU total, 4.2% of young people were unemployed, meaning they were looking for and available for work, while 6.8% were outside the labour force. Using these rounded figures, about 62% of NEETs were not counted as job seekers. In Romania the inactive share was 13.7% of the age group, roughly 71% of its NEET total.",
+        "The dataset also records whether NEETs would like to work. Across the EU, 6.9% of the age group said they would, including job seekers, and 4.1% said they did not. Romania reverses that pattern: 12.1% did not want to work and 7.1% did, while in the Netherlands only 1.0% did not. The headline rate therefore mixes people who are close to the job market with people who are not seeking work at all."
+      ]
+    },
+    {
+      "title": "Young women are more often NEET",
+      "paragraphs": [
+        "The EU rate was 12.1% for young women and 10.0% for young men in 2025, a gap of 2.1 points. The definition counts anyone aged 15–29 who is not employed and has received no formal or non-formal education or training in the four weeks before the survey.",
+        "Spain and France carry definition-differs flags and Denmark a break in series. Eurostat's article, based on an April 2026 extract, gives the same EU figure of 11.0% and the same range from the Netherlands to Romania; it reports 12.0% for young women, against 12.1% in the October 2026 data."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-11",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat NEET rates API (edat_lfse_20)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?lang=en&time=2025&freq=A&sex=T&age=Y15-29&training=NO_FE_NO_NFE&wstatus=NEMP&unit=PC"
+    },
+    {
+      "title": "Eurostat: Statistics on young people neither in employment nor in education or training",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Statistics_on_young_people_neither_in_employment_nor_in_education_or_training"
+    }
+  ]
+}

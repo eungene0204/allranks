@@ -3577,6 +3577,42 @@
       "checkedAt": "2026-12-10T12:45:12.273968+00:00",
       "status": 403,
       "error": "HTTP 403"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?lang=en&time=2025&freq=A&unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?lang=en&time=2025&freq=A&unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T",
+      "contentType": "application/json",
+      "bytesRead": 5327,
+      "checkedAt": "2026-12-10T15:03:26.000Z",
+      "title": "Eurostat housing cost overburden rate API (ilc_lvho07a)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Housing_cost_overburden_rate",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Housing_cost_overburden_rate",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 69472,
+      "checkedAt": "2026-12-10T15:03:28.000Z",
+      "title": "Eurostat glossary: Housing cost overburden rate"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?lang=en&time=2025&freq=A&sex=T&age=Y15-29&training=NO_FE_NO_NFE&wstatus=NEMP&unit=PC",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_20?lang=en&time=2025&freq=A&sex=T&age=Y15-29&training=NO_FE_NO_NFE&wstatus=NEMP&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4428,
+      "checkedAt": "2026-12-10T15:03:30.000Z",
+      "title": "Eurostat NEET rates API (edat_lfse_20)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Statistics_on_young_people_neither_in_employment_nor_in_education_or_training",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Statistics_on_young_people_neither_in_employment_nor_in_education_or_training",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 130403,
+      "checkedAt": "2026-12-10T15:03:32.000Z",
+      "title": "Eurostat: Statistics on young people neither in employment nor in education or training"
     }
   ]
 }

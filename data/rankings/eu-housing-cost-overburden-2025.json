@@ -1,0 +1,161 @@
+{
+  "id": "eu-housing-cost-overburden-2025",
+  "title": "Lowest Housing Cost Overburden Rates in EU Countries (2025)",
+  "category": "society",
+  "icon": "🏠",
+  "desc": "Share of the population living in households where total housing costs, net of housing allowances, exceed 40% of disposable income, in all 27 EU countries in 2025. Lower is better.",
+  "unit": "% of population",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "asc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat housing cost overburden rate API (ilc_lvho07a, EU-SILC)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?lang=en&time=2025&freq=A&unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Housing_cost_overburden_rate"
+    ],
+    "verified": true,
+    "note": "On 2026-12-11 (Korea time), the AllRanks assistant (Claude Code fallback for the daily job) verified all 27 names and values against the 8 December 2026 EU-SILC dataset update and matched the filtered API with the full 2025 extract (total population, all ages, both sexes). Definition (housing costs above 40% of disposable income, both net of housing allowances) checked on the Eurostat glossary. Ranked from lowest to highest; ties are listed alphabetically. Denmark, Luxembourg and Slovakia carry break-in-series flags and Lithuania is provisional. EU aggregate (7.6%) and non-members are excluded."
+  },
+  "updatedAt": "2026-12-11T01:00:00.000Z",
+  "items": [
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 2.4
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 3.2
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 3.5
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 3.5
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 4.1
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 4.7
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 5.0
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 5.0
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 5.3
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 5.3
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 5.7
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 5.7
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 6.0
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 6.1
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 6.3
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 6.4
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 6.5
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 6.7
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 6.9
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 7.2
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 8.1
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 8.2
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 8.8
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 10.8
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 11.2
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 14.7
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 26.4
+    }
+  ]
+}
