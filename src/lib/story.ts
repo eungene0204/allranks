@@ -6,13 +6,13 @@ import { applyPolish, type PolishEntry } from "./headline-polish.ts";
 import { formatValue, ranked } from "./format";
 import { rankingInsights } from "./insights";
 import type { RankedEntry, Ranking } from "./types";
-import { discoveryInsights, entityNoun, extractInsights, isOrdinal, type Insight } from "./insight-engine.ts";
+import { discoveryInsights, entityNoun, extractInsights, isOrdinal, medianOf, type Insight } from "./insight-engine.ts";
 
 // The "story" layer of a ranking page: a headline that says what the numbers mean, three takeaways and
 // the bars used by share cards and embeds. Like insights.ts, every word is computed from the ranking's own
 // rows, so a headline can never claim something the table does not show.
 
-export { ORDINAL_UNIT, allowsMultiple, headlineValue, isOrdinal } from "./insight-engine.ts";
+export { ORDINAL_UNIT, allowsMultiple, headlineValue, isOrdinal, medianOf } from "./insight-engine.ts";
 
 export type Story = {
   /** One-sentence conclusion, e.g. "The top 3 hold 61% of the listed total, led by China". */
@@ -38,10 +38,17 @@ export function rankingInsightList(r: Ranking): Insight[] {
   return list;
 }
 
+/**
+ * The entries a graphic paints in the accent: the ones the headline names, or, when it names none ("12 of 50 share the top
+ * value"), every entry in first place. A joint #1 paints all of them, never just whichever sorts first. Every surface (hero
+ * chart, share card, poster, embed) takes its highlight from here, so they cannot disagree.
+ */
+export const storyFocus = (r: Ranking, focus: string[]): string[] => (focus.length ? focus : ranked(r).filter((x) => x.rank === 1).map((x) => x.name));
+
 /** The headline and the entries it is about: the highest-scoring finding. */
 export function rankingStory(r: Ranking): Story {
   const [best] = rankingInsightList(r);
-  return best ? { text: best.text, focus: best.focus } : { text: r.title, focus: [] };
+  return best ? { text: best.text, focus: storyFocus(r, best.focus) } : { text: r.title, focus: storyFocus(r, []) };
 }
 
 /** The hook figure: the headline's key number ("4.4×", "61%"), when it has one. */
@@ -68,8 +75,7 @@ export function storyBars(r: Ranking, limit: number, focusOverride?: string[]): 
   // Editorial orders (songs, products, "rank position") carry no magnitude, so a bar would invent one.
   // Positions ("Rank", chart position, one row per year) are not amounts: no bars, which would invent a size.
   const bars = !isOrdinal(r) && !all.some((x) => x.value < 0) && max > 0 && r.unit !== "yes/no (1=yes)";
-  const focus = focusOverride ?? rankingStory(r).focus;
-  const hl = focus.length ? focus : all.slice(0, 1).map((x) => x.name);
+  const hl = storyFocus(r, focusOverride ?? rankingStory(r).focus);
   return all.slice(0, limit).map((x) => ({
     rank: x.rank, name: x.name, flag: x.flag, formatted: formatValue(r, x.value), hl: hl.includes(x.name),
     pct: !bars ? null : (x.value / max) * 100,

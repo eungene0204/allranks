@@ -39,6 +39,9 @@ export function quantile(sorted: number[], p: number): number {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
 }
 
+/** The median of any values (interpolating between the two middle ones): the one definition the page, the cards and the posters print. */
+export const medianOf = (values: number[]): number => (values.length ? quantile([...values].sort((x, y) => x - y), 0.5) : 0);
+
 /** What the rows are, plural ("countries and territories", "athletes", "universities"): src/lib/entity.ts. */
 export const entityNoun = (r: Ranking) => rankingEntity(r).many;
 /** One row, for "the typical athlete". */
@@ -223,6 +226,8 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   };
   const regionOf = (code: string) => countryOf(code)?.region || undefined;
   const n = p.n, what = entityNoun(r), asc = p.asc;
+  // Headlines run one line (about 70 characters): "countries" stands for "countries and territories", and a long measure name is left to the title.
+  const crowd = what === "countries and territories" ? "countries" : what;
   const one = singularNoun(r);
   const fmt = (v: number) => headlineValue(r, v);
   const nm = (x: RankedEntry) => nameInText(x, r);
@@ -260,6 +265,9 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   };
   if (!b) return [{ kind: "typical", text: r.title, focus: [a.name], metrics: {}, weight: 0, strength: 0, score: 0 }];
   const tied = p.tiedAtTop > 1;
+  // Joint #1: every entry on the first value is the subject (three at most), so a tie paints all of them, never "the one that sorts first".
+  const leaders = e.filter((x) => x.value === a.value).slice(0, 3).map((x) => x.name);
+  const leadNames = list(e.filter((x) => x.value === a.value).slice(0, 3).map(nm));
   // The measure's name in a sentence, only when the classifier is confident ("private AI investment"); else neutral wording.
   const m = sem.confidence >= LOW_CONFIDENCE ? sem.measure : null;
   // Where the classifier has no measure noun, the list's own short name stands in ("nuclear electricity share"), never "values".
@@ -280,13 +288,14 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
     const place = region === "Americas" ? "the Americas" : region;
     const top10 = e.slice(0, 10);
     const who = ent.kind !== "country" ? what : top10.every((x) => countryOf(x.country)?.independent !== false) ? "countries" : what;
-    const which = ordinal ? `the top 10 ${who}` : `the 10 ${who} with the ${asc ? "lowest" : "highest"} ${named ?? "values"}`;
+    // "the top 10" / "the 10 lowest": the measure is in the title and the chart, so the sentence stays one line.
+    const which = !ordinal && asc ? `the 10 lowest ${who}` : `the top 10 ${who}`;
     const value = (x: RankedEntry) => (ordinal ? "" : ` (${fmt(x.value)})`);
-    const leader = regionOf(a.country) === region ? `, led by ${nm(a)}${value(a)}` : `; ${nm(a)} is ${ordinal ? "#1" : `${asc ? "lowest" : "highest"} overall at ${fmt(a.value)}`}`;
+    const leader = regionOf(a.country) === region ? `, led by ${nm(a)}${value(a)}` : `; ${nm(a)} is #1${ordinal ? "" : ` at ${fmt(a.value)}`}`;
     const outside = e.find((x) => regionOf(x.country) !== region && regionOf(x.country));
     add({ kind: "regional-cluster", implication: outside && regionOf(a.country) === region ? `Outside ${place}, the ${ordinal ? "first" : asc ? "lowest" : "highest"} is ${nm(outside)} at #${outside.rank}${value(outside)}` : undefined,
       text: k === 10 ? `${cap(which)} are all in ${place}${leader}` : `${cap(WORDS[k])} of ${which} are in ${place}${leader}`,
-      focus: tied ? [a.name, b.name] : [a.name], figure: { value: `${k} of 10`, caption: `${ordinal ? "top 10" : asc ? "lowest values" : "highest values"} in ${place}`, label: `top 10 in ${place}` },
+      focus: leaders, figure: { value: `${k} of 10`, caption: `${ordinal ? "top 10" : asc ? "lowest values" : "highest values"} in ${place}`, label: `top 10 in ${place}` },
       metrics: { k, expected }, weight, strength: (k - 6) / 4 });
   };
 
@@ -310,37 +319,37 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
         add({ kind: "era-concentration", text: `${upper(shareWords(k / n))} of the ${n} ${what} are from the ${dec}s; #1, ${a.name}, is from ${yearOf(a)}`,
           focus: [a.name], figure: { value: `${Math.round((k / n) * 100)}%`, caption: `of the ${what} from the ${dec}s`, label: `from the ${dec}s` }, metrics: { k, n, share: k / n }, weight: 0.6, strength: k / n });
     }
-    add({ kind: "ordinal", text: `${cap(nm(a))} ${tied ? "shares first place" : "tops this list"} of ${n} ${what}`, focus: [a.name], metrics: { n }, weight: 0.1, strength: 0 });
+    add({ kind: "ordinal", text: `${cap(tied ? leadNames : nm(a))} ${tied ? "share first place" : "tops this list"} of ${n} ${what}`, focus: leaders, metrics: { n }, weight: 0.1, strength: 0 });
     return out.sort((x, y) => y.score - x.score);
   }
   if (p.kind === "binary") {
     const yes = p.sorted.filter((v) => v === 1).length;
-    add({ kind: "binary", text: `${yes} of ${n} listed ${what} answer “yes”`, focus: [], figure: { value: `${yes} of ${n}`, caption: "answer “yes”", label: "say yes" }, metrics: { yes, n }, weight: 1, strength: 0 });
+    add({ kind: "binary", text: `${yes} of ${n} listed ${crowd} answer “yes”`, focus: [], figure: { value: `${yes} of ${n}`, caption: "answer “yes”", label: "say yes" }, metrics: { yes, n }, weight: 1, strength: 0 });
     return out;
   }
   if (p.kind === "local-currency") {
     // Amounts in different currencies have no common scale: say what the list is, never how far apart entries are.
-    add({ kind: "local-currency", text: `${n} ${what}, each in its own national currency: the amounts are not comparable across borders`, focus: [], metrics: { n }, weight: 1, strength: 0 });
+    add({ kind: "local-currency", text: `${n} ${crowd} report in national currencies, so the amounts are not comparable`, focus: [], metrics: { n }, weight: 1, strength: 0 });
     return out;
   }
 
   const quantity = p.kind === "quantity";
   const med = p.median;
   const z = e[n - 1];
-  const leaders = tied ? [a.name, b.name] : [a.name];
   // "Top" is a value judgement only when the measure says higher is better; otherwise the list just has a highest value.
-  const leadClause = tied ? `${cap(nm(a))} and ${nm(b)} share the ${asc ? "lowest" : "highest"} ${named ?? "value"}, ${fmt(a.value)}` : `${cap(nm(a))} is ${asc ? "lowest" : "highest"} at ${fmt(a.value)}`;
+  const leadClause = tied ? `${p.tiedAtTop > 3 ? `${p.tiedAtTop} ${what}` : cap(leadNames)} share the ${asc ? "lowest" : "highest"} ${named ?? "value"}, ${fmt(a.value)}` : `${cap(nm(a))} is ${asc ? "lowest" : "highest"} at ${fmt(a.value)}`;
   const scoreLike = sem.type === "composite-score" || sem.type === "index";
 
   // Values on both sides of zero: the split is the story.
   if (p.negatives > 0 && p.negatives < n) {
-    const neg = m && !scoreLike ? `recorded negative ${m}` : named && !scoreLike ? `are below zero on ${named}` : "are below zero";
-    add({ kind: "sign-split", text: `${p.negatives} of ${n} ${what} ${neg}, while ${nm(a)} is ${asc ? "lowest" : "highest"} at ${fmt(a.value)}`,
+    const short = (t: string | null) => (t && t.length <= 26 ? t : null);
+    const neg = short(m) && !scoreLike ? `recorded negative ${m}` : "are below zero";
+    add({ kind: "sign-split", text: `${p.negatives} of ${n} ${crowd} ${neg}; ${nm(a)} is ${asc ? "lowest" : "highest"} at ${fmt(a.value)}`,
       focus: [a.name], figure: { value: `${p.negatives} of ${n}`, caption: "below zero", label: "below zero" }, metrics: { negatives: p.negatives, n, a: a.value },
       weight: 0.95, strength: (2 * Math.min(p.negatives, n - p.negatives)) / n });
   }
   // Totals: who holds the whole. One entry holding a third or more is its own story ("the U.S. accounts for half of…").
-  const of = m ? (countable ? `of the ${m} counted in this ranking` : `of recorded ${m}`) : `of the combined total of ${n} ${what}`;
+  const of = m ? (countable ? `of the ${m} counted in this ranking` : `of recorded ${m}`) : "of the total";
   if (!asc && n >= 5 && p.top3Share > 0 && policy.shareOfTotal) {
     const total = p.sorted.reduce((s, v) => s + Math.max(0, v), 0);
     const lead = total > 0 && !tied ? a.value / total : 0;
@@ -370,18 +379,18 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
         : sem.priced ? `${sem.priced} costs ${xt} as much in ${nm(a)} as in ${nm(b)}, the next most expensive`
           : plural ? `${cap(nm(a))} has ${xt} as many ${m} as ${nm(b)}, the next on the list`
             : m ? `${cap(possessive(nm(a)))} ${m} is ${xt} ${possessive(nm(b))}, the next largest`
-              : `${cap(nm(a))}, at ${fmt(a.value)}, is ${xt} second-placed ${nm(b)} (${fmt(b.value)})`,
+              : `${cap(nm(a))} (${fmt(a.value)}) is ${xt} ${nm(b)} (${fmt(b.value)}), the runner-up`,
       focus: [a.name, b.name], figure: { value: `${x}×`, caption: `${a.name} vs. ${b.name}`, label: asc ? "#2 vs. #1" : "#1 vs. #2" }, metrics: { ratio, a: a.value, b: b.value },
       weight: 0.85, strength: Math.log(ratio) / Math.log(10) });
     else if (ratio < 1.01 && n >= 5) add({ kind: "near-tie", text: `Less than 1% separates ${nm(a)} (${fmt(a.value)}) from ${nm(b)} (${fmt(b.value)}) at the top`,
       focus: [a.name, b.name], metrics: { ratio, a: a.value, b: b.value }, weight: 0.5, strength: 1 - (ratio - 1) * 100 });
   }
   // Many entries on the same first value (laws in force, capped scores): the tie is the finding, not whoever sorts first.
-  if (p.tiedAtTop > 2) add({ kind: "shared-top", text: `${p.tiedAtTop} of ${n} ${what} share the ${asc ? "lowest" : "highest"} ${named ?? "value"}, ${fmt(a.value)}, against a median of ${fmt(med)}`,
+  if (p.tiedAtTop > 2) add({ kind: "shared-top", text: `${p.tiedAtTop} of ${n} ${crowd} share the ${asc ? "lowest" : "highest"} value, ${fmt(a.value)}`,
     focus: [], figure: { value: `${p.tiedAtTop} of ${n}`, caption: `share the ${asc ? "lowest" : "highest"} value`, label: "tied for #1" }, metrics: { tied: p.tiedAtTop, n, a: a.value, median: med },
     weight: 0.88, strength: 1 - p.tiedAtTop / n });
   // A world region crowding the top ten far beyond its share of the list.
-  if (policy.regional) regionCluster(0.82);
+  if (policy.regional) regionCluster(0.88);
   // First vs last: how many times apart the two ends of the list are. Prices are compared end to end (that is the question a
   // price list answers); for other quantities spreads beyond 10× (a near-zero last entry) say more about the bottom than the top.
   if (quantity && policy.multiples && n >= 5) {
@@ -394,7 +403,7 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
       text: sem.priced ? `${sem.priced} costs ${xt} as much in ${nm(hi)} as in ${nm(lo)}`
         : plural ? `${cap(nm(hi))} has ${xt} as many ${m} as ${nm(lo)}, the lowest of ${n} ${what}`
           : m ? `${cap(m)} in ${nm(hi)} is ${xt} that in ${nm(lo)}, the lowest of ${n} ${what}`
-            : `At ${fmt(hi.value)}, ${nm(hi)} is ${xt} ${possessive(nm(lo))} ${fmt(lo.value)}, the lowest of ${n} ${what}`,
+            : `${cap(nm(hi))} (${fmt(hi.value)}) is ${xt} ${nm(lo)} (${fmt(lo.value)}), the lowest`,
       focus: [hi.name, lo.name], figure: { value: `${x}×`, caption: `${hi.name} vs. ${lo.name}`, label: "highest vs. lowest" }, metrics: { spread, hi: hi.value, lo: lo.value },
       weight: 0.72, strength: Math.log(spread / 3) / Math.log(max / 3) });
   }
@@ -402,15 +411,16 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   if (quantity && policy.multiples && !p.additive && a.value > 0 && med > 0) {
     const mult = asc ? med / a.value : a.value / med;
     const x = times(mult), xt = timesWords(mult);
-    if (mult >= 2) add({ kind: "median-multiple",
+    // Last resort: a multiple of the median says little beyond "the leader is big". From 50× it only measures a long tail of tiny entries.
+    if (mult >= 2 && mult < 50) add({ kind: "median-multiple",
       text: asc ? `${leadClause}; the typical ${one} is ${xt} as high (median ${fmt(med)})`
-        : m ? `${cap(possessive(nm(a)))} ${m}, ${fmt(a.value)}, is ${xt} the typical ${one}’s (median ${fmt(med)})`
-          : `At ${fmt(a.value)}, ${nm(a)} is ${xt} the median of ${n} ${what}`,
+        : m ? `${cap(possessive(nm(a)))} ${m}, ${fmt(a.value)}, is ${xt} the median (${fmt(med)})`
+          : `${cap(nm(a))} (${fmt(a.value)}) is ${xt} the median (${fmt(med)})`,
       focus: leaders, figure: { value: `${x}×`, caption: `${a.name} vs. the median`, label: asc ? "median vs. #1" : "#1 vs. median" }, metrics: { multiple: mult, a: a.value, median: med },
-      weight: 0.7, strength: Math.log(mult / 2) / Math.log(20) });
+      weight: 0.2, strength: Math.log(mult / 2) / Math.log(25) });
   }
   // Lists of things (companies, cities, athletes): one country holding a large part of the list.
-  countryCluster(0.68);
+  countryCluster(0.8);
   // Scores, percentages and indices (not totals, for the same reason as above): the leader's distance from the median, when that is a large part of the range.
   const gap = Math.abs(a.value - med), range = Math.abs(a.value - z.value);
   if (policy.medianComparison && !p.additive && range > 0 && gap / range >= 0.35) {
@@ -418,8 +428,8 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
       : scoreLike && !r.prefix && !r.suffix.trim() ? `${headlineValue(r, gap)} points` : headlineValue(r, gap);
     const side = asc ? "below" : "above";
     const text = scoreLike && !asc
-      ? `${tied ? `${cap(nm(a))} and ${nm(b)} score` : `${cap(nm(a))} scores`} ${fmt(a.value)}, ${pts} clear of the typical ${one} (${fmt(med)})`
-      : `${leadClause}, ${pts} ${side} the typical ${one} (${fmt(med)})`;
+      ? `${tied ? `${p.tiedAtTop > 3 ? `${p.tiedAtTop} ${what}` : cap(leadNames)} score` : `${cap(nm(a))} scores`} ${fmt(a.value)}, ${pts} clear of the typical ${one}`
+      : `${leadClause}, ${pts} ${side} the typical ${one}`;
     add({ kind: "median-gap", text,
       focus: leaders, figure: { value: pts.replace(/ (?:percentage )?points$/, " pts"), caption: `${side} the median`, label: `#1 ${side} median` }, metrics: { gap, a: a.value, median: med },
       weight: 0.55, strength: (gap / range - 0.35) / 0.65 });
@@ -432,7 +442,7 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
       const shown = far.length <= 3 ? far : far.slice(0, 2);
       const names = [...shown.map(nm), ...(far.length > 3 ? [`${far.length - 2} others`] : [])];
       add({ kind: "outliers",
-        text: `${cap(list(names))} ${far.length === 1 ? "stands" : "stand"} far ${asc ? "below" : "above"} the rest: the middle half of the list runs from ${fmt(p.q1)} to ${fmt(p.q3)}`,
+        text: `${cap(list(names))} ${far.length === 1 ? "stands" : "stand"} far ${asc ? "below" : "above"} the rest (middle half: ${fmt(p.q1)} to ${fmt(p.q3)})`,
         focus: shown.map((x) => x.name), figure: { value: `${far.length} of ${n}`, caption: `far ${asc ? "below" : "above"} the rest`, label: `far ${asc ? "below" : "above"} the rest` }, metrics: { count: far.length, q1: p.q1, q3: p.q3 }, weight: 0.52, strength: far.length / 5 });
     }
   }

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { DARK, lookSpec, posterSpec, type Look, type Spec } from "./poster-spec";
-import { artKind, PosterArt, TITLE_FONT, type ArtKind } from "./poster-art";
+import { artKind, PosterArt, type ArtKind } from "./poster-art";
 import { Backdrop, BumpArt, callout, posterBump } from "./poster-feature";
 import { rankingLeadStory } from "./lead-story";
 import { rankingTakeaways, storyPeriod } from "./story";
@@ -85,6 +85,37 @@ export function dekWords(text: string, focus: string[]) {
   return words;
 }
 
+/** Inter ExtraBold sets about 0.57em per character on average (capitals wider, "i" and "l" narrower). */
+const CONCLUSION_CHAR_W = 0.57;
+
+/**
+ * The poster's big type is the conclusion sentence: the largest size from `sizes` (descending) at which it wraps into at most
+ * `maxLines` lines of `width`. A sentence that fits at no size is cut at the smallest, never shrunk past reading.
+ */
+export function fitConclusion(text: string, width: number, sizes: number[], maxLines: number): { size: number; text: string; lines: number } {
+  const linesAt = (t: string, size: number) => {
+    let lines = 1, used = 0;
+    for (const w of t.split(" ")) {
+      const wWidth = w.length * size * CONCLUSION_CHAR_W;
+      if (used > 0 && used + wWidth > width) { lines++; used = 0; }
+      used += wWidth + size * 0.3;
+    }
+    return lines;
+  };
+  for (const size of sizes) if (linesAt(text, size) <= maxLines) return { size, text, lines: linesAt(text, size) };
+  const size = sizes[sizes.length - 1];
+  let cut = text;
+  while (cut.length > 20 && linesAt(`${cut}…`, size) > maxLines) cut = cut.slice(0, cut.lastIndexOf(" "));
+  return { size, text: `${cut}…`, lines: maxLines };
+}
+
+/** The conclusion in the poster's big type, the words of the entries it names in the accent. */
+export function Conclusion({ text, focus, size, color, accent }: { text: string; focus: string[]; size: number; color: string; accent: string }) {
+  return <div style={{ display: "flex", flexWrap: "wrap", fontSize: size, lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.5 }}>
+    {dekWords(text, focus).map((w, i) => <span key={i} style={{ marginRight: size * 0.3, color: w.hl ? accent : color }}>{w.text}</span>)}
+  </div>;
+}
+
 /** 5:3 poster that works as the chart itself (cards and X posts): a display title, the headline, and a main graphic
  *  chosen by what the numbers are (poster-art.tsx); the topic objects stay small in the top-right corner. */
 export async function renderPoster(r: Ranking, headers: Record<string, string> = {}, look?: Look, H = POSTER_H, snapshotOnly = false, chart?: ArtKind) {
@@ -92,45 +123,28 @@ export async function renderPoster(r: Ranking, headers: Record<string, string> =
   if (!s) return new Response("No poster for this ranking", { status: 404 });
   const t = s.tone ?? DARK;
   const pad = 44;
-  const artW = 250;
   const bump = await posterBump(r, H < POSTER_H ? 5 : 6);
   const kind = chart ?? artKind(r);
-  const face = bump ? TITLE_FONT.swarm : TITLE_FONT[kind];
-  const { size, lines } = fitTitle(s, POSTER_W - pad * 2 - artW, 0.85, face.charW);
   const story = await rankingLeadStory(r, snapshotOnly);
-  const dek = dekWords(story.text, story.focus);
+  // The big type is the conclusion; the topic title is the small kicker above it (no corner objects, no glow).
+  const big = fitConclusion(story.text, POSTER_W - pad * 2, [64, 60, 56, 52, 48, 44, 40], H < POSTER_H ? 2 : 3);
   const note = callout(story.text, rankingTakeaways(r));
-  const [hero, side1, side2] = s.art.map(artUrl);
+  const kicker = [s.over, s.a, s.b].filter(Boolean).join(" ");
   const sub = `${s.under ? `${s.under} · ` : ""}${storyPeriod(r)}`;
 
-  const headerH = 24 + Math.round(size * 1.02) * lines.length + 34 + 62;
+  const headerH = 24 + 14 + Math.round(big.size * 1.12) * big.lines + 12 + 34;
   const chartH = H - pad - headerH - 50 - 30;
 
   return new ImageResponse(
     <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", backgroundColor: t.bg, backgroundImage: `linear-gradient(150deg, ${t.bg} 0%, ${t.bg} 55%, ${t.light ? "#fbf3e3" : `${s.accent}22`} 100%)`, color: t.ink, fontFamily: "Inter" }}>
       <Backdrop t={t} s={s} w={POSTER_W} bunting={false} />
-      <div style={{ display: "flex", position: "absolute", right: -120, top: -150, width: 520, height: 520, borderRadius: 520, backgroundImage: `radial-gradient(circle, ${s.accent}50 0%, ${s.accent}00 62%)` }} />
-      {/* eslint-disable @next/next/no-img-element -- rendered by next/og, not the browser */}
-      <img src={side1} width={74} height={74} style={{ position: "absolute", right: 214, top: 34, transform: "rotate(-14deg)" }} alt="" />
-      <img src={side2} width={70} height={70} style={{ position: "absolute", right: 28, top: 150, transform: "rotate(12deg)" }} alt="" />
-      <img src={hero} width={170} height={170} style={{ position: "absolute", right: 66, top: 40 }} alt="" />
-      {/* eslint-enable @next/next/no-img-element */}
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", padding: `${pad}px ${pad}px 16px` }}>
         <div style={{ display: "flex", alignItems: "center", height: 24, fontSize: 18, fontWeight: 600, letterSpacing: 3, color: t.muted }}>
           <div style={{ display: "flex", width: 28, height: 4, background: s.accent, marginRight: 12 }} />
-          <span>{(s.over ?? "Ranked").toUpperCase()}</span>
+          <span>{short(kicker.toUpperCase(), 70)}</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontFamily: face.family, fontWeight: face.family === "Big Shoulders" ? 800 : 400, fontSize: size, lineHeight: 1.02, letterSpacing: 0.5 }}>
-          {lines.map((line, i) => (
-            <div key={i} style={{ display: "flex" }}>
-              {line.map((w, j) => <span key={j} style={{ color: w.accent ? s.accent : t.ink, marginRight: size * 0.2, flexShrink: 0 }}>{w.text}</span>)}
-            </div>
-          ))}
-        </div>
-        <div style={{ display: "flex", height: 34, alignItems: "center", fontSize: 20, color: t.muted }}>{short(sub, 80)}</div>
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", height: 62, width: POSTER_W - pad * 2 - artW, fontSize: 23, lineHeight: 1.25, fontWeight: 600, overflow: "hidden" }}>
-          {dek.map((w, i) => <span key={i} style={{ marginRight: 7, color: w.hl ? s.accent : t.ink, fontWeight: w.hl ? 800 : 600 }}>{w.text}</span>)}
-        </div>
+        <div style={{ display: "flex", marginTop: 14 }}><Conclusion text={big.text} focus={story.focus} size={big.size} color={t.ink} accent={s.accent} /></div>
+        <div style={{ display: "flex", height: 34, marginTop: 12, alignItems: "center", fontSize: 20, color: t.muted }}>{short(sub, 80)}</div>
         <div style={{ display: "flex", height: chartH, marginTop: 8 }}>
           {bump ? <BumpArt r={r} b={bump} w={POSTER_W - pad * 2} h={chartH - 14} t={t} /> : <PosterArt kind={kind} r={r} w={POSTER_W - pad * 2} h={chartH} t={t} s={s} note={note} focus={story.focus} />}
         </div>

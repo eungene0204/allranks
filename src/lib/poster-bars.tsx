@@ -1,7 +1,7 @@
 import "server-only";
 import { formatValue, ranked } from "./format";
 import type { Spec, Tone } from "./poster-spec";
-import { ORDINAL_UNIT, storyBars, type StoryBar } from "./story";
+import { medianOf, ORDINAL_UNIT, storyBars, type StoryBar } from "./story";
 import type { Ranking } from "./types";
 
 // The ranked bar list both posters are built on (poster.tsx 5:3, poster-tall.tsx 4:5): rank badge, flag and name,
@@ -10,12 +10,6 @@ import type { Ranking } from "./types";
 
 const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 export const displayName = (x: StoryBar) => x.name.replace(/ — .*$/, "");
-
-const median = (vs: number[]) => {
-  const v = [...vs].sort((a, b) => a - b);
-  const m = v.length >> 1;
-  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
-};
 
 export type BarList = { bars: StoryBar[]; mid?: StoryBar; valueShown: boolean };
 
@@ -32,7 +26,7 @@ export function barList(r: Ranking, n: number, withMedian: boolean): BarList {
     b.pct === null && negatives && max > 0 && top.every((e) => e.value > 0) ? { ...b, pct: (top[i].value / max) * 100 } : b);
   // Only for lists longer than the rows shown and for real quantities (an ordinal "median rank" says nothing).
   const all = r.items.map((e) => e.value);
-  const m = withMedian && valueShown && r.unit !== "yes/no (1=yes)" && all.length > n ? median(all) : undefined;
+  const m = withMedian && valueShown && r.unit !== "yes/no (1=yes)" && all.length > n ? medianOf(all) : undefined;
   const mid: StoryBar | undefined = m === undefined ? undefined : {
     rank: 0, name: `Median of ${all.length}`, flag: "", formatted: formatValue(r, m), hl: false,
     pct: bars[0]?.pct != null && m > 0 && max > 0 ? (m / max) * 100 : null,

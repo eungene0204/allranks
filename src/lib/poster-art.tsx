@@ -6,7 +6,7 @@ import { mapShapes, MAP_H, MAP_W, projectPoint } from "./map";
 import { barList, BarListView, displayName, listLayout } from "./poster-bars";
 import { Flag, PillList, PodiumArt, regionColor, RegionLegend, regionOf, RingsArt, SkylineArt } from "./poster-feature";
 import type { Spec, Tone } from "./poster-spec";
-import { ORDINAL_UNIT, rankingStory } from "./story";
+import { medianOf, ORDINAL_UNIT, rankingStory, storyFocus } from "./story";
 import { squarify } from "./treemap";
 import type { RankedEntry, Ranking } from "./types";
 import { pickViz } from "./viz";
@@ -127,8 +127,7 @@ const nameOf = (x: RankedEntry) => x.name.replace(/ — .*$/, "");
 const hex = (a: number) => Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
 /** Entries the headline is about (or #1), which take the accent. */
 const focusOf = (r: Ranking, override?: string[]) => {
-  const f = override ?? rankingStory(r).focus;
-  return new Set(f.length ? f : ranked(r).slice(0, 1).map((x) => x.name));
+  return new Set(storyFocus(r, override ?? rankingStory(r).focus));
 };
 
 function Canvas({ w, h, src, children }: { w: number; h: number; src: string; children?: React.ReactNode }) {
@@ -278,8 +277,7 @@ function Swarm({ r, w, h, t, s, diverging, focus: focusIn }: Props & { diverging
   const e = ranked(r);
   const vs = e.map((x) => x.value);
   const min = Math.min(...vs, diverging ? 0 : Infinity), max = Math.max(...vs, diverging ? 0 : -Infinity);
-  const sorted = [...vs].sort((a, b) => a - b);
-  const med = sorted[sorted.length >> 1];
+  const med = medianOf(vs);
   // A few huge values squash everyone else into one corner; a log scale keeps the field readable (and says so).
   const log = !diverging && min > 0 && max / med > 12;
   const f = (v: number) => (log ? Math.log10(v) : v);

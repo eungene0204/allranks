@@ -2,7 +2,7 @@ import Link from "next/link";
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
 import { compact, makeScale, tickUnit } from "@/lib/scale";
-import { headlineValue } from "@/lib/story";
+import { headlineValue, medianOf as median } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { NoteAnchor, NoteLabel } from "./Annotation";
 import { isCountryList, rankingEntity } from "@/lib/entity";
@@ -25,12 +25,6 @@ function swarm(rows: { name: string; flag: string; country: string; value: numbe
   }
   return placed;
 }
-
-const median = (vs: number[]) => {
-  const s = [...vs].sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
 
 /** Levels (per-capita figures, scores, rates): every entry as a dot on one number line, one row per world region. */
 export default function Strip({ ranking: r, focus = [] }: { ranking: Ranking; focus?: string[] }) {

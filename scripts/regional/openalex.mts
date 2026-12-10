@@ -1,10 +1,11 @@
 import { getJson } from "../lib/http.mts";
 import { loadCountries } from "../lib/countries.mts";
+import { isNonUniversity } from "./institutions.mts";
 import { rank } from "./lib.mts";
 import type { Fetched, Pipeline } from "../lib/types.mts";
 
 // University rankings for any country, from OpenAlex (CC0): every institution of type "education" in the
-// country, ordered by the citations its papers have received. One API call per country, no key needed.
+// country (schools, councils and ministries filtered out by name: scripts/regional/institutions.mts), ordered by the citations its papers have received. One API call per country, no key needed.
 // This measures research impact — not teaching quality or prestige — which is why it is labelled that way.
 
 type Inst = { display_name: string; cited_by_count: number; works_count: number; type: string };
@@ -17,12 +18,13 @@ const MIN = 5;
 function fetchFor(cc: string) {
   return async (): Promise<Fetched> => {
     const url =
-      `https://api.openalex.org/institutions?filter=country_code:${cc},type:education&sort=cited_by_count:desc&per-page=50` +
+      `https://api.openalex.org/institutions?filter=country_code:${cc},type:education&sort=cited_by_count:desc&per-page=100` +
       `&select=display_name,cited_by_count,works_count,type`;
     const res = await getJson<{ results: Inst[] }>(url);
     const seen = new Set<string>();
     const items = res.results
-      .filter((i) => i.cited_by_count > 0 && !seen.has(i.display_name) && seen.add(i.display_name))
+      .filter((i) => i.cited_by_count > 0 && !isNonUniversity(i.display_name) && !seen.has(i.display_name) && seen.add(i.display_name))
+      .slice(0, 50)
       .map((i) => ({ name: i.display_name, country: cc, value: i.cited_by_count, detail: `${i.works_count.toLocaleString("en-US")} papers` }));
     if (items.length < MIN) throw new Error(`only ${items.length} institutions for ${cc}`);
     return {
@@ -111,11 +113,12 @@ function metricFor(cc: string, metric: Metric): Pipeline {
       unit: metric.unit, decimals: metric.decimals ?? 0,
     },
     async () => {
-      const url = `https://api.openalex.org/institutions?filter=country_code:${cc},type:education&sort=${metric.field}:desc&per-page=50&select=display_name,cited_by_count,works_count,type,summary_stats`;
+      const url = `https://api.openalex.org/institutions?filter=country_code:${cc},type:education&sort=${metric.field}:desc&per-page=100&select=display_name,cited_by_count,works_count,type,summary_stats`;
       const res = await getJson<{ results: (Inst & { summary_stats?: { h_index?: number; i10_index?: number; "2yr_mean_citedness"?: number } })[] }>(url);
       const seen = new Set<string>();
       const items = res.results
-        .filter((i) => metric.value(i) > 0 && !seen.has(i.display_name) && seen.add(i.display_name))
+        .filter((i) => metric.value(i) > 0 && !isNonUniversity(i.display_name) && !seen.has(i.display_name) && seen.add(i.display_name))
+        .slice(0, 50)
         .map((i) => ({ name: i.display_name, country: cc, value: metric.value(i), detail: metric.detail(i) }));
       if (items.length < MIN) throw new Error(`only ${items.length} institutions for ${cc} with ${metric.field}`);
       return {

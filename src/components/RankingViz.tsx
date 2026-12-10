@@ -2,8 +2,8 @@ import TipLayer from "./TipLayer";
 import HeroTabs from "./HeroTabs";
 import { formatValue, ranked } from "@/lib/format";
 import { isCountryList, rankingEntity } from "@/lib/entity";
-import { rankingStory } from "@/lib/story";
-import { isOrdinal, pickViz, VIZ_LABEL, type VizKind } from "@/lib/viz";
+import { rankingInsightList, rankingStory } from "@/lib/story";
+import { isOrdinal, pickViz, VIZ_LABEL, VIZ_OVERRIDES, type VizKind } from "@/lib/viz";
 import type { Ranking } from "@/lib/types";
 import Bars, { barsDraw } from "./viz/Bars";
 import Bubbles from "./viz/Bubbles";
@@ -38,6 +38,21 @@ export default function RankingViz({ ranking }: { ranking: Ranking }) {
   );
 }
 
+/**
+ * The chart the page opens with. `pickViz` (src/lib/viz.ts) picks by the kind of number; a list read as an order opens on bars
+ * from zero instead of a map, because bars give exact positions and values. The map stays first only where the headline is itself
+ * about place ("7 of the top 10 are in Europe") or a hand-picked override says so, and stays one tab away otherwise (heroViews).
+ */
+export function heroKind(r: Ranking): VizKind | null {
+  const kind = pickViz(r);
+  if (kind !== "map" || VIZ_OVERRIDES[r.id] || !barsDraw(r)) return kind;
+  const [best] = rankingInsightList(r);
+  if (best?.kind === "regional-cluster") return kind;
+  // The bars show the top 15: the entries the headline names must be among them.
+  const shown = new Set(ranked(r).slice(0, 15).map((x) => x.name));
+  return (best?.focus ?? []).every((name) => shown.has(name)) ? "bars" : kind;
+}
+
 type HeroView = "chart" | "bars" | "map" | "table";
 const SHORT_LABEL: Partial<Record<VizKind, string>> = { map: "Map", bars: "Bars", podium: "Top three" };
 
@@ -49,7 +64,7 @@ const SHORT_LABEL: Partial<Record<VizKind, string>> = { map: "Map", bars: "Bars"
  */
 export function heroViews(r: Ranking): { view: HeroView; label: string }[] {
   if (r.unit === "rank position") return [];
-  const kind = pickViz(r);
+  const kind = heroKind(r);
   if (!kind || (kind === "bars" && !barsDraw(r))) return [];
   const views: { view: HeroView; label: string }[] = [{ view: "chart", label: SHORT_LABEL[kind] ?? VIZ_LABEL[kind] }];
   if (kind !== "bars" && kind !== "podium" && barsDraw(r)) views.push({ view: "bars", label: "Bars" });
@@ -93,7 +108,7 @@ function TopTable({ ranking: r }: { ranking: Ranking }) {
 const FOCUS_AWARE = new Set(["map", "treemap", "bars", "waffle", "strip", "histogram", "podium"]);
 /** True when the hero chart is drawn and colours the headline's entries by name (the regions bar colours a region instead) (so a caption may say they are highlighted). */
 export const vizHighlightsFocus = (ranking: Ranking) => {
-  const kind = pickViz(ranking) ?? "";
+  const kind = heroKind(ranking) ?? "";
   // "Highlighted: X" only under a chart that is drawn: Bars draws nothing for rank-valued lists.
   return ranking.unit !== "rank position" && FOCUS_AWARE.has(kind) && (kind !== "bars" || barsDraw(ranking));
 };
@@ -101,7 +116,7 @@ export const vizHighlightsFocus = (ranking: Ranking) => {
 // Every chart colours only the entries the page headline is about (rankingStory().focus); the rest stay grey.
 function Picture({ ranking }: { ranking: Ranking }) {
   const { focus } = rankingStory(ranking);
-  switch (pickViz(ranking)) {
+  switch (heroKind(ranking)) {
     case "map": return <RankingMap ranking={ranking} focus={focus} />;
     case "treemap": return <Treemap ranking={ranking} focus={focus} />;
     case "regions": return <Regions ranking={ranking} focus={focus} />;

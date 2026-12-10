@@ -1,10 +1,10 @@
 import "server-only";
 import { ImageResponse } from "next/og";
-import { artUrl, dekWords, fitTitle, loadFonts } from "./poster";
+import { artUrl, Conclusion, fitConclusion, loadFonts } from "./poster";
 import { DARK, lookSpec, posterSpec, type Look } from "./poster-spec";
 import { SITE_URL } from "./site";
 import { barList, BarListView, listLayout } from "./poster-bars";
-import { artKind, PosterArt, TITLE_FONT, type ArtKind } from "./poster-art";
+import { artKind, PosterArt, type ArtKind } from "./poster-art";
 import { Backdrop, BumpArt, callout, DivergingTowerArt, posterBump, TowerArt, towerFits } from "./poster-feature";
 import { ranked } from "./format";
 import { rankingLeadStory } from "./lead-story";
@@ -33,16 +33,14 @@ export async function renderTallPoster(r: Ranking, headers: Record<string, strin
   // Signature layouts: the rank race, and the bar tower for score-like lists (the topic object drawn large over it).
   const layout = bump ? "bump" : base === "swarm" && towerFits(r) ? "tower" : base === "diverging" ? "dtower" : "art";
   const compact = layout !== "art";
-  const face = layout === "bump" || layout === "dtower" ? TITLE_FONT.swarm : layout === "tower" ? TITLE_FONT.mosaic : TITLE_FONT[base];
-  const objW = compact ? 190 : 0;
-  const { size, lines } = fitTitle(s, TALL_W - PAD * 2 - objW, 1.5, face.charW);
   const story = await rankingLeadStory(r, snapshotOnly);
-  const dek = dekWords(story.text, story.focus);
-  const [hero, side1, side2] = s.art.map(artUrl);
+  // The big type is the conclusion; the topic title is the small kicker above it (no corner objects, no glow).
+  const big = fitConclusion(story.text, TALL_W - PAD * 2, [96, 90, 84, 78, 72, 66, 60, 56], 4);
+  const [hero] = s.art.map(artUrl);
+  const kicker = [s.over, s.a, s.b].filter(Boolean).join(" ");
 
-  const titleH = Math.round(size * 1.02) * lines.length;
-  const dekH = compact ? 96 : 250;
-  const headerH = 30 + titleH + 44 + dekH;
+  const conclusionH = Math.round(big.size * 1.12) * big.lines;
+  const headerH = 30 + 20 + conclusionH + 16 + 44;
   const note = callout(story.text, rankingTakeaways(r));
   const noteH = note && layout !== "bump" ? 104 : 0;
   const chartH = TALL_H - PAD - headerH - 84 - noteH;
@@ -54,37 +52,14 @@ export async function renderTallPoster(r: Ranking, headers: Record<string, strin
 
   return new ImageResponse(
     <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", backgroundColor: t.bg, backgroundImage: `linear-gradient(160deg, ${t.bg} 0%, ${t.bg} 55%, ${t.light ? "#fbf3e3" : `${s.accent}26`} 100%)`, color: t.ink, fontFamily: "Inter" }}>
-      <Backdrop t={t} s={s} w={TALL_W} bunting={!!t.light} />
-      <div style={{ display: "flex", position: "absolute", right: -160, top: compact ? -260 : headerH - 330, width: 720, height: 720, borderRadius: 720, backgroundImage: `radial-gradient(circle, ${s.accent}55 0%, ${s.accent}00 62%)` }} />
-      {/* eslint-disable @next/next/no-img-element -- rendered by next/og, not the browser */}
-      {compact ? <>
-        <img src={layout === "bump" ? hero : side1} width={170} height={170} style={{ position: "absolute", right: PAD - 10, top: PAD + 20 }} alt="" />
-        <img src={layout === "bump" ? side1 : side2} width={80} height={80} style={{ position: "absolute", right: PAD + 150, top: PAD + 150, transform: "rotate(-12deg)" }} alt="" />
-      </> : <>
-        <img src={side1} width={110} height={110} style={{ position: "absolute", right: 300, top: PAD + 30 + titleH + 70, transform: "rotate(-14deg)" }} alt="" />
-        <img src={side2} width={104} height={104} style={{ position: "absolute", right: PAD - 6, top: PAD + 30 + titleH + 40, transform: "rotate(12deg)" }} alt="" />
-        <img src={hero} width={250} height={250} style={{ position: "absolute", right: PAD + 40, top: PAD + 30 + titleH + 64 }} alt="" />
-      </>}
-      {/* eslint-enable @next/next/no-img-element */}
+      <Backdrop t={t} s={s} w={TALL_W} bunting={false} />
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", padding: `${PAD}px ${PAD}px 28px` }}>
         <div style={{ display: "flex", alignItems: "center", height: 30, fontSize: 22, fontWeight: 600, letterSpacing: 4, color: t.muted }}>
           <div style={{ display: "flex", width: 34, height: 5, background: s.accent, marginRight: 14 }} />
-          <span>{(s.over ?? "Ranked").toUpperCase()}</span>
+          <span>{short(kicker.toUpperCase(), 60)}</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontFamily: face.family, fontWeight: face.family === "Big Shoulders" ? 800 : 400, fontSize: size, lineHeight: 1.02, letterSpacing: 0.5 }}>
-          {lines.map((line, i) => (
-            <div key={i} style={{ display: "flex" }}>
-              {line.map((w, j) => <span key={j} style={{ color: w.accent ? s.accent : t.ink, marginRight: size * 0.2, flexShrink: 0 }}>{w.text}</span>)}
-            </div>
-          ))}
-        </div>
-        <div style={{ display: "flex", height: 44, alignItems: "center", fontSize: 24, color: t.muted }}>{short(sub, 70)}</div>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: dekH, width: compact ? chartW - objW : 560 }}>
-          {!compact && <div style={{ display: "flex", width: 60, height: 3, background: t.track, marginBottom: 18 }} />}
-          <div style={{ display: "flex", flexWrap: "wrap", fontSize: compact ? 29 : 34, lineHeight: 1.3, fontWeight: 600 }}>
-            {dek.map((w, i) => <span key={i} style={{ marginRight: 9, color: w.hl ? s.accent : t.ink, fontWeight: w.hl ? 800 : 600 }}>{w.text}</span>)}
-          </div>
-        </div>
+        <div style={{ display: "flex", marginTop: 20 }}><Conclusion text={big.text} focus={story.focus} size={big.size} color={t.ink} accent={s.accent} /></div>
+        <div style={{ display: "flex", height: 44, marginTop: 16, alignItems: "center", fontSize: 24, color: t.muted }}>{short(sub, 70)}</div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: chartH }}>
           {layout === "bump" ? <BumpArt r={r} b={bump!} w={chartW} h={chartH - 10} t={t} />
             : layout === "tower" ? <TowerArt r={r} w={chartW} h={chartH - 10} t={t} s={s} hero={hero} />

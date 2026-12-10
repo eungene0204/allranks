@@ -1,6 +1,7 @@
 import { countryInfo } from "@/lib/data";
 import { formatValue, ranked } from "@/lib/format";
 import { compact, makeScale, tickUnit } from "@/lib/scale";
+import { medianOf } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { isCountryList, rankingEntity } from "@/lib/entity";
 
@@ -16,7 +17,7 @@ export default function Histogram({ ranking: r, focus = [] }: { ranking: Ranking
   for (const x of e) bins[Math.min(BINS - 1, Math.floor(scale.pos(x.value) * BINS))].push(x);
   const peak = Math.max(...bins.map((b) => b.length));
   const sorted = [...vs].sort((a, b) => a - b);
-  const med = sorted.length % 2 ? sorted[sorted.length >> 1] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+  const med = medianOf(sorted);
   const fmt = (v: number) => formatValue(r, v);
   const medPos = Math.min(100, Math.max(0, scale.pos(med) * 100));
   const modal = bins.indexOf(bins.find((b) => b.length === peak)!);
