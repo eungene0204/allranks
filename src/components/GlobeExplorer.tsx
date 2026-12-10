@@ -553,12 +553,13 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
                 e.preventDefault();
                 select(c.flag);
               }}
+              // The name is the link's accessible label, not page text: 236 hidden lines read as a wall of countries to text readers.
+              aria-label={`${c.name}, ${c.appearanceCount} rankings`}
               className={`marker-hit ${c.flag === selected ? "on" : ""} ${c.firsts ? "has-lead" : ""}`}
               ref={(el) => {
                 hitRefs.current[i] = el;
               }}
             >
-              <span className="sr-only">{c.name} · {c.appearanceCount} rankings</span>
               {hovered === c.flag && selected !== c.flag && <span className="tip" aria-hidden="true">
                 <b>
                   {c.flag} {c.name}

@@ -98,7 +98,7 @@ function checkAnswer(r: Ranking, text: string) {
   }
   const top = leaders(r);
   assert(top.some((item) => text.includes(escapeHtml(item.name))), `${r.id}: answer names the leader`);
-  if (top.length > 1) assert(/ties|shares/.test(text), `${r.id}: answer marks the tie`);
+  if (top.length > 1) assert(/\btie(?:s)? for\b|shares/.test(text), `${r.id}: answer marks the tie`);
 }
 checkAnswer(source, answer);
 assert(answer.includes(`href="${source.source.url}"`), "The answer links to the original source");

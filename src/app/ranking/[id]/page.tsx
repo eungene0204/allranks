@@ -20,6 +20,8 @@ import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
 import { anyPosterUrl } from "@/lib/poster-spec";
 import SourceLine from "@/components/SourceLine";
+import { sourceCredit } from "@/lib/publishers";
+import { EDITORIAL_BYLINE } from "@/lib/site";
 import { getCategory } from "@/lib/categories";
 import { allRankings, getRanking } from "@/lib/data";
 import { flagEmoji, ranked, valueDigits } from "@/lib/format";
@@ -56,8 +58,11 @@ function datasetLicense(license: string | undefined) {
   if (license === "Public domain (OurAirports)") return "https://ourairports.com/data/";
 }
 
+const BYLINE_DAY = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+
 function rankingSchema(r: Ranking, path: string) {
-  const page = pageSchema(path, r.title);
+  // Who is responsible for the page and when it last changed: the editorial desk (an Organization, never an invented person).
+  const page = { ...pageSchema(path, r.title), author: { "@type": "Organization", name: EDITORIAL_BYLINE, url: canonicalUrl("/editorial-policy") }, dateModified: r.updatedAt };
   const license = datasetLicense(r.source.license);
   if (!license || !r.source.url) return { "@context": "https://schema.org", ...page };
   const datasetId = `${page.url}#dataset`;
@@ -144,6 +149,11 @@ export default async function RankingPage({ params }: Props) {
         {figure && <p className="hook-figure"><strong>{figure.value}</strong><span>{figure.caption}</span></p>}
         <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
         </p>
+        {/* Byline: who prepared the page, when, and from whose numbers (E-E-A-T). The desk links to how pages are checked. */}
+        <p className="byline">
+          By <Link href="/editorial-policy">{EDITORIAL_BYLINE}</Link> · Updated <time dateTime={r.updatedAt}>{BYLINE_DAY.format(new Date(r.updatedAt))}</time>
+          {" "}· Data: {(() => { const c = sourceCredit(r.source); return c.publisherUrl ? <a href={c.publisherUrl} target="_blank" rel="noopener noreferrer">{c.publisher}</a> : c.publisher; })()}
+        </p>
         {/* At a glance: #1, the median and the gap, then the reader's pinned country on the same terms (src/lib/glance.ts). */}
         {glance && <dl className="glance" aria-label="At a glance">
           <div><dt>#1</dt><dd>{glance.leader.value}</dd><span>{glance.leader.name}</span></div>
@@ -181,7 +191,10 @@ export default async function RankingPage({ params }: Props) {
       <KeyTakeaways points={arc.takeaways} sections={arc.explainer} summary={<>
         <p>
           {rankingSummary(r)} The data come from{" "}
-          {r.source.url ? <a href={r.source.url}>{r.source.name}</a> : r.source.name}.
+          {(() => { const c = sourceCredit(r.source); return <>
+            {c.publisherUrl ? <a href={c.publisherUrl}>{c.publisher}</a> : c.publisher}
+            {c.via && <>, read from <a href={c.via.url}>{c.via.name}’s compiled table</a></>}
+          </>; })()}.
         </p>
         {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
       </>} />

@@ -1,5 +1,5 @@
-import { classifySemantics, LOW_CONFIDENCE } from "./semantics.ts";
-import { nameInText } from "./insight-engine.ts";
+import { classifySemantics } from "./semantics.ts";
+import { nameInText, possessive } from "./insight-engine.ts";
 import { editorialProfile } from "./editorial-profiles";
 import { formatValue, ranked } from "./format";
 import type { Ranking } from "./types";
@@ -59,19 +59,36 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
   const out: string[] = [];
   const where = r.scope ? `Within ${countryOf(r.scope)?.name ?? r.scope}, ` : "";
   const unit = rankingEntity(r).many;
-  // 1. Who leads.
-  out.push(
-    `${where}${where ? a.name : `As of ${period(r)}, ${a.name}`} ${where ? `has the ${asc ? "lowest" : "highest"} listed value in ${period(r)}` : `has the ${asc ? "lowest" : "highest"} listed value`}${asc ? " (lowest value)" : ""} with ${fmt(a.value)}, ` +
-      `followed by ${b.name} (${fmt(b.value)}) and ${c.name} (${fmt(c.value)}).`,
-  );
+  // Names as they read mid-sentence ("the United States"), and the measure's own noun when an editor or a confident
+  // classifier supplied one, so the sentence says "the most billionaires", not "the highest listed value".
+  const say = (x: typeof a) => nameInText(x, r);
+  const Say = (x: typeof a) => { const t = say(x); return t[0].toUpperCase() + t.slice(1); };
+  const sem = classifySemantics(r);
+  const measure = sem.measure;
+  const countable = !!measure && (sem.type === "count" || sem.type === "population") && /s$/.test(measure) && measure !== "population";
+  const superlative = countable ? `${asc ? "the fewest" : "the most"} ${measure}` : measure ? `the ${asc ? "lowest" : "highest"} ${measure}` : `the ${asc ? "lowest" : "highest"} figure`;
+  const when = where ? ` in ${period(r)}` : "";
+  const lead = where ? `${where}${say(a)}` : `As of ${period(r)}, ${say(a)}`;
+  const tiedTop = e.filter((x) => x.value === a.value);
+
+  // 1. Who leads — a tie is said as a tie, never as "#1 followed by #2" on the same number.
+  if (tiedTop.length >= 2) {
+    const names = tiedTop.slice(0, 3).map(say);
+    const more = tiedTop.length > 3 ? ` and ${tiedTop.length - 3} more` : "";
+    out.push(`${where}${where ? "" : `As of ${period(r)}, `}${list(names)}${more} tie for ${superlative}${when}, all at ${fmt(a.value)}.`
+      .replace(/^(\p{Ll})/u, (c) => c.toUpperCase()));
+  } else {
+    out.push(`${lead} has ${superlative}${when}, ${fmt(a.value)}, ahead of ${say(b)} (${fmt(b.value)}) and ${say(c)} (${fmt(c.value)}).`);
+  }
 
   // 2. How far ahead.
-  if (!/rank|score|index|rating|performer|celsius|fahrenheit/i.test(`${r.unit} ${r.title}`) && a.value > 0 && b.value > 0) {
+  if (tiedTop.length === 1 && !/rank|score|index|rating|performer|celsius|fahrenheit/i.test(`${r.unit} ${r.title}`) && a.value > 0 && b.value > 0) {
     const ratio = asc ? b.value / a.value : a.value / b.value;
-    if (ratio >= 1.5) out.push(asc
-      ? `${b.name} has ${times(ratio)} times the value of ${a.name}.`
-      : `${a.name} has ${times(ratio)} times the value of ${b.name}.`);
-    else if (ratio <= 1.01) out.push(`The top two are virtually level: ${a.name} and ${b.name} differ by less than 1%.`);
+    const [hi, lo] = asc ? [b, a] : [a, b];
+    if (ratio >= 1.5) out.push(countable
+      ? `${Say(hi)} has ${times(ratio)} times as many ${measure} as ${say(lo)}.`
+      : `${possessive(Say(hi))} figure is ${times(ratio)} times ${possessive(say(lo))}.`);
+    else if (ratio <= 1.01) out.push(`The top two are virtually level: ${say(a)} and ${say(b)} differ by less than 1%.`);
   }
 
   // 3. Spread of the whole list.
@@ -79,7 +96,7 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
     const vs = e.map((x) => x.value);
     const last = e[e.length - 1];
     out.push(
-      `Across ${e.length} ${unit}, values run from ${fmt(a.value)} (${a.name}) to ${fmt(last.value)} (${last.name}), with a median of ${fmt(median(vs))}.`,
+      `Across ${e.length} ${unit}, values run from ${fmt(a.value)} (${say(a)}) to ${fmt(last.value)} (${say(last)}), with a median of ${fmt(median(vs))}.`,
     );
   }
 
@@ -132,11 +149,16 @@ function rankingFinding(r: Ranking): string {
 
   const direction = r.order === "asc" ? "lowest" : "highest";
   const sem = classifySemantics(r);
-  const measure = sem.confidence >= LOW_CONFIDENCE ? sem.measure : null;
+  const measure = sem.measure;
   const among = `among ${entries.length} ${entries.length === 1 ? "entry" : "entries"} (unit: ${r.unit})`;
-  const who = nameInText(first, r);
-  return measure ? `${who} ${tied ? "ties for" : "has"} the ${direction} ${measure}, ${formatValue(r, first.value)}, ${among}.`
-    : `${who} ${tied ? "ties for first place" : "comes first"} with ${formatValue(r, first.value)}${r.order === "asc" ? ", the lowest" : ""} ${among}.`;
+  const level = entries.filter((x) => x.value === first.value);
+  const names = level.slice(0, 3).map((x) => nameInText(x, r));
+  const who = tied ? `${list(names)}${level.length > 3 ? ` and ${level.length - 3} more` : ""}` : nameInText(first, r);
+  // Counted things read "the most billionaires, 989", never "the highest billionaires".
+  const countable = !!measure && (sem.type === "count" || sem.type === "population") && /s$/.test(measure) && measure !== "population";
+  const phrase = countable ? `${r.order === "asc" ? "the fewest" : "the most"} ${measure}` : `the ${direction} ${measure}`;
+  return measure ? `${who} ${tied ? "tie for" : "has"} ${phrase}, ${formatValue(r, first.value)}, ${among}.`
+    : `${who} ${tied ? "tie for first place" : "comes first"} with ${formatValue(r, first.value)}${r.order === "asc" ? ", the lowest" : ""} ${among}.`;
 }
 
 /** A complete answer that retains the metric and period when quoted on its own. */

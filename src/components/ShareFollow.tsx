@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { canonicalUrl } from "@/lib/seo";
 import CopyLinkButton from "./CopyLinkButton";
-import { X_HANDLE, X_URL } from "@/lib/site";
+import { NEWSLETTER_URL, X_HANDLE, X_URL } from "@/lib/site";
 
 /** "Keep following" block: ways to come back without an account. RSS feeds stay machine-facing (head autodiscovery only). */
 export function FollowBlock({ compact = false }: { compact?: boolean }) {
   return <div className={compact ? "follow-block compact" : "follow-block"}>
     <p className="follow-title">Follow AllRanks</p>
-    <p className="muted">A new Daily Chart every day, columns on the numbers behind it, and every new ranking — follow along on X.</p>
+    <p className="muted">A new Daily Chart every day, columns on the numbers behind it, and every new ranking{NEWSLETTER_URL ? " — in your inbox once a week" : ""}.</p>
+    {/* Email sign-up appears once a newsletter provider is configured (NEXT_PUBLIC_NEWSLETTER_URL, a form endpoint taking `email`). */}
+    {NEWSLETTER_URL && <form className="newsletter-form" action={NEWSLETTER_URL} method="post" target="_blank">
+      <label className="sr-only" htmlFor={compact ? "nl-email-c" : "nl-email"}>Email address</label>
+      <input id={compact ? "nl-email-c" : "nl-email"} type="email" name="email" required placeholder="you@example.com" autoComplete="email" />
+      <button type="submit">Subscribe</button>
+    </form>}
     <p className="follow-links"><a href={X_URL} target="_blank" rel="noopener me">X · @{X_HANDLE}</a>
       <Link href="/charts">Daily Chart archive</Link><Link href="/themes">Themes</Link></p>
   </div>;

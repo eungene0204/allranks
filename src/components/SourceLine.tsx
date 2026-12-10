@@ -1,20 +1,20 @@
+import { sourceCredit } from "@/lib/publishers";
 import type { Ranking } from "@/lib/types";
 
 const DAY = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
+const Ext = ({ href, children }: { href?: string; children: React.ReactNode }) =>
+  href ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> : <>{children}</>;
+
 /** "Source: … · fetched Oct 14, 2026" footer shared by ranking and country pages. */
 export default function SourceLine({ ranking: r }: { ranking: Ranking }) {
   const sample = r.source.kind === "manual" && r.source.verified === false;
+  const credit = sourceCredit(r.source);
   return (
     <p className="source">
-      Source:{" "}
-      {r.source.url ? (
-        <a href={r.source.url} target="_blank" rel="noopener noreferrer">
-          {r.source.name}
-        </a>
-      ) : (
-        r.source.name
-      )}
+      Source: <Ext href={credit.publisherUrl}>{credit.publisher}</Ext>
+      {/* Read through an intermediate table: say so, and link it, rather than label Wikipedia with the publisher's name. */}
+      {credit.via && <> · rows compiled from <Ext href={credit.via.url}>{credit.via.name}</Ext>’s table of that data</>}
       {r.source.license && ` · ${r.source.license}`} · {r.source.kind === "manual" ? "manually compiled" : r.source.kind === "agent" ? "collected by AI" : "fetched"}{" "}
       <time dateTime={r.updatedAt}>{DAY.format(new Date(r.updatedAt))}</time>
       {sample && <span className="muted"> · editorial ranking not independently verified</span>}

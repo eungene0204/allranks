@@ -1127,6 +1127,8 @@ a.pd-card:hover { border-color: var(--accent); }
 @media (max-width: 640px) { .ranking-poster { margin-inline: -4px; } }
 .hook-meta { margin-top: 10px !important; font-size: 13px; }
 .hook-meta a { color: var(--accent); }
+.byline { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.byline a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .story-context { margin-top: 28px; }
 /* Story vs Explore vs Methodology on one URL: a quiet in-page nav and editorial section rules instead of boxed cards. */
 .story-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
@@ -1440,3 +1442,8 @@ a.pd-card:hover { border-color: var(--accent); }
 .country-search-results .muted { margin-left: auto; font-size: 12px; font-weight: 400; }
 .country-search-none { padding: 9px 10px; font-size: 14px; }
 @media (max-width: 760px) { .country-explore-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* Newsletter sign-up inside the follow block (shown only when NEXT_PUBLIC_NEWSLETTER_URL is set). */
+.newsletter-form { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+.newsletter-form input { flex: 1 1 180px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line, #d0d5dc); border-radius: 6px; font: inherit; background: var(--bg, #fff); color: inherit; }
+.newsletter-form button { padding: 7px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }

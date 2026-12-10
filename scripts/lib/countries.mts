@@ -23,9 +23,17 @@ const NAME_OVERRIDES: Record<string, string> = {
   "gambia the": "GM", "bahamas the": "BS", "turkey": "TR", taiwan: "TW", "china": "CN",
 };
 
+/** Alpha-3 codes that publishers use where ISO has none. code3 -> ISO2 */
+const CODE3_ALIASES: Record<string, string> = { XKX: "XK", KOS: "XK", OWID_KOS: "XK" };
+
 export function buildIndex(all: Country[]): CountryIndex {
   const byCode3 = new Map(all.map((c) => [c.code3, c]));
   const byCode2 = new Map(all.map((c) => [c.code, c]));
+  // Kosovo has no ISO 3166 alpha-3 code; the reference dataset says "UNK" while publishers use their own.
+  for (const [alias, code2] of Object.entries(CODE3_ALIASES)) {
+    const c = byCode2.get(code2);
+    if (c && !byCode3.has(alias)) byCode3.set(alias, c);
+  }
   const names = new Map<string, Country>();
   // Common names first so they win over another country's alias.
   for (const c of all) names.set(norm(c.name), c);

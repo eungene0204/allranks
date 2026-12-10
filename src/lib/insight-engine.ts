@@ -271,7 +271,8 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
   const leaders = e.filter((x) => x.value === a.value).slice(0, 3).map((x) => x.name);
   const leadNames = list(e.filter((x) => x.value === a.value).slice(0, 3).map(nm));
   // The measure's name in a sentence, only when the classifier is confident ("private AI investment"); else neutral wording.
-  const m = sem.confidence >= LOW_CONFIDENCE ? sem.measure : null;
+  // At low confidence `sem.measure` is only ever an editor's explicit name (semantics OVERRIDES), which is always safe to use.
+  const m = sem.measure;
   // Where the classifier has no measure noun, the list's own short name stands in ("nuclear electricity share"), never "values".
   const named = m ?? (sem.confidence >= LOW_CONFIDENCE ? shortMeasure(r) : null);
   const plural = !!m && (sem.type === "count" || sem.type === "population") && /s$/.test(m) && m !== "population";
@@ -388,8 +389,14 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
       focus: [a.name, b.name], metrics: { ratio, a: a.value, b: b.value }, weight: 0.5, strength: 1 - (ratio - 1) * 100 });
   }
   // Many entries on the same first value (laws in force, capped scores): the tie is the finding, not whoever sorts first.
-  if (p.tiedAtTop > 2) add({ kind: "shared-top", text: `${p.tiedAtTop} of ${n} ${crowd} share the ${asc ? "lowest" : "highest"} value, ${fmt(a.value)}`,
-    focus: [], figure: { value: `${p.tiedAtTop} of ${n}`, caption: `share the ${asc ? "lowest" : "highest"} value`, label: "tied for #1" }, metrics: { tied: p.tiedAtTop, n, a: a.value, median: med },
+  // The sentence must say what the shared value is: "3 of 90 countries share the highest value, 100%" names neither.
+  const tiedNames = e.filter((x) => x.value === a.value).map(nm);
+  const tiedWho = tiedNames.length <= 3 ? `${p.tiedAtTop} of ${n} ${crowd}, ${list(tiedNames)},` : `${p.tiedAtTop} of ${n} ${crowd}`;
+  const tiedFor = `tie for the ${asc ? "lowest" : "highest"}`;
+  if (p.tiedAtTop > 2) add({ kind: "shared-top", text: named
+      ? `${tiedWho} ${tiedFor} ${named}, at ${fmt(a.value)}`
+      : `${tiedWho} tie for first place, all at ${fmt(a.value)}`,
+    focus: tiedNames.length <= 3 ? leaders : [], figure: { value: `${p.tiedAtTop} of ${n}`, caption: `share the ${asc ? "lowest" : "highest"} value`, label: "tied for #1" }, metrics: { tied: p.tiedAtTop, n, a: a.value, median: med },
     weight: 0.88, strength: 1 - p.tiedAtTop / n });
   // A world region crowding the top ten far beyond its share of the list.
   if (policy.regional) regionCluster(0.88);
