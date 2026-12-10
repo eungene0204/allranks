@@ -1,0 +1,71 @@
+{
+  "id": "eu-employment-rate-2030-target-gap-2025",
+  "title": "Sixteen EU Countries Already Exceed the 78% Employment Target",
+  "summary": "The EU employment rate for people aged 20–64 was 76.1% in 2025, 1.9 percentage points short of the 78% target for 2030. Sixteen member states were already at or above 78%, led by Malta at 83.6%.",
+  "edition": "Eurostat EU Labour Force Survey 2025, 6 November 2026 dataset update",
+  "sourceReview": "On 2026-12-10 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country values, the EU aggregate and the EU figures by sex against the Eurostat API, checked the 78% target on the methodology page and recalculated the gaps at published precision.",
+  "rankingIds": [
+    "eu-employment-rate-20-64-2025"
+  ],
+  "table": {
+    "caption": "Employment rate of people aged 20–64 in 2025, shown to one decimal place.",
+    "headers": [
+      "Area",
+      "2025 rate"
+    ],
+    "rows": [
+      [
+        "Malta",
+        "83.6%"
+      ],
+      [
+        "Netherlands",
+        "83.4%"
+      ],
+      [
+        "Czechia",
+        "82.9%"
+      ],
+      [
+        "European Union",
+        "76.1%"
+      ],
+      [
+        "Romania",
+        "69.0%"
+      ],
+      [
+        "Italy",
+        "67.6%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A 16.0 point spread between members",
+      "paragraphs": [
+        "Malta, the Netherlands and Czechia all recorded rates above 82%. Italy had the lowest rate at 67.6%, 16.0 percentage points below Malta, with Romania at 69.0% and Greece at 71.0%.",
+        "Sixteen of the 27 countries reached at least 78%. The EU aggregate is weighted by population, so lower rates in large economies such as Italy, Spain and France keep it below the target even though most members have passed it."
+      ]
+    },
+    {
+      "title": "The gap between men and women is larger than the gap to target",
+      "paragraphs": [
+        "In 2025 the EU rate was 80.9% for men and 71.3% for women, a difference of 9.6 percentage points. That is about five times the 1.9 point distance between the overall rate and the 2030 target.",
+        "The rates come from the EU Labour Force Survey, which uses common definitions across countries. Eurostat notes definition differences for Spain and France, so small gaps involving those countries should be read with care."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-09",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat employment rate API (lfsi_emp_a)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?lang=en&time=2025&freq=A&indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP"
+    },
+    {
+      "title": "Eurostat: Employment – annual statistics",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Employment_-_annual_statistics"
+    }
+  ]
+}

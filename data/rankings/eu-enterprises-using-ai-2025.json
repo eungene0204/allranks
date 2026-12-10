@@ -1,0 +1,161 @@
+{
+  "id": "eu-enterprises-using-ai-2025",
+  "title": "Enterprises Using AI in EU Countries (2025)",
+  "category": "ai",
+  "icon": "🤖",
+  "desc": "Share of enterprises with 10 or more persons employed that used at least one artificial intelligence technology in 2025, in all 27 EU countries. Covers non-financial business sectors excluding agriculture and mining.",
+  "unit": "% of enterprises",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat AI use by enterprises API (isoc_eb_ai)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2025&freq=A&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises"
+    ],
+    "verified": true,
+    "note": "On 2026-12-10 (Korea time), the AllRanks assistant (Claude Code fallback for the daily job) verified all 27 names and values against the 15 June 2026 dataset and matched the filtered API with the full 2025 extract. Indicator E_AI_TANY: at least one of eight AI technologies, enterprises with 10+ persons employed, NACE C10-S951 excluding K. The Netherlands carries a break-in-series flag. EU aggregate (19.95%) and non-members are excluded."
+  },
+  "updatedAt": "2026-12-10T01:00:00.000Z",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 42.03
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 37.82
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 35.04
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 34.54
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 33.61
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 33.21
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 29.95
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 25.97
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 23.4
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 21.61
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 21.51
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 21.3
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 20.27
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 19.64
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 18.16
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 18.0
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 17.6
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 16.4
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 15.19
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 12.21
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 11.54
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 10.37
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 9.27
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 8.93
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 8.55
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 8.36
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 5.21
+    }
+  ]
+}

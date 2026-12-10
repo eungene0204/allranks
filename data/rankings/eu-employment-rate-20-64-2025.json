@@ -1,0 +1,161 @@
+{
+  "id": "eu-employment-rate-20-64-2025",
+  "title": "Employment Rate of People Aged 20–64 in EU Countries (2025)",
+  "category": "society",
+  "icon": "💼",
+  "desc": "Employed people as a share of the population aged 20–64 in all 27 EU countries in 2025, from the EU Labour Force Survey. The EU has set a 78% target for 2030.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat employment rate API (lfsi_emp_a)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?lang=en&time=2025&freq=A&indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Employment_-_annual_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-10 (Korea time), the AllRanks assistant (Claude Code fallback for the daily job) verified all 27 names and values against the 6 November 2026 dataset and matched the filtered API with the full 2025 extract. Spain and France carry a definition-differs flag. Ties are listed alphabetically. EU aggregate (76.1%) and non-members are excluded."
+  },
+  "updatedAt": "2026-12-10T01:00:00.000Z",
+  "items": [
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 83.6
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 83.4
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 82.9
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 81.8
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 81.7
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 81.3
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 81.1
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 81.1
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 80.2
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 80.0
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 79.8
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 79.6
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 78.8
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 78.3
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 78.2
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 78.1
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 77.6
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 77.0
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 76.3
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 75.4
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 74.4
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 73.6
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 72.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 72.4
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 71.0
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 69.0
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 67.6
+    }
+  ]
+}

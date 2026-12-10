@@ -1,0 +1,161 @@
+{
+  "id": "eu-early-leavers-education-training-2025",
+  "title": "Lowest Early School Leaving Rates in EU Countries (2025)",
+  "category": "education",
+  "icon": "🎓",
+  "desc": "Share of people aged 18–24 with at most lower secondary education who were not in further education or training in 2025, in all 27 EU countries. Lower is better; the EU 2030 target is below 9%.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "asc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat early leavers from education and training API (edat_lfse_14)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=en&time=2025&freq=A&sex=T&wstatus=POP&age=Y18-24&unit=PC",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Early_leavers_from_education_and_training"
+    ],
+    "verified": true,
+    "note": "On 2026-12-10 (Korea time), the AllRanks assistant (Claude Code fallback for the daily job) verified all 27 names and values against the 30 October 2026 dataset and matched the filtered API with the full 2025 extract. Ranked from lowest to highest. Croatia and Luxembourg carry low-reliability flags, Spain and France definition-differs flags and Denmark a break in series. Ties are listed alphabetically. EU aggregate (9.1%) and non-members are excluded."
+  },
+  "updatedAt": "2026-12-10T01:00:00.000Z",
+  "items": [
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 2.1
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 3.0
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 3.6
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 4.0
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 5.2
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 5.5
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 5.9
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 6.1
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 6.1
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 6.7
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 6.8
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 7.2
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 7.3
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 7.4
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 8.2
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 8.6
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 8.6
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 8.8
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 9.3
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 9.8
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 9.9
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 10.0
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 10.0
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 10.2
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 12.8
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 13.1
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 15.5
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "eu-early-school-leaving-2030-target-2025",
+  "title": "The EU Sits 0.1 Points Above Its Early School Leaving Target",
+  "summary": "In 2025, 9.1% of people aged 18–24 in the EU had left education early, just above the 2030 goal of less than 9%. Eighteen member states were already below 9%, while Romania, Germany and Spain remained above 12%.",
+  "edition": "Eurostat EU Labour Force Survey 2025, 30 October 2026 dataset update",
+  "sourceReview": "On 2026-12-10 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country values, flags, the EU aggregate and the EU figures by sex against the Eurostat API, checked the target on the methodology page and reconciled the country count with the article’s earlier extract.",
+  "rankingIds": [
+    "eu-early-leavers-education-training-2025"
+  ],
+  "table": {
+    "caption": "Share of people aged 18–24 who left education and training early in 2025, shown to one decimal place. Lower is better.",
+    "headers": [
+      "Area",
+      "2025 share"
+    ],
+    "rows": [
+      [
+        "Croatia",
+        "2.1%"
+      ],
+      [
+        "Greece",
+        "3.0%"
+      ],
+      [
+        "Ireland",
+        "3.6%"
+      ],
+      [
+        "European Union",
+        "9.1%"
+      ],
+      [
+        "Spain",
+        "12.8%"
+      ],
+      [
+        "Germany",
+        "13.1%"
+      ],
+      [
+        "Romania",
+        "15.5%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Most countries are below the line",
+      "paragraphs": [
+        "Croatia recorded the lowest share at 2.1%, followed by Greece at 3.0% and Ireland at 3.6%. Romania had the highest at 15.5%, 13.4 percentage points above Croatia. Germany at 13.1% and Spain at 12.8% were also well above the EU figure.",
+        "Eighteen countries were below 9% in the October 2026 data. Eurostat’s article, based on an April 2026 extract, counts 17; the difference is Luxembourg, whose 5.2% is flagged as low reliability, and a revision for France from 7.0% to 7.2% that does not change its position."
+      ]
+    },
+    {
+      "title": "Young men leave earlier than young women",
+      "paragraphs": [
+        "The EU rate was 10.6% for young men and 7.5% for young women, a 3.1 percentage point gap. Young women as a group are already below the target, so the remaining distance is concentrated among men.",
+        "An early leaver has at most lower secondary education and was not in education or training in the four weeks before the survey. Eurostat flags Croatia and Luxembourg as low reliability, Spain and France as definition differs and Denmark as a break in series."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-10",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat early leavers from education and training API (edat_lfse_14)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=en&time=2025&freq=A&sex=T&wstatus=POP&age=Y18-24&unit=PC"
+    },
+    {
+      "title": "Eurostat: Early leavers from education and training",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Early_leavers_from_education_and_training"
+    }
+  ]
+}

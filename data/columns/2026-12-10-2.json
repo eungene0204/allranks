@@ -1,0 +1,75 @@
+{
+  "id": "eu-tertiary-attainment-45-target-2025",
+  "title": "EU Tertiary Attainment Is 0.2 Points Short of Its 45% Goal",
+  "summary": "In 2025, 44.8% of people aged 25–34 in the EU had completed tertiary education, 0.2 percentage points below the 2030 target. Women were at 50.5% and men at 39.3%; 12 member states had reached 45%.",
+  "edition": "Eurostat EU Labour Force Survey 2025, 30 October 2026 dataset update",
+  "sourceReview": "On 2026-12-10 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country values, the EU aggregate and the EU figures by sex against the Eurostat API, checked the 45% target on the methodology page and recalculated the gaps at published precision.",
+  "rankingIds": [
+    "eu-tertiary-attainment-25-34-2025"
+  ],
+  "table": {
+    "caption": "Share of people aged 25–34 with tertiary education (ISCED 5–8) in 2025, shown to one decimal place.",
+    "headers": [
+      "Area",
+      "2025 share"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "66.8%"
+      ],
+      [
+        "Luxembourg",
+        "65.2%"
+      ],
+      [
+        "Lithuania",
+        "60.8%"
+      ],
+      [
+        "European Union",
+        "44.8%"
+      ],
+      [
+        "Hungary",
+        "32.6%"
+      ],
+      [
+        "Italy",
+        "31.1%"
+      ],
+      [
+        "Romania",
+        "23.0%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Women passed the target years ago",
+      "paragraphs": [
+        "The EU share was 50.5% for women and 39.3% for men aged 25–34, an 11.2 percentage point gap. The overall figure falls short of 45% because the male rate is well below it.",
+        "Ireland led at 66.8%, followed by Luxembourg at 65.2% and Lithuania at 60.8%. Romania recorded 23.0%, 43.8 percentage points below Ireland, with Italy at 31.1% and Hungary at 32.6%."
+      ]
+    },
+    {
+      "title": "What a country count leaves out",
+      "paragraphs": [
+        "Twelve countries were at or above 45%, including Spain and Denmark at 52.5%. Germany, the largest member, recorded 40.9%, and Italy is among the lowest, which weighs on the population-weighted EU aggregate.",
+        "Tertiary education covers ISCED levels 5 to 8, from short-cycle programmes to doctorates. National systems differ in how much vocational training sits at tertiary level, which affects comparisons between countries."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-10",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat educational attainment API (edat_lfse_03)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?lang=en&time=2025&freq=A&sex=T&age=Y25-34&isced11=ED5-8&unit=PC"
+    },
+    {
+      "title": "Eurostat: Educational attainment statistics",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Educational_attainment_statistics"
+    }
+  ]
+}

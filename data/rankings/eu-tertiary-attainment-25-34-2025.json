@@ -1,0 +1,161 @@
+{
+  "id": "eu-tertiary-attainment-25-34-2025",
+  "title": "Tertiary Educational Attainment, Ages 25–34, in EU Countries (2025)",
+  "category": "education",
+  "icon": "🎓",
+  "desc": "Share of people aged 25–34 with tertiary education (ISCED levels 5–8) in all 27 EU countries in 2025. The EU 2030 target is at least 45%.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat educational attainment API (edat_lfse_03)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?lang=en&time=2025&freq=A&sex=T&age=Y25-34&isced11=ED5-8&unit=PC",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Educational_attainment_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-10 (Korea time), the AllRanks assistant (Claude Code fallback for the daily job) verified all 27 names and values against the 30 October 2026 dataset and matched the filtered API with the full 2025 extract; no 2025 values are flagged. Ties are listed alphabetically. EU aggregate (44.8%) and non-members are excluded."
+  },
+  "updatedAt": "2026-12-10T01:00:00.000Z",
+  "items": [
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 66.8
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 65.2
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 60.8
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 60.0
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 56.1
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 55.8
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 53.6
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 52.7
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 52.5
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 52.5
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 47.7
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 45.2
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 44.7
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 44.3
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 43.7
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 42.8
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 42.8
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 42.5
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 42.0
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 41.2
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 40.9
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 38.2
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 36.3
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 36.0
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 32.6
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 31.1
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 23.0
+    }
+  ]
+}

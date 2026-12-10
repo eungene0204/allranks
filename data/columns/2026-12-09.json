@@ -1,0 +1,72 @@
+{
+  "id": "eu-enterprise-ai-use-firm-size-2025",
+  "title": "Large EU Firms Used AI at More Than Three Times the Rate of Small Ones",
+  "summary": "In 2025, 55.03% of EU enterprises with 250 or more persons employed used at least one AI technology, against 17.00% of those with 10 to 49. Across all enterprises with 10 or more persons employed the share rose from 13.48% to 19.95% in a year.",
+  "edition": "Eurostat ICT usage in enterprises survey 2025, 15 June 2026 dataset update",
+  "sourceReview": "On 2026-12-10 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country values and the EU aggregates by enterprise size for 2024 and 2025 against the Eurostat API, checked the indicator definition on the methodology page and recalculated the differences at published precision.",
+  "rankingIds": [
+    "eu-enterprises-using-ai-2025"
+  ],
+  "table": {
+    "caption": "EU share of enterprises using at least one AI technology, by number of persons employed, shown to two decimal places.",
+    "headers": [
+      "Enterprise size",
+      "2024",
+      "2025"
+    ],
+    "rows": [
+      [
+        "10–49 persons",
+        "11.21%",
+        "17.00%"
+      ],
+      [
+        "50–249 persons",
+        "20.97%",
+        "30.36%"
+      ],
+      [
+        "250 or more persons",
+        "41.17%",
+        "55.03%"
+      ],
+      [
+        "All with 10 or more",
+        "13.48%",
+        "19.95%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Size explains much of the gap",
+      "paragraphs": [
+        "A majority of large enterprises reported using AI in 2025. Among small enterprises with 10 to 49 persons employed, fewer than one in five did. The 38.03 percentage point gap between the two groups widened from 29.96 points in 2024.",
+        "Because small enterprises are far more numerous, the overall EU rate of 19.95% sits close to the small-firm figure. A country with many small firms can therefore post a low overall rate even if its large firms use AI as widely as elsewhere."
+      ]
+    },
+    {
+      "title": "Denmark leads and Romania trails",
+      "paragraphs": [
+        "Denmark had the highest national share at 42.03%, followed by Finland at 37.82% and Sweden at 35.04%. Romania recorded 5.21%, 36.82 percentage points below Denmark. Eurostat flags a break in series for the Netherlands.",
+        "The indicator counts an enterprise once if it used any of eight AI technologies, from text mining to autonomous robots. It does not measure how intensively a firm uses AI. The EU Digital Decade goal of 75% by 2030 covers cloud, big data or AI combined, so it is not a target for this indicator alone."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-09",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat AI use by enterprises API (isoc_eb_ai)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2025&freq=A&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT"
+    },
+    {
+      "title": "Eurostat AI use by enterprise size, EU 2024–2025 (isoc_eb_ai)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2024&time=2025&freq=A&geo=EU27_2020&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT"
+    },
+    {
+      "title": "Eurostat: Use of artificial intelligence in enterprises",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises"
+    }
+  ]
+}

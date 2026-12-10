@@ -68,7 +68,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-09 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-10 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -211,6 +211,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-10 | 12-09·12-10 자정 작업 누락분 보충: Codex 사용 한도로 Claude 폴백이 돌았으나 `run.sh`의 `--add-dir`가 프롬프트를 삼켜 실패했다(저장소 밖 스크립트에 `--` 추가로 수정). Eurostat 2025 랭킹 4개, 컬럼 4편, Daily Chart 2일분을 검증 후 게시. |
 | 2026-12-09 | 홈이 Visual Capitalist와 닮은 점을 줄임: 3열 → Today's chart + 번호 Latest 2구역, Popular는 `No. n` 타일 스트립, 세리프 헤드라인·주황 탭 라벨, 어두운 시리즈 밴드 → 옅은 주황 밴드(위쪽 색 띠 카드). 포스터 프레임·그림자·막대 장식은 시도 후 모두 제거(FR-143). |
 | 2026-12-09 | 카드 포스터 인접 배경색 중복 방지(`gridPosterUrls`), Top 3가 1위의 90% 이상이면 막대 대신 1위와의 차이 표시(FR-144), 홈 소개 아래 구분선 제거. |
 | 2026-12-09 | 홈을 Visual Capitalist 같은 출판사 1면 구조로 개편(배치만 참고, 브랜드·문구는 AllRanks): 두 줄 헤더(카테고리 줄 분리), 큰 히어로 대신 H1 한 줄, Latest·Today's chart·Popular 3열, Theme series 어두운 띠, More rankings + 사이드바, 국가 검색창이 머리인 Explore by country 섹션(A–Z 목록 제거). 라이트·다크·900·375px, `seo:ci` 확인(FR-143·149). |
@@ -956,3 +957,11 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Verified 52 national observations and both EU aggregates against filtered and full Eurostat API extracts. Checked the waste coverage and flags and compared selected values against the total-waste series.
 - Filled both open Korea-date column slots. Recomputed the gaps to the 80% digital skills target and between the published waste generation figures.
 - Data validation passed for 3,476 rankings and the columns with zero errors or warnings. Editorial checks reported zero private drafts. Type checking and the production build passed. Local HTTP checks matched all 52 rendered rows and verified both columns, their source links, homepage placement before the FAQ, archive, both RSS feeds, sitemap and unknown-route 404s.
+
+## 2026-12-09 and 2026-12-10 daily collection (catch-up)
+
+- The midnight runs on 12-09 and 12-10 published nothing: Codex hit its usage limit and the Claude Code fallback exited immediately because `--add-dir` consumed the prompt argument. Fixed in `~/.codex/automations/allranks-daily-local-deploy/run.sh` by ending options with `--`.
+- Verified 108 national observations and four EU aggregates against filtered and full Eurostat API extracts, including flags, for enterprise AI use, employment rate 20–64, early leavers and tertiary attainment 25–34.
+- Filled both column slots for 12-09 and 12-10. Recomputed the AI gap by enterprise size and the distances to the 78%, 9% and 45% EU 2030 targets. Reconciled the early-leaver country count (18) with Eurostat's April 2026 article (17).
+- Wrote Daily Charts for 12-09 (`nobel-laureates`) and 12-10 (`renewable-electricity`).
+- Data validation passed for 3,480 rankings and the columns with zero errors or warnings. Type checking, the production build and `seo:ci` passed. Local HTTP checks matched all 108 rendered rows and verified the four column URLs, archive, RSS, sitemap and both chart surfaces.

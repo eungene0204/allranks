@@ -3472,6 +3472,87 @@
       "bytesRead": 100544,
       "checkedAt": "2026-12-06T15:35:01.029Z",
       "title": "Eurostat waste statistics and methodology"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?lang=en&time=2025&freq=A&indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_a?lang=en&time=2025&freq=A&indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP",
+      "contentType": "application/json",
+      "bytesRead": 4786,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat employment rate API (lfsi_emp_a)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Employment_-_annual_statistics",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Employment_-_annual_statistics",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 109865,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat: Employment – annual statistics"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2025&freq=A&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2025&freq=A&size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT",
+      "contentType": "application/json",
+      "bytesRead": 4602,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat AI use by enterprises API (isoc_eb_ai)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2024&time=2025&freq=A&geo=EU27_2020&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?lang=en&time=2024&time=2025&freq=A&geo=EU27_2020&nace_r2=C10-S951_X_K&indic_is=E_AI_TANY&unit=PC_ENT",
+      "contentType": "application/json",
+      "bytesRead": 3704,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat AI use by enterprise size, EU 2024–2025 (isoc_eb_ai)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 128099,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat: Use of artificial intelligence in enterprises"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?lang=en&time=2025&freq=A&sex=T&age=Y25-34&isced11=ED5-8&unit=PC",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_03?lang=en&time=2025&freq=A&sex=T&age=Y25-34&isced11=ED5-8&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4151,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat educational attainment API (edat_lfse_03)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Educational_attainment_statistics",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Educational_attainment_statistics",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 115987,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat: Educational attainment statistics"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=en&time=2025&freq=A&sex=T&wstatus=POP&age=Y18-24&unit=PC",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_14?lang=en&time=2025&freq=A&sex=T&wstatus=POP&age=Y18-24&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4227,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat early leavers from education and training API (edat_lfse_14)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Early_leavers_from_education_and_training",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Early_leavers_from_education_and_training",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 114475,
+      "checkedAt": "2026-12-10T00:44:16.000Z",
+      "title": "Eurostat: Early leavers from education and training"
     }
   ]
 }
