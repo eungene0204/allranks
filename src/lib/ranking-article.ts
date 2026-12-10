@@ -48,7 +48,8 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
 
   const measure = [
     `“${r.title}” covers ${scope}, recorded in ${r.unit}${sem.type === "unclassified" ? "" : ` (kind of number: ${SEMANTIC_LABEL[sem.type].toLowerCase()})`}.`,
-    `The ${snapshotSource(r) ? "collection snapshot" : "reference period"} is ${period}${r.editionYear ? `, with publisher edition ${r.editionYear}` : ""}. ${definition ? `The World Bank’s indicator name is “${clean(definition.name)}”${code ? ` (${code})` : ""}. ` : ""}${profile.interpretation}`,
+    `The ${snapshotSource(r) ? "collection snapshot" : "reference period"} is ${period}${r.editionYear ? `, with publisher edition ${r.editionYear}` : ""}. ${definition ? `The World Bank’s indicator name is “${clean(definition.name)}”${code ? ` (${code})` : ""}.` : ""}`.trim(),
+    // What the number measures (profile.interpretation) is stated once, in Key Takeaways at the top (src/lib/takeaways.ts).
   ];
   if (definition && !definition.definition.trim()) measure.push("The publisher metadata retrieved for this indicator do not include explanatory definition text. The description above comes from the stored source-attributed snapshot; this page does not claim that a new detailed definition was independently verified.");
   if (snapshotSource(r)) measure.push(`The ${period} label identifies this collected snapshot. It should not be read as a claim that every underlying observation or indexed work originated during ${period}.`);

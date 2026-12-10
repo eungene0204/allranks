@@ -131,6 +131,8 @@
 
 ## 4. 백로그
 
+- 해설 "왜" 노트(FR-157, 수작업): 인기 랭킹 33개 중 20개, 테마 랭킹 46개 중 14개, 카테고리 대표 5개(government-debt, refugees-hosted/origin, arms-exports/imports), fdi-inflows/outflows, current-account-balance, beer-alcohol-per-adult, LiveBench 16개 완료(59개). 카테고리 보류: forest-area-total(FAO 보고서가 JS 렌더링), gun-homicide-rate/count(UNODC 404, OWID 해설 없음), remittances(최신 World Bank 브리프 미확인). 테마 보류: remittances·remittances-gdp(최신 World Bank 브리프 미확인), fdi-inflows·fdi-outflows(UNCTAD PDF 본문 추출 실패), ev-market-share(IEA 403). 데이터 확인 필요: OWID 원자료의 룩셈부르크 2025 태양광·풍력 비중이 30.519로 동일(원자료 오류 의심), TOP500은 2026-11 목록이 나와 갱신 대상. 원출처가 자동 접근을 막아 보류(접근 가능한 공식 사본이나 사용자가 제공한 원문이 있으면 진행): billionaires(Forbes), nobel-laureates(nobelprize.org), math-scores(OECD), qs-universities(QS), internet-speed-fixed·mobile(Ookla), big-mac(Economist), top-websites(Similarweb), inflation(World Bank 국가 페이지·지표 페이지 403), unemployment(ILOSTAT 403, Stats SA 빈 페이지). 다음 단계는 인기 외 랭킹(테마·카테고리 대표) 확대와 시계열 랭킹의 "Who Is Rising?" 섹션.
+
 - 서사 연속성 후속(FR-154~155): GA에서 새 이벤트(`story_complete`·`next_story_click` 등) 수신 확인과 기준선 기록(적용 전후 Story Completion·Next Story CTR 비교), 테마 시리즈 스크롤리텔링(sticky 차트·단계별 강조·reduced motion), 페이지·챕터 이동 시 선택 국가를 비국가 차트(테마 챕터 목록)에도 표시. COMPLEMENTS 간선이 대부분(3,480개 중 3,123개 랭킹에 등장)이라 의미 관계 규칙을 넓히는 일도 남아 있다.
 
 - (보류 메모, 지금 진행하지 않음) 비주얼 스토리텔링 2차 남은 일([현황](docs/visual-storytelling-v2.md)): Claude API 인증 후 `npm run editorial:llm` 실제 실행·결과 검토와 `--apply` 여부 결정. 사용자가 요청할 때만 착수한다.
@@ -213,6 +215,8 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-10 | 순위 변동("Who moved up and down")과 시계열 변화 스토리를 성격에 맞는 랭킹에만 표시: `src/lib/change-fit.ts`로 성장률·예/아니오·자국 통화·전망치·면적·0을 오가는 순 흐름·동점 많은 점수를 제외하고, 순위 상관 ρ<0.6이거나 3계단 이상 이동이 없으면 숨김(대상 1,515 → 774개) |
+| 2026-12-10 | 랭킹마다 대표 차트 아래 "Key Takeaways"와 숨은 정보 해설 추가(`src/lib/explainer.ts`): 목록 단절, 지역 쏠림, 인구 대비 과대 대표, 1인당 GDP와의 관계·예외, 인구로 나눈 순위, 총량 집중도, 중간권 민감도. 차트를 다시 읽는 1~3위 나열은 넣지 않음. 출처 검증 편집 노트(`data/editorial/explainers/`) 구조와 총 59개(IMF·UNHCR API·SIPRI·UNCTAD·LiveBench 포함, Epoch AI·TOP500·WIPO·Ember·EIA·UN WPP·Microsoft AI 보고서 포함, THE·WHR·TI·RSF·Ember/OWID·Eurostat/CSO·UN WUP/WPP·World Bank·UBS·SIPRI·EIA·ITU·CTBUH·GlobalPetrolPrices·Fortune·WIN 원문 대조). "The short version"·In context 수치 카드 제거, 중복 제거, 개수 지표 "Larger countries" 문구 수정. |
 | 2026-12-10 | 순위 등락 문구: 칸 제목을 "목록에서 올라감/내려감"과 #1 의미 안내로 바꾸고, 방향을 확신할 때만 Improved/Worsened(개선 칸 먼저). `semantics.ts`의 제목 기반 방향 추정 오류 수정(대응·정책 제목, 부채·인플레이션·실향민, 1=최고 순위값; 방향 지정 98 → 68개), `insights-check`에 방향·등락 문구 검사 추가. |
 | 2026-12-10 | 순위 등락(Who moved up and down) 빈 섹션 제거: 국가 20개 미만 목록(138개)은 섹션을 그리지 않고, 비교 연도가 비면 가까운 이전 연도로 대체·실제 연도 표기, 데이터 없는 기간 버튼 숨김. |
 | 2026-12-10 | 서사 연속성 1차: 랭킹 상세 섹션 사이 연결 문장, "The short version"·"Next questions"(Narrative Graph 8종 관계, 관계 종류별 1개·근거 표기), Pin 국가 강조를 상하위·슬로프 차트까지 확장, 랭킹·테마 읽기 지표 GA 이벤트(`StoryMetrics`), `insights-check`에 다음 질문 검사(75개 랭킹 153개 간선). |

@@ -1,0 +1,25 @@
+{
+  "id": "livebench-v1-mathematics-2026",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "A Benchmark Built to Avoid Memorised Answers",
+      "position": "first",
+      "paragraphs": [
+        "Many AI benchmarks lose value once their questions leak into training data. LiveBench v1 tried to limit this by releasing new questions regularly, built from recent datasets, arXiv papers, news articles and film synopses, and by scoring every answer automatically against an objective ground truth rather than with another AI model as judge.",
+        "Version 1 is now frozen: its maintainers make no further fixes and add no new models, and the main LiveBench board has moved to version 2, which tests models as agents. Scores here describe one-shot question answering, not how well a model completes longer tasks."
+      ],
+      "sources": [
+        {
+          "title": "LiveBench — GitHub README and changelog",
+          "url": "https://github.com/LiveBench/LiveBench"
+        },
+        {
+          "title": "White et al. — LiveBench: A Challenging, Contamination-Limited LLM Benchmark (arXiv 2406.19314)",
+          "url": "https://arxiv.org/abs/2406.19314"
+        }
+      ]
+    }
+  ]
+}

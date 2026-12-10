@@ -29,7 +29,7 @@ import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSum
 import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
 import RankingTiers from "@/components/RankingTiers";
-import { Bridge, StoryResolution } from "@/components/RankingNarrative";
+import { Bridge, KeyTakeaways, StoryResolution } from "@/components/RankingNarrative";
 import StoryMetrics from "@/components/StoryMetrics";
 import { rankingNarrative } from "@/lib/narrative";
 import PinCountry from "@/components/PinCountry";
@@ -164,24 +164,25 @@ export default async function RankingPage({ params }: Props) {
           <SourceLine ranking={r} />
         </figcaption>
       </figure>
-      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r, undefined, true)} />
-      <Bridge text={arc.bridges.context} />
-      <StoryContext ranking={r}>
+      {/* Key Takeaways (src/lib/takeaways.ts), then the explainer: one section per question (src/lib/explainer.ts). */}
+      <KeyTakeaways points={arc.takeaways} sections={arc.explainer} summary={<>
         <p>
           {rankingSummary(r)} The data come from{" "}
           {r.source.url ? <a href={r.source.url}>{r.source.name}</a> : r.source.name}.
         </p>
         {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
-      </StoryContext>
+      </>} />
+      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
+        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={anyPosterUrl(r, "tall")} xImage={anyPosterUrl(r, undefined, true)} />
+      <StoryContext ranking={r} bridge={arc.bridges.context} />
       <Bridge text={arc.bridges.discovery} />
-      <StoryDiscoveries ranking={r} />
+      <StoryDiscoveries ranking={r} exclude={arc.shown} />
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
       <Bridge text={arc.bridges.contrast} />
       <RankingTiers ranking={r} />
       <Bridge text={arc.bridges.revelation} />
       <RankingDivergence ranking={r} />
-      <StoryResolution resolution={arc.resolution} next={arc.next} />
+      <StoryResolution next={arc.next} />
       <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>
       <Bridge text={arc.bridges.explore} />

@@ -6,6 +6,7 @@ import { historyStory, type HistoryStory } from "./history-insights.ts";
 import type { Ranking } from "./types";
 import { parseCsv } from "../../scripts/lib/csv.mts";
 import { isCountryList } from "./entity.ts";
+import { rankChangeFit, rankMovesMeaningful } from "./change-fit.ts";
 
 type WorldBankRow = { countryiso3code: string; date: string; value: number | null };
 const countryRows = JSON.parse(readFileSync(path.join(process.cwd(), "data/countries.json"), "utf8")) as { code: string; code3: string; name: string }[];
@@ -118,9 +119,14 @@ export async function getRankingHistory(r: Ranking, country: string): Promise<Ra
   return { points, source, revised };
 }
 
-/** Movers recount positions among at least 20 listed countries; shorter lists (e.g. a top 10) can never show any. */
+/**
+ * Movers recount positions among at least 20 listed countries; shorter lists (e.g. a top 10) can never show any. The measure
+ * must also suit the question "who moved?" (src/lib/change-fit.ts): growth rates, yes/no codes, projections, areas and
+ * heavily tied scores never get the section.
+ */
 const MOVERS_MIN = 20;
-export const supportsMovers = (r: Ranking) => supportsHistory(r) && new Set(r.items.flatMap((i) => (i.country ? [i.country] : []))).size >= MOVERS_MIN;
+export const supportsMovers = (r: Ranking) => supportsHistory(r) && rankChangeFit(r).ok &&
+  new Set(r.items.flatMap((i) => (i.country ? [i.country] : []))).size >= MOVERS_MIN;
 
 export type Mover = { code: string; name: string; from: number; to: number; fromValue: number; toValue: number };
 export type RankingMovers = { from: number; to: number; count: number; risers: Mover[]; fallers: Mover[]; source: string };
@@ -151,6 +157,8 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
     return new Map(sorted.map((code, i) => [code, i + 1]));
   };
   const [pNow, pThen] = [positions(now), positions(then)];
+  // Positions that reshuffle between the years, or that barely move, have no movers worth showing.
+  if (!rankMovesMeaningful(pThen, pNow).ok) return null;
   const all: Mover[] = codes.map((code) => ({ code, name: countryNames.get(code) ?? code, from: pThen.get(code)!, to: pNow.get(code)!,
     fromValue: then.get(code)! * scale, toValue: now.get(code)! * scale }));
   const by = (dir: 1 | -1) => all.filter((m) => dir * (m.from - m.to) > 0)

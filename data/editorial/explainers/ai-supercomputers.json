@@ -1,0 +1,29 @@
+{
+  "id": "ai-supercomputers",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "More Clusters Does Not Mean More Computing Power",
+      "position": "first",
+      "paragraphs": [
+        "China has the most clusters in this dataset, 188 against 105 for the United States, but the American clusters are far larger. In the same census the United States has about 941,000 H100-equivalent chips and China about 109,000, so the average American cluster is roughly 15 times the size of the average Chinese one.",
+        "Epoch AI builds this census from machine-learning papers, news reports, press releases and supercomputer lists, so it only sees clusters that someone has described in public. It estimates that it covers 10–20% of the world’s GPU clusters by computing power as of early 2025, and its coverage of Chinese companies is particularly poor; Chinese systems are also anonymized. Treat the figures as a floor, not a total."
+      ],
+      "sources": [
+        {
+          "title": "Epoch AI — GPU Clusters dataset",
+          "url": "https://epoch.ai/data/gpu-clusters"
+        },
+        {
+          "title": "Epoch AI — GPU Clusters documentation: coverage",
+          "url": "https://epoch.ai/data/gpu-clusters-documentation/coverage"
+        },
+        {
+          "title": "Epoch AI — Trends in AI supercomputers (April 2025)",
+          "url": "https://epoch.ai/publications/trends-in-ai-supercomputers"
+        }
+      ]
+    }
+  ]
+}

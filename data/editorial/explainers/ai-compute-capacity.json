@@ -1,0 +1,29 @@
+{
+  "id": "ai-compute-capacity",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "Counting Only What Is Public",
+      "position": "after-geography",
+      "paragraphs": [
+        "Epoch AI builds this census from machine-learning papers, news reports, press releases and supercomputer lists, so it only sees clusters that someone has described in public. It estimates that it covers 10–20% of the world’s GPU clusters by computing power as of early 2025, and its coverage of Chinese companies is particularly poor; Chinese systems are also anonymized. Treat the figures as a floor, not a total.",
+        "Within the dataset, ownership has shifted sharply: companies held about 40% of AI supercomputing power in 2019 and about 80% by 2025, while the public sector’s share fell below 20%. The performance of the leading AI supercomputers grew about 2.5 times a year, driven by more chips and better chips."
+      ],
+      "sources": [
+        {
+          "title": "Epoch AI — GPU Clusters dataset",
+          "url": "https://epoch.ai/data/gpu-clusters"
+        },
+        {
+          "title": "Epoch AI — GPU Clusters documentation: coverage",
+          "url": "https://epoch.ai/data/gpu-clusters-documentation/coverage"
+        },
+        {
+          "title": "Epoch AI — Trends in AI supercomputers (April 2025)",
+          "url": "https://epoch.ai/publications/trends-in-ai-supercomputers"
+        }
+      ]
+    }
+  ]
+}

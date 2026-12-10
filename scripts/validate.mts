@@ -88,6 +88,27 @@ for (const pair of RANK_PAIRS) {
   for (const p of pairProblems) console.error(`✗ Pair ${pair.a} ~ ${pair.b}: ${p}`);
   errors += pairProblems.length;
 }
+// Explainer context notes (data/editorial/explainers/<id>.json, src/lib/explainer-notes.ts): reviewed, sourced, for a published ranking.
+const explainerDir = new URL("../data/editorial/explainers/", import.meta.url);
+for (const f of readdirSync(explainerDir).filter((x) => x.endsWith(".json")).sort()) {
+  const n = JSON.parse(readFileSync(new URL(f, explainerDir), "utf8")) as { id?: string; verified?: unknown; checkedAt?: string; sections?: { heading?: string; paragraphs?: unknown; position?: string; replaces?: unknown; sources?: { title?: string; url?: string }[] }[] };
+  const noteProblems = [
+    ...(n.id !== f.replace(/\.json$/, "") ? ["id does not match the file name"] : []),
+    ...(n.id && !publishedIds.has(n.id) ? [`ranking "${n.id}" is missing or unpublished`] : []),
+    ...(typeof n.verified !== "boolean" ? ["verified must be true or false"] : []),
+    ...(!/^\d{4}-\d{2}-\d{2}$/.test(n.checkedAt ?? "") ? ["checkedAt must be YYYY-MM-DD"] : []),
+    ...(!Array.isArray(n.sections) || !n.sections.length ? ["no sections"] : []),
+    ...(n.sections ?? []).flatMap((s, i) => [
+      ...(!s.heading?.trim() ? [`section ${i + 1}: heading missing`] : []),
+      ...(!Array.isArray(s.paragraphs) || !s.paragraphs.length || s.paragraphs.some((p) => typeof p !== "string" || !p.trim()) ? [`section ${i + 1}: paragraphs must be non-empty strings`] : []),
+      ...(s.replaces !== undefined && (!Array.isArray(s.replaces) || s.replaces.some((h) => typeof h !== "string")) ? [`section ${i + 1}: replaces must be a list of headings`] : []),
+      ...(s.position && !["first", "after-geography", "before-reading"].includes(s.position) ? [`section ${i + 1}: unknown position "${s.position}"`] : []),
+      ...(!s.sources?.length || s.sources.some((x) => !x.title?.trim() || !/^https:\/\//.test(x.url ?? "")) ? [`section ${i + 1}: every section needs sources with a title and an https URL`] : []),
+    ]),
+  ];
+  for (const p of noteProblems) console.error(`✗ Explainer ${f}: ${p}`);
+  errors += noteProblems.length;
+}
 const columnErrors = validateColumns();
 for (const error of columnErrors) console.error(`✗ Columns: ${error}`);
 errors += columnErrors.length;

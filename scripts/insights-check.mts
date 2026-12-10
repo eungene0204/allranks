@@ -9,6 +9,7 @@ import { isAdditive } from "../src/lib/viz.ts";
 import { formatValue, parseFormatted, ranked } from "../src/lib/format.ts";
 import { checkPolish } from "../src/lib/headline-polish.ts";
 import { historyStory } from "../src/lib/history-insights.ts";
+import { rankMovesMeaningful } from "../src/lib/change-fit.ts";
 import { classifySemantics, LOW_CONFIDENCE, type SemanticType } from "../src/lib/semantics.ts";
 import { recommendedRankings } from "../src/lib/recommended-rankings.ts";
 import { crossInsights } from "../src/lib/cross-insights.ts";
@@ -176,7 +177,7 @@ for (const r of rankings) {
   series.get(2025)!.set("C05", 200); // C05 climbs #6 → #1
   series.get(2025)!.set("C25", 99.5); // C25 climbs #26 → #3 (behind C05 and C00)
   series.get(2015)!.delete("C29"); // missing in the base year: excluded from the comparison
-  const r = { id: "synthetic", title: "Synthetic", unit: "units", prefix: "", suffix: "", decimals: 1, order: "desc", year: 2025,
+  const r = { id: "synthetic", title: "Synthetic", unit: "units", prefix: "", suffix: "", decimals: 1, order: "desc", year: 2025, source: { kind: "manual", name: "Synthetic" },
     items: codes.map((c) => ({ name: c, country: c, value: series.get(2025)!.get(c)! })) } as unknown as Ranking;
   const h = historyStory(r, series, 1, (c) => c);
   const kinds = new Map(h?.insights.map((i) => [i.kind, i]) ?? []);
@@ -201,6 +202,12 @@ for (const r of rankings) {
   expect(kc.has("convergence") && !kc.has("divergence"), "spread that narrows is convergence");
   expect(Math.abs((kc.get("convergence")?.metrics.g0 ?? 0) - g(conv.get(2015)!)) < 1e-9, "convergence ratio recomputed for 2015");
   expect(kc.get("turning-point")?.metrics.turnYear === 2020, `median turns in 2020 (got ${kc.get("turning-point")?.metrics.turnYear})`);
+  // Rank stories only where they fit (src/lib/change-fit.ts): a growth rate gets no section; a reshuffled order gets no climbers.
+  expect(historyStory({ ...r, title: "Synthetic growth (annual %)", unit: "annual %" } as Ranking, series, 1, (c) => c) === null, "no change section for a growth rate");
+  const shuffled = new Map([...series].map(([y, v]) => [y, new Map([...v].map(([c, x], i) => [c, y === 2025 ? ((i * 17) % 30) : x]))]));
+  const hs = historyStory({ ...r, items: r.items.map((i) => ({ ...i, value: shuffled.get(2025)!.get(i.country!)! })) }, shuffled, 1, (c) => c);
+  expect(!hs?.insights.some((i) => ["lead-change", "climber", "faller", "movers", "turnover"].includes(i.kind)), "no position findings when the order reshuffles");
+  expect(!rankMovesMeaningful(new Map(codes.map((c, i) => [c, i + 1])), new Map(codes.map((c, i) => [c, i + 1]))).ok, "no movers when nothing moved");
 }
 for (const [id, want] of Object.entries(GOLD)) {
   const r = rankings.find((x) => x.id === id);

@@ -1,0 +1,26 @@
+{
+  "id": "refugees-hosted",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "The Refugees This Count Leaves Out",
+      "position": "first",
+      "paragraphs": [
+        "These figures count people with refugee status under UNHCR’s mandate. UNHCR reports another 7.2 million displaced people separately from refugees, and adding them changes the top of the table.",
+        "Colombia is the clearest case. It has only about 1,500 refugees in this count, but UNHCR reports a further 2.8 million displaced Venezuelans living there, which would make it the largest host of all. Peru (1.1 million), Chile (0.7 million) and Brazil (0.5 million) also host large Venezuelan populations that do not appear here, and Iran hosts about 880,000 people in the same separate category on top of its 770,000 refugees.",
+        "So the list reflects formal refugee status, not the full number of displaced people a country hosts."
+      ],
+      "sources": [
+        {
+          "title": "UNHCR Refugee Data Finder API — population figures by country of asylum, 2025",
+          "url": "https://api.unhcr.org/population/v1/population/?limit=100&year=2025&coa_all=true"
+        },
+        {
+          "title": "UNHCR Refugee Data Finder API — population figures by country of origin, 2025",
+          "url": "https://api.unhcr.org/population/v1/population/?limit=100&year=2025&coo_all=true"
+        }
+      ]
+    }
+  ]
+}

@@ -1139,8 +1139,19 @@ a.pd-card:hover { border-color: var(--accent); }
 /* Narrative bridges and the end of the story (src/lib/narrative.ts, src/components/RankingNarrative.tsx). */
 .story-bridge { margin: 28px 0 -8px; max-width: 62ch; font-family: var(--font-serif); font-size: 18px; line-height: 1.5; font-style: italic; color: var(--muted); }
 .section-eyebrow + .story-bridge { margin: 12px 0 8px; }
+/* Key Takeaways under the hero chart (src/components/RankingNarrative.tsx): a boxed list of findings, then description and interpretation. */
+.key-takeaways { margin: 28px 0 8px; }
+.takeaways-box { padding: 18px 22px 16px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; }
+.takeaways-box h2 { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.takeaways-points { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; font-size: 17px; line-height: 1.5; max-width: 70ch; }
+.takeaways-points li::marker { color: var(--accent); }
+.takeaways-body { margin-top: 20px; max-width: 70ch; }
+.takeaways-body h2 { margin: 26px 0 8px; font-family: var(--font-serif); font-size: 24px; line-height: 1.25; }
+.explainer-sources { font-size: 13px !important; color: var(--muted); }
+.explainer-sources a { color: inherit; }
+.takeaways-body p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; }
 .story-resolution { margin: 36px 0 8px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.story-resolution h2 { margin: 0 0 10px; }
+.story-resolution h2.next-questions-title { margin: 0 0 10px; }
 .resolution-points { margin: 0 0 4px; padding-left: 1.3em; display: grid; gap: 6px; font-size: 17px; line-height: 1.5; max-width: 70ch; }
 .next-questions-title { margin: 20px 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .next-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

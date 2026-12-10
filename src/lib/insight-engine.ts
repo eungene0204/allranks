@@ -164,6 +164,8 @@ export function shortMeasure(r: Ranking): string | null {
   if (/\b(?:countries|cities|companies|universities|airports|buildings|people|economies|exporters|importers|producers)$/i.test(t)) return null;
   return t.split(" ").map((w) => (/^[A-Z0-9&.]{2,}$|^[A-Z][a-z]*[A-Z]/.test(w) ? w : w.toLowerCase())).join(" ");
 }
+/** A country name as it reads mid-sentence, whatever the rows are: "the United Kingdom", "Germany". */
+export const countryInText = (name: string) => (THE.test(name) ? `the ${name}` : name);
 /** A name as it reads mid-sentence: "the United States", "Germany", "MIT". */
 export const nameInText = (e: Pick<RankedEntry, "name" | "country">, r: Ranking) =>
   rankingEntity(r).kind === "country" && THE.test(e.name) ? `the ${e.name}` : e.name;

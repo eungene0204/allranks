@@ -1,6 +1,7 @@
 import { formatChange, parseFormatted } from "./format.ts";
 import { headlineValue, quantile, times, type Insight } from "./insight-engine.ts";
 import type { Ranking } from "./types";
+import { rankChangeFit, rankMovesMeaningful } from "./change-fit.ts";
 
 // Change-over-time findings for rankings whose source publishes an annual series (World Bank, Our World in Data).
 // Pure: the caller supplies the series (src/lib/ranking-history.ts `annualSeries`), so scripts/insights-check.mts can run it too.
@@ -70,50 +71,57 @@ export function historyStory(r: Ranking, byYear: Series, scale: number, name: (c
   };
   const clearLead = clearTop(now, pNow) && clearTop(then, pThen);
 
-  // 1. A new #1.
-  if (clearLead && leadNow !== leadThen) out.push(score({ kind: "lead-change",
-    text: `${name(leadNow)} has overtaken ${name(leadThen)} for the ${asc ? "lowest value" : "top spot"} since ${from}; ${name(leadThen)} is now #${pNow.get(leadThen)}`,
-    focus: [name(leadNow), name(leadThen)], figure: { value: `#${pThen.get(leadNow)} → #1`, caption: `${name(leadNow)}, ${from} to ${r.year}`, label: `rank since ${from}` },
-    metrics: { from, nowRankOfOldLeader: pNow.get(leadThen)!, thenRankOfNewLeader: pThen.get(leadNow)!, n }, weight: 0.9, strength: pThen.get(leadNow)! / 10 }));
-  else if (clearLead) {
-    // The same leader in every compared year (each year recounted within the same sample).
-    const always = years.every((y) => {
-      const v = byYear.get(y)!, p = positions(v, codes, r.order, name);
-      return clearTop(v, p) && top(p) === leadNow;
-    });
-    if (always && years.length >= 5) out.push(score({ kind: "lead-held", text: `${name(leadNow)} has been #1 in every year since ${from}`,
-      focus: [name(leadNow)], metrics: { from, years: years.length, n }, weight: 0.45, strength: years.length / 11 }));
+  // Findings about positions (a new #1, climbers, fallers, turnover) only where a move means something for this measure and
+  // the order is stable enough between the years for a move to be a signal (src/lib/change-fit.ts).
+  // A measure whose positions carry no story (growth rates, yes/no codes, projections, net flows…) gets no change section: it is
+  // drawn as a rank chart. Where the measure fits but the order barely moved or reshuffled, only the position findings are dropped.
+  if (!rankChangeFit(r).ok) return null;
+  if (rankMovesMeaningful(pThen, pNow).ok) {
+    // 1. A new #1.
+    if (clearLead && leadNow !== leadThen) out.push(score({ kind: "lead-change",
+      text: `${name(leadNow)} has overtaken ${name(leadThen)} for the ${asc ? "lowest value" : "top spot"} since ${from}; ${name(leadThen)} is now #${pNow.get(leadThen)}`,
+      focus: [name(leadNow), name(leadThen)], figure: { value: `#${pThen.get(leadNow)} → #1`, caption: `${name(leadNow)}, ${from} to ${r.year}`, label: `rank since ${from}` },
+      metrics: { from, nowRankOfOldLeader: pNow.get(leadThen)!, thenRankOfNewLeader: pThen.get(leadNow)!, n }, weight: 0.9, strength: pThen.get(leadNow)! / 10 }));
+    else if (clearLead) {
+      // The same leader in every compared year (each year recounted within the same sample).
+      const always = years.every((y) => {
+        const v = byYear.get(y)!, p = positions(v, codes, r.order, name);
+        return clearTop(v, p) && top(p) === leadNow;
+      });
+      if (always && years.length >= 5) out.push(score({ kind: "lead-held", text: `${name(leadNow)} has been #1 in every year since ${from}`,
+        focus: [name(leadNow)], metrics: { from, years: years.length, n }, weight: 0.45, strength: years.length / 11 }));
+    }
+    // 2. Biggest climber into today's top 20, and biggest faller out of the old top 20.
+    const moves = codes.map((c) => ({ c, up: pThen.get(c)! - pNow.get(c)! }));
+    const climber = moves.filter((m) => pNow.get(m.c)! <= 20).sort((a, b) => b.up - a.up || pNow.get(a.c)! - pNow.get(b.c)!)[0];
+    if (climber && climber.up >= 5) out.push(score({ kind: "climber",
+      text: `${name(climber.c)} climbed from #${pThen.get(climber.c)} to #${pNow.get(climber.c)} since ${from}, the biggest rise into the top 20`,
+      focus: [name(climber.c)], figure: { value: `▲${climber.up}`, caption: `places for ${name(climber.c)} since ${from}`, label: `places up since ${from}` },
+      metrics: { from, then: pThen.get(climber.c)!, now: pNow.get(climber.c)!, n }, weight: 0.72, strength: climber.up / 30 }));
+    const faller = moves.filter((m) => pThen.get(m.c)! <= 20).sort((a, b) => a.up - b.up || pThen.get(a.c)! - pThen.get(b.c)!)[0];
+    if (faller && faller.up <= -5) out.push(score({ kind: "faller",
+      text: `${name(faller.c)} fell from #${pThen.get(faller.c)} to #${pNow.get(faller.c)} since ${from}, the biggest drop from the top 20`,
+      focus: [name(faller.c)], figure: { value: `▼${-faller.up}`, caption: `places for ${name(faller.c)} since ${from}`, label: `places down since ${from}` },
+      metrics: { from, then: pThen.get(faller.c)!, now: pNow.get(faller.c)!, n }, weight: 0.68, strength: -faller.up / 30 }));
+    // 2b. A rise and a drop in the same window are one finding, drawn in two colours: the reader sees both lines at once, and the
+    // larger story (a fall from the top) is never left grey behind a climb from far down.
+    const up = out.find((i) => i.kind === "climber"), down = out.find((i) => i.kind === "faller");
+    if (up && down) {
+      out.splice(out.indexOf(up), 1); out.splice(out.indexOf(down), 1);
+      out.push(score({ kind: "movers",
+        text: `${up.focus[0]} climbed from #${up.metrics.then} to #${up.metrics.now} since ${from}, while ${down.focus[0]} fell from #${down.metrics.then} to #${down.metrics.now}`,
+        focus: [up.focus[0], down.focus[0]], tone: { [up.focus[0]]: "up", [down.focus[0]]: "down" },
+        figure: { value: `▲${up.metrics.then - up.metrics.now} ▼${down.metrics.now - down.metrics.then}`, caption: `biggest rise and drop since ${from}`, label: "places up / down" },
+        metrics: { from, upThen: up.metrics.then, upNow: up.metrics.now, downThen: down.metrics.then, downNow: down.metrics.now, n },
+        weight: Math.max(up.weight, down.weight) + 0.04, strength: Math.max(up.strength, down.strength) }));
+    }
+    // 3. Turnover of the top 10.
+    const newcomers = codes.filter((c) => pNow.get(c)! <= 10 && pThen.get(c)! > 10);
+    if (newcomers.length >= 4) out.push(score({ kind: "turnover",
+      text: `${newcomers.length} of today’s ${asc ? "10 lowest" : "top 10"} were outside it in ${from}`,
+      focus: newcomers.slice(0, 3).map(name), figure: { value: `${newcomers.length} of 10`, caption: `new to the ${asc ? "lowest 10" : "top 10"} since ${from}`, label: `new in top 10` },
+      metrics: { from, newcomers: newcomers.length }, weight: 0.6, strength: newcomers.length / 10 }));
   }
-  // 2. Biggest climber into today's top 20, and biggest faller out of the old top 20.
-  const moves = codes.map((c) => ({ c, up: pThen.get(c)! - pNow.get(c)! }));
-  const climber = moves.filter((m) => pNow.get(m.c)! <= 20).sort((a, b) => b.up - a.up || pNow.get(a.c)! - pNow.get(b.c)!)[0];
-  if (climber && climber.up >= 5) out.push(score({ kind: "climber",
-    text: `${name(climber.c)} climbed from #${pThen.get(climber.c)} to #${pNow.get(climber.c)} since ${from}, the biggest rise into the top 20`,
-    focus: [name(climber.c)], figure: { value: `▲${climber.up}`, caption: `places for ${name(climber.c)} since ${from}`, label: `places up since ${from}` },
-    metrics: { from, then: pThen.get(climber.c)!, now: pNow.get(climber.c)!, n }, weight: 0.72, strength: climber.up / 30 }));
-  const faller = moves.filter((m) => pThen.get(m.c)! <= 20).sort((a, b) => a.up - b.up || pThen.get(a.c)! - pThen.get(b.c)!)[0];
-  if (faller && faller.up <= -5) out.push(score({ kind: "faller",
-    text: `${name(faller.c)} fell from #${pThen.get(faller.c)} to #${pNow.get(faller.c)} since ${from}, the biggest drop from the top 20`,
-    focus: [name(faller.c)], figure: { value: `▼${-faller.up}`, caption: `places for ${name(faller.c)} since ${from}`, label: `places down since ${from}` },
-    metrics: { from, then: pThen.get(faller.c)!, now: pNow.get(faller.c)!, n }, weight: 0.68, strength: -faller.up / 30 }));
-  // 2b. A rise and a drop in the same window are one finding, drawn in two colours: the reader sees both lines at once, and the
-  // larger story (a fall from the top) is never left grey behind a climb from far down.
-  const up = out.find((i) => i.kind === "climber"), down = out.find((i) => i.kind === "faller");
-  if (up && down) {
-    out.splice(out.indexOf(up), 1); out.splice(out.indexOf(down), 1);
-    out.push(score({ kind: "movers",
-      text: `${up.focus[0]} climbed from #${up.metrics.then} to #${up.metrics.now} since ${from}, while ${down.focus[0]} fell from #${down.metrics.then} to #${down.metrics.now}`,
-      focus: [up.focus[0], down.focus[0]], tone: { [up.focus[0]]: "up", [down.focus[0]]: "down" },
-      figure: { value: `▲${up.metrics.then - up.metrics.now} ▼${down.metrics.now - down.metrics.then}`, caption: `biggest rise and drop since ${from}`, label: "places up / down" },
-      metrics: { from, upThen: up.metrics.then, upNow: up.metrics.now, downThen: down.metrics.then, downNow: down.metrics.now, n },
-      weight: Math.max(up.weight, down.weight) + 0.04, strength: Math.max(up.strength, down.strength) }));
-  }
-  // 3. Turnover of the top 10.
-  const newcomers = codes.filter((c) => pNow.get(c)! <= 10 && pThen.get(c)! > 10);
-  if (newcomers.length >= 4) out.push(score({ kind: "turnover",
-    text: `${newcomers.length} of today’s ${asc ? "10 lowest" : "top 10"} were outside it in ${from}`,
-    focus: newcomers.slice(0, 3).map(name), figure: { value: `${newcomers.length} of 10`, caption: `new to the ${asc ? "lowest 10" : "top 10"} since ${from}`, label: `new in top 10` },
-    metrics: { from, newcomers: newcomers.length }, weight: 0.6, strength: newcomers.length / 10 }));
   // 4. How the typical value moved (values, not ranks). Growth rates and balances have no meaningful "level" to compare.
   if (!NO_LEVEL_CHANGE.test(`${r.title} ${r.unit}`)) {
     const m0 = median(codes.map((c) => then.get(c)!)), m1 = median(codes.map((c) => now.get(c)!));

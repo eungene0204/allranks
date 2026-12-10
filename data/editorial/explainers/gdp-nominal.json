@@ -1,0 +1,29 @@
+{
+  "id": "gdp-nominal",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "Why Exchange Rates Change the Order",
+      "position": "first",
+      "paragraphs": [
+        "This table converts each economy’s GDP into US dollars at market exchange rates and current prices. A currency that strengthens or weakens against the dollar can move a country up or down the table even when its output in local terms has not changed.",
+        "The same goods and services cost far less in some countries than in others, so the World Bank also publishes GDP at purchasing power parity (PPP), which adjusts for price levels. It describes PPP-based comparisons as more appropriate for comparing the output of economies, and the average material well-being of their inhabitants, than exchange-rate based ones.",
+        "Measured that way (2025), China is the largest economy at about 41 trillion international dollars, ahead of the United States at about 31 trillion. India moves from #6 here to #3, and Indonesia from #17 to #7. Both tables are correct; they answer different questions — what an economy’s output is worth in dollars on world markets, and how much it produces once prices are taken into account."
+      ],
+      "sources": [
+        {
+          "title": "World Bank — GDP (current US$), indicator definition",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD"
+        },
+        {
+          "title": "World Bank — GDP, PPP (current international $), indicator definition",
+          "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.CD"
+        }
+      ],
+      "replaces": [
+        "Does Another Measure Agree?"
+      ]
+    }
+  ]
+}

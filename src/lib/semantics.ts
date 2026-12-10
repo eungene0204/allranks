@@ -358,7 +358,8 @@ export function analysisPolicy(s: Semantics) {
  * is a good outcome. Definitional only (true of the type, never a claim about a country), so no source beyond the dataset's
  * own metadata is needed. Empty when the classification is not confident: a wrong explanation is worse than none.
  */
-export function semanticReading(s: Semantics): string {
+/** `many`: what the rows are ("countries", "universities"), for the size caveat on counts. */
+export function semanticReading(s: Semantics, many = "countries"): string {
   if (s.confidence < LOW_CONFIDENCE || s.type === "unclassified") return "";
   const money = s.currencyBasis === "usd-constant" ? " Amounts are in inflation-adjusted US dollars."
     : s.currencyBasis === "usd-ppp" ? " Amounts are adjusted for differences in price levels (purchasing-power parity)."
@@ -373,8 +374,8 @@ export function semanticReading(s: Semantics): string {
     "composite-score": "This is a score on the publisher’s own scale. Gaps are in points: twice the score does not mean twice as much of anything.",
     index: "This is an index on the publisher’s scale. Compare differences in points; ratios between index values have no meaning.",
     duration: "This is a length of time.",
-    population: "This counts people. Larger countries tend to have more, so the order largely reflects size; per-person figures answer a different question.",
-    count: "This is a count. Larger countries tend to have more, so the order partly reflects size.",
+    population: `This counts people. Larger ${many} tend to have more, so the order largely reflects size; per-person figures answer a different question.`,
+    count: `This is a count. Larger ${many} tend to have more, so the order partly reflects size.`,
     proportion: "This is a share of a stated base. Gaps between shares are in percentage points, and a high share is not necessarily a large absolute amount.",
     "growth-rate": "This is growth relative to the previous level. A high rate can come from a small base and says nothing about the level itself.",
     "rate-of-change": "This is a rate of change over the period, not a level: a high value means fast change, not a high amount.",

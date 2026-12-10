@@ -1,0 +1,26 @@
+{
+  "id": "livebench-v2-coding-2026",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "Models Tested as Agents",
+      "position": "first",
+      "paragraphs": [
+        "LiveBench 2.0 measures models as agents: each model gets a Linux sandbox, a fixed set of tools and a task, and works alone until it stops or runs out of turns. Tasks range from data analysis and coding to using a web app through a browser and long tasks that unfold over several simulated weeks.",
+        "The scored tasks are kept private, because a public task is a contaminated one, and the maintainers run every model on the board themselves. Most categories are graded deterministically; design is the exception, judged by blind votes from vision models.",
+        "Scores are comparable only within one harness version, one sandbox image and one task set, so they should not be compared directly with LiveBench v1 results or other benchmarks."
+      ],
+      "sources": [
+        {
+          "title": "LiveBench — GitHub README and changelog",
+          "url": "https://github.com/LiveBench/LiveBench"
+        },
+        {
+          "title": "White et al. — LiveBench: A Challenging, Contamination-Limited LLM Benchmark (arXiv 2406.19314)",
+          "url": "https://arxiv.org/abs/2406.19314"
+        }
+      ]
+    }
+  ]
+}

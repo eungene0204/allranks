@@ -1,0 +1,26 @@
+{
+  "id": "beer-alcohol-per-adult",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "What a Beer Ranking Misses",
+      "position": "after-geography",
+      "paragraphs": [
+        "The figures are recorded consumption: alcohol traced through production, imports, exports and sales data, often via taxation, converted to litres of pure alcohol per person aged 15 and over. Where volumes are not reported as pure alcohol, beer is assumed to be 5% alcohol.",
+        "Home-brewed and smuggled drinks are usually left out, although for countries whose data come from FAOSTAT some unrecorded consumption may be included. So a low place can mean that little beer passes through official channels, not only that little is drunk.",
+        "Beer is also only one part of the picture. In many Asian countries spirits account for most alcohol consumption, so a country can drink heavily overall and still rank low here."
+      ],
+      "sources": [
+        {
+          "title": "Our World in Data — Beer consumption per person (WHO Global Health Observatory data)",
+          "url": "https://ourworldindata.org/grapher/beer-consumption-per-person"
+        },
+        {
+          "title": "Our World in Data — Alcohol consumption",
+          "url": "https://ourworldindata.org/alcohol-consumption"
+        }
+      ]
+    }
+  ]
+}

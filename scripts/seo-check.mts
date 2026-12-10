@@ -53,7 +53,8 @@ function structured(html: string, type: string) {
   return node;
 }
 function rankingAnswer(html: string) {
-  const answer = html.match(/<section\b[^>]*aria-labelledby="ranking-summary-title"[^>]*>\s*<h2[^>]*>[^<]*<\/h2>\s*<p>(.*?)<\/p>/s)?.[1];
+  // The summary answer opens the explainer under Key Takeaways (src/components/RankingNarrative.tsx).
+  const answer = html.match(/<div class="[^"]*\branking-explainer\b[^"]*">\s*<p>(.*?)<\/p>/s)?.[1];
   assert(answer, "Ranking answer appears in the initial HTML");
   return answer;
 }

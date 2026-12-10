@@ -1,0 +1,26 @@
+{
+  "id": "refugees-origin",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "Venezuela’s Missing Millions",
+      "position": "first",
+      "paragraphs": [
+        "These figures count people with refugee status under UNHCR’s mandate. Venezuela has only about 417,000 refugees by this measure, but UNHCR reports another 6.0 million displaced Venezuelans abroad in a separate category. Counted together, Venezuela would be the largest source of displaced people in the world, ahead of Ukraine and Syria.",
+        "Afghanistan is similar on a smaller scale: about 1.0 million Afghans abroad are counted separately from its 2.7 million refugees.",
+        "The ranking therefore shows where people with formal refugee status come from, not the full scale of each country’s displacement."
+      ],
+      "sources": [
+        {
+          "title": "UNHCR Refugee Data Finder API — population figures by country of asylum, 2025",
+          "url": "https://api.unhcr.org/population/v1/population/?limit=100&year=2025&coa_all=true"
+        },
+        {
+          "title": "UNHCR Refugee Data Finder API — population figures by country of origin, 2025",
+          "url": "https://api.unhcr.org/population/v1/population/?limit=100&year=2025&coo_all=true"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "generative-ai-users",
+  "verified": true,
+  "checkedAt": "2026-12-10",
+  "sections": [
+    {
+      "heading": "An Estimate Built From Microsoft’s Products",
+      "position": "first",
+      "paragraphs": [
+        "These shares are modeled, not surveyed. Microsoft’s AI Economy Institute counts people who used generative AI tools on Windows devices, then scales the figure up to each country’s working-age population (15–64), adjusting for how common desktop computers are, how much people use the internet on phones, and how many users share data with Microsoft. Countries with too little data are given regional averages, which affects many in sub-Saharan Africa.",
+        "The United Arab Emirates and Singapore stand out even in Microsoft’s own analysis: in its 2025 paper, most advanced economies fell between 25% and 45%, with the two Gulf and Asian hubs as clear outliers.",
+        "The method leans towards desktop users and Microsoft’s customer base, and it assumes behaviour on Microsoft products resembles behaviour elsewhere. In Russia, Iran and partly China telemetry is limited, so estimates there may be incomplete."
+      ],
+      "sources": [
+        {
+          "title": "Our World in Data — Estimated share of people using generative AI",
+          "url": "https://ourworldindata.org/grapher/estimated-share-people-generative-ai"
+        },
+        {
+          "title": "Microsoft AI Economy Institute — AI diffusion paper (arXiv 2511.02781)",
+          "url": "https://arxiv.org/abs/2511.02781"
+        }
+      ]
+    }
+  ]
+}
