@@ -1,0 +1,62 @@
+{
+  "id": "eu-long-term-unemployment-share-of-jobless-2025",
+  "title": "Slovakia and Spain Share a 3.4% Long-Term Unemployment Rate, but Not the Same Problem",
+  "summary": "In 2025, 1.9% of the EU labour force had been unemployed for a year or more. Slovakia and Spain both stood at 3.4%, yet 63.4% of Slovakia's unemployed were long-term against 32.1% in Spain, and 42.5% of Slovak job seekers had been looking for two years or more.",
+  "edition": "Eurostat EU Labour Force Survey 2025, 10 December 2026 dataset update (une_ltu_a)",
+  "sourceReview": "On 2026-12-12 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country rates, flags and the EU aggregate against filtered and full Eurostat API extracts, checked the shares of unemployment, the very long-term (24 months or more) series and the 2024 values in the same dataset, and confirmed the 12-month definition in the Eurostat glossary.",
+  "rankingIds": [
+    "eu-long-term-unemployment-rate-2025"
+  ],
+  "table": {
+    "caption": "Long-term (12 months or more) and very long-term (24 months or more) unemployment in 2025, people aged 15–74. Spain's values carry a definition-differs flag.",
+    "headers": [
+      "Area",
+      "Long-term, % of labour force",
+      "Long-term, % of unemployed",
+      "24+ months, % of unemployed"
+    ],
+    "rows": [
+      ["Netherlands", "0.5%", "13.7%", "7.4%"],
+      ["European Union", "1.9%", "31.5%", "16.4%"],
+      ["Spain", "3.4%", "32.1%", "18.6%"],
+      ["Slovakia", "3.4%", "63.4%", "42.5%"],
+      ["Italy", "3.1%", "50.3%", "28.7%"],
+      ["Greece", "5.0%", "55.8%", "36.0%"]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The ranking measures weight in the labour force",
+      "paragraphs": [
+        "Eurostat counts someone as long-term unemployed when they are aged 15–74, without work, available and actively looking for a job, and have been in that position for at least 12 months. Expressed as a share of the whole labour force, the EU rate was 1.9% in 2025, unchanged from 2024.",
+        "The Netherlands had the lowest rate at 0.5%, followed by Malta at 0.6% and Czechia and Poland at 0.8%. Greece had the highest at 5.0%, ten times the Dutch figure, with Slovakia and Spain at 3.4% and Italy at 3.1%. Values are published to one decimal place, so many countries share a value; the ranking lists ties alphabetically."
+      ]
+    },
+    {
+      "title": "Same rate, different duration",
+      "paragraphs": [
+        "The same dataset also expresses long-term unemployment as a share of all unemployed people, which shows how much of joblessness is persistent. Here Slovakia and Spain diverge sharply. In Spain, 32.1% of the unemployed had been looking for a year or more, close to the EU's 31.5%: Spain's high long-term rate reflects a large pool of unemployment overall. In Slovakia the share was 63.4%, the highest in the EU and 31.3 points above Spain.",
+        "The gap widens at two years. Of Slovakia's unemployed, 42.5% had been without work for 24 months or more, about two-thirds of its long-term group, against 18.6% in Spain and 16.4% across the EU. Greece (55.8% long-term, 36.0% two years or more) and Italy (50.3% and 28.7%) also have unemployment concentrated in long spells, while the Netherlands has the lowest long-term share at 13.7%."
+      ]
+    },
+    {
+      "title": "What changed and what to keep in mind",
+      "paragraphs": [
+        "From 2024 to 2025 Spain's long-term rate fell 0.4 points from 3.8% and Greece's fell 0.4 points from 5.4%, and Bulgaria's fell 0.7 points from 2.2% to 1.5%, although its 2024 value carries a break-in-series flag, so that comparison is not like for like. Slovakia's long-term share of unemployment edged down from 64.9% to 63.4%.",
+        "The figures come from the EU Labour Force Survey and are subject to sampling error. Spain and France carry definition-differs flags in 2025. A low long-term rate can coexist with a high share of long spells when total unemployment is low, so the two measures should be read together rather than as a single verdict on a labour market."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-12",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat long-term unemployment API (une_ltu_a)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_ltu_a?lang=en&time=2025&freq=A&indic_em=LTU&age=Y15-74&sex=T&unit=PC_ACT"
+    },
+    {
+      "title": "Eurostat glossary: Long-term unemployment",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Long-term_unemployment"
+    }
+  ]
+}

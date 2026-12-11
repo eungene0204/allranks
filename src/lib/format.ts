@@ -9,11 +9,14 @@ const rankedCache = new WeakMap<Ranking, RankedEntry[]>();
 export function ranked(r: Ranking): RankedEntry[] {
   const cached = rankedCache.get(r);
   if (cached) return cached;
-  const entries = [...r.items]
-    .sort((a, b) => (r.order === "asc" ? a.value - b.value : b.value - a.value) || a.name.localeCompare(b.name))
-    .map((e, i, sorted) => ({
-      // Equal published values share a competition rank (1, 2, 2, 4).
-      rank: i > 0 && e.value === sorted[i - 1].value ? i : i + 1,
+  const sorted = [...r.items]
+    .sort((a, b) => (r.order === "asc" ? a.value - b.value : b.value - a.value) || a.name.localeCompare(b.name));
+  // Equal published values share a competition rank (1, 2, 2, 2, 5): a tie takes the rank of the group's first entry.
+  const ranks: number[] = [];
+  sorted.forEach((e, i) => ranks.push(i > 0 && e.value === sorted[i - 1].value ? ranks[i - 1] : i + 1));
+  const entries = sorted
+    .map((e, i) => ({
+      rank: ranks[i],
       name: e.name,
       country: e.country ?? "",
       flag: e.country ? flagEmoji(e.country) : "",

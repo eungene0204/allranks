@@ -3613,6 +3613,42 @@
       "bytesRead": 130403,
       "checkedAt": "2026-12-10T15:03:32.000Z",
       "title": "Eurostat: Statistics on young people neither in employment nor in education or training"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdsd11?lang=en&time=2025&freq=A&age=TOTAL&sex=T&unit=PC",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdsd11?lang=en&time=2025&freq=A&age=TOTAL&sex=T&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 5129,
+      "checkedAt": "2026-12-11T15:01:48.000Z",
+      "title": "Eurostat severe material and social deprivation rate API (ilc_mdsd11)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Severe_material_and_social_deprivation_rate_(SMSD)",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Severe_material_and_social_deprivation_rate_(SMSD)",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 71631,
+      "checkedAt": "2026-12-11T15:01:49.000Z",
+      "title": "Eurostat glossary: Severe material and social deprivation rate (SMSD)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_ltu_a?lang=en&time=2025&freq=A&indic_em=LTU&age=Y15-74&sex=T&unit=PC_ACT",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_ltu_a?lang=en&time=2025&freq=A&indic_em=LTU&age=Y15-74&sex=T&unit=PC_ACT",
+      "contentType": "application/json",
+      "bytesRead": 4716,
+      "checkedAt": "2026-12-11T15:01:50.000Z",
+      "title": "Eurostat long-term unemployment API (une_ltu_a)"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Long-term_unemployment",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Long-term_unemployment",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 67239,
+      "checkedAt": "2026-12-11T15:01:52.000Z",
+      "title": "Eurostat glossary: Long-term unemployment"
     }
   ]
 }

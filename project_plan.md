@@ -80,7 +80,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-11 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-12 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -241,6 +241,7 @@
 | 2026-12-11 | 테마 교차 시각화(FR-165): 국가 × 챕터 순위 행렬, Read together 산점도(`ScatterPlot`, pattern-breaker 강조), 챕터 카드 → 한 줄 목록, 페이지 순서를 결합 시각화 우선으로 |
 | 2026-12-11 | 테마 교차 이야기(`src/lib/theme-story.ts`, FR-164): 같은 테마의 두 랭킹에서 1위가 뒤바뀌는 두 경쟁국을 막대 두 쌍·질문·배수 결론으로 표시(AI 인프라 8.6×, 무역 1.7×), `insights-check` 재계산 검사 추가 |
 | 2026-12-11 | 적응형 서사(`src/lib/story-plan.ts`): 분석 섹션을 고정 순서로 모두 보이던 것을 랭킹마다 주 발견 → 증거 → 반전("The twist") → Next questions로 고르고 배열, 약한 분석은 "More from the numbers"로 접고 지표 정의는 Sources & methodology로 이동(FR-163) |
+| 2026-12-12 | 자정 작업(Claude Code 폴백): Eurostat 2025 심각한 물질·사회적 박탈률·장기실업률 랭킹 2개(`eu-severe-material-social-deprivation-2025`, `eu-long-term-unemployment-rate-2025`), 12-12 컬럼 2편, Daily Chart(`billionaires`)를 검증 후 게시. 3개 이상 동점에서 순위가 어긋나던 `ranked()`(`src/lib/format.ts`)의 공동 순위 계산 수정. EU 랭킹 수 19 → 21. |
 | 2026-12-11 | 자정 작업(Claude Code 폴백): Eurostat 2025 주거비 과부담률·청년 NEET률 랭킹 2개(`eu-housing-cost-overburden-2025`, `eu-neet-rate-15-29-2025`), 12-11 컬럼 2편, Daily Chart(`military-spending`)를 검증 후 게시. EU 랭킹 수 17 → 19. |
 | 2026-12-10 | 외부 리뷰 반영: 코소보 `XKX` 매핑 수정(세계 랭킹 7 → 455), 공동 1위 헤드라인·Key Takeaways 문장 개선, Wikipedia 경유 출처의 원출판사 표기, 랭킹 바이라인·JSON-LD author, 지구본 숨김 국가 텍스트 제거, 선택적 뉴스레터 폼 |
 | 2026-12-10 | 랭킹 상세 맨 위 포스터(가로형 데스크톱·세로형 모바일, FR-158), 해설 노트 17개 추가(76개), 인터넷 속도(Ookla)·방문 웹사이트(Similarweb)를 원페이지 우선으로, 인플레이션을 IMF WEO로 전환(185개국), TOP500 국가별 2026-11 갱신, 비스웜 중앙값 라벨 겹침 수정(`POSTER_STYLE` 10) |
@@ -1012,3 +1013,11 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Filled both 12-11 column slots: Greece's housing cost burden against the EU rate and the poverty split, and the unemployed/inactive split of NEETs against the 9% 2030 target. Reconciled the April 2026 article's 12.0% NEET rate for young women with the October 2026 value (12.1%).
 - The build wrote the Daily Chart for 12-11 (`military-spending`).
 - Known, pre-existing: titles that already contain a year render as "(2025) (2025)" in `<title>`, and the poster subtitle shows "In EU Countries ()" for EU snapshots. Not changed in this data run.
+
+## 2026-12-12 daily collection
+
+- Codex was blocked; the Claude Code fallback ran the job.
+- Verified 54 national observations and both EU aggregates against filtered and full Eurostat API extracts, including flags, for the 2025 severe material and social deprivation rate (`ilc_mdsd11`, 8 December 2026 update) and the long-term unemployment rate (`une_ltu_a`, 10 December 2026 update).
+- Filled both 12-12 column slots: deprivation rates versus headcounts (Germany and France hold 34.0% of the EU's 26.9 million severely deprived people), and long-term unemployment as a share of the labour force versus a share of the unemployed (Slovakia and Spain).
+- Fixed the table's competition rank for ties of three or more (`ranked()` gave 7, 7, 8 instead of 7, 7, 7).
+- The build wrote the Daily Chart for 12-12 (`billionaires`).

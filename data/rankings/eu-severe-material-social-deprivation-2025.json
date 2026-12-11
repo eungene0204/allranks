@@ -1,0 +1,161 @@
+{
+  "id": "eu-severe-material-social-deprivation-2025",
+  "title": "Lowest Severe Material and Social Deprivation Rates in EU Countries (2025)",
+  "category": "society",
+  "icon": "🧾",
+  "desc": "Share of the population with an enforced lack of at least 7 of 13 deprivation items (such as paying for an unexpected expense, a week's holiday, heating the home or replacing worn-out furniture) in all 27 EU countries in 2025. Lower is better.",
+  "unit": "% of population",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "asc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat severe material and social deprivation rate API (ilc_mdsd11, EU-SILC)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdsd11?lang=en&time=2025&freq=A&age=TOTAL&sex=T&unit=PC",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Severe_material_and_social_deprivation_rate_(SMSD)"
+    ],
+    "verified": true,
+    "note": "On 2026-12-12 (Korea time), the AllRanks assistant (Claude Code fallback for the daily job) verified all 27 names and values against the 8 December 2026 EU-SILC dataset update and matched the filtered API with the full 2025 extract (total population, all ages, both sexes, percentage). Definition (enforced lack of at least 7 of 13 items) checked on the Eurostat glossary. Ranked from lowest to highest; ties are listed alphabetically. Lithuania is provisional and Luxembourg carries a break-in-series flag. EU aggregate (6.3%) and non-members are excluded."
+  },
+  "updatedAt": "2026-12-12T01:00:00.000Z",
+  "items": [
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 1.9
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 2.0
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 2.0
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 2.2
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 2.6
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 2.6
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 2.9
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 3.3
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 3.4
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 3.5
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 3.9
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 4.1
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 4.3
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 4.5
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 4.8
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 4.9
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 5.2
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 5.2
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 5.5
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 5.6
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 7.0
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 7.0
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 8.1
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 8.5
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 14.9
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 15.0
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 16.8
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "eu-severe-deprivation-rate-vs-headcount-2025",
+  "title": "Three EU Countries Top the Deprivation Rate, but Germany and France Hold a Third of the Deprived",
+  "summary": "In 2025, 6.3% of EU residents lacked at least 7 of 13 basic items they could not afford. Romania (16.8%), Bulgaria (15.0%) and Greece (14.9%) had by far the highest rates, yet Germany and France together accounted for 34.0% of the EU's 26.9 million severely deprived people, against 20.9% for those three countries.",
+  "edition": "Eurostat EU-SILC 2025, 8 December 2026 dataset update (ilc_mdsd11)",
+  "sourceReview": "On 2026-12-12 the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 country rates, flags and the EU aggregate against filtered and full Eurostat API extracts, checked the thousand-person counts, the under-18 rates and the 2024 values in the same dataset, and confirmed the 7-of-13-items definition in the Eurostat glossary.",
+  "rankingIds": [
+    "eu-severe-material-social-deprivation-2025"
+  ],
+  "table": {
+    "caption": "Severe material and social deprivation in 2025: rate of the total population, people affected and rate for children under 18. Shares of the EU total are computed by AllRanks from the rounded thousand-person counts.",
+    "headers": [
+      "Area",
+      "Rate",
+      "People (thousands)",
+      "Share of EU total",
+      "Rate, under 18"
+    ],
+    "rows": [
+      [
+        "Romania",
+        "16.8%",
+        "3,160",
+        "11.7%",
+        "21.1%"
+      ],
+      [
+        "Bulgaria",
+        "15.0%",
+        "962",
+        "3.6%",
+        "16.3%"
+      ],
+      [
+        "Greece",
+        "14.9%",
+        "1,510",
+        "5.6%",
+        "15.9%"
+      ],
+      [
+        "Germany",
+        "5.6%",
+        "4,600",
+        "17.1%",
+        "7.0%"
+      ],
+      [
+        "France",
+        "7.0%",
+        "4,553",
+        "16.9%",
+        "10.0%"
+      ],
+      [
+        "European Union",
+        "6.3%",
+        "26,938",
+        "100%",
+        "7.9%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A clear break after the top three",
+      "paragraphs": [
+        "Eurostat counts a person as severely materially and socially deprived when their household cannot afford at least 7 of 13 items, such as facing an unexpected expense, a week's holiday away from home, keeping the home adequately warm, replacing worn-out furniture or a small weekly amount of money for oneself. Across the EU the rate was 6.3% in 2025, down from 6.4% in 2024.",
+        "Romania had the highest rate at 16.8%, about 2.7 times the EU level, followed by Bulgaria at 15.0% and Greece at 14.9%. The next country, Hungary at 8.5%, sat 6.4 points below Greece. Slovenia had the lowest rate at 1.9%, with Croatia and Poland at 2.0%. Twenty member states were below the EU rate and seven above it."
+      ]
+    },
+    {
+      "title": "Rates and headcounts point to different countries",
+      "paragraphs": [
+        "Because the ranking uses rates, it highlights where deprivation is most common, not where most deprived people live. Germany's rate of 5.6% is below the EU average, but it still corresponds to 4.6 million people, the largest number in the EU; France's 7.0% corresponds to 4.55 million. Together they account for 34.0% of the EU's 26.9 million severely deprived residents.",
+        "Romania, Bulgaria and Greece combined account for 5.6 million people, or 20.9% of the EU total. Policy aimed at the highest rates and policy aimed at the largest number of people would therefore start in different places."
+      ]
+    },
+    {
+      "title": "Greece is converging on Bulgaria from the wrong side",
+      "paragraphs": [
+        "Between 2024 and 2025 Bulgaria's rate fell by 1.6 points, from 16.6% to 15.0%, and Romania's by 0.4 points to 16.8%. Greece moved the other way, rising 0.9 points from 14.0% to 14.9%, so only 0.1 point now separates it from Bulgaria. Belgium recorded the largest fall outside the top three, 1.3 points to 4.9%.",
+        "Children are more exposed than the population as a whole in the three highest-rate countries: 21.1% of under-18s in Romania, 16.3% in Bulgaria and 15.9% in Greece, against 7.9% across the EU. Luxembourg's 2025 value carries a break-in-series flag and Lithuania's is provisional, so their year-on-year changes should be read with care. All figures come from the EU-SILC household survey and are subject to sampling error; differences of a few tenths of a point between countries are not meaningful."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-12",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat severe material and social deprivation rate API (ilc_mdsd11)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdsd11?lang=en&time=2025&freq=A&age=TOTAL&sex=T&unit=PC"
+    },
+    {
+      "title": "Eurostat glossary: Severe material and social deprivation rate (SMSD)",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Severe_material_and_social_deprivation_rate_(SMSD)"
+    }
+  ]
+}
