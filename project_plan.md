@@ -149,7 +149,7 @@
 
 - 해설 "왜" 노트(FR-157, 수작업): 76개 완료. 인기 20, 테마 14, 카테고리 대표 5, fdi·경상수지·맥주, LiveBench 16, 2026-12-10 추가 17개(billionaires, nobel-laureates, math-scores, qs-universities, internet-speed-fixed·mobile, big-mac, top-websites, inflation, unemployment, remittances·remittances-gdp·remittances-paid, ev-market-share, forest-area-total, gun-homicide-rate·count). 남은 보류: fdi-inflows·fdi-outflows 테마 노트 보강(UNCTAD PDF 본문 추출 실패). 근거가 Wikipedia 요약뿐인 billionaires·qs-universities는 원출처 접근이 열리면 원문으로 다시 확인한다. 다음 단계는 인기 외 랭킹(테마·카테고리 대표) 확대와 시계열 랭킹의 "Who Is Rising?" 섹션.
 
-- 서사 연속성 후속(FR-154~155): GA에서 새 이벤트(`story_complete`·`next_story_click` 등) 수신 확인과 기준선 기록(적용 전후 Story Completion·Next Story CTR 비교), 테마 시리즈 스크롤리텔링(sticky 차트·단계별 강조·reduced motion), 페이지·챕터 이동 시 선택 국가를 비국가 차트(테마 챕터 목록)에도 표시. COMPLEMENTS 간선이 대부분(3,480개 중 3,123개 랭킹에 등장)이라 의미 관계 규칙을 넓히는 일도 남아 있다.
+- 서사 연속성 후속(FR-154~155): GA에서 새 이벤트(`story_complete`·`next_story_click`·`comparison_click` 등) 수신 확인과 기준선 기록, `comparison_click`의 position·score·기준값을 GA 맞춤 측정기준으로 등록하고 쌓이면 `COMPARISON_WEIGHTS` 조정(적용 전후 Story Completion·Next Story CTR 비교), 페이지·챕터 이동 시 선택 국가를 비국가 차트(테마 챕터 목록)에도 표시. COMPLEMENTS 간선이 대부분(3,480개 중 3,123개 랭킹에 등장)이라 의미 관계 규칙을 넓히는 일도 남아 있다.
 
 - (보류 메모, 지금 진행하지 않음) 비주얼 스토리텔링 2차 남은 일([현황](docs/visual-storytelling-v2.md)): Claude API 인증 후 `npm run editorial:llm` 실제 실행·결과 검토와 `--apply` 여부 결정. 사용자가 요청할 때만 착수한다.
 
@@ -231,6 +231,9 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-11 | 남은 서사 P0~P2 마무리: 데이터 기반 Next questions(FR-151), 공통 요인을 거른 Narrative Graph 상관 간선(FR-152), 반복 문장 제거(FR-169), 테마 순위 행렬 스크롤리텔링(FR-155, `theme-scrolly.ts`·`ThemeScrolly`), 비교 카드 노출·클릭 이벤트(FR-154). `insights-check`에 질문·공통 요인·스크롤 단계 검사 추가. 단위 "indicator value"를 지수로 보던 의미 분류를 고쳐 개수 5개(교사·취업자 등)가 "pts" 대신 배수로, 근거 없는 6개는 미분류(중립 문구)로 |
+| 2026-12-11 | 표현·포맷 점검(FR-168): Top share 타일, `formatShare`(브라질 AI 투자 0% → 0.3%), 대학 목록의 국가 문장·동률 최다 국가, 소득 비교를 순위 차이로, 데이터 기반 연결 문장, 바이라인 내용 변경일(`content-version.ts`). GDP 185 → 186은 2026-12-10 코소보 행 추가(FR-161)로 확인했고, 그때 448개 파일의 `updatedAt`이 그대로여서 바이라인이 10월 13일로 남던 문제를 고침 |
+| 2026-12-11 | 비교 추천 점수(FR-167, `src/lib/comparison-score.ts`): "Same countries in other rankings"를 절대 ρ 대신 의미 30·새 발견 25·통계 20·비교 가능성 15·시각 10 가중합으로 정렬, 경제 규모·인구·소득 편상관 메모와 사본 중복 제거, `insights-check` 재계산. 가중치는 초기값이며 카드 클릭 데이터로 조정 예정 |
 | 2026-12-11 | 홈 정보 위계(FR-166): Featured story(`src/lib/featured-story.ts`), Today’s visual discovery 옆 Visual essays & columns(포스터 카드), Explore by theme, Latest & popular rankings 순서로 재배치, 사이드바 컬럼 목록 제거 |
 | 2026-12-11 | 테마 교차 시각화(FR-165): 국가 × 챕터 순위 행렬, Read together 산점도(`ScatterPlot`, pattern-breaker 강조), 챕터 카드 → 한 줄 목록, 페이지 순서를 결합 시각화 우선으로 |
 | 2026-12-11 | 테마 교차 이야기(`src/lib/theme-story.ts`, FR-164): 같은 테마의 두 랭킹에서 1위가 뒤바뀌는 두 경쟁국을 막대 두 쌍·질문·배수 결론으로 표시(AI 인프라 8.6×, 무역 1.7×), `insights-check` 재계산 검사 추가 |

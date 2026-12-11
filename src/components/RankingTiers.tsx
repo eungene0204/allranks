@@ -53,12 +53,13 @@ function RegionBar({ tier, size }: { tier: Tier; size: number }) {
 }
 
 /** "Top vs bottom": how far apart the two ends of the table are, and where each end sits. */
-export default function RankingTiers({ ranking: r }: { ranking: Ranking }) {
+export default function RankingTiers({ ranking: r, exclude = [] }: { ranking: Ranking; exclude?: string[] }) {
   const p = rankingTiers(r);
   if (!p) return null;
   return <section className="ranking-tiers" aria-labelledby="tiers-title">
     <h2 id="tiers-title">Top vs bottom</h2>
-    <p className="tiers-lede">{p.gap} {p.geography}</p>
+    {/* A sentence Key Takeaways already printed is not repeated here (requirement: no repeated findings). */}
+    {(() => { const gap = exclude.some((t) => t.startsWith(p.gap.replace(/\.$/, ""))) ? "" : p.gap; return (gap || p.geography) && <p className="tiers-lede">{gap} {p.geography}</p>; })()}
     <GapStrip r={r} top={p.top} bottom={p.bottom} />
     <div className="tiers-regions">
       <RegionBar tier={p.top} size={p.size} />

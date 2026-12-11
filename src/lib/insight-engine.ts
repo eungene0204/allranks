@@ -258,11 +258,16 @@ export function extractInsights(r: Ranking, countryOf: CountryLookup = () => und
       return;
     }
     if (!code || k < 3 || k / n < 0.25) return;
-    const mine = e.filter((x) => x.country === code);
-    const head = mine[0];
+    // A tie for the most entries names both countries, the one with the higher-placed entry first: "4 of the 10 universities
+    // are in the United States and 4 in the United Kingdom" (not the UK alone because its code sorts first).
+    const tied = [...counts].filter(([, v]) => v === k).map(([c]) => c)
+      .sort((x, y) => e.findIndex((z) => z.country === x) - e.findIndex((z) => z.country === y));
+    const lead = tied[0];
+    const head = e.find((x) => x.country === lead)!;
+    const others = tied.length === 2 ? ` and ${k} ${from} ${where(tied[1])}` : tied.length > 2 ? `, as are ${k} each ${from} ${tied.slice(1).map(where).join(" and ")}` : "";
     add({ kind: "country-concentration",
-      text: `${k} of the ${n} ${what} are ${from} ${where(code)}${head === a ? `, including #1 ${nm(a)}` : `, led by ${nm(head)} at #${head.rank}`}`,
-      focus: [head.name], figure: { value: `${k} of ${n}`, caption: `${what} ${from} ${countryOf(code)?.name ?? code}`, label: `${from} ${countryOf(code)?.name ?? code}` },
+      text: `${k} of the ${n} ${what} are ${from} ${where(lead)}${others}${head === a ? `, including #1 ${nm(a)}` : `, led by ${nm(head)} at #${head.rank}`}`,
+      focus: [head.name], figure: { value: `${k} of ${n}`, caption: `${what} ${from} ${countryOf(lead)?.name ?? lead}${tied.length > 1 ? " (tied)" : ""}`, label: `${from} ${countryOf(lead)?.name ?? lead}` },
       metrics: { k, n }, weight, strength: k / n });
   };
   if (!b) return [{ kind: "typical", text: r.title, focus: [a.name], metrics: {}, weight: 0, strength: 0, score: 0 }];

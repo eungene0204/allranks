@@ -25,11 +25,19 @@ export function KeyTakeaways({ points, summary }: { points: string[]; summary: R
   </section>;
 }
 
-/** One explainer section (computed, or a reviewed note with its sources). */
-export function ExplainerBlock({ section: s }: { section: ExplainerSection }) {
+/** A paragraph without the sentences Key Takeaways already printed. */
+const withoutShown = (p: string, shown: string[]) =>
+  shown.reduce((t, s) => t.replace(s.endsWith(".") ? s : `${s}.`, ""), p).replace(/\s{2,}/g, " ").trim();
+
+/** One explainer section (computed, or a reviewed note with its sources). `exclude`: Key Takeaways sentences, not repeated
+ *  here; a computed section left with nothing new is not shown (its finding is already at the top of the page). */
+export function ExplainerBlock({ section: s, exclude = [] }: { section: ExplainerSection; exclude?: string[] }) {
+  const paragraphs = s.sources?.length ? s.paragraphs : s.paragraphs.map((p) => withoutShown(p, exclude)).filter(Boolean);
+  // Only a closing caveat left ("Population is only a yardstick…", "Positions are recounted…"): the finding was the takeaway.
+  if (!paragraphs.length || (paragraphs.length < s.paragraphs.length && paragraphs.every((p) => /^(?:Population is only|Positions are recounted|It is an association)/.test(p)))) return null;
   return <section className="takeaways-body explainer-beat">
     <h2>{s.heading}</h2>
-    {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+    {paragraphs.map((p) => <p key={p}>{p}</p>)}
     {s.sources && s.sources.length > 0 && <p className="explainer-sources">Source{s.sources.length > 1 ? "s" : ""}: {s.sources.map((src, i) => <span key={src.url}>{i > 0 && " · "}<a href={src.url} target="_blank" rel="noopener noreferrer">{src.title}</a></span>)}</p>}
   </section>;
 }

@@ -16,10 +16,13 @@ import { crossInsights } from "../src/lib/cross-insights.ts";
 import { isPopularRanking } from "../src/lib/home-rankings.ts";
 import { THEMES } from "../src/lib/themes.ts";
 import { themeLeaderFlip } from "../src/lib/theme-story.ts";
+import { themeScrollSteps } from "../src/lib/theme-scrolly.ts";
 import { RANK_PAIRS } from "../src/lib/rank-pair-list.ts";
 import { narrativeEdges, nextQuestions } from "../src/lib/narrative-graph.ts";
 import { moverLabels } from "../src/lib/mover-labels.ts";
-import { compareRankings } from "../src/lib/ranking-correlations.ts";
+import { isCountryList } from "../src/lib/entity.ts";
+import { compareRankings, rankingCorrelations } from "../src/lib/ranking-correlations.ts";
+import { COMPARISON_WEIGHTS, CONFOUNDERS, confounderNote, recommendedComparisons, retainedShare, strongestConfounder } from "../src/lib/comparison-score.ts";
 
 const read = <T,>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 const countries = new Map(read<{ code: string; name: string; region: string }[]>("data/countries.json").map((c) => [c.code, c]));
@@ -332,17 +335,63 @@ for (const r of rankings) {
       edges++; checked++;
       const where = `next question ${r.id} → ${e.to.id} (${e.type})`;
       if (!e.reason || !e.question.endsWith("?")) failures.push(`${where}: missing reason or not a question`);
+      // Data-specific questions: a named list's question names its own first entry, never the answer from the other table.
+      const first = ranked(r)[0];
+      if (first && (e.type === "TEMPORAL_CHANGE" || (isCountryList(r) && isCountryList(e.to))) && !e.question.includes(first.name)) failures.push(`${where}: question does not name ${first.name}`);
       if (CAUSAL.test(e.question) || CAUSAL.test(e.reason.replace("an association, not a cause", "")) || JUDGEMENT.test(e.question)) failures.push(`${where}: causal or value wording`);
       if ((e.to.scope ?? "") !== (r.scope ?? "")) failures.push(`${where}: crosses scope`);
       if (e.type === "CORRELATES") {
         const c = compareRankings(r, e.to);
         if (!c || Math.abs(c.rho - e.basis!.rho) > 1e-9 || Math.abs(c.rho) < 0.6 || Math.abs(c.rho) > 0.9 || c.count < 30) failures.push(`${where}: ρ ${e.basis?.rho} not recomputed`);
         if (!/association, not a cause/.test(e.reason)) failures.push(`${where}: correlation not labelled as association`);
+        // Not mostly explained by economy size, population or income (src/lib/comparison-score.ts).
+        const lookup = (id: string) => rankings.find((x) => x.id === id);
+        if (c && retainedShare(c.rho, strongestConfounder(r, e.to, lookup, c.rho)) < 0.5) failures.push(`${where}: association mostly a common factor`);
       }
       if (e.type === "RANK_REVERSAL" && !(e.basis && e.basis.rho < 0.5 && RANK_PAIRS.some((p) => [p.a, p.b].includes(r.id) && [p.a, p.b].includes(e.to.id)))) failures.push(`${where}: not a curated pair with ρ < 0.5`);
     }
   }
   console.log(`Narrative graph: ${edges} next-question edges across ${ids.size} rankings.`);
+}
+// Comparison recommendations ("Same countries in other rankings"): weights sum to 1, every score and criterion is in [0, 1],
+// the lead cards are not near-copies of each other, and each printed partial ρ is recomputed here with Pearson-on-ranks
+// residuals (a different formula from the engine's closed form) on the countries all three tables list.
+{
+  const byId = new Map(rankings.map((r) => [r.id, r]));
+  const sum = Object.values(COMPARISON_WEIGHTS).reduce((a, b) => a + b, 0);
+  if (Math.abs(sum - 1) > 1e-9) failures.push(`comparison weights sum to ${sum}`);
+  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const pearson = (x: number[], y: number[]) => { const mx = avg(x), my = avg(y); let c = 0, vx = 0, vy = 0; x.forEach((_, i) => { c += (x[i] - mx) * (y[i] - my); vx += (x[i] - mx) ** 2; vy += (y[i] - my) ** 2; }); return c / Math.sqrt(vx * vy); };
+  const ranksOf = (xs: number[], asc: boolean) => { const idx = xs.map((v, i) => ({ v, i })).sort((p, q) => asc ? p.v - q.v : q.v - p.v); const out: number[] = []; for (let s = 0; s < idx.length;) { let e = s + 1; while (e < idx.length && idx[e].v === idx[s].v) e++; for (let k = s; k < e; k++) out[idx[k].i] = (s + 1 + e) / 2; s = e; } return out; };
+  const residual = (y: number[], x: number[]) => { const mx = avg(x), my = avg(y); const b = x.reduce((s, _, i) => s + (x[i] - mx) * (y[i] - my), 0) / x.reduce((s, v) => s + (v - mx) ** 2, 0); return y.map((v, i) => v - my - b * (x[i] - mx)); };
+  const values = (r: Ranking) => new Map(r.items.map((i) => [i.country!, i.value]));
+  let notes = 0;
+  const ids = [...new Set(["ai-private-investment", "gdp-nominal", "population", "gdp-per-capita", ...rankings.filter((r) => isPopularRanking(r.id)).map((r) => r.id)])];
+  for (const id of ids) {
+    const r = byId.get(id);
+    if (!r) continue;
+    const scored = recommendedComparisons(r, rankingCorrelations(r, rankings), (x) => byId.get(x));
+    for (const c of scored) {
+      if (!(c.score >= 0 && c.score <= 1) || Object.values(c.criteria).some((v) => !(v >= 0 && v <= 1))) failures.push(`comparison ${r.id} → ${c.ranking.id}: score out of range`);
+    }
+    const lead = scored.slice(0, 3);
+    for (let i = 0; i < lead.length; i++) for (let j = i + 1; j < lead.length; j++) {
+      const d = compareRankings(lead[i].ranking, lead[j].ranking);
+      if (d && Math.abs(d.rho) >= 0.95) failures.push(`comparison ${r.id}: lead cards ${lead[i].ranking.id} and ${lead[j].ranking.id} are near-copies`);
+    }
+    for (const c of scored.filter((x) => confounderNote(x.rho, x.confounder))) {
+      const f = byId.get(c.confounder!.id)!;
+      if (!CONFOUNDERS.some((x) => x.id === f.id)) failures.push(`comparison ${r.id} → ${c.ranking.id}: unknown factor`);
+      const [va, vb, vc] = [r, c.ranking, f].map(values);
+      const codes = [...va.keys()].filter((k) => vb.has(k) && vc.has(k));
+      const [ra, rb, rc] = [[va, r], [vb, c.ranking], [vc, f]].map(([m, x]) => ranksOf(codes.map((k) => (m as Map<string, number>).get(k)!), (x as Ranking).order === "asc"));
+      const partial = pearson(residual(ra, rc), residual(rb, rc));
+      notes++; checked++;
+      if (codes.length !== c.confounder!.n || Math.abs(partial - c.confounder!.partial) > 1e-6) failures.push(`comparison ${r.id} → ${c.ranking.id}: partial ρ ${c.confounder!.partial} (n ${c.confounder!.n}) ≠ recomputed ${partial} (n ${codes.length})`);
+      if (!confounderNote(c.rho, c.confounder)!.includes(c.confounder!.partial.toFixed(2))) failures.push(`comparison ${r.id} → ${c.ranking.id}: note does not print the partial ρ`);
+    }
+  }
+  console.log(`Comparison scores: ${notes} common-factor notes recomputed across ${ids.length} rankings.`);
 }
 // Narrative variety: the share of headlines built on the same sentence frame (names and numbers removed). Reported, and a
 // frame used by more than a quarter of numeric headlines fails: the page would read machine-made.
@@ -356,6 +405,31 @@ for (const r of rankings) {
   console.log(`Headline frames (top 5 of ${tally.size} across ${headlines.length} headlines): ${top.map(([f, k]) => `"${f}…" ${k}`).join("; ")}`);
   const low = rankings.filter((r) => classifySemantics(r).confidence < LOW_CONFIDENCE).length;
   console.log(`Semantic classification: ${rankings.length - low} confident, ${low} low-confidence (neutral wording).`);
+}
+// Theme scrollytelling (src/lib/theme-scrolly.ts): every "#k" and count a step prints must be a cell of the rows and chapters
+// it highlights, in a matrix rebuilt here from the raw items (positions = 1 + entries strictly ahead, the site's tie rule).
+for (const t of THEMES) {
+  const rs = t.rankingIds.map((id) => rankings.find((r) => r.id === id)).filter((r): r is Ranking => Boolean(r));
+  const tables = rs.filter((r) => isCountryList(r) && r.items.every((i) => i.country));
+  if (tables.length < 3) continue;
+  const posOf = tables.map((r) => new Map(ranked(r).map((e) => [e.country!, e.rank])));
+  const codes = [...new Set(tables.flatMap((r) => r.items.map((i) => i.country!)))];
+  const rows = codes.map((code) => { const ranks = posOf.map((m) => m.get(code)); return { code, name: countries.get(code)?.name ?? code, flag: "", ranks, top10: ranks.filter((k) => k !== undefined && k <= 10).length }; })
+    .filter((r) => r.top10 >= 2).sort((a, b) => b.top10 - a.top10 || a.ranks.reduce<number>((x, k) => x + (k ?? 999), 0) - b.ranks.reduce<number>((x, k) => x + (k ?? 999), 0) || a.name.localeCompare(b.name)).slice(0, 12);
+  if (rows.length < 3) continue;
+  const m = { columns: tables.map((r) => ({ ranking: r, label: r.short ?? r.title, worse: false, n: r.items.length })), rows };
+  const steps = themeScrollSteps(m, themeLeaderFlip(rs));
+  for (const st of steps) {
+    checked++;
+    const cells = new Set(rows.filter((r) => st.rows.includes(r.code)).flatMap((r) => r.ranks.filter((k, i) => k !== undefined && st.cols.includes(tables[i].id)).map(String)));
+    const shown = [...st.text.matchAll(/#(\d+)/g)].map((x) => x[1]);
+    if (shown.some((k) => !cells.has(k))) failures.push(`theme scrolly ${t.id} "${st.chapter}": ${shown.join(",")} not all in highlighted cells`);
+    if (CAUSAL.test(st.text) || JUDGEMENT.test(st.text)) failures.push(`theme scrolly ${t.id} "${st.chapter}": causal or value wording`);
+  }
+  if (steps.length) {
+    const first = rows[0];
+    if (!steps[0].text.includes(`first ten of ${first.top10} of the ${tables.length} tables`)) failures.push(`theme scrolly ${t.id}: first step count`);
+  }
 }
 // Theme leader flips (src/lib/theme-story.ts): recount both tables from the raw items. X must be the sole maximum of A and Y of
 // B, each in the other's top 3, and the printed multiple must be Y's value over X's in B.

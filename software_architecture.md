@@ -20,6 +20,12 @@
 
 # AllRanks 소프트웨어 아키텍처
 
+2026-12-11: 새 모듈 `src/lib/theme-scrolly.ts`(순수, `themeScrollSteps(matrix, flip)` → `ThemeStep{chapter,text,rows,cols}`)와 클라이언트 `src/components/ThemeScrolly.tsx`(IntersectionObserver, `[data-code]` 행·`[data-col]` 칸에 `scrolly-dim`·`scrolly-col`). `ThemeRankMatrix`가 `steps`를 받으면 표를 감싼다. `narrative-graph.ts`의 `questionFor`가 `ranked`·`countryInText`·`measureLabel`로 데이터 질문을 만들고 CORRELATES에 `strongestConfounder`·`retainedShare`를 쓴다. `takeaways.ts`에 `sameFinding`, `ExplainerBlock`·`RankingTiers`에 `exclude`(=`arc.shown`), `SourceLine`에 `note`. `StoryMetrics`가 `.ranking-correlations` 노출과 `data-track="comparison"`(`data-position`·`data-score`·`data-c-*`) 클릭을 보낸다. API `/api/ranking-correlations/<id>`가 `position`·`score`·`criteria`를 준다.
+
+2026-12-11: `src/lib/content-version.ts`: `contentModified(r)` = `updatedAt`과 `data/seo-snapshots.json`의 `lastModified`(prebuild `scripts/seo-snapshots.mts`가 `updatedAt` 없이 해시) 중 늦은 값. 랭킹 상세 바이라인·`WebPage.dateModified`·`RankingContext`가 쓰고, `SourceLine`의 fetched 날짜는 `updatedAt` 그대로. `format.ts`에 `formatShare(part, whole)`, `glance.ts`의 `Glance.gapTitle`. `narrative.ts`의 bridge는 `TierProfile`·`Divergence`·`Glance`·발견의 `focus`로 문장을 만든다.
+
+2026-12-11: `src/lib/comparison-score.ts`(순수): `COMPARISON_WEIGHTS`, `CONFOUNDERS`(`gdp-nominal`·`population`·`gdp-per-capita`), `partialRho(a,b,c)`(세 표 공통 국가에서 순위를 다시 매긴 편 Spearman ρ), `strongestConfounder`(쌍별 ρ를 랭킹 객체별 WeakMap에 캐시해 요인을 고르고 고른 요인만 정확히 재계산), `scoreComparison`·`recommendedComparisons(r, comparisons, lookup, lead=3)`, `confounderNote`. `RankingCorrelations`와 `GET /api/ranking-correlations/<id>`가 `rankingCorrelations` 결과를 이 순서로 내보내고 API는 `relation`·`note`를 함께 준다(`MoreCorrelations`가 표시). 페이지당 계산 비용은 상관 계산의 약 1.3배.
+
 2026-12-10: `src/lib/change-fit.ts`(순수): `rankChangeFit(r)`(의미 유형·편집 프로필·제목·동점 비율로 순위 변동 적합성 판정, 사유 반환)과 `rankMovesMeaningful(then, now)`(두 해 순위 상관 `MIN_POSITION_CORRELATION`=0.6, 최대 이동 `MIN_MOVE`=3). `supportsMovers`·`getRankingMovers`와 `history-insights.ts`의 `historyStory`가 함께 쓰고, `scripts/insights-check.mts`가 합성 시계열로 검사한다.
 
 2026-12-10: `src/lib/mover-labels.ts`(순수, `moverLabels({order, direction})` → 칸 제목·안내·`upGood`)를 `RankingMovers`가 쓰고, 페이지는 의미 분류 확신도가 충분할 때만 `direction`을 넘긴다. `semantics.ts`의 방향 추정은 `WORSE`/`BETTER` 앞에 `RESPONSE`(대응·정책 제목은 중립)와 `BEST_IS_ONE`(1=최고 순위값은 높을수록 나쁨)을 적용한다.

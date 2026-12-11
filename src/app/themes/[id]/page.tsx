@@ -12,6 +12,7 @@ import { FigureMark } from "@/components/FigureMark";
 import StoryMetrics from "@/components/StoryMetrics";
 import ThemeLeaderFlip from "@/components/ThemeLeaderFlip";
 import ThemeRankMatrix from "@/components/ThemeRankMatrix";
+import { themeScrollSteps } from "@/lib/theme-scrolly";
 import { ScatterPlot } from "@/components/viz/Scatter";
 
 export const dynamicParams = false;
@@ -51,7 +52,7 @@ export default async function ThemePage({ params }: Props) {
     </section>
     <div className="theme-intro prose">{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
     {flip && <ThemeLeaderFlip flip={flip} />}
-    {matrix && <ThemeRankMatrix matrix={matrix} />}
+    {matrix && <ThemeRankMatrix matrix={matrix} steps={themeScrollSteps(matrix, flip)} />}
     {relations.length > 0 && <section className="theme-relations" id="relations" aria-labelledby="theme-relations-title">
       <h2 id="theme-relations-title">Read together</h2>
       <p className="muted">Associations between chapters of this theme, computed on the countries both tables share. They describe how the lists line up, not why.</p>

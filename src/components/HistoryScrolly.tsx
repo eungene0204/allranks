@@ -36,9 +36,10 @@ export default function HistoryScrolly({ steps, children }: { steps: ScrollyStep
   return <div className="scrolly">
     <div className="scrolly-chart" ref={chart}>{children}</div>
     <ol className="scrolly-steps">
-      {steps.map((s, i) => <li key={s.text} data-step={i} ref={(el) => { stepRefs.current[i] = el; }} className={i === active ? "on" : undefined} aria-current={i === active ? "step" : undefined}>
+      {/* The first step's sentence is the section's <h2>; its step keeps the figure only, so the text is not printed twice. */}
+      {steps.map((s, i) => <li key={i} data-step={i} ref={(el) => { stepRefs.current[i] = el; }} className={i === active ? "on" : undefined} aria-current={i === active ? "step" : undefined}>
         {s.figure && <FigureMark className="story-figure" figure={s.figure} />}
-        <span>{s.text}.</span>
+        {s.text && <span>{s.text}.</span>}
       </li>)}
     </ol>
   </div>;

@@ -1,4 +1,4 @@
-import { formatValue } from "./format.ts";
+import { formatShare, formatValue } from "./format.ts";
 import { isCountryList, rankingEntity } from "./entity.ts";
 import { profileRanking, times } from "./insight-engine.ts";
 import type { Ranking } from "./types";
@@ -15,6 +15,8 @@ export type Glance = {
   median: string;
   /** #1 against the median ("4.2× the median", "27.3 points above the median"), or for totals #1's share ("70% of the listed total"). */
   gap: string;
+  /** The tile's title: "Top share" when `gap` is #1's share of a total, else "Gap". */
+  gapTitle: string;
   /** What `gap` compares: "#1 against the median" or "#1's share of the listed total". */
   gapLabel: string;
   /** What the rows are ("countries", "athletes"). */
@@ -51,12 +53,6 @@ function versusMedian(r: Ranking, kind: string, v: number, median: number): stri
   return `${shown} ${v > median ? "above" : "below"} the median`;
 }
 
-/** A share of the listed total, never shown as 0%: "70%", "0.4%", "<0.1%". */
-const share = (v: number, total: number) => {
-  const p = (v / total) * 100;
-  return p >= 10 ? `${Math.round(p)}%` : p >= 0.1 ? `${p.toFixed(1).replace(/\.0$/, "")}%` : "<0.1%";
-};
-
 /** Null when the values are not amounts or levels (positions, yes/no, mixed currencies) or the list is too short to have a median. */
 export function rankingGlance(r: Ranking): Glance | null {
   const p = profileRanking(r);
@@ -65,11 +61,12 @@ export function rankingGlance(r: Ranking): Glance | null {
   const countries = isCountryList(r);
   // Totals (GDP, investment, tonnes) are compared by share: against a median of small entries, #1 is a meaningless "6,544×".
   const total = p.additive && p.negatives === 0 ? p.sorted.reduce((sum, v) => sum + v, 0) : 0;
-  const relate = (v: number) => (total > 0 ? `${share(v, total)} of the listed total` : versusMedian(r, p.kind, v, p.median));
+  const relate = (v: number) => (total > 0 ? `${formatShare(v, total)} of the listed total` : versusMedian(r, p.kind, v, p.median));
   return {
     leader: { name: a.name, value: formatValue(r, a.value) },
     median: formatValue(r, p.median),
     gap: relate(a.value),
+    gapTitle: total > 0 ? "Top share" : "Gap",
     gapLabel: total > 0 ? "#1’s share of the listed total" : "#1 against the median",
     noun: rankingEntity(r).many,
     n: p.n,

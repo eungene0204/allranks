@@ -4,7 +4,30 @@
 
 const sentence = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
 
-/** Up to three distinct findings, in the order given. */
+const WORD_NUMBER: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
+/** The facts a sentence names: its numbers (words read as digits) and proper names, without the "#1" and "top 10" every list has. */
+function facts(s: string): { all: Set<string>; names: Set<string> } {
+  const words = s.replace(/[#,]/g, "").split(/[\s;:()]+/).map((w) => w.replace(/[.’'s]+$/, ""));
+  const names = new Set(words.slice(1).filter((w) => /^[A-Z][a-z]/.test(w) && !["The", "In", "Across", "Among", "Per", "Richer", "Poorer"].includes(w)));
+  const numbers = words.map((w) => WORD_NUMBER[w.toLowerCase()] ?? w).filter((w) => /^\d+(?:\.\d+)?%?$/.test(w) && w !== "1" && w !== "10");
+  return { all: new Set([...names, ...numbers]), names };
+}
+
+/** Same finding in other words ("Six of the top 10 countries are in Europe" / "Six of the first 10 are in Europe, although …"):
+ *  at least two shared facts, one of them a name, covering at least half of the shorter sentence's facts. */
+export function sameFinding(a: string, b: string): boolean {
+  const x = facts(a), y = facts(b);
+  const shared = [...x.all].filter((f) => y.all.has(f));
+  const small = Math.min(x.all.size, y.all.size);
+  return shared.length >= 2 && shared.some((f) => x.names.has(f)) && shared.length >= small / 2;
+}
+
+/** Up to three distinct findings, in the order given; a later sentence restating an earlier finding is skipped. */
 export function keyTakeawayPoints(parts: string[]): string[] {
-  return [...new Set(parts.filter(Boolean).map(sentence))].slice(0, 3);
+  const out: string[] = [];
+  for (const p of [...new Set(parts.filter(Boolean).map(sentence))]) {
+    if (out.length >= 3) break;
+    if (!out.some((o) => sameFinding(o, p))) out.push(p);
+  }
+  return out;
 }

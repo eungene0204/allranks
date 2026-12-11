@@ -1489,6 +1489,17 @@ a.pd-card:hover { border-color: var(--accent); }
 .matrix-table th[scope="row"] a { color: inherit; }
 .matrix-table td { color: var(--muted); }
 .matrix-table td.matrix-top { color: var(--text); font-weight: 700; }
+/* Theme scrollytelling (ThemeScrolly, FR-155): the matrix is the sticky chart; a step dims the rows it does not name and
+   outlines its chapters. Narrow screens stack the matrix over the steps; reduced motion keeps a static matrix and a list. */
+.theme-scrolly { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+.theme-scrolly .scrolly-chart .story-eyebrow { margin-bottom: var(--space-2); }
+.theme-scrolly .matrix-scroll { max-height: 70vh; overflow: auto; }
+.matrix-table tr { transition: opacity .3s; }
+.matrix-table tr.scrolly-dim { opacity: .25; }
+.matrix-table th.scrolly-col, .matrix-table tr:not(.scrolly-dim) td.scrolly-col { outline: 2px solid var(--chart-focus); outline-offset: -2px; }
+.theme-step-chapter { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: .02em; color: var(--chart-annotation); }
+@media (max-width: 800px) { .theme-scrolly { grid-template-columns: 1fr; } .theme-scrolly .matrix-scroll { max-height: 46vh; } }
+@media (prefers-reduced-motion: reduce) { .matrix-table tr { transition: none; } }
 .matrix-table tbody tr:last-child > * { border-bottom: 0; }
 .theme-scatter { margin: 18px 0 24px; }
 .theme-scatter h3 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; font-weight: 600; max-width: 75ch; }

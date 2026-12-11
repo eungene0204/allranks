@@ -84,8 +84,10 @@ const RULES: Rule[] = [
   // Scores and indices.
   { type: "composite-score", re: /\bscore\b|rating|\bpoints\b|scale|(?:0|1)[–-](?:5|6|7|10|100)\b/, on: "unit", w: 5, why: "unit is a score" },
   { type: "composite-score", re: /\bscores?\b|rating|ranking points|\bassessment\b|\bperformance index\b/, on: "title", w: 3, why: "title names a score" },
-  { type: "index", re: /\bindex\b|\bindicator\b|\bestimate\b|deflator|volatility/, on: "title", w: 4, why: "title names an index" },
-  { type: "index", re: /^index|indicator value|\bindex\b/, on: "unit", w: 3, why: "unit is an index" },
+  { type: "index", re: /\bindex\b|\bindicator\b|\bestimate\b|deflator|volatility|\bmetric\b/, on: "title", w: 4, why: "title names an index" },
+  { type: "count", re: /^number of\b(?!.*\bper\b)/, on: "title", w: 5, why: "title is a count" },
+  // "indicator value" is a World Bank placeholder unit, not a sign of an index: it is on teacher counts and forest hectares too.
+  { type: "index", re: /^index|\bindex\b/, on: "unit", w: 3, why: "unit is an index" },
   // Time.
   { type: "duration", re: /^(?:years?|days|hours|months|minutes|weeks)(?: of [a-z ]+)?$/, on: "unit", w: 5, why: "unit is a span of time" },
   { type: "duration", re: /life expectancy|duration|lifespan|time (?:required|to)\b|\btime\b(?! of all)|waiting|maturity|schooling|years of|starting age|(?<!population, )\bage\b(?!s? \d| population)/, on: "title", w: 3, why: "title names a duration or age" },
@@ -109,6 +111,8 @@ const RULES: Rule[] = [
   { type: "frequency", re: /\bpassengers?\b|passenger movements/, on: "unit", w: 5, why: "unit counts passenger trips" },
   { type: "proportion", re: /admission rate|\brate$/, on: "unit", w: 5, why: "unit is a rate" },
   { type: "money-flow", re: /by (?:annual )?revenue|annual revenue/, on: "desc", w: 5, why: "definition ranks by revenue" },
+  // A definition that says it counts ("refers to the total number of teachers"), with no per-population or per-area basis.
+  { type: "count", re: /^(?![^.]*\bper\b)[^.]*\b(?:refers to|is|are) the (?:total )?number of\b/, on: "desc", w: 5, why: "definition counts things" },
   { type: "market-valuation", re: /by market (?:cap|value)/, on: "desc", w: 5, why: "definition ranks by market value" },
   { type: "composite-score", re: /test scores?|harmonized/, on: "title", w: 5, why: "title names test scores" },
   { type: "duration", re: /years of school|median age|mean age|expected years/, on: "title", w: 5, why: "title names years or an age" },

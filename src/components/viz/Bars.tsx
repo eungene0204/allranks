@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ranked } from "@/lib/format";
+import { formatShare, ranked } from "@/lib/format";
 import { headlineValue, storyBars } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { isAdditive } from "@/lib/viz";
@@ -30,7 +30,7 @@ export default function Bars({ ranking: r, focus = [] }: { ranking: Ranking; foc
         {bars.map((b, i) => {
           const x = all[i];
           const hl = highlighted.includes(b.name);
-          const tip = `#${b.rank} ${b.name}: ${b.formatted}${share ? ` · ${((x.value / total) * 100).toFixed(1)}% of the total` : ""}`;
+          const tip = `#${b.rank} ${b.name}: ${b.formatted}${share ? ` · ${formatShare(x.value, total)} of the total` : ""}`;
           const name = <>{link || r.entityType === "bank" ? `${b.flag} ` : ""}{b.name}</>;
           return (
             <li key={`${b.rank}-${b.name}`} className={hl ? "hl" : undefined} data-tip={tip}>
@@ -39,7 +39,7 @@ export default function Bars({ ranking: r, focus = [] }: { ranking: Ranking; foc
               <span className="hb-track">
                 {/* The value label keeps 8em at the end of the track, so the longest bar never runs under it. */}
                 <i style={{ width: `calc((100% - 8em) * ${(Math.max(b.pct ?? 0, 0.8) / 100).toFixed(4)})` }} />
-                <b>{headlineValue(r, x.value)}{share && <span className="muted"> · {Math.round((x.value / total) * 100)}%</span>}</b>
+                <b>{headlineValue(r, x.value)}{share && <span className="muted"> · {formatShare(x.value, total)}</span>}</b>
               </span>
             </li>
           );

@@ -41,19 +41,20 @@ export type NarrativeArc = {
   next: NarrativeEdge[];
 };
 
-const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
-
 function revelationBridge(d: Divergence): string | undefined {
   const [x] = d.biggest;
   if (!x || x.here === x.there) return undefined;
-  return `A position answers one question. Ask another — ${lower(d.question)} — and the same countries line up differently: ${x.name} goes from #${x.here} to #${x.there}.`;
+  return `On ${d.other.title}, ${x.name} is #${x.there}, not #${x.here}. ${d.question}: the same ${d.count} countries, in a different order.`;
 }
 
+/** Bridges are built from the numbers the next section prints, so no two pages read the same sentence. */
 function contrastBridge(t: TierProfile, afterDiscovery: boolean, noun: string): string {
   return afterDiscovery
-    ? `Now the contrast at the other end of the table: the last ${t.size} ${noun} against the first ${t.size}.`
-    : `The top is half the picture. Here are the first ${t.size} ${noun} against the last ${t.size}.`;
+    ? `At the other end, the median of the last ${t.size} ${noun} is ${t.bottom.formatted}, against ${t.top.formatted} for the first ${t.size}.`
+    : `The first ${t.size} ${noun} have a median of ${t.top.formatted}; the last ${t.size}, ${t.bottom.formatted}.`;
 }
+
+const nameList = (xs: string[]) => (xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 function reversal(d: Divergence | undefined): string {
   const x = d?.biggest[0];
@@ -89,10 +90,16 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   const tiers = rankingTiers(r);
   const divergences = rankingDivergences(r, getRanking);
   const bridges: NarrativeArc["bridges"] = {};
-  if (glance) bridges.context = `${glance.leader.name} is first at ${glance.leader.value}. A single number has no scale of its own; the middle of the list gives it one.`;
+  if (glance) bridges.context = glance.gapTitle === "Top share"
+    ? `${glance.leader.name} alone accounts for ${glance.gap}, while the median ${e.one} records ${glance.median}. Region by region, the rest:`
+    : `${glance.leader.name} is first at ${glance.leader.value}, ${glance.gap} of ${glance.median} across the ${glance.n} ${glance.noun}. Region by region, the rest:`;
   const reveal = divergences.map(revelationBridge).find(Boolean);
   if (reveal) bridges.revelation = reveal;
-  bridges.explore = `That is what the ${r.items.length} rows say. The tools below let you check it: find any ${e.one}, compare two side by side, or read the full table.`;
+  const rows = profileRanking(r).entries;
+  const last = rows[rows.length - 1];
+  bridges.explore = rows.length > 1
+    ? `From ${rows[0].name} at #${rows[0].rank} to ${last.name} at #${last.rank}${rows.filter((x) => x.rank === last.rank).length > 1 ? " (tied)" : ""}: find any of the ${rows.length} ${e.many}, compare two side by side, or read the full table.`
+    : `Find the ${e.one}, or read the full table.`;
 
   // Computed sections, minus those a reviewed note replaces; the slope chart below tells the other-measure comparison.
   const notes = explainerNotes(r.id);
@@ -125,7 +132,8 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   // "What stands out" lists only the findings Key Takeaways did not already state; with none left it is not a beat.
   const rest = found.filter((i) => !takeaways.some((t) => t.startsWith(i.text)));
   if (!rest.length && beats.some((b) => b.key === "discoveries")) plan = planStory(beats.filter((b) => b.key !== "discoveries"));
-  if (rest.length) bridges.discovery = `The headline is one pattern in ${r.items.length} rows. ${rest.length === 1 ? "Another one stands" : `${rest.length} more stand`} out:`;
+  const named = [...new Set(rest.flatMap((i) => i.focus))].slice(0, 3);
+  if (rest.length) bridges.discovery = `${rest.length === 1 ? "One more finding" : `${rest.length} more findings`} in the ${r.items.length} ${e.many}${named.length ? `, about ${nameList(named)}` : ""}:`;
 
   // Reviewed notes go where their position says, relative to the story: first after the main finding, after the regional
   // section wherever it landed, or at the end of the evidence.

@@ -47,14 +47,16 @@ export default function RankingDivergence({ ranking: r }: { ranking: Ranking }) 
   if (!list.length) return null;
   return <section className="ranking-divergence" aria-labelledby="divergence-title">
     <h2 id="divergence-title">Same countries, different measure</h2>
+    {/* Said once for every pair below; each card then lists only its own moves. */}
+    <p className="divergence-intro">Each pair below ranks the same countries on two measures. The names under each title are the countries in the top 20 of either table that move furthest. The two measures answer different questions; neither is the “real” ranking.</p>
     {list.map((d) => {
       const [top] = d.biggest;
       return <article key={d.other.id} className="divergence-card">
         <h3>{d.question}: <Link href={`/ranking/${d.other.id}`} prefetch={false}>{d.other.title}</Link></h3>
-        {top && <p>Among countries in the top 20 of either table, the biggest reshuffles are {d.biggest.slice(0, 3).map((x) => `${x.name} (#${x.here} here, #${x.there} there)`).join("; ")}.</p>}
+        {top && <p>{d.biggest.slice(0, 3).map((x) => `${x.name}: #${x.here} here, #${x.there} there`).join(" · ")}</p>}
         <Slope d={d} title={r.title} layout={WIDE} className="divergence-slope-wide" />
         <Slope d={d} title={r.title} layout={COMPACT} className="divergence-slope-compact" />
-        <p className="comparison-note">Positions are recounted within the {d.count} countries listed in both tables{d.periods ? ` (this table covers ${d.periods[0]}; ${d.other.title} covers ${d.periods[1]})` : ` for ${r.asOf ?? r.year}`}, so they can differ from the full table. Thicker lines mark the largest moves. The two measures answer different questions; neither is the “real” ranking.</p>
+        <p className="comparison-note">Positions are recounted within the {d.count} countries listed in both tables{d.periods ? ` (this table covers ${d.periods[0]}; ${d.other.title} covers ${d.periods[1]})` : ` for ${r.asOf ?? r.year}`}, so they can differ from the full table. Thicker lines mark the largest moves.</p>
       </article>;
     })}
   </section>;

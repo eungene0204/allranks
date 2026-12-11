@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { contentModified } from "@/lib/content-version";
 import { Suspense } from "react";
 import RankingHistoryStory from "@/components/RankingHistoryStory";
 import JsonLd from "@/components/JsonLd";
@@ -60,7 +61,7 @@ const BYLINE_DAY = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 
 function rankingSchema(r: Ranking, path: string) {
   // Who is responsible for the page and when it last changed: the editorial desk (an Organization, never an invented person).
-  const page = { ...pageSchema(path, r.title), author: { "@type": "Organization", name: EDITORIAL_BYLINE, url: canonicalUrl("/editorial-policy") }, dateModified: r.updatedAt };
+  const page = { ...pageSchema(path, r.title), author: { "@type": "Organization", name: EDITORIAL_BYLINE, url: canonicalUrl("/editorial-policy") }, dateModified: contentModified(r) };
   const license = datasetLicense(r.source.license);
   if (!license || !r.source.url) return { "@context": "https://schema.org", ...page };
   const datasetId = `${page.url}#dataset`;
@@ -150,14 +151,14 @@ export default async function RankingPage({ params }: Props) {
         </p>
         {/* Byline: who prepared the page, when, and from whose numbers (E-E-A-T). The desk links to how pages are checked. */}
         <p className="byline">
-          By <Link href="/editorial-policy">{EDITORIAL_BYLINE}</Link> · Updated <time dateTime={r.updatedAt}>{BYLINE_DAY.format(new Date(r.updatedAt))}</time>
+          By <Link href="/editorial-policy">{EDITORIAL_BYLINE}</Link> · Updated <time dateTime={contentModified(r)}>{BYLINE_DAY.format(new Date(contentModified(r)))}</time>
           {" "}· Data: {(() => { const c = sourceCredit(r.source); return c.publisherUrl ? <a href={c.publisherUrl} target="_blank" rel="noopener noreferrer">{c.publisher}</a> : c.publisher; })()}
         </p>
         {/* At a glance: #1, the median and the gap, then the reader's pinned country on the same terms (src/lib/glance.ts). */}
         {glance && <dl className="glance" aria-label="At a glance">
           <div><dt>#1</dt><dd>{glance.leader.value}</dd><span>{glance.leader.name}</span></div>
           <div><dt>Median</dt><dd>{glance.median}</dd><span>half of the {glance.n} {glance.noun} are above, half below</span></div>
-          <div><dt>Gap</dt><dd className="glance-gap">{glance.gap}</dd><span>{glance.gapLabel}</span></div>
+          <div><dt>{glance.gapTitle}</dt><dd className="glance-gap">{glance.gap}</dd><span>{glance.gapLabel}</span></div>
         </dl>}
         {glance?.rows && <PinCountry rows={glance.rows} n={glance.n} noun={glance.noun} />}
         {/* Story first, then the tools: readers who want the data jump straight to it (requirement: Story vs Explore). */}
@@ -183,7 +184,7 @@ export default async function RankingPage({ params }: Props) {
         <RankingViz ranking={r} />
         <figcaption>
           {focus.length > 0 && <p className="ranking-hero-meta">Highlighted: {focus.join(", ")}. Every other entry is grey.</p>}
-          <SourceLine ranking={r} />
+          <SourceLine ranking={r} note={false} />
         </figcaption>
       </figure>
       {/* Key Takeaways (src/lib/takeaways.ts), then the story beats in the order the plan chose for this ranking. */}

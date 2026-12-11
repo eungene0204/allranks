@@ -19,6 +19,13 @@ const number = (value: number) => value.toLocaleString("en-US");
 const quote = (text: string) => clean(text).split(/\s+/).slice(0, 24).join(" ");
 
 /** Full reading article for every public dataset; observations stay separate from publisher definitions. */
+/** Two texts that say the same thing once whitespace, case and a trailing ellipsis are ignored (or one starts with the other). */
+const sameText = (a: string, b: string) => {
+  const n = (t: string) => t.toLowerCase().replace(/[\s…]+/g, " ").replace(/[.\s]+$/, "").trim();
+  const x = n(a), y = n(b);
+  return !!x && !!y && (x === y || x.startsWith(y) || y.startsWith(x));
+};
+
 export function buildRankingArticle(r: Ranking, context: ArticleContext): RankingArticle {
   const profile = editorialProfile(r);
   const sem = classifySemantics(r);
@@ -33,7 +40,7 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
   const code = r.source.url?.includes("data.worldbank.org/indicator/") ? decodeURIComponent(r.source.url.split("/indicator/")[1].split(/[?#]/)[0]) : undefined;
   const definition = code ? context.definitions.indicators[code] : undefined;
   const ent = rankingEntity(r);
-  const scope = place ? `the included ${ent.many} within ${place}` : ent.inCountries ? `the listed ${ent.many}, some of which share a country label` : `the included ${ent.many}`;
+  const scope = place ? `the included ${ent.many} within ${place}` : `the included ${ent.many}`;
   const isOrdinal = ["product-picks", "ordinal", "chart"].includes(profile.id) && /rank|position/i.test(r.unit);
   const distinctCount = `${number(rows.length)} entries and ${number(unique.length)} distinct stored ${isOrdinal ? "positions" : "values"}`;
   const compiled = new Date(r.updatedAt).toISOString().slice(0, 10);
@@ -91,7 +98,7 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
     `${r.source.kind === "manual" || r.source.kind === "agent" ? "The published snapshot records source-list verification. That is comparison with the cited material, not firsthand testing or an independent audit of the publisher’s methods." : "Collection and validation checks concern the stored snapshot. They are not independent field measurements or an expert audit of every source observation."} ${code ? "For this World Bank series, the collector chooses the newest single year with at least ten matched country observations; countries with only older available observations can be absent." : ""}`.trim(),
   ];
   const caution = [profile.limitation, ...metricReadingNotes(r)];
-  if (r.source.note) caution.push(`Dataset-specific source note: ${clean(r.source.note)}`);
+  // The source note is printed once, under Sources & methodology (RankingContext "Source notes").
   if (isCountryList(r)) {
     const countries = new Set(rows.flatMap((row) => row.country ? [row.country] : []));
     // "Missing values are not zero" is stated once, in Sources & methodology; here only the count specific to this snapshot.
@@ -112,7 +119,8 @@ export function buildRankingArticle(r: Ranking, context: ArticleContext): Rankin
       { title: "How this page was prepared", paragraphs: method },
     ],
     references: sources,
-    definitionExcerpt: definition?.definition && code ? { text: quote(definition.definition) + (clean(definition.definition).split(/\s+/).length > 24 ? " …" : ""), url: `https://api.worldbank.org/v2/indicator/${encodeURIComponent(code)}?format=json`, retrievedAt: context.definitions.retrievedAt } : undefined,
+    // The definition is already the page's "Definition" row (r.desc) when the collector stored the publisher's text: no excerpt then.
+    definitionExcerpt: definition?.definition && code && !sameText(definition.definition, r.desc ?? "") ? { text: quote(definition.definition) + (clean(definition.definition).split(/\s+/).length > 24 ? " …" : ""), url: `https://api.worldbank.org/v2/indicator/${encodeURIComponent(code)}?format=json`, retrievedAt: context.definitions.retrievedAt } : undefined,
     sourceAccess: context.access.sources.find((source) => source.url === r.source.url),
   };
 }

@@ -174,16 +174,19 @@ function income(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explainer
     const sign = rho > 0 ? 1 : -1;
     const above = idx.filter((x) => x.h <= 20 && sign * (x.t - x.h) >= gap).sort((a, b) => sign * (b.t - b.h) - sign * (a.t - a.h)).slice(0, 3);
     const below = idx.filter((x) => (sign > 0 ? x.t <= 20 : x.t >= n - 19) && sign * (x.h - x.t) >= gap).sort((a, b) => sign * (b.h - b.t) - sign * (a.h - a.t)).slice(0, 3);
-    if (above.length) out.push(`Some countries do far better than their income would suggest: ${list(above.map((x) => `${name(x.c)} is #${x.h} here but #${x.t} by GDP per person`))}.`);
-    if (below.length) out.push(`Others do worse than their income would suggest: ${list(below.map((x) => `${name(x.c)} is #${x.t} by GDP per person but #${x.h} here`))}.`);
+    // Plain position differences, not "better/worse than expected": #1 is not always the good end, and income predicts nothing.
+    const moveWord = (h: number, t: number) => (h < t ? "far higher" : "far lower");
+    if (above.length) out.push(`${cap(list(above.map((x) => `${name(x.c)} is #${x.h} here but #${x.t} by GDP per person`)))}: ${above.length > 1 ? "they rank" : "it ranks"} ${moveWord(above[0].h, above[0].t)} here than by income.`);
+    if (below.length) out.push(`The other way round, ${list(below.map((x) => `${name(x.c)} is #${x.t} by GDP per person but #${x.h} here`))}.`);
   }
   out.push(`Positions are recounted among the ${n} countries in both tables.`);
   // No link, or countries far off the income line, cut against the expectation that money explains the order: a twist.
-  const outliers = out.some((p) => p.startsWith("Some countries do far better") || p.startsWith("Others do worse"));
+  const outliers = out.some((p) => p.includes(" by GDP per person but #") || p.includes("here than by income"));
   const role: StoryRole = Math.abs(rho) < 0.2 || outliers ? "twist" : "evidence";
   // Told as a twist, the exceptions come first and the correlation follows as the rule they break.
   if (role === "twist" && outliers) { const rule = out.shift()!; out.splice(out.length - 1, 0, rule); }
-  if (role === "twist" && Math.abs(rho) >= 0.2) heading = out.some((p) => p.startsWith("Some countries do far better")) ? "Some Countries Do Far Better Than Their Income Predicts" : "Some Countries Do Worse Than Their Income Predicts";
+  if (role === "twist" && Math.abs(rho) >= 0.2) heading = out.some((p) => p.includes("far higher here than by income")) ? "Some Countries Rank Far Higher Here Than by Income"
+    : out.some((p) => p.includes("far lower here than by income")) ? "Some Countries Rank Far Lower Here Than by Income" : "Where This List and Income Disagree";
   const score = clamp01(Math.abs(rho) < 0.2 ? 0.7 : outliers ? 0.45 + Math.abs(rho) * 0.25 : Math.abs(rho) * 0.75);
   const takeaway = Math.abs(rho) < 0.2 ? `Income tells you little here: the order barely tracks GDP per person (rank correlation ${rho.toFixed(2)})`
     : Math.abs(rho) >= 0.5 ? `${rho > 0 ? "Richer" : "Poorer"} countries tend to rank higher (rank correlation with GDP per person ${rho.toFixed(2)})` : undefined;
@@ -222,7 +225,8 @@ function perPerson(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explai
 /** Athletes, universities, cities: which countries hold far more (or fewer) entries than their share of the world's people. */
 function representation(r: Ranking, rows: RankedEntry[], lookup: Lookup, countryOf: CountryLookup): ExplainerSection | null {
   const e = rankingEntity(r);
-  if (r.scope || isCountryList(r) || !e.inCountries || rows.length < 10) return null;
+  // A top 10 is too few entries to set against shares of the world's population: 4 of 10 is a selection, not a rate.
+  if (r.scope || isCountryList(r) || !e.inCountries || rows.length < 20) return null;
   const pop = lookup("population");
   const popOf = pop && countryValues(pop);
   if (!popOf) return null;
@@ -247,7 +251,8 @@ function representation(r: Ranking, rows: RankedEntry[], lookup: Lookup, country
   out.push(`Population is only a yardstick: a list like this reflects where ${e.many} are counted and how the source selects them, not talent per head.`);
   const lead = over[0];
   return {
-    heading: lead ? `${cap(name(lead.c))} Punches Far Above Its Size` : "The World’s Biggest Countries Are Barely Represented",
+    // Says what the list shows about these entries (a count against a population share), not a judgement about the country.
+    heading: lead ? `${cap(name(lead.c))} Has ${lead.k} of the ${n} ${cap(e.many)}` : `The Most Populous Countries Have Few of These ${cap(e.many)}`,
     paragraphs: out, role: "twist", score: clamp01(lead ? 0.45 + Math.log10(lead.ratio) / 4 : 0.55),
     takeaway: lead ? `${cap(name(lead.c))} has ${lead.k} of the ${n} ${e.many} with about ${pct(popOf.get(lead.c)! / world)} of the world’s population` : undefined,
   };

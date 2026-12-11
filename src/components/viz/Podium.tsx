@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatValue, ranked } from "@/lib/format";
+import { formatShare, formatValue, ranked } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 import Mark from "../Mark";
 
@@ -25,7 +25,7 @@ export default function Podium({ ranking: r, focus = [] }: { ranking: Ranking; f
                 <span data-tip={x.name}>{x.name}</span>
               </span>
               <b className="pd-val">{formatValue(r, x.value)}</b>
-              <span className="pd-rel">{i === 0 ? r.unit : `${Math.round((x.value / lead) * 100)}% of #1`}</span>
+              <span className="pd-rel">{i === 0 ? r.unit : `${formatShare(x.value, lead)} of #1`}</span>
               <span className="pd-bar"><i style={{ width: `${(x.value / lead) * 100}%` }} /></span>
             </>
           );

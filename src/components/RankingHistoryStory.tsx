@@ -23,7 +23,7 @@ export default async function RankingHistoryStory({ ranking: r, slot, headlineSc
     <h2 id={`history-story-${slot}`}>{title}</h2>
     {/* Scrollytelling only further down the page: in the lead slot it would push the snapshot chart several screens away. */}
     {slot === "discovery" && steps.length >= 2
-      ? <HistoryScrolly steps={steps.map((i) => ({ text: i.text, focus: i.focus, tone: i.tone, figure: i.figure }))}>{chart}</HistoryScrolly>
+      ? <HistoryScrolly steps={steps.map((i, k) => ({ text: k === 0 && i.text === title ? "" : i.text, focus: i.focus, tone: i.tone, figure: i.figure }))}>{chart}</HistoryScrolly>
       : <figure className="history-figure">{chart}
         {steps.length > 1 && <figcaption>{steps.slice(1).map((i) => <span key={i.kind} className="history-point">{i.figure && <FigureMark className="story-figure" figure={i.figure} />}{i.text}.</span>)}</figcaption>}
       </figure>}

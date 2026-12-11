@@ -1,4 +1,5 @@
 import { editorialProfile } from "./editorial-profiles";
+import { rankingEntity } from "./entity";
 import type { Ranking } from "./types";
 
 /** Reading notes describe this collector's scope, not an independent audit of each row. */
@@ -11,7 +12,10 @@ export function collectionNote(r: Ranking): string {
   if (/SHARP rating/i.test(r.unit)) return "These are published test ratings for the listed models, not tests performed by AllRanks. Equal ratings are the same reported category; alphabetical positions do not distinguish their safety. Read the original testing body’s method and model details.";
   if (r.entityType === "product" && r.category === "everyday") return "These are the named publisher’s selections. AllRanks checked the source list, not the products in a laboratory. Category winners may address different needs; source order is not a shared performance score. Read the item notes and original testing method before choosing.";
   if (r.scope) return "Positions compare only the entries listed within this country. An omitted region or institution has not been assigned zero. Check the source notes for inclusion rules and the reference period for the observations.";
-  return "Positions apply to the included entries and the stated measure. An omitted country or entity has not been assigned zero. A high or low value is not an overall quality rating; check the definition, reference period and source before drawing a conclusion.";
+  // Named for what the rows are: "An omitted university", not "An omitted country or entity".
+  const one = rankingEntity(r).one;
+  const ranks = /rank|position/i.test(r.unit) || r.prefix === "#";
+  return `Positions apply to the included ${rankingEntity(r).many} and the stated measure. An omitted ${one} has not been assigned zero${ranks ? " or a low position" : ""}. ${ranks ? `A published position is the source's own ordering, not a measured gap between ${rankingEntity(r).many}` : "A high or low value is not an overall quality rating"}; check the definition, reference period and source before drawing a conclusion.`;
 }
 
 export function supportsSnapshotComparison(r: Ranking): boolean {

@@ -3,8 +3,12 @@ import { relationBetween } from "./recommended-rankings.ts";
 import { compareRankings, countryValues, midranks, spearman } from "./ranking-correlations.ts";
 import { RANK_PAIRS } from "./rank-pair-list.ts";
 import { classifySemantics, LOW_CONFIDENCE, type Semantics } from "./semantics.ts";
-import { rankingEntity } from "./entity.ts";
+import { isCountryList, rankingEntity } from "./entity.ts";
 import { isPopularRanking } from "./home-rankings.ts";
+import { ranked } from "./format.ts";
+import { countryInText } from "./insight-engine.ts";
+import { measureLabel } from "./cross-insights.ts";
+import { CONFOUNDERS, retainedShare, strongestConfounder } from "./comparison-score.ts";
 
 // Narrative Graph: how one ranking leads to the next. Every edge has one of eight story relations and the evidence behind it
 // (a semantic rule from relationBetween, a curated pair from rank-pair-list.ts, or a rank correlation with its sample size).
@@ -60,11 +64,35 @@ function pairRho(a: Ranking, b: Ranking): { rho: number; n: number } | undefined
 
 const rho2 = (x: number) => (Math.round(x * 100) / 100).toFixed(2);
 
-/** The question each relation raises, asked before the answer is known. The card shows the target's title and the evidence
- *  under it, so the question itself stays short and never puts a title in the middle of a sentence. */
+/** The question each relation raises, asked before the answer is known. It names this page's own leaders and the other
+ *  table's measure ("The United States is #1 on the total. Where does it stand per person?"), so each card asks about these
+ *  data; it states only what this page already shows, never the answer. Generic wording is the fallback for lists without names. */
 function questionFor(type: NarrativeEdgeType, r: Ranking, o: Ranking): string {
   const many = rankingEntity(r).many;
   const a = classifySemantics(r), b = classifySemantics(o);
+  const rows = ranked(r);
+  const say = (x?: (typeof rows)[number]) => x && (x.country && isCountryList(r) ? countryInText(x.name) : x.name);
+  const [l1, l2] = [say(rows[0]), say(rows[1])];
+  const at = rows[0] ? `#${rows[0].rank}` : "#1";
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  // A long database label ("communications, computer, etc — % of service imports, BoP") reads badly mid-question;
+  // the card prints the target's title right under the question.
+  const full = measureLabel(o);
+  const lab = full.length <= 40 && !/[—,;:]/.test(full) ? full : "the next list";
+  // Naming this list's leader on another measure only makes sense when both tables rank the same kind of entry (countries),
+  // or for the same series in another period: "Does PlayStation 2 lead on best-selling games?" mixes consoles and games.
+  const sameEntries = type === "TEMPORAL_CHANGE" || (isCountryList(r) && isCountryList(o));
+  if (l1 && sameEntries) switch (type) {
+    case "NORMALIZES": return !a.perCapita && b.perCapita ? `${cap(l1)} is ${at} on the total. Where does it stand per person?`
+      : a.perCapita && !b.perCapita ? `${cap(l1)} is ${at} per person. Where does it stand on the total?` : `${cap(l1)} is ${at} here. Does it stay ahead on ${lab}?`;
+    case "CONTEXTUALIZES": return `${cap(l1)} is ${at} here. Where does it stand on ${lab}?`;
+    case "CONTRASTS": return `Is ${l1} also near the top on ${lab}?`;
+    case "COMPLEMENTS": return `Does ${l1} also lead on ${lab}?`;
+    case "DECOMPOSES": return `Where does ${l1} stand on ${lab}?`;
+    case "CORRELATES": return l2 ? `Are ${l1} and ${l2} also near the top on ${lab}?` : `Is ${l1} also near the top on ${lab}?`;
+    case "RANK_REVERSAL": return l2 ? `${cap(l1)} and ${l2} are the first two here. Where do they land on ${lab}?` : `Where does ${l1} land on ${lab}?`;
+    case "TEMPORAL_CHANGE": return `Was ${l1} already ${at} in ${period(o)}?`;
+  }
   switch (type) {
     case "NORMALIZES": return !a.perCapita && b.perCapita ? "Does the order hold once population is taken out?"
       : a.perCapita && !b.perCapita ? "Which totals sit behind these per-person figures?" : "Does the order hold on another basis?";
@@ -95,6 +123,7 @@ export function narrativeEdges(r: Ranking, rankings: Ranking[]): NarrativeEdge[]
     if (!prev || prev.score < score) best.set(e.to.id, { ...e, score, question: questionFor(e.type, r, e.to) });
   };
   const peers = rankings.filter((o) => o.id !== r.id && (o.scope ?? "") === (r.scope ?? ""));
+  const anyId = new Map(rankings.map((o) => [o.id, o]));
   const byId = new Map(peers.map((o) => [o.id, o]));
   // Curated pairs: a marked reshuffle is a reversal; otherwise the pair is a change of basis.
   for (const p of RANK_PAIRS) {
@@ -125,8 +154,15 @@ export function narrativeEdges(r: Ranking, rankings: Ranking[]): NarrativeEdge[]
     const c = compareRankings(r, o);
     // Near-identical orders (|ρ| > 0.9, e.g. male population vs population) teach nothing new.
     if (!c || c.count < 30 || Math.abs(c.rho) < 0.6 || Math.abs(c.rho) > 0.9) continue;
-    // A reader learns more from a well-known table in another subject than from a sibling series of the same database.
-    const fresh = (isPopularRanking(o.id) ? 1 : 0) + (o.category !== r.category ? 0.5 : 0) + (s.type !== classifySemantics(r).type ? 0.5 : 0);
+    // Mostly shared economy size, population or income (src/lib/comparison-score.ts): the pairing says little new.
+    // A common factor (GDP, population, income) against a total, or against another factor, is size against size.
+    const factor = (x: Ranking) => CONFOUNDERS.some((f) => f.id === x.id);
+    if ((factor(r) || factor(o)) && (!classifySemantics(r).ratio && !classifySemantics(o).ratio || (factor(r) && factor(o)))) continue;
+    const kept = retainedShare(c.rho, strongestConfounder(r, o, (id) => anyId.get(id), c.rho));
+    if (kept < 0.5) continue;
+    // A reader learns more from a well-known table in another subject than from a sibling series of the same database,
+    // and more from an association that survives once the common factor is held fixed.
+    const fresh = (isPopularRanking(o.id) ? 1 : 0) + (o.category !== r.category ? 0.5 : 0) + (s.type !== classifySemantics(r).type ? 0.5 : 0) + kept;
     add({ type: "CORRELATES", to: o, basis: { rho: c.rho, n: c.count }, score: BASE.CORRELATES + Math.abs(c.rho) / 2 + fresh,
       reason: `${c.rho > 0 ? "Similar" : "Opposite"} order on ${c.count} shared countries (ρ = ${rho2(c.rho)}); an association, not a cause` });
   }

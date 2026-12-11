@@ -144,6 +144,13 @@ export function formatChange(f: NumberFormat, a: number, b: number, words = true
 
 const SCALE_OF: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9, T: 1e12, thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
 /** A printed value back to a number in base units ("$1.5T" → 1.5e12, "<0.1%" → 0.1): for checks on what the reader sees. */
+/** A part of a whole as a percentage, never a misleading "0%": 70% · 4.2% · 0.3% · <0.1% (0 only when the part is 0). */
+export function formatShare(part: number, whole: number): string {
+  if (!(whole > 0) || part === 0) return "0%";
+  const p = (part / whole) * 100;
+  return p >= 10 ? `${Math.round(p)}%` : p >= 0.1 ? `${p.toFixed(1).replace(/\.0$/, "")}%` : "<0.1%";
+}
+
 export function parseFormatted(s: string): number {
   const m = /([-−])?[^\d]*?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|trillion|[KMBT](?![a-z]))?/.exec(s);
   if (!m) return NaN;
