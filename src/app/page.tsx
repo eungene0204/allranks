@@ -26,11 +26,16 @@ const countryAliases = new Map((countryList as { code: string; code3?: string; o
 import CrossInsights from "@/components/CrossInsights";
 import { HistoricalChanges, LatestDiscoveries, UnexpectedRankings } from "@/components/HomeDiscoveries";
 import { Suspense } from "react";
-import { allRankings, countrySummaries, getRanking } from "@/lib/data";
+import { allRankings, countryInfo, countrySummaries, getRanking } from "@/lib/data";
 import { allLatestRankings, isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
 import { toRankingCard, toRankingCards } from "@/lib/ranking-card";
 import { CardTop3 } from "@/components/RankingCard";
+import { homeContrastPicks } from "@/lib/home-contrasts";
+import { columnDay } from "@/lib/columns";
+
+import { ContrastQuestion, HomeHook, LeaderSplitInterlude } from "@/components/HomeContrasts";
+import { Fragment } from "react";
 
 const KEY_RANKING_IDS = ["gdp-nominal", "gdp-per-capita", "happiness", "big-mac", "internet-speed-fixed", "corruption-perceptions"];
 
@@ -59,13 +64,20 @@ export default function HomePage() {
   const featured = featuredStory();
   // A different theme from the featured story's, so the two lead stories never tell the same series on one day.
   const strip = storyStrip(rankings, featured?.theme.id);
+  // The hook and the interludes: contrasts between two lists of the same countries, none repeating a ranking the featured
+  // story or the strip already tells (src/lib/home-contrasts.ts).
+  const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, columnDay(),
+    [...(featured ? [featured.ranking.id] : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
+  const [split1, split2] = contrasts.splits;
   return (
     <>
-      {/* A publisher's front page: no big hero, the stories start at the top. The H1 keeps the page's claim and the counts. */}
+      {/* A publisher's front page: the H1 is a slim masthead (the claim and the counts), and the first thing to read is
+          today's contrast — one country near the top of one list and far down another — not the size of the catalogue. */}
       <section className="home-intro" aria-labelledby="home-headline">
         <h1 id="home-headline">See the world <em>through its rankings.</em></h1>
-        <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, drawn as maps, charts and stories — each traced to its original source and reference year.</p>
+        <p>{all.length.toLocaleString("en-US")} rankings · {countries.length} countries · every number traced to its source.</p>
       </section>
+      {contrasts.hook && <HomeHook c={contrasts.hook} />}
 
       {/* Information hierarchy: featured story → story strip (two countries across three measures) → the globe coloured by a ranking → today's visual discovery → visual essays & columns → themes → latest &
           popular rankings. Stories first; the directory of rankings comes after them. */}
@@ -134,16 +146,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Interludes break the card rhythm: a question to answer, then two lists with different #1s. */}
+      {contrasts.question && <ContrastQuestion c={contrasts.question} />}
+
       <section className="popular-strip" aria-labelledby="home-popular-title">
         <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
         <ol className="tile-grid">{popularCards.map((r, i) => <FrontTile key={r.id} r={r} n={i + 1} />)}</ol>
       </section>
 
+      {split1 && <LeaderSplitInterlude s={split1} cardA={toRankingCard(split1.a)} cardB={toRankingCard(split1.b)} />}
+
       {/* More rankings with a sidebar: follow, key rankings and the newest columns. */}
       <div className="more-feed">
         <section className="more-main" aria-labelledby="home-more-title">
           <FrontLabel id="home-more-title" title="More rankings" />
-          <div className="cards ranking-rows">{feed.map((r) => <RankingCard key={r.id} ranking={r} />)}</div>
+          <div className="cards ranking-rows">{feed.map((r, i) => <Fragment key={r.id}>
+            <RankingCard ranking={r} />
+            {/* Four rows in, a second pair of lists breaks the column before the eye starts skimming. */}
+            {i === 3 && split2 && <LeaderSplitInterlude s={split2} cardA={toRankingCard(split2.a)} cardB={toRankingCard(split2.b)} />}
+          </Fragment>)}</div>
           <div className="more-rankings"><Link className="more-rankings-link" href="/latest">More rankings</Link></div>
         </section>
         <aside className="more-side" aria-label="Follow and key rankings">
