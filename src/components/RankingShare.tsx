@@ -11,7 +11,7 @@ const FORMATS = [
 ] as const;
 
 
-/** Share bar under the hero chart: post on X with the card attached, copy link, download branded cards and the portrait
+/** Share bar in the ranking page's opening screen (under the poster and byline): post on X with the card attached, copy link, download branded cards and the portrait
  *  infographic poster (`poster`; `xImage` is attached to X posts, both from anyPosterUrl), copy an embed snippet with a credit link. */
 export default function RankingShare({ id, title, rows, summary, citation, postText, poster, xImage }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string; xImage?: string }) {
   const [status, setStatus] = useState("");

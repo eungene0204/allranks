@@ -154,6 +154,10 @@ export default async function RankingPage({ params }: Props) {
           By <Link href="/editorial-policy">{EDITORIAL_BYLINE}</Link> · Updated <time dateTime={contentModified(r)}>{BYLINE_DAY.format(new Date(contentModified(r)))}</time>
           {" "}· Data: {(() => { const c = sourceCredit(r.source); return c.publisherUrl ? <a href={c.publisherUrl} target="_blank" rel="noopener noreferrer">{c.publisher}</a> : c.publisher; })()}
         </p>
+        {/* Share bar in the opening screen, right under the poster and byline, at the same spot on every ranking: placed
+            after the story it sat thousands of pixels down on long stories (military-spending) and readers never found it. */}
+        <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
+          postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} xImage={anyPosterUrl(r, undefined, true)} />
         {/* At a glance: #1, the median and the gap, then the reader's pinned country on the same terms (src/lib/glance.ts). */}
         {glance && <dl className="glance" aria-label="At a glance">
           <div><dt>#1</dt><dd>{glance.leader.value}</dd><span>{glance.leader.name}</span></div>
@@ -207,8 +211,6 @@ export default async function RankingPage({ params }: Props) {
       <StoryMore count={arc.more.length}>
         {arc.more.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} bridge={false} />)}
       </StoryMore>
-      <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-        postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} xImage={anyPosterUrl(r, undefined, true)} />
       <StoryResolution next={arc.next} />
       <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>

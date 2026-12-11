@@ -246,7 +246,7 @@ src/
     CountryRegional.tsx 국가 상세의 국내 랭킹 칩 탭과 선택된 순위표(첫 순위만 초기 전달, 탭 선택 시 API 로딩)
     CountryWorldRankings.tsx 세계 순위 첫 48개만 초기 전달, 이후 페이지는 국가 API에서 조회하고 브라우저 메모리에 캐시
     Studio.tsx          그래픽 스튜디오 편집기(Client Component): 랭킹 검색, 템플릿·규격·문구, 미리보기, 다운로드, 캡션 복사
-    RankingShare.tsx    랭킹 상세 공유 바(Client Component): X 게시(카드 이미지 첨부/복사), 링크 복사, 카드 3종 다운로드, iframe+출처 링크 임베드 코드 복사
+    RankingShare.tsx    랭킹 상세 공유 바(Client Component, `ranking/[id]/page.tsx`의 `.story-hook` 안 바이라인 바로 아래): X 게시(카드 이미지 첨부/복사), 링크 복사, 카드 3종 다운로드, iframe+출처 링크 임베드 코드 복사
     SearchForm.tsx      홈·검색 결과 페이지 공유 검색 폼(Client Component). 입력 70ms 뒤 국가·랭킹 자동완성 제공. Enter/Search 제출 시 전체 검색 결과로 이동
     Header.tsx          로고·카테고리 탐색·검색 아이콘, 공용 생성 사전으로 활성 카테고리 표시
   lib/
