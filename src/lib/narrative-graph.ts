@@ -7,7 +7,6 @@ import { isCountryList, rankingEntity } from "./entity.ts";
 import { isPopularRanking } from "./home-rankings.ts";
 import { ranked } from "./format.ts";
 import { countryInText } from "./insight-engine.ts";
-import { measureLabel } from "./cross-insights.ts";
 import { CONFOUNDERS, retainedShare, strongestConfounder } from "./comparison-score.ts";
 
 // Narrative Graph: how one ranking leads to the next. Every edge has one of eight story relations and the evidence behind it
@@ -64,6 +63,47 @@ function pairRho(a: Ranking, b: Ranking): { rho: number; n: number } | undefined
 
 const rho2 = (x: number) => (Math.round(x * 100) / 100).toFixed(2);
 
+/** Words kept as written: acronyms and mixed-case names (GDP, US$, NPISHs, BoP, B-READY, CO₂). */
+const KEEP_CASE = /^(?:[A-Z0-9$&.+₂-]{2,}|[A-Z][a-z]*[A-Z][\w$]*)$/;
+const smartLower = (t: string) => t.split(" ").map((w) => (KEEP_CASE.test(w.replace(/[(),:;]/g, "")) ? w : w.toLowerCase())).join(" ");
+
+/**
+ * The other table's measure as a noun phrase that reads inside a question. Database titles are rewritten, not dropped:
+ * "Communications, computer, etc — % of service imports, BoP" → "communications, computer, etc as a share of service imports";
+ * "B-READY Business Entry — Pillar 1: Quality of Regulations for Business Entry" → "quality of regulations for business entry";
+ * "Employment to population ratio, ages 15-24, female" → "employment to population ratio, ages 15-24 (women)".
+ * Pure, exported for scripts/insights-check.mts.
+ */
+export function questionLabel(o: Ranking): string {
+  const s = classifySemantics(o);
+  let t = s.confidence >= LOW_CONFIDENCE && s.measure ? s.measure : smartLower(o.short ?? o.title);
+  t = t.replace(/\s*\([^()]*\)/g, "")                                     // (GVA), (% gross), (national estimate), (2024)
+    .replace(/^(?:WBL|wbl):\s*/, "")
+    .replace(/^(?:legal framework|supportive framework|enforcement perceptions),\s*[a-z ]+,\s*/i, "")
+    .replace(/^B-READY [^—]+—\s*pillar \d+:\s*/i, "")
+    .replace(/^(B-READY [^—]+?)\s+—\s+overall score$/i, "$1 score")
+    .replace(/\s+—\s+(?:real|current US\$|count|PPP|nominal)$/i, "")
+    .replace(/,\s*(?:PPP|BoP|interpolated)\b/gi, "")
+    .replace(/\s+in EU countries$/i, "")
+    .replace(/:\s*[^:]*\b(?:19|20)\d\d\b[^:]*$/, "")                       // ": Green500 November 2026" (an edition, not a measure)
+    .replace(/,\s*total$/i, "")
+    .replace(/^challenge:\s*/i, "difficulty ")
+    .replace(/\s+—\s+% of\s+/, " as a share of ")
+    .replace(/\s+—\s+/g, ", ")
+    .replace(/:\s*([^:,]+)$/, " ($1)")
+    .replace(/:\s+/g, ", ")
+    .replace(/,\s*(female|male)$/i, (_m, g: string) => ` (${g.toLowerCase() === "female" ? "women" : "men"})`)
+    .replace(/^(?:countries with the |countries with )?(?:largest|most|highest|lowest|biggest|top|fastest|richest|leading)\s+/i, "")
+    .replace(/\s+,/g, ",").replace(/\s{2,}/g, " ").replace(/[\s,;:—-]+$/, "").trim();
+  // Still long: the phrase before its first comma, when that alone names the measure.
+  if (t.length > 90) { const head = t.split(",")[0].trim(); if (head.length >= 15) t = head; }
+  t ||= smartLower(o.title);
+  // A yes/no legal indicator is a statement ("the government provides …"), not a noun: quote it so the question still parses.
+  const statement = (/^WBL:/i.test(o.title) && !/\bindex\b|\bscore\b/i.test(t))
+    || (/\b(?:is|are|provides?|publishes|focuses|exists?|has|have|allows?|prohibits?|requires?|grants?|enforces?|mandates?|offers?|guarantees?|ensures?)\b/.test(t) && !/\bas a share\b|\bratio\b|\brate\b/.test(t));
+  return statement ? `“${t}”` : t;
+}
+
 /** The question each relation raises, asked before the answer is known. It names this page's own leaders and the other
  *  table's measure ("The United States is #1 on the total. Where does it stand per person?"), so each card asks about these
  *  data; it states only what this page already shows, never the answer. Generic wording is the fallback for lists without names. */
@@ -72,16 +112,17 @@ function questionFor(type: NarrativeEdgeType, r: Ranking, o: Ranking): string {
   const a = classifySemantics(r), b = classifySemantics(o);
   const rows = ranked(r);
   const say = (x?: (typeof rows)[number]) => x && (x.country && isCountryList(r) ? countryInText(x.name) : x.name);
-  const [l1, l2] = [say(rows[0]), say(rows[1])];
+  const l1 = say(rows[0]);
+  // "Antigua and Barbuda and Argentina" cannot be parsed: with an "and" inside either name, only the leader is named.
+  const l2 = [l1, say(rows[1])].some((x) => !x || / and /.test(x)) ? undefined : say(rows[1]);
   const at = rows[0] ? `#${rows[0].rank}` : "#1";
   const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-  // A long database label ("communications, computer, etc — % of service imports, BoP") reads badly mid-question;
-  // the card prints the target's title right under the question.
-  const full = measureLabel(o);
-  const lab = full.length <= 40 && !/[—,;:]/.test(full) ? full : "the next list";
+  const lab = questionLabel(o);
   // Naming this list's leader on another measure only makes sense when both tables rank the same kind of entry (countries),
   // or for the same series in another period: "Does PlayStation 2 lead on best-selling games?" mixes consoles and games.
   const sameEntries = type === "TEMPORAL_CHANGE" || (isCountryList(r) && isCountryList(o));
+  // A quoted yes/no statement is not something to "lead on": ask where the leaders stand on it.
+  if (l1 && sameEntries && lab.startsWith("“") && type !== "TEMPORAL_CHANGE") return l2 ? `Where do ${l1} and ${l2} stand on ${lab}?` : `Where does ${l1} stand on ${lab}?`;
   if (l1 && sameEntries) switch (type) {
     case "NORMALIZES": return !a.perCapita && b.perCapita ? `${cap(l1)} is ${at} on the total. Where does it stand per person?`
       : a.perCapita && !b.perCapita ? `${cap(l1)} is ${at} per person. Where does it stand on the total?` : `${cap(l1)} is ${at} here. Does it stay ahead on ${lab}?`;

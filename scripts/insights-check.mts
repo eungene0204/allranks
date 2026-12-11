@@ -337,6 +337,8 @@ for (const r of rankings) {
       if (!e.reason || !e.question.endsWith("?")) failures.push(`${where}: missing reason or not a question`);
       // Data-specific questions: a named list's question names its own first entry, never the answer from the other table.
       const first = ranked(r)[0];
+      // The other measure is named in words that read inside a sentence (questionLabel), never a placeholder or database punctuation.
+      if (/the next list|—|\s[,?]|,\?|\(\)/.test(e.question) || /:/.test(e.question.replace(/“[^”]*”/g, ""))) failures.push(`${where}: question label not cleaned: ${e.question}`);
       if (first && (e.type === "TEMPORAL_CHANGE" || (isCountryList(r) && isCountryList(e.to))) && !e.question.includes(first.name)) failures.push(`${where}: question does not name ${first.name}`);
       if (CAUSAL.test(e.question) || CAUSAL.test(e.reason.replace("an association, not a cause", "")) || JUDGEMENT.test(e.question)) failures.push(`${where}: causal or value wording`);
       if ((e.to.scope ?? "") !== (r.scope ?? "")) failures.push(`${where}: crosses scope`);
