@@ -4,6 +4,8 @@ import type { PublishedChart } from "@/lib/charts";
 import { columnDateLabel, columnPath, type Column } from "@/lib/columns";
 import type { FeaturedStory } from "@/lib/featured-story";
 import type { RankingCardData } from "@/lib/types";
+import { CardTop3 } from "./RankingCard";
+import type { StoryStrip } from "@/lib/story-strip";
 
 // The home page's front: a publisher's layout (three columns — latest, today's feature, popular — then a series band and a
 // feed with a sidebar). Each item is a ranking's own chart poster with its category, AllRanks' update date, title and the
@@ -55,28 +57,35 @@ export function FrontLead({ r }: { r: RankingCardData }) {
   );
 }
 
-/** A list item: small poster on the left, category and title on the right. `wide` gives the poster more room. */
+/** A list item: category, title, the conclusion line and the top three as bars (the same rows and highlight as the page
+ *  chart). A thumbnail poster under ~260px is unreadable, so only `wide` rows keep one; the numbered index leads with its
+ *  numeral instead. */
 export function FrontRow({ r, wide = false, n }: { r: RankingCardData; wide?: boolean; n?: number }) {
   return (
     <li className={wide ? "front-row wide" : "front-row"}>
       <Link href={`/ranking/${r.id}`} prefetch={false}>
         {n !== undefined && <span className="front-num" aria-hidden="true">{String(n).padStart(2, "0")}</span>}
-        <Poster r={r} />
+        {wide && <Poster r={r} />}
         <span className="front-row-text">
           <Kicker r={r} />
           <h3>{r.title}</h3>
+          {r.headline && <p className="front-dek">{r.headline}</p>}
+          <CardTop3 r={r} mini />
         </span>
       </Link>
     </li>
   );
 }
 
-/** A popular ranking as a tile: poster on top with its place in the popularity order stamped on the corner. */
+/** A popular ranking as a tile: its top three drawn as bars in a chart panel, the popularity place stamped under it. */
 export function FrontTile({ r, n }: { r: RankingCardData; n: number }) {
   return (
     <li className="front-tile">
       <Link href={`/ranking/${r.id}`} prefetch={false}>
-        <span className="front-tile-img"><Poster r={r} /><span className="front-stamp" aria-hidden="true">No. {n}</span></span>
+        <span className="front-tile-img">
+          <span className="front-tile-chart">{r.top.length >= 2 ? <CardTop3 r={r} mini /> : <span className="front-img-empty" aria-hidden="true">{r.icon}</span>}</span>
+          <span className="front-stamp" aria-hidden="true">No. {n}</span>
+        </span>
         <Kicker r={r} />
         <h3>{r.title}</h3>
       </Link>
@@ -140,5 +149,40 @@ export function FrontColumns({ columns }: { columns: { column: Column; poster?: 
         <p className="front-dek">{c.summary}</p>
       </Link>
     </li>)}</ol>
+  );
+}
+
+/**
+ * The story strip (src/lib/story-strip.ts): two countries followed across three rankings. One track per ranking, #1 on the
+ * left, every listed country a grey tick; the first country in the accent (label above its dot), the second in ink (label
+ * below), so one country's profile reads straight down the tracks.
+ */
+export function FrontStoryStrip({ strip }: { strip: StoryStrip }) {
+  const [a, b] = strip.countries;
+  return (
+    <section className="story-strip" aria-labelledby="story-strip-title">
+      <p className="featured-kicker">{strip.kicker} · two countries, three measures</p>
+      <h2 id="story-strip-title">{strip.headline}.</h2>
+      <p className="story-strip-key"><span className="ss-key a">{a.flag} {a.name}</span><span className="ss-key b">{b.flag} {b.name}</span><span className="muted">Each line is one ranking, #1 on the left and the last on the right; grey ticks are the other listed countries.</span></p>
+      <ol className="ss-tracks">
+        {strip.tracks.map((t) => (
+          <li key={t.ranking.id}>
+            <Link className="ss-label" href={`/ranking/${t.ranking.id}`} prefetch={false}>
+              <b>{t.label[0].toUpperCase() + t.label.slice(1)}</b>
+              <span>#1 = {t.top} · {t.count} countries · {t.ranking.asOf ?? t.ranking.year}</span>
+            </Link>
+            <span className="ss-track" role="img" aria-label={`${t.label}: ${a.name} #${t.marks[0].rank} (${t.marks[0].value}), ${b.name} #${t.marks[1].rank} (${t.marks[1].value}) of ${t.count}`}>
+              {t.ticks.map((x, i) => <i key={i} className="ss-tick" style={{ left: `${(x * 100).toFixed(2)}%` }} />)}
+              {t.marks.map((m, i) => (
+                <span key={i} className={i === 0 ? "ss-mark a" : "ss-mark b"} style={{ left: `${(m.at * 100).toFixed(2)}%` }} data-edge={m.at > 0.8 ? "end" : m.at < 0.2 ? "start" : undefined}>
+                  <span className="ss-mark-label">#{m.rank} · {m.value}</span>
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="story-strip-more"><Link href={`/themes/${strip.theme.id}`}>Read the series: {strip.theme.title} →</Link></p>
+    </section>
   );
 }

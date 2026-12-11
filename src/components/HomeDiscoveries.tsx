@@ -7,6 +7,9 @@ import { rankingHistoryStory, supportsHistory } from "@/lib/ranking-history";
 import { featuredCrossInsights } from "@/lib/cross-insights";
 import { poolCrossInsights } from "@/components/CrossInsights";
 import { FigureMark } from "@/components/FigureMark";
+import { HistoryChart, InsightChart, RankScatter } from "@/components/FindingCharts";
+import { measureLabel } from "@/lib/cross-insights";
+import type { ReactNode } from "react";
 
 type Pick = { ranking: Ranking; insight: Insight };
 
@@ -38,13 +41,17 @@ function varied(candidates: Pick[], limit: number, strict = false): Pick[] {
   return out;
 }
 
-function FindingList({ rows, period }: { rows: Pick[]; period: (r: Pick) => string }) {
+/** One finding per row: its key number, the sentence, and under it the small chart of what the sentence compares. */
+function FindingList({ rows, period, chart }: { rows: Pick[]; period: (r: Pick) => string; chart: (r: Pick) => ReactNode }) {
   return (
     <ol className="home-finding-list">
       {rows.map((x) => (
         <li key={x.ranking.id}>
           {x.insight.figure && <FigureMark className="home-finding-figure" figure={x.insight.figure} />}
-          <span><Link href={`/ranking/${x.ranking.id}`}>{x.insight.text}</Link><span className="muted"> · {x.ranking.short ?? x.ranking.title}, {period(x)}</span></span>
+          <span className="home-finding-body">
+            <span><Link href={`/ranking/${x.ranking.id}`}>{x.insight.text}</Link><span className="muted"> · {x.ranking.short ?? x.ranking.title}, {period(x)}</span></span>
+            {chart(x)}
+          </span>
         </li>
       ))}
     </ol>
@@ -70,7 +77,7 @@ export function LatestDiscoveries({ rankings }: { rankings: Ranking[] }) {
     <section className="home-findings" aria-labelledby="home-discoveries-title">
       <div className="reading-guides-heading columns-heading"><h2 id="home-discoveries-title">Inside the newest rankings</h2><Link href="/latest">Latest rankings →</Link></div>
       <p className="muted">One fact from each of the newest rankings that its headline does not already say, each a different kind of comparison.</p>
-      <FindingList rows={rows} period={(x) => String(x.ranking.asOf ?? x.ranking.year)} />
+      <FindingList rows={rows} period={(x) => String(x.ranking.asOf ?? x.ranking.year)} chart={(x) => <InsightChart insight={x.insight} ranking={x.ranking} />} />
     </section>
   );
 }
@@ -80,13 +87,17 @@ export async function HistoricalChanges({ rankings }: { rankings: Ranking[] }) {
   const pool = rankings.filter((r) => isPopularRanking(r.id) && supportsHistory(r)).slice(0, 12);
   const stories = await Promise.all(pool.map(async (ranking) => ({ ranking, story: await rankingHistoryStory(ranking) })));
   const span = new Map(stories.map((x) => [x.ranking.id, x.story ? `${x.story.from}–${x.story.to}` : ""]));
+  const byId = new Map(stories.map((x) => [x.ranking.id, x.story]));
   const rows = varied(stories.flatMap(({ ranking, story }) => (story?.insights ?? []).slice(0, 3).map((insight) => ({ ranking, insight }))), 4);
   if (rows.length < 2) return null;
   return (
     <section className="home-findings" aria-labelledby="home-history-title">
       <div className="reading-guides-heading columns-heading"><h2 id="home-history-title">Historical changes</h2></div>
       <p className="muted">How positions and values moved over the source’s own annual series, compared on the same countries in every year.</p>
-      <FindingList rows={rows} period={(x) => span.get(x.ranking.id) ?? ""} />
+      <FindingList rows={rows} period={(x) => span.get(x.ranking.id) ?? ""} chart={(x) => {
+        const story = byId.get(x.ranking.id);
+        return story ? <HistoryChart insight={x.insight} lines={story.lines} years={story.years} ranking={x.ranking} /> : null;
+      }} />
     </section>
   );
 }
@@ -103,7 +114,12 @@ export function UnexpectedRankings({ rankings }: { rankings: Ranking[] }) {
         {picks.map((x) => (
           <li key={`${x.a.id}-${x.b.id}`}>
             <FigureMark className="home-finding-figure" figure={{ value: `#${x.metrics.rb}`, caption: "", label: `expected ~#${x.metrics.expected}` }} />
-            <span>{x.text}. <span className="muted"><Link href={`/ranking/${x.a.id}`}>{x.a.short ?? x.a.title}</Link> ({x.periods[0]}) · <Link href={`/ranking/${x.b.id}`}>{x.b.short ?? x.b.title}</Link> ({x.periods[1]})</span></span>
+            <span className="home-finding-body">
+              <span>{x.text}. <span className="muted"><Link href={`/ranking/${x.a.id}`}>{x.a.short ?? x.a.title}</Link> ({x.periods[0]}) · <Link href={`/ranking/${x.b.id}`}>{x.b.short ?? x.b.title}</Link> ({x.periods[1]})</span></span>
+              {x.metrics.ra !== undefined && x.metrics.rb !== undefined && x.metrics.expected !== undefined &&
+                <RankScatter points={x.points} n={x.metrics.n} rho={x.metrics.rho} xLabel={measureLabel(x.a)} yLabel={measureLabel(x.b)}
+                  breaker={{ name: x.focus[0], ra: x.metrics.ra, rb: x.metrics.rb, expected: x.metrics.expected }} />}
+            </span>
           </li>
         ))}
       </ol>

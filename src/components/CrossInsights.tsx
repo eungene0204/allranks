@@ -5,6 +5,7 @@ import { isPopularRanking } from "@/lib/home-rankings";
 import { THEMES } from "@/lib/themes";
 import { RANK_PAIRS } from "@/lib/rank-pair-list";
 import { countryInfo } from "@/lib/data";
+import { RankScatter } from "@/components/FindingCharts";
 
 /** The editorial pool cross-dataset findings are drawn from: popular, theme and curated-pair rankings (world lists only). */
 export function crossInsightPool(rankings: Ranking[]) {
@@ -21,21 +22,6 @@ export function poolCrossInsights(rankings: Ranking[]) {
   return cached.all;
 }
 
-/** Countries above/below the shared median on each measure, as a 2×2 grid (the "clusters" behind an association). */
-function Quadrants({ x }: { x: CrossInsight }) {
-  const q = x.quadrants, total = q.highHigh + q.highLow + q.lowHigh + q.lowLow;
-  const cell = (k: keyof typeof q, label: string) => {
-    const strong = (x.metrics.rho > 0 ? ["highHigh", "lowLow"] : ["highLow", "lowHigh"]).includes(k);
-    return <span className={`xq-cell${strong ? " on" : ""}`}><b>{q[k]}</b> {label}</span>;
-  };
-  return (
-    <div className="xq" role="img" aria-label={`${total} countries split at the median of each measure: ${q.highHigh} high on both, ${q.lowLow} low on both, ${q.highLow + q.lowHigh} high on one and low on the other.`}>
-      {cell("highHigh", "high · high")}{cell("highLow", "high · low")}{cell("lowHigh", "low · high")}{cell("lowLow", "low · low")}
-      <span className="xq-cap">Countries above or below the middle of each list: first word {measureLabel(x.a)}, second {measureLabel(x.b)}.</span>
-    </div>
-  );
-}
-
 export default function CrossInsights({ rankings, limit = 3 }: { rankings: Ranking[]; limit?: number }) {
   const picks = featuredCrossInsights(poolCrossInsights(rankings), limit, "association");
   if (!picks.length) return null;
@@ -49,7 +35,7 @@ export default function CrossInsights({ rankings, limit = 3 }: { rankings: Ranki
         {picks.map((x) => (
           <li key={`${x.kind}-${x.a.id}-${x.b.id}`}>
             <p className="cross-insight-text">{x.text}.</p>
-            <Quadrants x={x} />
+            <RankScatter points={x.points} n={x.metrics.n} rho={x.metrics.rho} xLabel={measureLabel(x.a)} yLabel={measureLabel(x.b)} />
             <p className="cross-insight-meta">
               <Link href={`/ranking/${x.a.id}`}>{x.a.title}</Link> ({x.periods[0]}) · <Link href={`/ranking/${x.b.id}`}>{x.b.title}</Link> ({x.periods[1]})
             </p>
