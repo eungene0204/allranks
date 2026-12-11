@@ -105,7 +105,7 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
   return <div className="ranking-share" aria-label="Share this ranking">
     <div className="ranking-share-row">
       <button type="button" title="Opens X with the text and link; the infographic poster is attached (phones) or copied to paste (desktop)"
-        onPointerEnter={() => void loadImage().catch(() => {})} onFocus={() => void loadImage().catch(() => {})} onClick={postOnX}>Post on X + image</button>
+        onPointerEnter={() => void loadImage().catch(() => {})} onFocus={() => void loadImage().catch(() => {})} onClick={postOnX}>Post on X</button>
       <button type="button" onClick={() => copy(url, "Link copied.")}>Copy link</button>
       {summary && <button type="button" title="Headline, top 5, period, source and link as plain text" onClick={() => copy(summary, "Summary copied.")}>Copy summary</button>}
       {citation && <button type="button" title="Dataset citation with today’s access date" onClick={() => copy(`${citation} (accessed ${new Date().toISOString().slice(0, 10)})`, "Citation copied.")}>Cite</button>}
