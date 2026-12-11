@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getCategory } from "@/lib/categories";
 import type { PublishedChart } from "@/lib/charts";
-import { columnDateLabel } from "@/lib/columns";
+import { columnDateLabel, columnPath, type Column } from "@/lib/columns";
+import type { FeaturedStory } from "@/lib/featured-story";
 import type { RankingCardData } from "@/lib/types";
 
 // The home page's front: a publisher's layout (three columns — latest, today's feature, popular — then a series band and a
@@ -101,5 +102,43 @@ export function FrontFeature({ chart }: { chart: PublishedChart }) {
         <span key={f}>{i > 0 && " · "}<a href={`${chart.card(f)}&download=1`} download>{f}</a></span>
       ))}</p>
     </article>
+  );
+}
+
+/**
+ * The featured story (src/lib/featured-story.ts): a theme series led by its most striking share, drawn as one wide bar —
+ * the leader against everyone else — with the theme's question as the headline and its leader flip as the turn.
+ */
+export function FrontFeaturedStory({ story: s }: { story: FeaturedStory }) {
+  const pct = Math.round(s.share * 100);
+  return (
+    <section className="featured-story" aria-labelledby="featured-story-title">
+      <p className="featured-kicker">Featured story · Theme series</p>
+      <h2 id="featured-story-title"><Link href={`/themes/${s.theme.id}`}>{s.theme.question}</Link></h2>
+      <div className="featured-bar" role="img" aria-label={`${s.leader.name} ${pct}%, all others ${100 - pct}%`}>
+        <span className="featured-bar-lead" style={{ flexBasis: `${pct}%` }}>{s.leader.flag} {s.leader.name} · {pct}%</span>
+        <span className="featured-bar-rest">{pct <= 85 ? `Others · ${100 - pct}%` : ""}</span>
+      </div>
+      <p className="featured-text">{s.text}. <Link href={`/ranking/${s.ranking.id}`} prefetch={false}>{s.ranking.title}, {s.ranking.asOf ?? s.ranking.year} →</Link></p>
+      {s.turn && <p className="featured-turn">{s.turn}</p>}
+      <p className="featured-more"><Link href={`/themes/${s.theme.id}`}>{s.chapters} rankings tell the story of {s.theme.title.split(":")[0].toLowerCase().replace(/^ai\b/, "AI")} → Read the series</Link></p>
+    </section>
+  );
+}
+
+/** "Visual essays & columns": the newest columns as cards, each with the poster of the ranking it analyses. */
+export function FrontColumns({ columns }: { columns: { column: Column; poster?: string; category?: string }[] }) {
+  return (
+    <ol className="front-columns">{columns.map(({ column: c, poster, category }) => <li key={c.id}>
+      <Link href={columnPath(c.id)}>
+        {poster && <span className="front-img" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- infographic PNG drawn per ranking, CDN-cached */}
+          <img src={poster} alt="" width={960} height={576} loading="lazy" decoding="async" />
+        </span>}
+        <p className="front-kicker">{category && <span>{category}</span>}<time dateTime={c.publishedOn}>{columnDateLabel(c.publishedOn)}</time></p>
+        <h3>{c.title}</h3>
+        <p className="front-dek">{c.summary}</p>
+      </Link>
+    </li>)}</ol>
   );
 }

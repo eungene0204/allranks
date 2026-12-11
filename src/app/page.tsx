@@ -3,9 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(HOME_TITLE, "World rankings drawn as maps, charts and data stories — GDP, happiness, universities, prices and more, each traced to its original source and reference year.", "/");
 
-import { columnDateLabel, columnPath, publishedColumns } from "@/lib/columns";
+import { publishedColumns } from "@/lib/columns";
 import RankingCard from "@/components/RankingCard";
-import { FrontFeature, FrontLabel, FrontLead, FrontRow, FrontTile } from "@/components/HomeFront";
+import { FrontColumns, FrontFeature, FrontFeaturedStory, FrontLabel, FrontLead, FrontRow, FrontTile } from "@/components/HomeFront";
+import { featuredStory } from "@/lib/featured-story";
+import { anyPosterUrl } from "@/lib/poster-spec";
+import { getCategory } from "@/lib/categories";
 import { publishedCharts } from "@/lib/charts";
 import FooterFaq from "@/components/FooterFaq";
 import ReadingGuideCards from "@/components/ReadingGuideCards";
@@ -21,7 +24,7 @@ const countryAliases = new Map((countryList as { code: string; code3?: string; o
 import CrossInsights from "@/components/CrossInsights";
 import { HistoricalChanges, LatestDiscoveries, UnexpectedRankings } from "@/components/HomeDiscoveries";
 import { Suspense } from "react";
-import { allRankings, countrySummaries } from "@/lib/data";
+import { allRankings, countrySummaries, getRanking } from "@/lib/data";
 import { allLatestRankings, isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
 import { toRankingCard, toRankingCards } from "@/lib/ranking-card";
@@ -45,7 +48,12 @@ export default function HomePage() {
   const popularCards = toRankingCards(popularRankings.filter((r) => !shown.has(r.id) && !keyIds.has(r.id)).slice(0, 6));
   for (const r of popularCards) shown.add(r.id);
   const feed = toRankingCards(allLatestRankings(rankings).filter((r) => !shown.has(r.id)).slice(0, 8));
-  const columns = publishedColumns().slice(0, 3);
+  // Columns lead the page after the featured story and today's chart: the analysis, not the directory, comes first.
+  const columns = publishedColumns().slice(0, 3).map((column) => {
+    const r = getRanking(column.rankingIds[0] ?? "");
+    return { column, poster: r ? anyPosterUrl(r, undefined, true) : undefined, category: r ? getCategory(r.category)?.name : undefined };
+  });
+  const featured = featuredStory();
   return (
     <>
       {/* A publisher's front page: no big hero, the stories start at the top. The H1 keeps the page's claim and the counts. */}
@@ -54,30 +62,26 @@ export default function HomePage() {
         <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, drawn as maps, charts and stories — each traced to its original source and reference year.</p>
       </section>
 
-      {/* Two parts: today's chart as the lead with two more stories under it, and a numbered "Latest" index beside it;
-          the popular rankings run underneath as a strip of tiles. */}
-      <section className="front" aria-label="Front page">
-        <div className="front-main" aria-labelledby="home-daily-chart-title">
-          <FrontLabel id="home-daily-chart-title" title="Today’s chart" href="/charts" more="All daily charts" />
-          {today ? <FrontFeature chart={today} /> : latestCards[6] && <FrontLead r={latestCards[6]} />}
-          <ol className="front-list">{latestCards.slice(today ? 6 : 7, 9).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
-        </div>
-        <div className="front-latest" aria-labelledby="home-latest-title">
-          <FrontLabel id="home-latest-title" title="Latest" href="/latest" />
-          <ol className="front-list front-index">{latestCards.slice(0, 6).map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
-        </div>
-      </section>
+      {/* Information hierarchy: featured story → today's visual discovery → visual essays & columns → themes → latest &
+          popular rankings. Stories first; the directory of rankings comes after them. */}
+      {featured && <FrontFeaturedStory story={featured} />}
 
-      <section className="popular-strip" aria-labelledby="home-popular-title">
-        <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
-        <ol className="tile-grid">{popularCards.map((r, i) => <FrontTile key={r.id} r={r} n={i + 1} />)}</ol>
+      <section className="front front-today" aria-labelledby="home-daily-chart-title">
+        <div className="front-main">
+          <FrontLabel id="home-daily-chart-title" title="Today’s visual discovery" href="/charts" more="All daily charts" />
+          {today ? <FrontFeature chart={today} /> : latestCards[6] && <FrontLead r={latestCards[6]} />}
+        </div>
+        {columns.length > 0 && <div className="front-essays" aria-labelledby="home-columns-title">
+          <FrontLabel id="home-columns-title" title="Visual essays & columns" href="/columns" more="All columns" />
+          <FrontColumns columns={columns} />
+        </div>}
       </section>
 
       {/* The series band: theme reports, read across several rankings. */}
       <section className="theme-band" aria-labelledby="home-themes-title">
         <div className="theme-band-inner">
           <div className="theme-band-intro">
-            <h2 id="home-themes-title">Theme series</h2>
+            <h2 id="home-themes-title">Explore by theme</h2>
             <p>Several rankings read together, each answering one question.</p>
             <Link className="theme-band-link" href="/themes">All themes →</Link>
           </div>
@@ -92,6 +96,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Latest & popular rankings: the numbered latest index beside the newest stories, then the popular tiles. */}
+      <section className="front front-rankings" aria-label="Latest and popular rankings">
+        <div className="front-main" aria-labelledby="home-latest-more-title">
+          <FrontLabel id="home-latest-more-title" title="Latest & popular rankings" href="/latest" more="All latest" />
+          <ol className="front-list">{latestCards.slice(today ? 6 : 7, 9).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
+        </div>
+        <div className="front-latest" aria-labelledby="home-latest-title">
+          <FrontLabel id="home-latest-title" title="Latest" href="/latest" />
+          <ol className="front-list front-index">{latestCards.slice(0, 6).map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
+        </div>
+      </section>
+
+      <section className="popular-strip" aria-labelledby="home-popular-title">
+        <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
+        <ol className="tile-grid">{popularCards.map((r, i) => <FrontTile key={r.id} r={r} n={i + 1} />)}</ol>
+      </section>
+
       {/* More rankings with a sidebar: follow, key rankings and the newest columns. */}
       <div className="more-feed">
         <section className="more-main" aria-labelledby="home-more-title">
@@ -99,7 +120,7 @@ export default function HomePage() {
           <div className="cards ranking-rows">{feed.map((r) => <RankingCard key={r.id} ranking={r} />)}</div>
           <div className="more-rankings"><Link className="more-rankings-link" href="/latest">More rankings</Link></div>
         </section>
-        <aside className="more-side" aria-label="Follow, key rankings and columns">
+        <aside className="more-side" aria-label="Follow and key rankings">
           <FollowBlock compact />
           <section className="home-key-rankings" aria-labelledby="home-key-title">
             <FrontLabel id="home-key-title" title="Key rankings" href="/popular" />
@@ -120,13 +141,6 @@ export default function HomePage() {
               })}
             </ol>
           </section>
-          {columns.length > 0 && <section className="side-columns" aria-labelledby="home-columns-title">
-            <FrontLabel id="home-columns-title" title="Columns" href="/columns" />
-            <ol>{columns.map((c) => <li key={c.id}><Link href={columnPath(c.id)}>
-              <time dateTime={c.publishedOn}>{columnDateLabel(c.publishedOn)}</time>
-              <strong>{c.title}</strong>
-            </Link></li>)}</ol>
-          </section>}
         </aside>
       </div>
 

@@ -15,6 +15,7 @@ import { recommendedRankings } from "../src/lib/recommended-rankings.ts";
 import { crossInsights } from "../src/lib/cross-insights.ts";
 import { isPopularRanking } from "../src/lib/home-rankings.ts";
 import { THEMES } from "../src/lib/themes.ts";
+import { themeLeaderFlip } from "../src/lib/theme-story.ts";
 import { RANK_PAIRS } from "../src/lib/rank-pair-list.ts";
 import { narrativeEdges, nextQuestions } from "../src/lib/narrative-graph.ts";
 import { moverLabels } from "../src/lib/mover-labels.ts";
@@ -355,6 +356,25 @@ for (const r of rankings) {
   console.log(`Headline frames (top 5 of ${tally.size} across ${headlines.length} headlines): ${top.map(([f, k]) => `"${f}…" ${k}`).join("; ")}`);
   const low = rankings.filter((r) => classifySemantics(r).confidence < LOW_CONFIDENCE).length;
   console.log(`Semantic classification: ${rankings.length - low} confident, ${low} low-confidence (neutral wording).`);
+}
+// Theme leader flips (src/lib/theme-story.ts): recount both tables from the raw items. X must be the sole maximum of A and Y of
+// B, each in the other's top 3, and the printed multiple must be Y's value over X's in B.
+for (const t of THEMES) {
+  const rs = t.rankingIds.map((id) => rankings.find((r) => r.id === id)).filter((r): r is Ranking => Boolean(r));
+  const f = themeLeaderFlip(rs);
+  if (!f) continue;
+  const val = (r: Ranking, code: string) => r.items.find((i) => i.country === code)?.value ?? NaN;
+  const top3 = (r: Ranking) => [...r.items].sort((p, q) => q.value - p.value).slice(0, 3).map((i) => i.country);
+  const maxOf = (r: Ranking) => Math.max(...r.items.map((i) => i.value));
+  const xa = val(f.a, f.x.code), ya = val(f.a, f.y.code), xb = val(f.b, f.x.code), yb = val(f.b, f.y.code);
+  const solo = (r: Ranking, v: number) => v === maxOf(r) && r.items.filter((i) => i.value === v).length === 1;
+  if (!solo(f.a, xa) || !solo(f.b, yb)) failures.push(`theme ${t.id}: flip leaders are not the sole #1 of ${f.a.id} / ${f.b.id}`);
+  if (!top3(f.a).includes(f.y.code) || !top3(f.b).includes(f.x.code)) failures.push(`theme ${t.id}: flip rivals are not in each other's top 3`);
+  const m = yb / xb;
+  const shown = Number(f.figure.replace(/[×,]/g, ""));
+  if (Math.abs(shown - (m >= 10 ? Math.round(m) : Math.round(m * 10) / 10)) > 1e-9) failures.push(`theme ${t.id}: flip figure ${f.figure} != ${m.toFixed(2)}`);
+  if (!(xa > ya && yb > xb && m >= xa / ya)) failures.push(`theme ${t.id}: flip order is wrong`);
+  console.log(`Theme flip ${t.id}: ${f.a.id} → ${f.b.id}, ${f.figure}`);
 }
 console.log(`Insight check: ${checked} findings across ${rankings.length} public rankings; ${failures.length} errors.`);
 if (failures.length) { console.error(failures.slice(0, 50).join("\n")); process.exitCode = 1; }

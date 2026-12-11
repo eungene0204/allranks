@@ -1,3 +1,11 @@
+2026-12-11: 홈이 여전히 랭킹 디렉터리처럼 읽힌다는 리뷰를 반영해 홈 위계를 Featured story(테마의 1위 점유율 막대, 날마다 순환) → 오늘의 차트 + 컬럼(포스터 카드, 상단 노출) → 테마 → 최신·인기 랭킹으로 바꿨다(FR-166). 오늘은 AI 인프라("United States · 77%", "Yet China leads on AI supercomputers: 188 to 105").
+
+2026-12-11: 테마 시리즈는 개별 랭킹 카드보다 여러 데이터셋을 결합한 시각화에 집중한다는 방향에 따라, 테마 페이지에 국가 × 챕터 순위 행렬(6개 테마 모두)과 Read together 산점도(혁신·고령화, pattern-breaker 강조)를 넣고 챕터 카드는 한 줄 목록으로 줄였다(FR-165). 남은 과제: 관계가 없는 테마(AI·자산·에너지)는 행렬과 1위 역전만 있으므로, 에너지 믹스 누적 막대처럼 테마 전용 결합 차트를 검토한다.
+
+2026-12-11: 테마 페이지의 챕터가 개별 랭킹 요약 나열에 그친다는 리뷰를 반영해, 두 랭킹을 결합한 "Two measures, two leaders" 이야기를 테마 소개 아래에 넣었다(FR-164). AI 인프라는 슈퍼컴퓨터 수(중국 188 > 미국 105)와 연산 능력(미국이 8.6배), 무역은 수입(미국)과 수출(중국 1.7배)로 1위가 뒤바뀐다. 나머지 4개 테마는 조건을 만족하는 쌍이 없어 표시하지 않는다.
+
+2026-12-11: 랭킹 페이지가 다시 정형화된다는 리뷰(GDP·AI 투자 페이지가 같은 분석 순서를 반복)를 반영해 적응형 서사를 넣었다(FR-163). 분석마다 역할과 강도를 계산해 가장 강한 발견 → 증거 → 반전 → 다음 질문으로 고르고, 약한 분석은 접는다. 표본 30개 랭킹에서 본문 분석 수가 0~4개, 첫 섹션이 랭킹마다 달라졌다.
+
 2026-12-10: 외부 리뷰(제목·문장·출처·커버리지·홈 밀도) 반영. ① 코소보 매핑 버그: 세계은행 `XKX`가 `countries.json`의 `UNK`와 맞지 않아 세계 랭킹에서 빠지던 것을 `scripts/lib/countries.mts`의 code3 별칭으로 고치고, 같은 연도 값만 448개 랭킹에 한 줄씩 넣었다(세계 랭킹 등장 7 → 455). 대만(38개)은 세계은행이 싣지 않는 출처 한계라 버그가 아니다. ② 공동 1위 헤드라인이 측정값을 밝히고("3 of 90 countries, Costa Rica, Ethiopia and Paraguay, tie for the highest renewable share of electricity, at 100%"), Key Takeaways가 "the United States has the most billionaires"처럼 관사·측정 명사·동점을 반영한다. ③ Wikipedia 경유 출처는 원출판사를 먼저 링크하고 "rows compiled from Wikipedia’s table"을 밝힌다. 랭킹 상세에 "By AllRanks Data Desk · Updated" 바이라인과 JSON-LD `author`·`dateModified`. ④ 지구본 국가 236개 숨김 텍스트를 `aria-label`로 옮겨 홈 본문이 국가 목록으로 읽히지 않게 했다. ⑤ `NEXT_PUBLIC_NEWSLETTER_URL`을 설정하면 Follow 블록에 이메일 구독 폼이 나온다(제공자 미정).
 
 2026-12-10: 랭킹 상세 맨 위(H1 바로 아래)에 인포그래픽 포스터를 둔다. 넓은 화면은 가로형 1200×720을 본문 폭 전체로, 640px 이하는 세로형 1080×1350으로 보여 준다(FR-158). 가로형 비스웜에서 중앙값 라벨이 최솟값·최댓값 라벨과 겹치면 한 줄 아래로 내리고 `POSTER_STYLE`을 10으로 올렸다. 해설 노트 17개를 추가해 76개가 됐다(FR-157): 원출처가 막힌 OECD·IEA·ILO는 공식 PDF·보도자료, Forbes·QS는 Wikipedia 요약으로 확인했다. 인터넷 속도는 Ookla 원페이지(2026-10), 방문 많은 웹사이트는 Similarweb 원페이지(2026-11)를 1순위로 읽고 Wikipedia는 대체 경로로 둔다. 인플레이션은 IMF WEO(2026-10, 실측값만)로 바꿔 World Bank에 2025년 값이 없던 미국·아르헨티나·베네수엘라·수단·짐바브웨 등이 들어왔다(168 → 185개국). TOP500 국가별 시스템 수를 2026-11 목록으로 갱신했고, 룩셈부르크 태양광·풍력 비중이 같은 것은 원자료의 0.01 TWh 반올림 때문으로 확인했다.
@@ -135,6 +143,8 @@
 
 ## 4. 백로그
 
+- 테마 교차 시각화 후속(FR-164~165): Read together 관계가 없는 테마(AI 인프라·자산과 생활비·에너지 전환)에 테마 전용 결합 차트 검토(예: 국가별 전력원 구성 누적 막대, GDP 1인당 시장환율 vs PPP 덤벨). 1위 역전은 현재 AI·무역 2개 테마만 조건 충족. 순위 행렬의 행을 지역·패턴별로 묶는 정렬.
+
 - 외부 리뷰 후속(2026-12-10): 이메일 뉴스레터 제공자 선택(Buttondown·Beehiiv 등) 후 `NEXT_PUBLIC_NEWSLETTER_URL` 설정과 주간 발송 운영. Wikipedia 경유 236개 랭킹 중 조회가 많은 것부터 원출판사 자료로 직접 수집(억만장자=Forbes 등). 대만은 세계은행 지표에 없으므로 대만 통계청·IMF 등 대체 출처 검토. 헤드라인을 시계열 변화("since 2015") 중심으로 쓰는 범위를 스냅샷 랭킹까지 넓히는 일, 랭킹별 수작업 대표 포스터.
 
 - 해설 "왜" 노트(FR-157, 수작업): 76개 완료. 인기 20, 테마 14, 카테고리 대표 5, fdi·경상수지·맥주, LiveBench 16, 2026-12-10 추가 17개(billionaires, nobel-laureates, math-scores, qs-universities, internet-speed-fixed·mobile, big-mac, top-websites, inflation, unemployment, remittances·remittances-gdp·remittances-paid, ev-market-share, forest-area-total, gun-homicide-rate·count). 남은 보류: fdi-inflows·fdi-outflows 테마 노트 보강(UNCTAD PDF 본문 추출 실패). 근거가 Wikipedia 요약뿐인 billionaires·qs-universities는 원출처 접근이 열리면 원문으로 다시 확인한다. 다음 단계는 인기 외 랭킹(테마·카테고리 대표) 확대와 시계열 랭킹의 "Who Is Rising?" 섹션.
@@ -221,6 +231,10 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-11 | 홈 정보 위계(FR-166): Featured story(`src/lib/featured-story.ts`), Today’s visual discovery 옆 Visual essays & columns(포스터 카드), Explore by theme, Latest & popular rankings 순서로 재배치, 사이드바 컬럼 목록 제거 |
+| 2026-12-11 | 테마 교차 시각화(FR-165): 국가 × 챕터 순위 행렬, Read together 산점도(`ScatterPlot`, pattern-breaker 강조), 챕터 카드 → 한 줄 목록, 페이지 순서를 결합 시각화 우선으로 |
+| 2026-12-11 | 테마 교차 이야기(`src/lib/theme-story.ts`, FR-164): 같은 테마의 두 랭킹에서 1위가 뒤바뀌는 두 경쟁국을 막대 두 쌍·질문·배수 결론으로 표시(AI 인프라 8.6×, 무역 1.7×), `insights-check` 재계산 검사 추가 |
+| 2026-12-11 | 적응형 서사(`src/lib/story-plan.ts`): 분석 섹션을 고정 순서로 모두 보이던 것을 랭킹마다 주 발견 → 증거 → 반전("The twist") → Next questions로 고르고 배열, 약한 분석은 "More from the numbers"로 접고 지표 정의는 Sources & methodology로 이동(FR-163) |
 | 2026-12-11 | 자정 작업(Claude Code 폴백): Eurostat 2025 주거비 과부담률·청년 NEET률 랭킹 2개(`eu-housing-cost-overburden-2025`, `eu-neet-rate-15-29-2025`), 12-11 컬럼 2편, Daily Chart(`military-spending`)를 검증 후 게시. EU 랭킹 수 17 → 19. |
 | 2026-12-10 | 외부 리뷰 반영: 코소보 `XKX` 매핑 수정(세계 랭킹 7 → 455), 공동 1위 헤드라인·Key Takeaways 문장 개선, Wikipedia 경유 출처의 원출판사 표기, 랭킹 바이라인·JSON-LD author, 지구본 숨김 국가 텍스트 제거, 선택적 뉴스레터 폼 |
 | 2026-12-10 | 랭킹 상세 맨 위 포스터(가로형 데스크톱·세로형 모바일, FR-158), 해설 노트 17개 추가(76개), 인터넷 속도(Ookla)·방문 웹사이트(Similarweb)를 원페이지 우선으로, 인플레이션을 IMF WEO로 전환(185개국), TOP500 국가별 2026-11 갱신, 비스웜 중앙값 라벨 겹침 수정(`POSTER_STYLE` 10) |

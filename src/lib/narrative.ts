@@ -1,8 +1,11 @@
 import "server-only";
 import { allRankings, countryInfo, getRanking } from "./data";
 import { rankingExplainer, type ExplainerSection } from "./explainer";
-import { explainerNotes } from "./explainer-notes";
-import { rankingEntity } from "./entity";
+import { explainerNotes, type ExplainerNote } from "./explainer-notes";
+import { isCountryList, rankingEntity } from "./entity";
+import { allowsMultiple, profileRanking } from "./insight-engine";
+import { planStory, type Beat, type BeatRole } from "./story-plan";
+import { pickViz } from "./viz";
 import { rankingGlance } from "./glance";
 import { narrativeEdges, nextQuestions, type NarrativeEdge } from "./narrative-graph";
 import { rankingDivergences, type Divergence } from "./rank-pairs";
@@ -11,17 +14,28 @@ import { keyTakeawayPoints } from "./takeaways";
 import { rankingTiers, type TierProfile } from "./tiers";
 import type { Ranking } from "./types";
 
-// The ranking page as one argument: Hook → Context → Discovery → Contrast → Revelation → Resolution → Next question.
-// This module decides which stages have something to say and writes the bridge between consecutive stages from the same
+// The ranking page as one argument: main finding → evidence → twist → next questions, in an order and length that follow the
+// data (src/lib/story-plan.ts). This module turns every analysis that has something to say into a scored beat, plans the story,
+// and writes the bridge before a chart section from the same
 // computed facts the sections print (src/lib/glance.ts, insight-engine.ts, tiers.ts, rank-pairs.ts). A bridge says why the
 // next section follows; it never adds a cause or a number the sections do not show. A stage with no data gets no bridge.
 
+/** One analysis on the page: a computed or reviewed explainer section, or one of the chart sections (top vs bottom, another
+ * measure, what stands out, regional context). `takeaway` is the sentence Key Takeaways may use for it. */
+export type StoryBeat = Beat & { section?: ExplainerSection; takeaway?: string };
+
 export type NarrativeArc = {
   bridges: { context?: string; discovery?: string; contrast?: string; revelation?: string; explore?: string };
-  /** "Key Takeaways": up to three findings, one per stage that found something, then the explainer's hidden findings. */
+  /** "Key Takeaways": up to three findings in story order (headline, main finding, twist, evidence). */
   takeaways: string[];
-  /** The article under Key Takeaways: computed sections (src/lib/explainer.ts) with reviewed context notes merged in. */
-  explainer: ExplainerSection[];
+  /** The story after Key Takeaways (src/lib/story-plan.ts): the main finding, then its evidence, with reviewed notes placed in. */
+  story: StoryBeat[];
+  /** The result that cuts against the obvious reading, told last before the next questions. */
+  twist?: StoryBeat;
+  /** Analyses too weak for the story, strongest first: shown folded. */
+  more: StoryBeat[];
+  /** "What this measure shows — and what it doesn't": a definition, shown with the methodology. */
+  reading?: ExplainerSection;
   /** Sentences already on the page in Key Takeaways, for sections that must not repeat them. */
   shown: string[];
   next: NarrativeEdge[];
@@ -47,19 +61,24 @@ function reversal(d: Divergence | undefined): string {
   return `The order changes on another measure (${d.other.title}): ${x.name} is #${x.here} here and #${x.there} there`;
 }
 
-/** Reviewed notes go where their `position` says, relative to the computed sections' headings. */
-function withNotes(r: Ranking, sections: ExplainerSection[]): ExplainerSection[] {
-  const notes = explainerNotes(r.id);
-  const replaced = new Set(notes.flatMap((n) => n.replaces ?? []));
-  const out = sections.filter((s) => !replaced.has(s.heading));
-  for (const note of notes) {
-    const { position = "first", replaces: _replaces, ...section } = note;
-    const geo = out.findIndex((s) => /\b(Holds|Has|Dominates)\b.*\b(Top|First) \d+$|Spread Across Regions/.test(s.heading));
-    const at = position === "before-reading" ? out.findIndex((s) => s.heading.startsWith("What This Measure Shows"))
-      : position === "after-geography" ? (geo >= 0 ? geo + 1 : 0) : 0;
-    out.splice(at < 0 ? out.length : at, 0, section);
-  }
-  return out;
+const GEOGRAPHY = /\b(Holds|Has|Dominates)\b.*\b(Top|First) \d+$|Spread Across Regions/;
+const OTHER_MEASURE = "Does Another Measure Agree?";
+
+/** The regional box plot under "In context": world country lists of numbers, unless the hero chart already shows regions. */
+export function supportsStoryContext(r: Ranking): boolean {
+  const p = profileRanking(r);
+  const numeric = (p.kind === "quantity" || p.kind === "level") && p.n >= 5 && p.distinct > 2;
+  return numeric && isCountryList(r) && p.n >= 30 && !["strip", "regions", "dots"].includes(pickViz(r) ?? "");
+}
+
+/** Strength of the top-vs-bottom contrast: how many times apart the two medians are, when a multiple reads sensibly. */
+function tierScore(r: Ranking, t: TierProfile): number {
+  const hi = Math.max(t.top.median, t.bottom.median), lo = Math.min(t.top.median, t.bottom.median);
+  const ratio = lo > 0 ? hi / lo : 0;
+  // Some gap between the two ends is in every table, and a huge one is expected for totals (big countries against small), so
+  // this beat rarely leads: it earns a place by an exceptional multiple or a clear regional split.
+  const base = allowsMultiple(r) && ratio >= 1.5 ? 0.2 + Math.log10(ratio) / 4 : 0.35;
+  return Math.min(0.7, base + (t.geography ? 0.05 : 0));
 }
 
 export function rankingNarrative(r: Ranking): NarrativeArc {
@@ -71,22 +90,68 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   const divergences = rankingDivergences(r, getRanking);
   const bridges: NarrativeArc["bridges"] = {};
   if (glance) bridges.context = `${glance.leader.name} is first at ${glance.leader.value}. A single number has no scale of its own; the middle of the list gives it one.`;
-
   const reveal = divergences.map(revelationBridge).find(Boolean);
   if (reveal) bridges.revelation = reveal;
   bridges.explore = `That is what the ${r.items.length} rows say. The tools below let you check it: find any ${e.one}, compare two side by side, or read the full table.`;
 
-  // Key Takeaways: one sentence per stage that found something, in story order, never the same sentence twice.
-  const parts = [story.text !== r.title ? story.text : "", found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
-  const explainer = withNotes(r, rankingExplainer(r, countryInfo, { tiers, divergences, lookup: getRanking }));
+  // Computed sections, minus those a reviewed note replaces; the slope chart below tells the other-measure comparison.
+  const notes = explainerNotes(r.id);
+  const replaced = new Set(notes.flatMap((n) => n.replaces ?? []));
+  const showDivergence = divergences.length > 0;
+  const sections = rankingExplainer(r, countryInfo, { tiers, divergences, lookup: getRanking })
+    .filter((s) => !replaced.has(s.heading) && !(showDivergence && s.heading === OTHER_MEASURE));
+  const reading = sections.find((s) => s.role === "definition");
   // The explainer's region sentence would restate a regional finding the engine already made.
   const regional = [rankingInsightList(r)[0], ...found].some((i) => i && (i.kind === "regional-cluster" || i.kind === "country-concentration"));
-  const extra = explainer.map((s) => s.takeaway ?? "").filter((t) => !(regional && / of the top 10 are in /.test(t)));
+  const sectionTakeaway = (s: ExplainerSection) => (s.takeaway && !(regional && / of the top 10 are in /.test(s.takeaway)) ? s.takeaway : undefined);
+
+  // Every analysis that has something to say, as a beat with a role and a strength.
+  const beats: StoryBeat[] = sections.filter((s) => s.role === "evidence" || s.role === "twist")
+    .map((s) => ({ key: `section:${s.heading}`, role: s.role as BeatRole, score: s.score ?? 0, section: s, takeaway: sectionTakeaway(s) }));
+  if (tiers) beats.push({ key: "tiers", role: "evidence", score: tierScore(r, tiers), takeaway: tiers.gap });
+  if (showDivergence) {
+    const x = divergences[0].biggest.find((y) => y.here !== y.there);
+    beats.push({ key: "divergence", role: "twist", score: x ? Math.min(1, 0.45 + Math.abs(x.here - x.there) / 40) : 0.3, takeaway: reversal(divergences[0]) || undefined });
+  }
+  if (found.length) beats.push({ key: "discoveries", role: "evidence", score: Math.min(1, found[0].score * 0.8), takeaway: found[0].text });
+  if (supportsStoryContext(r)) beats.push({ key: "context", role: "evidence", score: 0.35 });
+
+  let plan = planStory(beats);
+  // Key Takeaways follow the story: the headline, the main finding, the twist, then the evidence and the remaining findings.
+  const told = [plan.lead, plan.twist, ...plan.evidence].map((b) => b?.takeaway ?? "");
+  const parts = [story.text !== r.title ? story.text : "", ...told, found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
+  const extra = sections.map(sectionTakeaway).map((t) => t ?? "");
   const takeaways = keyTakeawayPoints([...parts, ...extra]);
-  // "What stands out" lists only the findings Key Takeaways did not already state; its bridge counts those.
+  // "What stands out" lists only the findings Key Takeaways did not already state; with none left it is not a beat.
   const rest = found.filter((i) => !takeaways.some((t) => t.startsWith(i.text)));
+  if (!rest.length && beats.some((b) => b.key === "discoveries")) plan = planStory(beats.filter((b) => b.key !== "discoveries"));
   if (rest.length) bridges.discovery = `The headline is one pattern in ${r.items.length} rows. ${rest.length === 1 ? "Another one stands" : `${rest.length} more stand`} out:`;
-  if (tiers) bridges.contrast = contrastBridge(tiers, rest.length > 0, e.many);
+
+  // Reviewed notes go where their position says, relative to the story: first after the main finding, after the regional
+  // section wherever it landed, or at the end of the evidence.
+  const main = [...(plan.lead ? [plan.lead] : []), ...plan.evidence];
+  const more = [...plan.more];
+  const asBeat = (n: ExplainerNote): StoryBeat => {
+    const { position: _p, replaces: _r, ...section } = n;
+    return { key: `note:${n.heading}`, role: "evidence", score: 1, section };
+  };
+  const firstAt = plan.lead ? 1 : 0;
+  let inserted = 0;
+  for (const n of notes) {
+    const beat = asBeat(n);
+    if (n.position === "before-reading") { main.push(beat); continue; }
+    if (n.position === "after-geography") {
+      const inMain = main.findIndex((b) => b.section && GEOGRAPHY.test(b.section.heading));
+      const inMore = more.findIndex((b) => b.section && GEOGRAPHY.test(b.section.heading));
+      if (inMain >= 0) { main.splice(inMain + 1, 0, beat); continue; }
+      if (inMore >= 0) { more.splice(inMore + 1, 0, beat); continue; }
+    }
+    main.splice(firstAt + inserted++, 0, beat);
+  }
+  // The contrast bridge reads "now the other end" only when the discoveries came before it.
+  const order = [...main, ...(plan.twist ? [plan.twist] : [])].map((b) => b.key);
+  if (tiers) bridges.contrast = contrastBridge(tiers, order.includes("discoveries") && order.indexOf("discoveries") < order.indexOf("tiers"), e.many);
+
   const next = nextQuestions(narrativeEdges(r, allRankings()));
-  return { bridges, takeaways, shown: takeaways, explainer, next };
+  return { bridges, takeaways, shown: takeaways, story: main, twist: plan.twist, more, reading, next };
 }

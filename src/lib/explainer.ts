@@ -19,7 +19,14 @@ export type ExplainerSection = {
   heading: string; paragraphs: string[]; sources?: { title: string; url: string }[];
   /** A one-sentence finding Key Takeaways may use when the insight engine found fewer than three. */
   takeaway?: string;
+  /** Its part in the page's argument (src/lib/story-plan.ts): a pattern that supports a finding, a result that cuts against the
+   * obvious reading, or a definition. Reviewed notes carry none. */
+  role?: StoryRole;
+  /** How strong this instance is, 0–1, from the same arithmetic the sentences print: decides whether and where it appears. */
+  score?: number;
 };
+export type StoryRole = "evidence" | "twist" | "definition";
+const clamp01 = (x: number) => Math.round(Math.max(0, Math.min(1, x)) * 100) / 100;
 export type CountryLookup = (code: string) => { name: string; region: string } | undefined;
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -94,7 +101,10 @@ function geography(r: Ranking, rows: RankedEntry[], countryOf: CountryLookup, ti
   const others = allRegions.filter((g) => g.key !== lead.key && g.best.rank <= Math.max(30, rows.length / 3)).sort((x, y) => x.best.rank - y.best.rank).slice(0, 3);
   if (others.length) out.push(`${lead.best.rank === 1 ? `Outside ${lead.label}, the highest-placed ${others.length === 1 ? "entry is" : "entries are"}` : `The highest-placed ${others.length === 1 ? "entry" : "entries"} from other regions ${others.length === 1 ? "is" : "are"}`} ${list(others.map((g) => `${nameInText(g.best, r)}${!countryRows && g.best.country ? ` (${countryName(g.best.country)})` : ""} at #${g.best.rank} in ${g.label}`))}.`);
   // The region sentence is a takeaway only when one region clearly holds the top (six or more of ten).
-  return { heading, paragraphs: out, takeaway: lead.count >= 6 ? out[0].split(/(?<=\.) /)[0] : undefined };
+  // Strength: how many of the ten one region holds, more when that region is a small part of the whole list.
+  const share = (allRegions.find((g) => g.key === lead.key)?.count ?? 0) / rows.length;
+  const score = clamp01(0.15 + (lead.count - 3) * 0.1 + (lead.count / 10 > share + 0.15 ? 0.1 : 0));
+  return { heading, paragraphs: out, takeaway: lead.count >= 6 ? out[0].split(/(?<=\.) /)[0] : undefined, role: "evidence", score };
 }
 
 /** Why rankings differ: the same countries ordered by a related measure (curated pairs, src/lib/rank-pair-list.ts). */
@@ -103,8 +113,9 @@ function otherMeasure(r: Ranking, divergences: Divergence[]): ExplainerSection |
   if (!d) return null;
   const moved = d.biggest.filter((y) => y.here !== y.there).slice(0, 3);
   const other = d.other.short ?? d.other.title;
+  const move = Math.max(...moved.map((y) => Math.abs(y.here - y.there)));
   return {
-    heading: "Does Another Measure Agree?",
+    heading: "Does Another Measure Agree?", role: "twist", score: clamp01(0.4 + move / 40),
     paragraphs: [
       `Set this table beside ${other} (${d.question.replace(/\?$/, "").replace(/^./, (ch) => ch.toLowerCase())}). Ranked among the ${d.count} countries that appear in both, ${list(moved.map((y) => `${countryInText(y.name)} is #${y.here} here but #${y.there} there`))}.`,
       `A position answers one question. The two tables measure different things${d.periods ? ` and cover different periods (${d.periods[0]} and ${d.periods[1]})` : ""}, so a different order is not a contradiction; it shows what each measure leaves out.`,
@@ -116,7 +127,7 @@ function otherMeasure(r: Ranking, divergences: Divergence[]): ExplainerSection |
 function reading(r: Ranking): ExplainerSection | null {
   const profile = editorialProfile(r);
   const lines = [semanticReading(classifySemantics(r), rankingEntity(r).many), profile.interpretation].filter(Boolean);
-  return lines.length ? { heading: "What This Measure Shows — and What It Doesn’t", paragraphs: lines } : null;
+  return lines.length ? { heading: "What This Measure Shows — and What It Doesn’t", paragraphs: lines, role: "definition", score: 0 } : null;
 }
 
 type Lookup = (id: string) => Ranking | undefined;
@@ -167,9 +178,16 @@ function income(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explainer
     if (below.length) out.push(`Others do worse than their income would suggest: ${list(below.map((x) => `${name(x.c)} is #${x.t} by GDP per person but #${x.h} here`))}.`);
   }
   out.push(`Positions are recounted among the ${n} countries in both tables.`);
+  // No link, or countries far off the income line, cut against the expectation that money explains the order: a twist.
+  const outliers = out.some((p) => p.startsWith("Some countries do far better") || p.startsWith("Others do worse"));
+  const role: StoryRole = Math.abs(rho) < 0.2 || outliers ? "twist" : "evidence";
+  // Told as a twist, the exceptions come first and the correlation follows as the rule they break.
+  if (role === "twist" && outliers) { const rule = out.shift()!; out.splice(out.length - 1, 0, rule); }
+  if (role === "twist" && Math.abs(rho) >= 0.2) heading = out.some((p) => p.startsWith("Some countries do far better")) ? "Some Countries Do Far Better Than Their Income Predicts" : "Some Countries Do Worse Than Their Income Predicts";
+  const score = clamp01(Math.abs(rho) < 0.2 ? 0.7 : outliers ? 0.45 + Math.abs(rho) * 0.25 : Math.abs(rho) * 0.75);
   const takeaway = Math.abs(rho) < 0.2 ? `Income tells you little here: the order barely tracks GDP per person (rank correlation ${rho.toFixed(2)})`
     : Math.abs(rho) >= 0.5 ? `${rho > 0 ? "Richer" : "Poorer"} countries tend to rank higher (rank correlation with GDP per person ${rho.toFixed(2)})` : undefined;
-  return { heading, paragraphs: out, takeaway };
+  return { heading, paragraphs: out, takeaway, role, score };
 }
 
 /** Totals partly measure size: re-rank per person and say who moves. Only for amounts that add up (counts, output, emissions…). */
@@ -198,7 +216,7 @@ function perPerson(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explai
     `The order follows population ${sized.rho >= 0.7 ? "closely" : "in part"} (rank correlation with population ${sized.rho.toFixed(2)}): big countries post big totals. Divide by population and the picture changes.`,
     `Per person, among the ${rows.length} countries with at least one million people, ${name(firstPer.c)} would be first (it is #${raw.get(firstPer.c)} on the total), while ${name(leader)}, first on the total, would be #${leaderPer.per}.${climbers.length ? ` ${cap(list(climbers.map((x) => `${name(x.c)} rises from #${raw.get(x.c)} to #${x.per}`)))}.` : ""}`,
   ];
-  return { heading: "Adjusted for Population, the Order Changes", paragraphs: out, takeaway: `Per person, ${name(firstPer.c)} would lead and ${name(leader)} would be #${leaderPer.per}` };
+  return { heading: "Adjusted for Population, the Order Changes", paragraphs: out, role: "twist", score: clamp01(0.6 + leaderPer.per / 60), takeaway: `Per person, ${name(firstPer.c)} would lead and ${name(leader)} would be #${leaderPer.per}` };
 }
 
 /** Athletes, universities, cities: which countries hold far more (or fewer) entries than their share of the world's people. */
@@ -230,7 +248,7 @@ function representation(r: Ranking, rows: RankedEntry[], lookup: Lookup, country
   const lead = over[0];
   return {
     heading: lead ? `${cap(name(lead.c))} Punches Far Above Its Size` : "The World’s Biggest Countries Are Barely Represented",
-    paragraphs: out,
+    paragraphs: out, role: "twist", score: clamp01(lead ? 0.45 + Math.log10(lead.ratio) / 4 : 0.55),
     takeaway: lead ? `${cap(name(lead.c))} has ${lead.k} of the ${n} ${e.many} with about ${pct(popOf.get(lead.c)! / world)} of the world’s population` : undefined,
   };
 }
@@ -264,7 +282,7 @@ function breaks(r: Ranking, rows: RankedEntry[]): ExplainerSection | null {
     ? `${lastIn} is ${times(rows[k].value / rows[k + 1].value)} times ${next}, while neighbouring entries elsewhere in the list typically differ by about ${Math.round((Math.exp(typical) - 1) * 100)}%.`
     : `${lastIn} is ${difference(r, rows[k].value - rows[k + 1].value)} ${r.order === "asc" ? "below" : "above"} ${next}, ${times(ratio)} times the typical gap between neighbouring entries (${difference(r, typical)}).`;
   return {
-    heading,
+    heading, role: "evidence", score: clamp01(0.4 + Math.log10(ratio / 4) * 0.5),
     paragraphs: [
       `The widest break near the top of the list comes right after #${size}. ${gapText}`,
       size === 1 ? `Everyone else is competing for second place: below the leader the table is far more tightly packed.` : `Within the group the order can swap easily; breaking into it from below takes a jump far larger than the usual step between places. ${cap(list(above.slice(0, 5).map((x) => nameInText(x, r))))}${size > 5 ? ` and ${size - 5} more` : ""} make up the group.`,
@@ -284,7 +302,7 @@ function sensitivity(r: Ranking, rows: RankedEntry[]): ExplainerSection | null {
   if (!climbMid || climbTop / climbMid < 3) return null;
   const e = rankingEntity(r);
   return {
-    heading: "Small Changes Move the Middle of the Table",
+    heading: "Small Changes Move the Middle of the Table", role: "evidence", score: 0.3,
     paragraphs: [
       `Positions are fragile in the crowded middle. For the ${e.one} at #${rows[mid].rank}, climbing ten places would take ${difference(r, climbMid)}; climbing from #11 to #1 would take ${difference(r, climbTop)}, ${times(climbTop / climbMid)} times as much.`,
       `So a move of several places in mid-table can come from a small change in the underlying figure, or from revisions and rounding in the source, while moves at the top reflect real differences.`,
@@ -306,7 +324,7 @@ function concentration(r: Ranking, rows: RankedEntry[]): ExplainerSection | null
   const out = [`The top ${k} ${e.many} (a tenth of the list) hold ${pct(top)} of the listed total; the bottom half, ${rows.length - Math.ceil(rows.length / 2)} ${e.many}, hold ${pct(bottom)} between them.`];
   const skew = p.median > 0 && p.mean / p.median >= 1.5;
   if (skew) out.push(`That is why the average (${formatValue(r, p.mean)}) is ${times(p.mean / p.median)} times the median (${formatValue(r, p.median)}): a typical ${e.one} looks nothing like the leaders.`);
-  return { heading: top >= 0.5 ? `A Tenth of the List Holds ${top >= 0.75 ? "Most" : "Half or More"} of the Total` : "Where the Total Sits", paragraphs: out,
+  return { role: "evidence", score: clamp01(top), heading: top >= 0.5 ? `A Tenth of the List Holds ${top >= 0.75 ? "Most" : "Half or More"} of the Total` : "Where the Total Sits", paragraphs: out,
     takeaway: `The top ${k} hold ${pct(top)} of the listed total; the bottom half hold ${pct(bottom)}` };
 }
 

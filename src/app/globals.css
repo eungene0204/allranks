@@ -1447,3 +1447,80 @@ a.pd-card:hover { border-color: var(--accent); }
 .newsletter-form { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
 .newsletter-form input { flex: 1 1 180px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line, #d0d5dc); border-radius: 6px; font: inherit; background: var(--bg, #fff); color: inherit; }
 .newsletter-form button { padding: 7px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+/* Adaptive story (src/lib/story-plan.ts): the twist is labelled, weaker analyses fold away. */
+.story-stage { margin: 36px 0 -14px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-solid, var(--accent)); }
+.story-twist { margin-top: 8px; }
+.story-twist > .takeaways-body h2:first-child { margin-top: 18px; }
+.story-more { margin: 28px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.story-more > summary { cursor: pointer; padding: 14px 0; font-weight: 700; }
+.story-more > summary span { margin-left: 8px; font-weight: 500; font-size: 14px; color: var(--muted); }
+.story-more[open] { padding-bottom: 16px; }
+/* Theme cross-ranking story (src/components/ThemeLeaderFlip.tsx): two rivals, two measures, one multiple. */
+.theme-flip { --flip-x: #b5703f; --flip-y: #2f6f9f; margin: 28px 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.flip-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-solid, var(--accent)); }
+.theme-flip h2 { margin: 0; }
+.flip-kicker { margin: 6px 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.theme-flip h3 { margin: 18px 0 10px; font-size: 17px; }
+.theme-flip h3 a { color: inherit; }
+.flip-bars { display: grid; gap: 8px; }
+.flip-row { display: grid; grid-template-columns: minmax(110px, 22%) 1fr auto; gap: 12px; align-items: center; }
+.flip-name { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flip-track { height: 26px; }
+.flip-bar { display: block; height: 100%; border-radius: 3px; }
+.flip-bar-x { background: var(--flip-x); }
+.flip-bar-y { background: var(--flip-y); }
+.flip-value { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 6ch; text-align: right; }
+.flip-caption { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.flip-question { margin: 22px 0 4px; font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; }
+.flip-conclusion { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.flip-figure { display: block; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.flip-conclusion p { margin: 8px 0 0; font-size: 17px; line-height: 1.55; max-width: 70ch; }
+@media (max-width: 640px) { .flip-row { grid-template-columns: 96px 1fr auto; gap: 8px; } .flip-figure { font-size: 36px; } }
+/* Theme cross-dataset charts: the rank matrix, scatters of two chapters, and the compact chapter list. */
+.theme-matrix { margin: 32px 0; }
+.theme-matrix > p.muted { max-width: 75ch; }
+.matrix-scroll { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; }
+.matrix-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+.matrix-table th, .matrix-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.matrix-table thead th { vertical-align: bottom; font-size: 12.5px; font-weight: 700; min-width: 96px; background: var(--surface); }
+.matrix-table thead th a { color: inherit; }
+.matrix-table thead th span { display: block; margin-top: 3px; font-weight: 500; font-size: 11px; color: var(--muted); }
+.matrix-table th[scope="row"], .matrix-corner { text-align: left; white-space: nowrap; position: sticky; left: 0; background: var(--bg); z-index: 1; }
+.matrix-table th[scope="row"] a { color: inherit; }
+.matrix-table td { color: var(--muted); }
+.matrix-table td.matrix-top { color: var(--text); font-weight: 700; }
+.matrix-table tbody tr:last-child > * { border-bottom: 0; }
+.theme-scatter { margin: 18px 0 24px; }
+.theme-scatter h3 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; font-weight: 600; max-width: 75ch; }
+.sc-dot.sc-hl { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--accent); z-index: 2; }
+.theme-chapters { margin: 12px 0 24px; padding-left: 1.4em; display: grid; gap: 10px; }
+.theme-chapters li { line-height: 1.45; }
+.theme-chapters li > a { font-weight: 700; }
+.theme-chapters li > span { display: block; }
+.theme-chapter-line { font-size: 15px; }
+.theme-chapters .muted { font-size: 13px; }
+.sc-has-hl .sc-dot:not(.sc-hl) { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+/* Home hierarchy (src/app/page.tsx): featured theme story, today's chart beside the columns, then themes and rankings. */
+.featured-story { margin: 6px 0 40px; padding: 28px 30px 24px; border-radius: 14px; background: var(--text); color: var(--bg); }
+.featured-kicker { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.featured-story h2 { margin: 0 0 22px; font: 700 clamp(24px, 3vw, 34px)/1.15 var(--serif); letter-spacing: -.015em; max-width: 30ch; }
+.featured-story a { color: inherit; }
+.featured-story h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.featured-bar { display: flex; height: clamp(64px, 9vw, 96px); border-radius: 8px; overflow: hidden; font-weight: 800; }
+.featured-bar > span { display: flex; align-items: center; justify-content: center; padding: 0 14px; white-space: nowrap; overflow: hidden; }
+.featured-bar-lead { background: var(--accent); color: #fff; font-size: clamp(18px, 3.2vw, 34px); }
+.featured-bar-rest { flex: 1; background: color-mix(in srgb, var(--bg) 22%, transparent); font-size: clamp(14px, 2vw, 22px); }
+.featured-text { margin: 18px 0 0; font-size: 17px; line-height: 1.5; max-width: 70ch; }
+.featured-text a { opacity: .75; text-decoration: underline; text-underline-offset: 2px; }
+.featured-turn { margin: 8px 0 0; font: italic 18px/1.5 var(--serif); }
+.featured-more { margin: 18px 0 0; font-size: 14px; font-weight: 700; }
+.front-essays .front-columns { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.front-columns li + li { border-top: 1px solid var(--line); padding-top: 16px; }
+.front-columns a { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-areas: "img kicker" "img title" "img dek"; column-gap: 14px; align-content: start; }
+.front-columns .front-img { grid-area: img; aspect-ratio: 5 / 3; }
+.front-columns .front-kicker { grid-area: kicker; margin-top: 0; }
+.front-columns h3 { grid-area: title; margin: 0; font: 700 17px/1.3 var(--serif); }
+.front-columns .front-dek { grid-area: dek; font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.front-columns a:hover h3 { color: var(--accent); }
+.front-rankings { margin-top: 48px; }
+@media (max-width: 640px) { .featured-story { padding: 22px 18px 18px; } .front-columns a { grid-template-columns: 1fr; grid-template-areas: "img" "kicker" "title" "dek"; } }

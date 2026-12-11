@@ -10,6 +10,9 @@ import { publishedThemes, themeContent } from "@/lib/theme-content";
 import { getTheme } from "@/lib/themes";
 import { FigureMark } from "@/components/FigureMark";
 import StoryMetrics from "@/components/StoryMetrics";
+import ThemeLeaderFlip from "@/components/ThemeLeaderFlip";
+import ThemeRankMatrix from "@/components/ThemeRankMatrix";
+import { ScatterPlot } from "@/components/viz/Scatter";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return publishedThemes().map(({ id }) => ({ id })); }
@@ -25,7 +28,9 @@ export default async function ThemePage({ params }: Props) {
   const theme = getTheme((await params).id);
   if (!theme) notFound();
   const path = `/themes/${theme.id}`;
-  const { items, recurring, periods, findings, relations, sources } = themeContent(theme);
+  const { items, recurring, periods, findings, relations, sources, flip, matrix, scatters } = themeContent(theme);
+  const plotted = new Set(scatters.map((x) => x.relation));
+  const textRelations = relations.filter((x) => !plotted.has(x));
   const guides = theme.guideIds.map(getReadingGuide).filter((g) => g !== undefined);
   const page = pageSchema(path, theme.title, "CollectionPage");
   return <>
@@ -38,13 +43,24 @@ export default async function ThemePage({ params }: Props) {
       <p>{theme.dek}</p>
     </div>
     <nav className="story-nav" aria-label="In this report">
-      <a href="#question">Question</a><a href="#findings">Key findings</a>{relations.length > 0 && <a href="#relations">Read together</a>}<a href="#chapters">Chapters</a><a href="#limits">Sources & limits</a>
+      <a href="#question">Question</a>{flip && <a href="#flip">Two leaders</a>}{matrix && <a href="#matrix">Across chapters</a>}{relations.length > 0 && <a href="#relations">Read together</a>}<a href="#findings">Key findings</a><a href="#chapters">Chapters</a><a href="#limits">Sources & limits</a>
     </nav>
     <section className="theme-question" id="question" aria-labelledby="theme-question-title">
       <p className="section-eyebrow" id="theme-question-title">The question</p>
       <p className="theme-question-text">{theme.question}</p>
     </section>
     <div className="theme-intro prose">{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
+    {flip && <ThemeLeaderFlip flip={flip} />}
+    {matrix && <ThemeRankMatrix matrix={matrix} />}
+    {relations.length > 0 && <section className="theme-relations" id="relations" aria-labelledby="theme-relations-title">
+      <h2 id="theme-relations-title">Read together</h2>
+      <p className="muted">Associations between chapters of this theme, computed on the countries both tables share. They describe how the lists line up, not why.</p>
+      {scatters.map(({ relation: x, breaker }) => <div key={`${x.a.id}-${x.b.id}`} className="theme-scatter">
+        <h3>{x.text}</h3>
+        <ScatterPlot x={x.a} y={x.b} highlight={breaker?.focus ?? []} caption={breaker ? `${breaker.text}.` : undefined} />
+      </div>)}
+      {textRelations.length > 0 && <ul>{textRelations.map((x) => <li key={`${x.kind}-${x.a.id}-${x.b.id}`}>{x.text}. <span className="muted">{x.a.short ?? x.a.title} ({x.periods[0]}) · {x.b.short ?? x.b.title} ({x.periods[1]})</span></li>)}</ul>}
+    </section>}
     {findings.length > 0 && <section className="theme-findings" id="findings" aria-labelledby="theme-findings-title">
       <h2 id="theme-findings-title">Key findings</h2>
       <ol>{findings.map(({ ranking: r, insight }) => <li key={r.id}>
@@ -52,22 +68,14 @@ export default async function ThemePage({ params }: Props) {
         <span>{insight.text}. <Link className="muted" href={`/ranking/${r.id}`}>{r.short ?? r.title}, {r.asOf ?? r.year} →</Link></span>
       </li>)}</ol>
     </section>}
-    {relations.length > 0 && <section className="theme-relations" id="relations" aria-labelledby="theme-relations-title">
-      <h2 id="theme-relations-title">Read together</h2>
-      <p className="muted">Associations between chapters of this theme, computed on the countries both tables share. They describe how the lists line up, not why.</p>
-      <ul>{relations.map((x) => <li key={`${x.kind}-${x.a.id}-${x.b.id}`}>{x.text}. <span className="muted">{x.a.short ?? x.a.title} ({x.periods[0]}) · {x.b.short ?? x.b.title} ({x.periods[1]})</span></li>)}</ul>
-    </section>}
     <h2 className="theme-chapters-title" id="chapters">Chapters</h2>
-    <ol className="theme-rankings">{items.map(({ ranking: r, headline, leaders }, i) => <li key={r.id}>
-      <span className="theme-step" aria-hidden="true">{i + 1}</span>
-      <div>
-        <h2><Link href={`/ranking/${r.id}`} data-track="next_story" data-relation="THEME_CHAPTER">{r.icon} {r.title}</Link></h2>
-        <p className="theme-headline">{headline !== r.title ? headline : r.desc}</p>
-        <p className="theme-leaders">{leaders.map((l) => <span key={l.name}>{l.flag} {l.name} <b>{l.formatted}</b></span>)}</p>
-        <p className="muted">{r.unit} · {r.asOf ?? r.year} · {r.items.length} entries · {r.source.name}</p>
-      </div>
+    {/* Chapters are the sources of the charts above: one line each, the conclusion and a link to the full ranking. */}
+    <ol className="theme-chapters">{items.map(({ ranking: r, headline }) => <li key={r.id}>
+      <Link href={`/ranking/${r.id}`} data-track="next_story" data-relation="THEME_CHAPTER">{r.title}</Link>
+      <span className="theme-chapter-line">{headline !== r.title ? headline : r.desc}</span>
+      <span className="muted">{r.asOf ?? r.year} · {r.items.length} entries · {r.source.name}</span>
     </li>)}</ol>
-    {recurring.length > 0 && <section className="theme-recurring" aria-labelledby="recurring-title">
+    {!matrix && recurring.length > 0 && <section className="theme-recurring" aria-labelledby="recurring-title">
       <h2 id="recurring-title">Names that keep coming up</h2>
       <p>Countries in the first ten of at least two country tables above. “First ten” follows each table’s own order, so it can mean the highest unemployment as well as the most computing power.</p>
       <ul>{recurring.map((x) => <li key={x.code}>

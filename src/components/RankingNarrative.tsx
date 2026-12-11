@@ -12,24 +12,40 @@ export function Bridge({ text }: { text?: string }) {
 }
 
 /**
- * "Key Takeaways" under the hero chart, then the explainer: an intro (`summary`, with the source link) and one section per
- * question (src/lib/explainer.ts), with reviewed context notes carrying their own sources.
+ * "Key Takeaways" under the hero chart, then the intro (`summary`, with the source link). The analyses follow as story beats
+ * (StoryBeat below), in the order src/lib/story-plan.ts chose for this ranking.
  */
-export function KeyTakeaways({ points, summary, sections }: { points: string[]; summary: ReactNode; sections: ExplainerSection[] }) {
+export function KeyTakeaways({ points, summary }: { points: string[]; summary: ReactNode }) {
   return <section className="key-takeaways" aria-labelledby="takeaways-title">
     <div className="takeaways-box">
       <h2 id="takeaways-title">Key Takeaways</h2>
       <ul className="takeaways-points">{points.map((s) => <li key={s}>{s}</li>)}</ul>
     </div>
-    <div className="takeaways-body ranking-explainer">
-      {summary}
-      {sections.map((s) => <section key={s.heading}>
-        <h2>{s.heading}</h2>
-        {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
-        {s.sources && s.sources.length > 0 && <p className="explainer-sources">Source{s.sources.length > 1 ? "s" : ""}: {s.sources.map((src, i) => <span key={src.url}>{i > 0 && " · "}<a href={src.url} target="_blank" rel="noopener noreferrer">{src.title}</a></span>)}</p>}
-      </section>)}
-    </div>
+    <div className="takeaways-body ranking-explainer">{summary}</div>
   </section>;
+}
+
+/** One explainer section (computed, or a reviewed note with its sources). */
+export function ExplainerBlock({ section: s }: { section: ExplainerSection }) {
+  return <section className="takeaways-body explainer-beat">
+    <h2>{s.heading}</h2>
+    {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+    {s.sources && s.sources.length > 0 && <p className="explainer-sources">Source{s.sources.length > 1 ? "s" : ""}: {s.sources.map((src, i) => <span key={src.url}>{i > 0 && " · "}<a href={src.url} target="_blank" rel="noopener noreferrer">{src.title}</a></span>)}</p>}
+  </section>;
+}
+
+/** A small label naming the beat's part in the argument ("The twist"); shown only where the turn needs signalling. */
+export function StoryStage({ children }: { children: ReactNode }) {
+  return <p className="story-stage">{children}</p>;
+}
+
+/** Analyses that did not make the story: folded, still on the page for readers (and search engines) who want them. */
+export function StoryMore({ count, children }: { count: number; children: ReactNode }) {
+  if (!count) return null;
+  return <details className="story-more">
+    <summary>More from the numbers <span>{count} more {count === 1 ? "analysis" : "analyses"}</span></summary>
+    {children}
+  </details>;
 }
 
 /** Next questions: the questions the findings leave open, each a link to the ranking that answers it. */

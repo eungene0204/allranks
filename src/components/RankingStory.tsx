@@ -1,10 +1,9 @@
-import { pickViz } from "@/lib/viz";
 import RegionBoxes from "./viz/RegionBoxes";
 import { profileRanking } from "@/lib/insight-engine";
 import { rankingDiscoveries } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { FigureMark } from "@/components/FigureMark";
-import { isCountryList } from "@/lib/entity";
+import { supportsStoryContext } from "@/lib/narrative";
 
 // Sections 3 and 4 of the ranking story (Hook → Hero → Context → Discovery → Exploration → Sources). Each says something the
 // previous one did not: Context gives the scale to read the headline against, Discovery lists the other findings the engine
@@ -16,9 +15,8 @@ import { isCountryList } from "@/lib/entity";
  * (src/lib/explainer.ts), so they are not repeated here. `bridge` is the line that leads in, shown only with the chart.
  */
 export function StoryContext({ ranking: r, bridge }: { ranking: Ranking; bridge?: string }) {
+  if (!supportsStoryContext(r)) return null;
   const p = profileRanking(r);
-  const numeric = (p.kind === "quantity" || p.kind === "level") && p.n >= 5 && p.distinct > 2;
-  if (!(numeric && isCountryList(r) && p.n >= 30 && !["strip", "regions", "dots"].includes(pickViz(r) ?? ""))) return null;
   return <>
     {bridge && <p className="story-bridge">{bridge}</p>}
     <section className="ranking-summary story-context" aria-labelledby="ranking-summary-title">

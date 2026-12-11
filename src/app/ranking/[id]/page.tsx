@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import RankingCorrelations from "@/components/RankingCorrelations";
 import RankingComparison from "@/components/RankingComparison";
 import RankingReading from "@/components/RankingReading";
-import { StoryContext, StoryDiscoveries } from "@/components/RankingStory";
+import RankingStoryBeat from "@/components/RankingStoryBeat";
 import { supportsSnapshotComparison } from "@/lib/ranking-content";
 import RankingHistory from "@/components/RankingHistory";
 import RankingContext from "@/components/RankingContext";
@@ -30,14 +30,12 @@ import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insigh
 import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSummary, rankingStory } from "@/lib/story";
 import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
-import RankingTiers from "@/components/RankingTiers";
-import { Bridge, KeyTakeaways, StoryResolution } from "@/components/RankingNarrative";
+import { Bridge, ExplainerBlock, KeyTakeaways, StoryMore, StoryResolution, StoryStage } from "@/components/RankingNarrative";
 import StoryMetrics from "@/components/StoryMetrics";
 import { rankingNarrative } from "@/lib/narrative";
 import PinCountry from "@/components/PinCountry";
 import { rankingGlance } from "@/lib/glance";
 import ShareFollow from "@/components/ShareFollow";
-import RankingDivergence from "@/components/RankingDivergence";
 import RankingMovers from "@/components/RankingMovers";
 import { themesForRanking } from "@/lib/themes";
 import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
@@ -115,12 +113,13 @@ export default async function RankingPage({ params }: Props) {
   const figure = pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share") ? undefined : rankingHookFigure(r);
   const themes = themesForRanking(r.id);
   const focus = vizHighlightsFocus(r) ? story.focus : [];
-  // Bridges, resolution and next questions (src/lib/narrative.ts): one argument from hook to next question.
+  // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → evidence → twist → next questions, in an order and
+  // length chosen from this ranking's own numbers; weaker analyses are folded under "More from the numbers".
   const arc = rankingNarrative(r);
   const poster = anyPosterUrl(r, "tall");
   const widePoster = anyPosterUrl(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
-  //   Story       Hook → Hero → Context (what the number is) → Discovery → Analysis (top vs bottom, different measure)
+  //   Story       Hook → Hero → Key Takeaways → main finding → evidence → twist → next questions (adaptive per ranking)
   //   Explore     compare two entries, full table, history and movers, relations to other rankings
   //   Methodology sources, definition, kind of number, explanation and limits
   // Each section adds something the previous one did not say; sections with nothing to show render nothing.
@@ -187,8 +186,8 @@ export default async function RankingPage({ params }: Props) {
           <SourceLine ranking={r} />
         </figcaption>
       </figure>
-      {/* Key Takeaways (src/lib/takeaways.ts), then the explainer: one section per question (src/lib/explainer.ts). */}
-      <KeyTakeaways points={arc.takeaways} sections={arc.explainer} summary={<>
+      {/* Key Takeaways (src/lib/takeaways.ts), then the story beats in the order the plan chose for this ranking. */}
+      <KeyTakeaways points={arc.takeaways} summary={<>
         <p>
           {rankingSummary(r)} The data come from{" "}
           {(() => { const c = sourceCredit(r.source); return <>
@@ -198,16 +197,17 @@ export default async function RankingPage({ params }: Props) {
         </p>
         {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
       </>} />
+      {arc.story.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} />)}
+      {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
+      {arc.twist && <div className="story-twist">
+        <StoryStage>The twist</StoryStage>
+        <RankingStoryBeat ranking={r} beat={arc.twist} arc={arc} />
+      </div>}
+      <StoryMore count={arc.more.length}>
+        {arc.more.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} bridge={false} />)}
+      </StoryMore>
       <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
         postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} xImage={anyPosterUrl(r, undefined, true)} />
-      <StoryContext ranking={r} bridge={arc.bridges.context} />
-      <Bridge text={arc.bridges.discovery} />
-      <StoryDiscoveries ranking={r} exclude={arc.shown} />
-      {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
-      <Bridge text={arc.bridges.contrast} />
-      <RankingTiers ranking={r} />
-      <Bridge text={arc.bridges.revelation} />
-      <RankingDivergence ranking={r} />
       <StoryResolution next={arc.next} />
       <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>
@@ -218,6 +218,7 @@ export default async function RankingPage({ params }: Props) {
       {supportsMovers(r) && <RankingMovers id={r.id} order={r.order} {...moverMeaning(r)} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}
       <RankingCorrelations ranking={r} />
       <p id="methodology" className="section-eyebrow">Sources &amp; methodology</p>
+      {arc.reading && <ExplainerBlock section={arc.reading} />}
       <RankingContext ranking={r} />
       <RankingReading ranking={r} />
       <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />

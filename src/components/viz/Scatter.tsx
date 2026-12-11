@@ -13,6 +13,14 @@ const LABELS = 7;
 export default function Scatter({ ranking: r }: { ranking: Ranking }) {
   const other = getRanking(VIZ_PAIRS[r.id] ?? "");
   if (!other) return null;
+  return <ScatterPlot y={r} x={other} />;
+}
+
+/**
+ * Any two country rankings against each other (theme pages read two chapters together). `highlight` names take the accent and
+ * are always labelled: the country a sentence is about, such as the one that breaks the pattern.
+ */
+export function ScatterPlot({ y: r, x: other, highlight = [], caption }: { y: Ranking; x: Ranking; highlight?: string[]; caption?: string }) {
   const xv = new Map(other.items.map((i) => [i.country, i.value]));
   const pts = ranked(r)
     .filter((y) => xv.has(y.country) && xv.get(y.country)! > 0 && y.value > 0)
@@ -24,9 +32,10 @@ export default function Scatter({ ranking: r }: { ranking: Ranking }) {
   const px = (v: number) => 3 + sx.pos(v) * 94;
   const py = (v: number) => 4 + (1 - sy.pos(v)) * 90;
   // Label the extremes on each axis; they are the entries a reader will look for.
-  const named = new Set([...pts.slice(0, 4), ...pts.slice(-2), ...[...pts].sort((a, b) => b.x - a.x).slice(0, 3)].slice(0, LABELS + 4).map((p) => p.name));
+  const hl = (p: { name: string }) => highlight.includes(p.name);
+  const named = new Set([...pts.filter(hl), ...pts.slice(0, 4), ...pts.slice(-2), ...[...pts].sort((a, b) => b.x - a.x).slice(0, 3)].slice(0, LABELS + 4).map((p) => p.name));
   // Names go where they fit (nominal 800×450 plot, the 16:9 desktop size); crowded ones stay hover-only.
-  const cands = pts.filter((p) => named.has(p.name));
+  const cands = [...pts.filter(hl), ...pts.filter((p) => named.has(p.name) && !hl(p))];
   const sides = placeLabels(
     cands.map((p) => ({ x: px(p.x) * 8, y: py(p.value) * 4.5, r: 4.5, text: `${p.flag} ${p.name}` })),
     { w: 800, h: 450 },
@@ -40,7 +49,7 @@ export default function Scatter({ ranking: r }: { ranking: Ranking }) {
 
   return (
     <figure className="viz">
-      <div className="sc" role="img" aria-label={`Scatter chart: ${nameY} against ${nameX}, ${pts.length} countries.`}>
+      <div className={pts.some(hl) ? "sc sc-has-hl" : "sc"} role="img" aria-label={`Scatter chart: ${nameY} against ${nameX}, ${pts.length} countries.`}>
         <div className="sc-ylabel">{nameY} ({r.unit}{sy.log ? ", log" : ""})</div>
         <div className="sc-plot">
           {sx.ticks.map((t) => <i key={`x${t}`} className="sc-gx" style={{ left: `${px(t)}%` }} />)}
@@ -50,7 +59,7 @@ export default function Scatter({ ranking: r }: { ranking: Ranking }) {
             const title = `${p.name}: ${fmtY(p.value)} · ${nameX} ${fmtX(p.x)}`;
             const style = { left: `${px(p.x)}%`, top: `${py(p.value)}%` };
             return (
-              <Link key={p.name} className="sc-dot" style={style} href={`/country/${p.country}`} prefetch={false} data-tip={title} aria-label={title}>
+              <Link key={p.name} className={hl(p) ? "sc-dot sc-hl" : "sc-dot"} style={style} href={`/country/${p.country}`} prefetch={false} data-tip={title} aria-label={title}>
                 {sideOf.get(p.name) && <NoteLabel side={sideOf.get(p.name)!} name={`${p.flag} ${p.name}`} />}
               </Link>
             );
@@ -62,7 +71,7 @@ export default function Scatter({ ranking: r }: { ranking: Ranking }) {
         <div className="sc-xlabel">{nameX} ({other.unit}{sx.log ? ", log" : ""})</div>
       </div>
       <figcaption className="viz-cap">
-        Each dot is a country. Sideways: {nameX}. Up: {nameY}. {sx.log || sy.log ? `Axes marked “log” are logarithmic, so each step is ten times the last.` : ""} Hover a dot for its values.
+        {caption && <>{caption} </>}Each dot is a country. Sideways: {nameX}. Up: {nameY}. {sx.log || sy.log ? `Axes marked “log” are logarithmic, so each step is ten times the last.` : ""} Hover a dot for its values.
       </figcaption>
     </figure>
   );
