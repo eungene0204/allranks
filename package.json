@@ -18,7 +18,7 @@
     "deployments:prune": "node scripts/prune-deployments.mts",
     "agent": "node scripts/agent/index.mts",
     "agent:plan": "node scripts/agent/index.mts plan",
-    "prebuild": "node scripts/validate.mts && NODE_NO_WARNINGS=1 node scripts/insights-check.mts && node scripts/daily-chart.mts --prebuild && node scripts/editorial-report.mts && node scripts/seo-snapshots.mts",
+    "prebuild": "node scripts/validate.mts && node scripts/design-check.mts && NODE_NO_WARNINGS=1 node scripts/insights-check.mts && node scripts/daily-chart.mts --prebuild && node scripts/editorial-report.mts && node scripts/seo-snapshots.mts",
     "insights:check": "NODE_NO_WARNINGS=1 node scripts/insights-check.mts",
     "seo:snapshots": "node scripts/seo-snapshots.mts",
     "seo:check": "node scripts/seo-check.mts",
@@ -30,7 +30,8 @@
     "chart:daily": "node scripts/daily-chart.mts",
     "graph:export": "NODE_NO_WARNINGS=1 node scripts/knowledge-graph.mts",
     "editorial:llm": "NODE_NO_WARNINGS=1 node scripts/llm-editorial.mts",
-    "story:audit": "NODE_NO_WARNINGS=1 node --import ./scripts/lib/ts-register.mjs scripts/story-audit.mts"
+    "story:audit": "NODE_NO_WARNINGS=1 node --import ./scripts/lib/ts-register.mjs scripts/story-audit.mts",
+    "design:check": "node scripts/design-check.mts"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

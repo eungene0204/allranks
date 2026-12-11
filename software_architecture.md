@@ -1,3 +1,7 @@
+2026-12-11: 홈 비주얼 스토리텔링(FR-171). 새 서버 컴포넌트 `src/components/FindingCharts.tsx`(`InsightChart`: 발견의 `metrics`(a/b, a/median, hi/lo, share, count, k/n)로 막대·점 / `HistoryChart`: `HistoryStory.lines`로 범프 SVG, `m0/m1`이면 막대 / `RankScatter`: 순위-순위 산점도, `breaker`로 강조). `CrossInsight`에 `points: [rankA, rankB][]` 추가(`src/lib/cross-insights.ts`), `CrossInsights`의 2×2 `Quadrants`는 `RankScatter`로 교체. `CardTop3`에 `mini` 변형(`RankingCard.tsx`), `HomeFront`의 `FrontRow`(넓은 행만 포스터)·`FrontTile`이 사용. 새 server-only 모듈 `src/lib/story-strip.ts`(`SETS`: 테마별 세 지표, `storyStrip(rankings, skipTheme, day)`는 `columnDay()`로 순환하며 Featured story 테마를 건너뜀, `allStoryStrips`) + `FrontStoryStrip`. `src/lib/globe-layers.ts`(`globeLayers`) → `GlobeExplorer`의 새 `layers` prop(`GlobeLayer`): `data/map-codes.json`으로 지도 도형 이름을 ISO 코드로 바꿔 5단계 램프로 칠하고, 레이어 중에는 상위 10개국만 국기를 그린다. 탭 선택: 그리기 effect가 `pickRef`(`projection.invert` + `geoContains`, 보이는 반구만)를 두고 `onPointerUp`이 5px 미만 이동이면 그 도형의 나라를 `select`한다. 홈 순서: Featured story → 스토리 스트립 → 지구본 → 오늘의 차트 … 스타일은 `globals.css`의 `.fc-*`·`.ss-*`·`.globe-layers`(토큰만 사용).
+
+2026-12-11: 디자인 시스템. 원시 디자인 값(색·`--fs-*` 글자 크기·`--space-*`·`--radius*`·그림자·`--dur-*`·`--z-*`)을 새 `src/app/tokens.css` 한 곳으로 모으고(`layout.tsx`에서 `globals.css`보다 먼저 import), `globals.css`의 글자 크기·반경·gap·z-index를 토큰으로 바꿨다(스크린샷 픽셀 동일). `globals.css` 상단에 프리미티브 `.btn`(`-primary`·`-ghost`·`-sm`)·`.eyebrow`·`.panel`·`.num`·`.visually-hidden`. 새 내부 페이지 `src/app/design-system/page.tsx`(noindex, `studioAllowed` 게이트)가 `tokens.css`를 읽어 토큰·프리미티브를 렌더링한다. 새 `scripts/design-check.mts`(`npm run design:check`, `prebuild`에 포함)는 토큰 밖 원시 값(색·글자 크기·반경·굵기·z-index·브레이크포인트), 정의되지 않은 `var()`, `BRAND.accent`≠`--accent`를 규칙별로 세어 `scripts/design-baseline.json` 상한을 넘으면 실패한다. 규칙: `docs/design-system.md`.
+
 2026-12-11: 홈 정보 위계. 새 모듈 `src/lib/featured-story.ts`(server-only): `featuredStory(day = columnDay())` → `FeaturedStory{theme, ranking, leader, share, text, turn?, chapters}`(테마별 최대 leader-share 발견, `themeContent().flip`으로 turn, 날짜 순환). `HomeFront.tsx`에 `FrontFeaturedStory`, `FrontColumns`(컬럼 첫 랭킹의 `anyPosterUrl(r, undefined, true)` 포스터). `page.tsx` 순서: intro → featured → `.front-today`(Daily Chart + 컬럼) → `.theme-band` → `.front-rankings`(최신) → Popular → More rankings(사이드바에서 `side-columns` 삭제). CSS `.featured-*`, `.front-columns`, `.front-rankings`.
 
 2026-12-11: 테마 교차 시각화. `theme-content.ts`의 `themeContent`가 `matrix: RankMatrix{columns: MatrixColumn[], rows: MatrixRow[]}`(`rankMatrix`, 열 라벨은 `cross-insights.ts`의 `measureLabel`)와 `scatters: {relation, breaker?}[]`를 더 돌려준다. 새 `src/components/ThemeRankMatrix.tsx`(HTML 표, 첫 열 sticky). `viz/Scatter.tsx`를 `ScatterPlot({x, y, highlight, caption})`로 분리하고 기본 export는 `VIZ_PAIRS`로 이를 호출한다(강조가 있으면 `.sc-has-hl`로 나머지 점 회색). 테마 페이지는 `.theme-rankings` 카드 대신 `.theme-chapters` 목록. CSS `.theme-matrix`, `.matrix-*`, `.theme-scatter`, `.sc-hl`, `.theme-chapters`.
@@ -152,7 +156,7 @@ Next.js App Router 페이지 (정적 생성) → 브라우저
 | 영역 | 선택 |
 | --- | --- |
 | 프레임워크 | Next.js 16 (App Router) — **AGENTS.md 참고: 기존 지식과 다른 변경점이 있으므로 코드 작성 전 `node_modules/next/dist/docs/` 확인** |
-| UI | React 19, TypeScript 5.9, 순수 CSS (`src/app/globals.css`) |
+| UI | React 19, TypeScript 5.9, 순수 CSS — 토큰 `src/app/tokens.css` → 스타일 `src/app/globals.css` (디자인 시스템: `docs/design-system.md`) |
 | 지구본·지도 | `d3-geo`(orthographic 투영), `topojson-client`, `world-atlas`(110m) — Canvas/SVG 직접 렌더링 |
 | 원 패킹 | `d3-hierarchy`(`pack`) — 배치 계산만 하고 HTML 로 렌더링 |
 | 데이터 스크립트 | Node 네이티브 TypeScript 실행(`.mts`, type-stripping — enum·parameter property 사용 불가), 추가 의존성 없음 |
@@ -224,8 +228,8 @@ scripts/
 src/
   lib/site.ts                        배포 환경변수(ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL)
   app/
-    layout.tsx, globals.css, not-found.tsx, sitemap.ts, robots.ts(전체 허용·검색 포함·사이트맵 위치)
-    page.tsx                         홈 (헤드라인·검색 → Key rankings + 지구본 → 랭킹 카드, 카테고리 탐색은 헤더에서 제공)
+    layout.tsx, tokens.css(디자인 토큰, globals.css보다 먼저 import), globals.css, not-found.tsx, sitemap.ts, robots.ts(전체 허용·검색 포함·사이트맵 위치)
+    page.tsx                         홈 (Featured story → 스토리 스트립 → 값으로 칠한 지구본 → 오늘의 차트·컬럼 → 테마 → 최신·인기 → 발견 섹션)
     popular/page.tsx                 전체 인기 세계 랭킹 목록
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)

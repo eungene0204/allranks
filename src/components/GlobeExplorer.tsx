@@ -1,6 +1,6 @@
 "use client";
 
-import { geoBounds, geoCentroid, geoDistance, geoGraticule, geoOrthographic, geoPath } from "d3-geo";
+import { geoBounds, geoCentroid, geoContains, geoDistance, geoGraticule, geoOrthographic, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,8 +10,32 @@ import { feature } from "topojson-client";
 import type { CountrySummary } from "@/lib/types";
 import Mark from "./Mark";
 import { currentTheme, subscribeTheme } from "@/lib/theme";
+import mapCodes from "../../data/map-codes.json";
 
 const ACCENT = "#e4572e";
+const CODES = mapCodes as Record<string, string>;
+
+/**
+ * One ranking the globe can be coloured by: each country's position (rank 1 = the ranking's #1) and printed value. The
+ * colour is a single-hue ramp from the accent (top fifth) to faint (bottom fifth), so a stronger colour means nearer #1; a
+ * country the ranking does not list keeps a neutral grey.
+ */
+export type GlobeLayer = {
+  id: string;
+  /** Tab label ("GDP per person"). */
+  label: string;
+  title: string;
+  /** What #1 means: "highest" or "lowest" value. */
+  top: string;
+  count: number;
+  ranks: Record<string, { rank: number; value: string }>;
+  leader: { code: string; flag: string; name: string; value: string };
+  last: { name: string; value: string };
+};
+// Five quantile steps, #1's fifth first. Light: accent to pale; dark: accent to deep, both readable on the ocean.
+const RAMP = { light: ["#b83c18", "#e4572e", "#ee8a68", "#f5b89f", "#fbe3d8"], dark: ["#ff7a52", "#d9603b", "#a84a2e", "#753624", "#4a271b"] };
+const NO_DATA = { light: "#e3dfd8", dark: "#3a3f47" };
+const rampStep = (rank: number, count: number) => Math.min(4, Math.floor(((rank - 1) / Math.max(count, 1)) * 5));
 
 type Palette = { ocean: [string, string, string]; land: string[]; border: string; grid: string; glow: string };
 
@@ -93,14 +117,19 @@ export type GlobeCountry = Omit<CountrySummary, "appearances" | "regional"> & {
   appearanceCount: number;
 };
 
-export default function GlobeExplorer({ countries }: { countries: GlobeCountry[] }) {
+export default function GlobeExplorer({ countries, layers = [] }: { countries: GlobeCountry[]; layers?: GlobeLayer[] }) {
   const router = useRouter();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hitRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  /** Country shape name under a canvas point (CSS px), set by the draw effect: a tap on the land selects that country. */
+  const pickRef = useRef<((x: number, y: number) => string | null) | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [dark, setDark] = useState(false);
+  // -1 = the plain political globe with every flag; otherwise the ranking it is coloured by (the first one by default).
+  const [layerIdx, setLayerIdx] = useState(layers.length ? 0 : -1);
+  const layer = layerIdx >= 0 ? layers[layerIdx] : null;
 
   // Mutable view state, read every frame without re-rendering. lng/lat (radians) is the point facing the viewer.
   const view = useRef({
@@ -108,16 +137,18 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     target: null as [number, number] | null,
     /** Geographic point (deg) that must stay under screen position (sx, sy) while zooming. */
     anchor: null as { geo: [number, number]; sx: number; sy: number } | null,
-    dragging: false, lastX: 0, lastY: 0, spin: true, dirty: true,
+    dragging: false, lastX: 0, lastY: 0, downX: 0, downY: 0, spin: true, dirty: true,
     dark: false, selected: null as string | null,
+    layer: null as GlobeLayer | null,
   });
 
   // Keep the render loop in sync with React state.
   useEffect(() => {
     view.current.dark = dark;
     view.current.selected = selected;
+    view.current.layer = layer;
     view.current.dirty = true;
-  }, [dark, selected]);
+  }, [dark, selected, layer]);
 
   // Draw the globe and drive the interaction loop.
   useEffect(() => {
@@ -146,6 +177,13 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
       projection.translate([size / 2, size / 2]).scale(size * GLOBE_FILL * v.zoom).rotate([-v.lng / DEG, -v.lat / DEG, -TILT / DEG]);
     };
     const graticule = geoGraticule().step([15, 15])();
+    pickRef.current = (x, y) => {
+      aim();
+      const geo = projection.invert?.([x, y]);
+      // invert gives a point for the back of the sphere too: keep only points on the visible face.
+      if (!geo || geoDistance(geo, [view.current.lng / DEG, view.current.lat / DEG]) > Math.PI / 2) return null;
+      return coarse.find((sh) => geoContains(sh.f, geo))?.name ?? null;
+    };
     let coarse: Shape[] = [];
     let land = coarse;
     let disposed = false;
@@ -219,11 +257,13 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
       // Angular half-size of the part of the sphere that is actually on the canvas.
       const cap = Math.min(Math.PI / 2, Math.asin(Math.min(1, 0.72 / (GLOBE_FILL * v.zoom))));
       const here: [number, number] = [v.lng / DEG, v.lat / DEG];
-      for (const { f, fill, center, radius } of land) {
+      const ramp = RAMP[v.dark ? "dark" : "light"];
+      for (const { f, fill, center, radius, name } of land) {
         if (geoDistance(center, here) - radius > cap) continue;
         ctx.beginPath();
         path(f);
-        ctx.fillStyle = pal.land[fill % pal.land.length];
+        const hit = v.layer ? v.layer.ranks[CODES[name] ?? ""] : undefined;
+        ctx.fillStyle = !v.layer ? pal.land[fill % pal.land.length] : hit ? ramp[rampStep(hit.rank, v.layer.count)] : NO_DATA[v.dark ? "dark" : "light"];
         ctx.fill();
         ctx.stroke();
       }
@@ -293,6 +333,9 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
       type Flag = { i: number; c: GlobeCountry; x: number; y: number; s: number; prio: number };
       const flags: Flag[] = [];
       countries.forEach((c, i) => {
+        // Coloured by a ranking, the land carries the data: only that ranking's top ten (and the selected country) keep a flag.
+        const inLayer = v.layer?.ranks[c.code];
+        if (v.layer && c.flag !== v.selected && !(inLayer && inLayer.rank <= 10)) return;
         const point: [number, number] = [c.lng, c.lat];
         const d = geoDistance(point, here);
         const p = d < Math.PI / 2 - 0.03 ? projection(point) : null;
@@ -300,7 +343,8 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
         const sel = c.flag === v.selected;
         // Podium countries get bigger flags; flags shrink toward the limb like the land they sit on.
         const s = (c.top3 > 0 ? 13 + Math.min(c.top3, 5) * 1.2 : 11) * flagScale * (sel ? 1.5 : 1) * (0.6 + 0.4 * Math.cos(d));
-        flags.push({ i, c, x: p[0], y: p[1], s, prio: sel ? 3 : c.firsts > 0 ? 2 : c.top3 > 0 ? 1 : 0 });
+        const lead = v.layer ? inLayer?.rank === 1 : c.firsts > 0;
+        flags.push({ i, c, x: p[0], y: p[1], s, prio: sel ? 3 : lead ? 2 : (v.layer ? (inLayer?.rank ?? 99) <= 3 : c.top3 > 0) ? 1 : 0 });
       });
       // Most important flags claim space first; crowded ones (Europe, Pacific islands) appear as you zoom in.
       flags.sort((a, b) => b.prio - a.prio || b.c.top3 - a.c.top3);
@@ -488,8 +532,8 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     hitRefs.current.forEach((marker) => marker?.blur());
     v.dragging = true;
     v.anchor = null;
-    v.lastX = e.clientX;
-    v.lastY = e.clientY;
+    v.lastX = v.downX = e.clientX;
+    v.lastY = v.downY = e.clientY;
     v.target = null;
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -508,9 +552,17 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
     v.lastY = e.clientY;
     v.dirty = true;
   };
-  const onPointerUp = () => {
-    view.current.dragging = false;
-    view.current.dirty = true;
+  const onPointerUp = (e: React.PointerEvent) => {
+    const v = view.current;
+    // A tap (no drag) on a country's land selects it, like tapping its flag: flags hide while the globe is coloured by a ranking.
+    if (v.dragging && e.type === "pointerup" && Math.hypot(e.clientX - v.downX, e.clientY - v.downY) < 5) {
+      const rect = wrapRef.current!.getBoundingClientRect();
+      const name = pickRef.current?.(e.clientX - rect.left, e.clientY - rect.top);
+      const c = name ? countries.find((x) => x.code === CODES[name]) : undefined;
+      if (c) select(c.flag);
+    }
+    v.dragging = false;
+    v.dirty = true;
   };
 
   useEffect(() => {
@@ -525,6 +577,31 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
 
   return (
     <section className="globe-section" aria-label="Explore countries on the globe">
+      {layers.length > 0 && <div className="globe-layers">
+        <div className="tab-group" role="group" aria-label="Colour the globe by">
+          <span className="globe-layers-label">Colour by</span>
+          {layers.map((l, i) => (
+            <button key={l.id} type="button" className={i === layerIdx ? "tab on" : "tab"} aria-pressed={i === layerIdx} onClick={() => {
+              setLayerIdx(i);
+              // Turn the globe to the new #1, whose flag carries the accent ring.
+              const c = countries.find((x) => x.code === l.leader.code);
+              const v = view.current;
+              if (c) { v.target = [c.lng * DEG, c.lat * DEG]; v.spin = false; }
+            }}>{l.label}</button>
+          ))}
+          <button type="button" className={layerIdx < 0 ? "tab on" : "tab"} aria-pressed={layerIdx < 0} onClick={() => setLayerIdx(-1)}>All flags</button>
+        </div>
+        {layer ? <div className="globe-legend">
+          <p className="globe-legend-lead"><b>#1 {layer.leader.flag} {layer.leader.name}</b> · {layer.leader.value} <span className="muted">— the {layer.top} of {layer.count} countries</span></p>
+          <div className="globe-ramp" role="img" aria-label={`A stronger colour means nearer #1. Lightest fifth ends with ${layer.last.name} at ${layer.last.value}; grey means not listed.`}>
+            <span className="globe-ramp-end">#1</span>
+            {RAMP[dark ? "dark" : "light"].map((c) => <i key={c} style={{ background: c }} />)}
+            <span className="globe-ramp-end">#{layer.count}</span>
+            <i className="globe-ramp-none" style={{ background: NO_DATA[dark ? "dark" : "light"] }} /><span className="globe-ramp-end">not listed</span>
+          </div>
+          <p className="globe-legend-src"><Link href={`/ranking/${layer.id}`} prefetch={false}>{layer.title} →</Link></p>
+        </div> : <p className="globe-legend muted">Every ranked country as its flag; a ringed flag is #1 somewhere.</p>}
+      </div>}
       <div
         className="globe-wrap"
         ref={wrapRef}
@@ -567,6 +644,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
                 <span className="tip-sub">
                   {c.firsts} × #1 · {c.top3} × top 3 · {c.appearanceCount} ranking{c.appearanceCount === 1 ? "" : "s"}
                 </span>
+                {layer?.ranks[c.code] && <span className="tip-layer">#{layer.ranks[c.code].rank} of {layer.count} · {layer.label}: {layer.ranks[c.code].value}</span>}
                 {shown.map((a) => (
                   <span className="tip-line" key={a.id}>
                     <Mark icon={a.icon} logo={a.logo} /> <em>#{a.rank}</em>
@@ -591,6 +669,7 @@ export default function GlobeExplorer({ countries }: { countries: GlobeCountry[]
                   {preview.firsts > 0 && <>{preview.firsts} × #1 · </>}{preview.top3} × top 3 · {preview.appearanceCount} ranking{preview.appearanceCount === 1 ? "" : "s"}
                 </small>
               </span>
+              {layer?.ranks[preview.code] && <span className="globe-preview-layer">#{layer.ranks[preview.code].rank} <small>of {layer.count} · {layer.label}: {layer.ranks[preview.code].value}</small></span>}
               <button type="button" className="globe-preview-close" aria-label="Close preview" onClick={() => select(null)}>×</button>
             </div>
             {preview.appearances.length > 0 && <ul className="globe-preview-list">

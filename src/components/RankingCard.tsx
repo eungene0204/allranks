@@ -38,13 +38,14 @@ export default function RankingCard({ ranking: r }: { ranking: RankingCardData }
 }
 
 /** Top 3 at a glance: bar length is each value over #1's (CSS width %), so the gap reads before the click. When the
- *  three are too close for bars to differ, each row prints its distance from #1 instead (toRankingCard). */
-export function CardTop3({ r }: { r: RankingCardData }) {
+ *  three are too close for bars to differ, each row prints its distance from #1 instead (toRankingCard). `mini` stacks
+ *  each bar under its name and value, for narrow home-page slots (list rows, tiles, the sidebar). */
+export function CardTop3({ r, mini = false }: { r: RankingCardData; mini?: boolean }) {
   if (r.top.length < 2) return null;
   // Flags where the rows are countries (the table's rule): not for a list inside one country or a list of things.
   const flags = (!r.scope && !r.entityType) || r.entityType === "bank";
   return (
-    <ol className="card-top3" aria-label="Top 3">
+    <ol className={mini ? "card-top3 mini" : "card-top3"} aria-label="Top 3">
       {r.top.map((t) => (
         <li key={`${t.rank}-${t.name}`} className={t.hl ? "hl" : undefined}>
           <span className="ct-rank">{t.rank}</span>

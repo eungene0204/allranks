@@ -5,8 +5,9 @@ export const metadata = pageMetadata(HOME_TITLE, "World rankings drawn as maps, 
 
 import { publishedColumns } from "@/lib/columns";
 import RankingCard from "@/components/RankingCard";
-import { FrontColumns, FrontFeature, FrontFeaturedStory, FrontLabel, FrontLead, FrontRow, FrontTile } from "@/components/HomeFront";
+import { FrontColumns, FrontFeature, FrontFeaturedStory, FrontStoryStrip, FrontLabel, FrontLead, FrontRow, FrontTile } from "@/components/HomeFront";
 import { featuredStory } from "@/lib/featured-story";
+import { storyStrip } from "@/lib/story-strip";
 import { anyPosterUrl } from "@/lib/poster-spec";
 import { getCategory } from "@/lib/categories";
 import { publishedCharts } from "@/lib/charts";
@@ -15,6 +16,7 @@ import ReadingGuideCards from "@/components/ReadingGuideCards";
 import { publishedThemes, themeRankings } from "@/lib/theme-content";
 import { FollowBlock } from "@/components/ShareFollow";
 import GlobeExplorer from "@/components/GlobeExplorer";
+import { globeLayers } from "@/lib/globe-layers";
 import CountrySearch from "@/components/CountrySearch";
 import countryList from "../../data/countries.json";
 
@@ -28,6 +30,7 @@ import { allRankings, countrySummaries, getRanking } from "@/lib/data";
 import { allLatestRankings, isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
 import { toRankingCard, toRankingCards } from "@/lib/ranking-card";
+import { CardTop3 } from "@/components/RankingCard";
 
 const KEY_RANKING_IDS = ["gdp-nominal", "gdp-per-capita", "happiness", "big-mac", "internet-speed-fixed", "corruption-perceptions"];
 
@@ -54,6 +57,8 @@ export default function HomePage() {
     return { column, poster: r ? anyPosterUrl(r, undefined, true) : undefined, category: r ? getCategory(r.category)?.name : undefined };
   });
   const featured = featuredStory();
+  // A different theme from the featured story's, so the two lead stories never tell the same series on one day.
+  const strip = storyStrip(rankings, featured?.theme.id);
   return (
     <>
       {/* A publisher's front page: no big hero, the stories start at the top. The H1 keeps the page's claim and the counts. */}
@@ -62,9 +67,30 @@ export default function HomePage() {
         <p>{all.length.toLocaleString("en-US")} rankings across {countries.length} countries, drawn as maps, charts and stories — each traced to its original source and reference year.</p>
       </section>
 
-      {/* Information hierarchy: featured story → today's visual discovery → visual essays & columns → themes → latest &
+      {/* Information hierarchy: featured story → story strip (two countries across three measures) → the globe coloured by a ranking → today's visual discovery → visual essays & columns → themes → latest &
           popular rankings. Stories first; the directory of rankings comes after them. */}
       {featured && <FrontFeaturedStory story={featured} />}
+      {/* The thread from one measure to the next: two countries followed across growth, income and prices. */}
+      {strip && <FrontStoryStrip strip={strip} />}
+
+      {/* The world as data, second on the page: the globe coloured by one widely known ranking (tabs switch it), its #1
+          labelled, with the country search beside it. Comparison and "why this number" come before the directory. */}
+      <section className="country-explore" aria-labelledby="home-countries-title">
+        <div className="country-explore-head">
+          <div>
+            <h2 id="home-countries-title">The world, ranked</h2>
+            <p>One ranking painted across the globe: the stronger a country’s colour, the nearer it is to #1. Switch the measure, spin the globe, or tap a country to see every ranking it appears in.</p>
+          </div>
+          <CountrySearch countries={countries.map((c) => ({ code: c.code, name: c.name, flag: c.flag, count: c.appearances.length, aliases: countryAliases.get(c.code) }))} />
+        </div>
+        <GlobeExplorer layers={globeLayers(rankings)} countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
+          ...country,
+          appearanceCount: appearances.length,
+          // Previews lead with widely known rankings (GDP, happiness…) before niche indicators.
+          appearances: [...appearances.filter((a) => isPopularRanking(a.id)), ...appearances.filter((a) => !isPopularRanking(a.id))].slice(0, 6),
+        }))} />
+      </section>
+
 
       <section className="front front-today" aria-labelledby="home-daily-chart-title">
         <div className="front-main">
@@ -125,6 +151,7 @@ export default function HomePage() {
           <section className="home-key-rankings" aria-labelledby="home-key-title">
             <FrontLabel id="home-key-title" title="Key rankings" href="/popular" />
             <ol className="key-ranking-list">
+              {/* Each key ranking with its top three as bars: the size of #1's lead reads before the click. */}
               {keyRankings.map((r) => {
                 const leader = r.top[0];
                 return (
@@ -133,7 +160,7 @@ export default function HomePage() {
                       <span className="key-icon" aria-hidden="true">{r.icon}</span>
                       <span className="key-body">
                         <span className="key-title">{r.title}</span>
-                        {leader && <span className="key-leader">#1 {leader.flag} {leader.name} · {leader.formatted}</span>}
+                        {r.top.length >= 2 ? <CardTop3 r={r} mini /> : leader && <span className="key-leader">#1 {leader.flag} {leader.name} · {leader.formatted}</span>}
                       </span>
                     </Link>
                   </li>
@@ -143,23 +170,6 @@ export default function HomePage() {
           </section>
         </aside>
       </div>
-
-      {/* Explore by country: a section of its own, headed by the country search, with the globe under it. */}
-      <section className="country-explore" aria-labelledby="home-countries-title">
-        <div className="country-explore-head">
-          <div>
-            <h2 id="home-countries-title">Explore by country</h2>
-            <p>Every ranking a country appears in, and where it comes first. Search, or spin the globe and tap a flag.</p>
-          </div>
-          <CountrySearch countries={countries.map((c) => ({ code: c.code, name: c.name, flag: c.flag, count: c.appearances.length, aliases: countryAliases.get(c.code) }))} />
-        </div>
-        <GlobeExplorer countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
-          ...country,
-          appearanceCount: appearances.length,
-          // Previews lead with widely known rankings (GDP, happiness…) before niche indicators.
-          appearances: [...appearances.filter((a) => isPopularRanking(a.id)), ...appearances.filter((a) => !isPopularRanking(a.id))].slice(0, 6),
-        }))} />
-      </section>
 
       <LatestDiscoveries rankings={rankings} />
       <CrossInsights rankings={rankings} />

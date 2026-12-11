@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { ORGANIZATION_ID, SITE_LANGUAGE, WEBSITE_ID } from "@/lib/seo";
+import "./tokens.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

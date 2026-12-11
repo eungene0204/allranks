@@ -22,6 +22,8 @@ export type CrossInsight = {
   metrics: { rho: number; n: number; half1: number; half2: number; ra?: number; rb?: number; expected?: number };
   /** Countries named in the sentence (pattern breakers). */
   focus: string[];
+  /** Every shared country's [rank on a, rank on b] (1 = highest value), for the rank–rank scatter on the home page. */
+  points: [number, number][];
   /** Quadrant counts: above/below the shared median on each measure ("clusters" of countries). */
   quadrants: { highHigh: number; highLow: number; lowHigh: number; lowLow: number };
   periods: [string, string];
@@ -121,12 +123,13 @@ export function crossInsights(rankings: Ranking[], name: CountryName, min = 0.6)
     });
     const la = measureLabel(a), lb = measureLabel(b);
     const periods: [string, string] = [period(a), period(b)];
+    const points = codes.map((_, x): [number, number] => [ra[x], rb[x]]);
     const differentField = a.category !== b.category ? 1.15 : 1;
     const differentKind = classifySemantics(a).type !== classifySemantics(b).type ? 1.05 : 1;
     const expected = INCOME_LINKED(a) || INCOME_LINKED(b) ? 0.85 : 1;
     const strength = Math.abs(rho);
     const rhoText = rho.toFixed(2);
-    out.push({ kind: "association", a, b, metrics: { rho, n, half1, half2 }, focus: [], quadrants, periods,
+    out.push({ kind: "association", a, b, metrics: { rho, n, half1, half2 }, focus: [], points, quadrants, periods,
       text: `Countries with ${comparative("higher", la)} tend to have ${comparative(rho > 0 ? "higher" : "lower", lb)} (Spearman’s ρ = ${rhoText} across ${n} countries)`,
       score: Math.round(strength * differentField * differentKind * expected * 1000) / 1000 });
     // The country that most defies a strong pattern: high on one measure, far down the other (among each list's top 20).
@@ -139,7 +142,7 @@ export function crossInsights(rankings: Ranking[], name: CountryName, min = 0.6)
       });
       if (best >= 0 && gap >= n / 3) {
         const c = codes[best], who = name(c) ?? c;
-        out.push({ kind: "pattern-breaker", a, b, focus: [who], quadrants, periods,
+        out.push({ kind: "pattern-breaker", a, b, focus: [who], points, quadrants, periods,
           metrics: { rho, n, half1, half2, ra: Math.round(ra[best]), rb: Math.round(rb[best]), expected: Math.round(rho > 0 ? ra[best] : n + 1 - ra[best]) },
           text: `${who} breaks the pattern: #${Math.round(ra[best])} for ${la} but #${Math.round(rb[best])} for ${lb}, where the overall pattern points to about #${Math.round(rho > 0 ? ra[best] : n + 1 - ra[best])} (${n} countries; #1 = highest value)`,
           score: Math.round(strength * differentField * expected * 0.95 * 1000) / 1000 });
