@@ -93,29 +93,10 @@ export default function HomePage() {
         { href: `/country/${story.lead.code}`, label: story.lead.name },
       ]} />}
 
-      {/* Information hierarchy: featured story → story strip (two countries across three measures) → the globe coloured by a ranking → today's visual discovery → visual essays & columns → themes → latest &
-          popular rankings. Stories first; the directory of rankings comes after them. */}
+      {/* Information hierarchy: featured story → story strip (two countries across three measures) → today's visual discovery → visual essays & columns → themes → latest &
+          popular rankings → the globe coloured by a ranking → findings. Stories first; the directory of rankings comes after them. */}
       {/* The thread from one measure to the next: two countries followed across growth, income and prices. */}
       {strip && <FrontStoryStrip strip={strip} />}
-
-      {/* The world as data, second on the page: the globe coloured by one widely known ranking (tabs switch it), its #1
-          labelled, with the country search beside it. Comparison and "why this number" come before the directory. */}
-      <section className="country-explore" aria-labelledby="home-countries-title">
-        <div className="country-explore-head">
-          <div>
-            <h2 id="home-countries-title">The world, ranked</h2>
-            <p>One ranking painted across the globe: the stronger a country’s colour, the nearer it is to #1. Switch the measure, spin the globe, or tap a country to see every ranking it appears in.</p>
-          </div>
-          <CountrySearch countries={countries.map((c) => ({ code: c.code, name: c.name, flag: c.flag, count: c.appearances.length, aliases: countryAliases.get(c.code) }))} />
-        </div>
-        <GlobeExplorer layers={globeLayers(rankings)} countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
-          ...country,
-          appearanceCount: appearances.length,
-          // Previews lead with widely known rankings (GDP, happiness…) before niche indicators.
-          appearances: [...appearances.filter((a) => isPopularRanking(a.id)), ...appearances.filter((a) => !isPopularRanking(a.id))].slice(0, 6),
-        }))} />
-      </section>
-
 
       <section className="front front-today" aria-labelledby="home-daily-chart-title">
         <div className="front-main">
@@ -205,6 +186,24 @@ export default function HomePage() {
           </section>
         </aside>
       </div>
+
+      {/* The world as data, after the ranking lists and right above the findings: the globe coloured by one widely known ranking (tabs switch it), its #1
+          labelled, with the country search beside it. */}
+      <section className="country-explore" aria-labelledby="home-countries-title">
+        <div className="country-explore-head">
+          <div>
+            <h2 id="home-countries-title">The world, ranked</h2>
+            <p>One ranking painted across the globe: the stronger a country’s colour, the nearer it is to #1. Switch the measure, spin the globe, or tap a country to see every ranking it appears in.</p>
+          </div>
+          <CountrySearch countries={countries.map((c) => ({ code: c.code, name: c.name, flag: c.flag, count: c.appearances.length, aliases: countryAliases.get(c.code) }))} />
+        </div>
+        <GlobeExplorer layers={globeLayers(rankings)} countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
+          ...country,
+          appearanceCount: appearances.length,
+          // Previews lead with widely known rankings (GDP, happiness…) before niche indicators.
+          appearances: [...appearances.filter((a) => isPopularRanking(a.id)), ...appearances.filter((a) => !isPopularRanking(a.id))].slice(0, 6),
+        }))} />
+      </section>
 
       <LatestDiscoveries rankings={rankings} />
       <CrossInsights rankings={rankings} />
