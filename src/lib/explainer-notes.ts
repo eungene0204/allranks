@@ -8,8 +8,9 @@ import type { ExplainerSection } from "./explainer";
 // `verified: true` and at least one source per section are shown, the same publishing rule as manual rankings (AGENTS.md).
 
 export type ExplainerNote = ExplainerSection & {
-  /** "first" (default), "after-geography" or "before-reading": where the section goes among the computed ones. */
-  position?: "first" | "after-geography" | "before-reading";
+  /** "first" (default), "after-geography" or "before-reading": where the section goes among the computed ones; "methodology"
+   *  for a note on how the measure is defined or collected, which goes with the sources. */
+  position?: "first" | "after-geography" | "before-reading" | "methodology";
   sources: { title: string; url: string }[];
   /** Headings of computed sections this note makes redundant (e.g. "Does Another Measure Agree?"), dropped when it is shown. */
   replaces?: string[];

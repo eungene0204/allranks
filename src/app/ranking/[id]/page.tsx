@@ -121,10 +121,10 @@ export default async function RankingPage({ params }: Props) {
   const headline = story.text;
   // Title → key data → chart, each with its own job (src/lib/ranking-opening.ts). The waffle chart opens with the share in large type.
   const best = rankingInsightList(r)[0];
-  const opening = rankingOpening(r, best, pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share"));
+  const opening = rankingOpening(r, rankingInsightList(r), pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share"));
   const themes = themesForRanking(r.id);
   const focus = vizHighlightsFocus(r) ? story.focus : [];
-  // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → evidence → twist → next questions, in an order and
+  // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → the rest, most striking first → next questions, in an order and
   // length chosen from this ranking's own numbers; weaker analyses are folded under "More from the numbers".
   const arc = rankingNarrative(r);
   // One discovery per scroll (src/lib/scroll-story.ts), wherever the data carry it: #1 → its lead → a related list it also
@@ -140,7 +140,7 @@ export default async function RankingPage({ params }: Props) {
   const poster = anyPosterUrl(r, "tall");
   const widePoster = anyPosterUrl(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
-  //   Story       Hook → Hero → Key Takeaways → main finding → evidence → twist → next questions (adaptive per ranking)
+  //   Story       Hook → Hero → Key Takeaways → main finding → the rest, most striking first → next questions (adaptive per ranking)
   //   Explore     compare two entries, full table, history and movers, relations to other rankings
   //   Methodology sources, definition, kind of number, explanation and limits
   // Each section adds something the previous one did not say; sections with nothing to show render nothing.
@@ -166,6 +166,7 @@ export default async function RankingPage({ params }: Props) {
           </ol>}
           {opening.figure && <p className="hook-figure"><strong>{opening.figure.value}</strong> <span>{opening.figure.caption}</span></p>}
         </div>}
+        {opening.aside && <p className="key-sentence">{opening.aside}.</p>}
         {opening.sentence && <p className="key-sentence">{opening.sentence}.</p>}
         <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
         </p>
@@ -232,12 +233,11 @@ export default async function RankingPage({ params }: Props) {
         </p>
         {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
       </>} />
-      {arc.story.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} />)}
-      {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
-      {arc.twist && <div className="story-twist">
+      {arc.story.map((b) => (b === arc.twist ? <div key={b.key} className="story-twist">
         <StoryStage>The twist</StoryStage>
-        <RankingStoryBeat ranking={r} beat={arc.twist} arc={arc} />
-      </div>}
+        <RankingStoryBeat ranking={r} beat={b} arc={arc} />
+      </div> : <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} />))}
+      {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="discovery" headlineScore={headlineScore} /></Suspense>}
       <StoryMore count={arc.more.length}>
         {arc.more.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} bridge={false} />)}
       </StoryMore>
@@ -254,6 +254,7 @@ export default async function RankingPage({ params }: Props) {
       <RankingCorrelations ranking={r} />
       <p id="methodology" className="section-eyebrow">Sources &amp; methodology</p>
       {arc.reading && <ExplainerBlock section={arc.reading} />}
+      {arc.background.map((s) => <ExplainerBlock key={s.heading} section={s} />)}
       <RankingContext ranking={r} />
       <RankingReading ranking={r} />
       <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />

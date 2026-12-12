@@ -6,6 +6,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import type { Ranking } from "../src/lib/types.ts";
 import { extractInsights, discoveryInsights, type Insight } from "../src/lib/insight-engine.ts";
 import { rankingOpening } from "../src/lib/ranking-opening.ts";
+import { planStory } from "../src/lib/story-plan.ts";
+import { headlineSays, keyTakeawayPoints } from "../src/lib/takeaways.ts";
 import { isAdditive } from "../src/lib/viz.ts";
 import { formatValue, parseFormatted, ranked } from "../src/lib/format.ts";
 import { checkPolish } from "../src/lib/headline-polish.ts";
@@ -479,6 +481,18 @@ for (const t of THEMES) {
     for (const s of story) {
       const shown = tables.filter((r) => s.cols.includes(r.id));
       const printed = shown.flatMap((r) => r.items.filter((i) => i.country === lead || s.rows.includes(i.country!)).map((i) => formatValue(r, i.value)));
+      // Two shares of one whole added up for a named country (stacked bars).
+      if (s.compare?.parts) for (const c of s.rows) printed.push(formatValue(shown[0], shown.reduce((x, r) => x + r.items.find((i) => i.country === c)!.value, 0)));
+      if (s.compare) {
+        const { rows: bars, missing, parts } = s.compare;
+        const measured = (parts ? s.cols : s.cols.slice(-1)).map((id) => tables.find((r) => r.id === id)!);
+        const ten = [...tables.find((r) => r.id === "oil-production")!.items].sort((x, y) => y.value - x.value).slice(0, 10).map((i) => i.country!);
+        const total = (c: string) => { const v = measured.map((r) => r.items.find((i) => i.country === c)?.value); return v.includes(undefined) ? undefined : (v as number[]).reduce((x, y) => x + y, 0); };
+        const want = ten.filter((c) => total(c) !== undefined).sort((x, y) => total(y)! - total(x)!);
+        if (bars.map((b) => `${b.code} ${b.value}`).join() !== want.map((c) => `${c} ${formatValue(measured[0], total(c)!)}`).join() || missing.length !== ten.length - want.length) failures.push(`theme story ${t.id} "${s.chapter}": compared countries differ from the tables`);
+        const max = measured[0].suffix.trim() === "%" ? 100 : total(want[0])!;
+        if (bars.some((b) => Math.abs(b.widths.reduce((x, y) => x + y, 0) - (total(b.code)! / max) * 100) > 1e-6 || b.on !== s.rows.includes(b.code))) failures.push(`theme story ${t.id} "${s.chapter}": bar lengths or accents`);
+      }
       const other = new Set(shown.flatMap((r) => [String(r.items.length), String(r.year)]));
       for (const [fig] of `${s.title} ${s.text}`.replace(/#\d+(?: of \d+)?|H100s/g, "").matchAll(/-?\$?\d[\d,.]*(?<=\d)[BTMK%]?/g))
         if (!printed.some((v) => v === fig || v.startsWith(`${fig} `)) && !other.has(fig) && !FIXED.has(fig)) failures.push(`theme story ${t.id} "${s.chapter}": ${fig} is not a highlighted value`);
@@ -533,8 +547,9 @@ for (const t of THEMES) {
 // Opening screen of a ranking page (FR-182): the title never states the conclusion, the conclusion is printed at most once, every
 // key-data row is a real row of the table, and a question is answered by #1 right under it.
 for (const r of rankings) {
-  const [best] = extractInsights(r, (code) => countries.get(code));
-  const o = rankingOpening(r, best);
+  const found = extractInsights(r, (code) => countries.get(code));
+  const [best] = found;
+  const o = rankingOpening(r, found);
   const fail = (why: string) => failures.push(`opening ${r.id}: ${why}`);
   checked++;
   if (best && o.title === best.text) fail("the title repeats the conclusion");
@@ -548,7 +563,24 @@ for (const r of rankings) {
   }
   const leader = ranked(r)[0].name;
   if (o.kicker && !o.rows.some((x) => x.name === leader) && !o.sentence?.includes(leader)) fail(`the question is not answered by ${leader}`);
+  if (o.aside) {
+    const held = r.items.map((i) => Math.max(0, i.value)).sort((x, y) => y - x), sum = held.reduce((x, y) => x + y, 0);
+    const pct = (k: number) => `${Math.round((held.slice(0, k).reduce((x, y) => x + y, 0) / sum) * 100)}%`;
+    if (o.figure?.value !== pct(1) || !o.aside.endsWith(` ${pct(3)}`)) fail(`shares ${o.figure?.value} / "${o.aside}", recount ${pct(1)} and ${pct(3)}`);
+  }
   if (o.figure && /undefined|NaN/.test(`${o.figure.value} ${o.figure.caption}`)) fail("unprintable figure");
+}
+// Order of disclosure (FR-187): after the main finding the stronger scene comes first, the twist included; the medians of the two
+// ends wait while two particular findings exist; one country's two different facts are not taken for one.
+{
+  const beat = (key: string, role: "evidence" | "twist", score: number, descriptive = false) => ({ key, role, score, descriptive });
+  const order = (bs: ReturnType<typeof beat>[]) => planStory(bs).scenes.map((b) => b.key).join(" ");
+  const tell = (got: string, want: string) => { if (got !== want) failures.push(`story order: "${got}", expected "${want}"`); };
+  tell(order([beat("gap", "evidence", 0.65), beat("share", "evidence", 0.62), beat("ends", "evidence", 0.69, true), beat("income", "twist", 0.7)]), "gap income share");
+  tell(order([beat("gap", "evidence", 0.9), beat("share", "evidence", 0.8), beat("income", "twist", 0.5)]), "gap share income");
+  tell(order([beat("ends", "evidence", 0.6, true), beat("income", "twist", 0.7)]), "ends income");
+  const head = "The United States, China and Japan account for 58% of the millionaires", gap = "The United States has 4.5 times as many millionaires as China";
+  if (headlineSays(head, gap) || keyTakeawayPoints(["Relative to population, Switzerland leads the 33 countries, and the United States is #4", gap], [head]).length !== 2) failures.push("takeaways: two facts about one country read as one");
 }
 console.log(`Insight check: ${checked} findings across ${rankings.length} public rankings; ${failures.length} errors.`);
 if (failures.length) { console.error(failures.slice(0, 50).join("\n")); process.exitCode = 1; }

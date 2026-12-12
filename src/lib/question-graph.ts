@@ -12,13 +12,14 @@ import { pickQuestions, stateKey } from "./question-pick.ts";
 //   edge      the same country on a related ranking   "Are prices rising fast in Switzerland too?"
 //   compare   the reader's country on this ranking    "How does South Korea compare?"
 //   leader    who is #1 here, when it is another one  "Which country has the highest inflation?"
-//   derived   two rankings divided into a new one     "Where is a Big Mac cheapest next to income?"
+//   derived   two rankings divided into a new one     "Where does a Big Mac take the biggest bite out of income?"
+//   lead      the question this list's own answer raises   "Which big oil producer has the greenest electricity?"
 // Following one moves to a new state, which has options of its own. The hand-written part (which subjects lead to which, and in
 // what words) is src/lib/question-topics.ts; rankings without a topic use the computed edges of src/lib/narrative-graph.ts.
 // Every rank and value is read from data/rankings; derived tables are computed here and say so. Pure: recomputed by
 // scripts/question-graph-check.mts.
 
-export type QuestionKind = "edge" | "compare" | "leader" | "derived";
+export type QuestionKind = "edge" | "compare" | "leader" | "derived" | "lead";
 export type QuestionMark = { code: string; name: string; flag: string; rank: number; value: string };
 export type QuestionOption = {
   /** Same key = same question: a trail never asks one twice. */
@@ -38,7 +39,7 @@ export type QuestionOption = {
   /** The state this answer leads to. */
   next: { table: string; country: string };
 };
-export type QuestionTrailData = { question: string; answer: string; mark: QuestionMark; n: number; start: QuestionOption["next"];
+export type QuestionTrailData = { /** What the page has already shown, as a statement: the trail starts from it and never asks it again. */ known: string; mark: QuestionMark; n: number; start: QuestionOption["next"];
   /** States the page has already answered; the trail never asks them. */
   told: string[];
   /** The questions the first step offers; later steps ask /api/questions/<table>/<country>. */
@@ -65,16 +66,20 @@ type Derived = {
   to: string[];
 };
 
+/** Figures per person rank only countries of at least this many million people: one laureate or billionaire is enough to put a
+ *  microstate first. The same floor as the per-person stories (src/lib/per-person-story.ts). */
+export const MIN_PEOPLE = 1;
+
 export const DERIVED: Derived[] = [
-  { id: "calc-big-macs-per-income", a: "big-mac", b: "gdp-per-capita", invert: true, scale: 1, decimals: 0, unit: "Big Macs per year of GDP per person",
-    tag: "Price ÷ income", question: "Where is a Big Mac cheapest next to income?", says: "In {c}, a year of GDP per person equals {v} Big Macs",
-    note: "GDP per person is output, not take-home pay, and it runs high where multinationals book profits.", to: ["household-spending-per-capita-ppp", "happiness", "gasoline"] },
+  { id: "calc-big-mac-bite", a: "big-mac", b: "gdp-per-capita", scale: 365, decimals: 2, unit: "days of GDP per person for one Big Mac",
+    tag: "Price ÷ income", question: "Where does a Big Mac take the biggest bite out of income?", says: "In {c}, one Big Mac equals {v} days of GDP per person",
+    note: "GDP per person is output, not take-home pay, so this is not working time.", to: ["household-spending-per-capita-ppp", "happiness", "gasoline"] },
   { id: "calc-gasoline-per-income", a: "gasoline", b: "gdp-per-capita", invert: true, scale: 1, decimals: 0, unit: "liters per year of GDP per person",
     tag: "Price ÷ income", question: "Where is gasoline cheapest next to income?", says: "In {c}, a year of GDP per person equals {v} liters of gasoline",
     note: "GDP per person is output, not take-home pay. Pump prices include taxes and subsidies.", to: ["oil-production", "ev-market-share", "big-mac"] },
   { id: "calc-billionaires-per-person", a: "billionaires", b: "population", scale: 1, decimals: 2, unit: "billionaires per million people",
     tag: "Per person", question: "Which country has the most billionaires for its size?", says: "{c} has {v} billionaires per million people",
-    note: "A single billionaire is enough to put a very small country near the top.", to: ["gdp-per-capita", "stock-market-cap-gdp", "happiness"] },
+    note: "A single billionaire would put a very small country near the top, so those are left out.", to: ["gdp-per-capita", "stock-market-cap-gdp", "happiness"] },
   { id: "calc-millionaires-share", a: "millionaires", b: "population", scale: 100, suffix: "%", decimals: 1, unit: "% of the population",
     tag: "Per person", question: "Where is the biggest share of people a millionaire?", says: "{c} counts {v} of its population as millionaires",
     note: "Millionaires are counted in US dollars of wealth, home values included; the population counts children too.", to: ["gdp-per-capita", "big-mac", "happiness"] },
@@ -116,7 +121,7 @@ function derivedTable(d: Derived, byId: Map<string, Ranking>): Table | undefined
   if (!a || !b) return undefined;
   const of = (r: Ranking) => new Map(r.items.flatMap((i) => (i.country && i.value > 0 ? [[i.country, i.value] as const] : [])));
   const va = of(a), vb = of(b);
-  const raw = [...va].flatMap(([country, v]) => (vb.has(country) ? [{ country, value: (d.invert ? vb.get(country)! / v : v / vb.get(country)!) * d.scale }] : []))
+  const raw = [...va].flatMap(([country, v]) => ((vb.get(country) ?? 0) >= (d.b === "population" ? MIN_PEOPLE : Number.MIN_VALUE) ? [{ country, value: (d.invert ? vb.get(country)! / v : v / vb.get(country)!) * d.scale }] : []))
     .sort((x, y) => y.value - x.value);
   if (raw.length < 10) return undefined;
   const rows = raw.map((x) => ({ ...x, rank: raw.findIndex((y) => y.value === x.value) + 1 }));
@@ -189,13 +194,40 @@ export function questionOptions(tableId: string, country: string, rankings: Rank
   for (const id of ["gdp-per-capita", "happiness", "population", "older-population", "internet-speed-fixed", "press-freedom-index"]) edge(id);
 
   // Two rankings divided into a new one, when this is one of the two.
-  for (const x of DERIVED) if (x.a === tableId || (x.b === tableId && tableId !== "population")) {
+  const led = tp?.lead?.kind === "derived" ? tp.lead.id : undefined;
+  for (const x of [...DERIVED].sort((a, b) => Number(b.id === led) - Number(a.id === led))) if (x.id === led || x.a === tableId || (x.b === tableId && tableId !== "population")) {
     const t = derivedTable(x, byId), top = t?.rows[0];
     if (!t || !top) continue;
     const mine = top.country === country ? undefined : t.at.get(country);
     out.push({ key: x.id, kind: "derived", tag: x.tag, question: x.question,
-      answer: `${cap(x.says.replace("{c}", say(top.country)).replace("{v}", t.format(top.value)))}, the most of ${t.rows.length} countries.${mine ? ` ${cap(subject)} is #${mine.rank} at ${t.format(mine.value)}.` : ""}`,
+      answer: `${cap(x.says.replace("{c}", say(top.country)).replace("{v}", t.format(top.value)))}, the most of ${t.rows.length} countries${x.b === "population" ? " with at least one million people" : ""}.${mine ? ` ${cap(subject)} is #${mine.rank} at ${t.format(mine.value)}.` : ""}`,
       note: x.note, ...base(t, mine ? [top, mine] : [top]), next: { table: x.id, country: top.country } });
+  }
+
+  // The question this list's own answer raises first (Topic.lead).
+  const lead = tp?.lead;
+  if (lead?.kind === "leader") {
+    const r = byId.get(lead.to), t = r && rankingTable(r), top = t?.rows[0];
+    if (t && top && top.country !== country && t.rows[1]?.rank !== 1) {
+      const mine = t.at.get(country);
+      out.push({ key: `lead:${tableId}`, kind: "lead", tag: lead.tag, question: lead.ask,
+        answer: `${cap(say(top.country))} is #1 of ${t.rows.length} at ${t.format(top.value)}${mine ? `; ${subject} is #${mine.rank} at ${t.format(mine.value)}` : ""}.`,
+        note: lead.note, ...base(t, mine ? [top, mine] : [top]), next: { table: lead.to, country: top.country } });
+    }
+  } else if (lead?.kind === "bottom") {
+    const low = here.rows.at(-1)!, n = here.rows.length, below = here.rows.filter((x) => x.value < 0).length;
+    if (low.value < 0 && low.country !== country && here.rows.at(-2)?.value !== low.value) out.push({ key: `lead:${tableId}`, kind: "lead", tag: lead.tag, question: lead.ask,
+      answer: `${cap(say(low.country))}, #${low.rank} of ${n} at ${here.format(low.value)}; ${lead.says.replace("{k}", String(below)).replace("{n}", String(n))}.`,
+      note: lead.note, ...base(here, [low]), next: { table: tableId, country: low.country } });
+  } else if (lead?.kind === "within") {
+    const r = byId.get(lead.to), t = r && rankingTable(r);
+    const group = t ? here.rows.filter((x) => x.value >= lead.min).flatMap((x) => t.at.get(x.country) ?? []).sort((a, b) => b.value - a.value) : [];
+    // Places are recounted inside the group, and the answer says which group.
+    const rows = group.map((x) => ({ ...x, rank: group.findIndex((y) => y.value === x.value) + 1 }));
+    const [top, second] = rows, mine = rows.find((x) => x.country === country);
+    if (t && rows.length >= 5 && top.country !== country && second.rank !== 1) out.push({ key: `lead:${tableId}`, kind: "lead", tag: lead.tag, question: lead.ask,
+      answer: `${cap(say(top.country))}, at ${t.format(top.value)}: #1 of the ${rows.length} ${lead.group}.${mine ? ` ${cap(subject)} is #${mine.rank} at ${t.format(mine.value)}.` : ""}`,
+      note: lead.note, ...base(t, mine ? [top, mine] : [top]), n: rows.length, sources: [...here.sources, ...t.sources], next: { table: lead.to, country: top.country } });
   }
 
   // The reader's country on this ranking.
@@ -210,17 +242,17 @@ export function questionOptions(tableId: string, country: string, rankings: Rank
   }
 
   // Who leads this ranking, when it is another country (a shared #1 has no single name).
-  const lead = here.rows[0];
-  if (lead.country !== country && here.rows[1]?.rank !== 1) {
+  const first = here.rows[0];
+  if (first.country !== country && here.rows[1]?.rank !== 1) {
     const r = byId.get(tableId);
     out.push({ key: `leader:${tableId}`, kind: "leader", tag: "Who leads", question: d?.question ?? tp?.ask ?? `So who is #1 in “${r?.title}”?`,
-      answer: `${cap(say(lead.country))} is #1 of ${here.rows.length} at ${here.format(lead.value)}; ${subject} is #${own.rank} at ${here.format(own.value)}.`,
-      note: d?.note ?? tp?.note, ...base(here, [lead, own]), next: { table: tableId, country: lead.country } });
+      answer: `${cap(say(first.country))} is #1 of ${here.rows.length} at ${here.format(first.value)}; ${subject} is #${own.rank} at ${here.format(own.value)}.`,
+      note: d?.note ?? tp?.note, ...base(here, [first, own]), next: { table: tableId, country: first.country } });
   }
   return out;
 }
 
-/** The trail a ranking page opens with: the page's own question, answered, and what it makes you ask. `shown`: places the page
+/** The trail a ranking page opens with: what the page has just shown, as a statement, and what that makes you ask. `shown`: places the page
  *  already printed above (its scroll story's rows), so the trail does not ask them again. */
 export function questionTrail(r: Ranking, rankings: Ranking[], name: Name, shown: QuestionOption["next"][] = []): QuestionTrailData | undefined {
   const t = rankingTable(r);
@@ -234,5 +266,5 @@ export function questionTrail(r: Ranking, rankings: Ranking[], name: Name, shown
   const first = pickQuestions(options, [], told);
   if (first.length < 2) return undefined;
   const mark: QuestionMark = { code: top.country, name: name(top.country) ?? top.country, flag: flagEmoji(top.country), rank: 1, value: t.format(top.value) };
-  return { question: topic(r.id)?.ask ?? `Who is #1 in “${r.title}”?`, answer: `${cap(countryInText(mark.name))}, at ${mark.value}.`, mark, n: t.rows.length, start, told, options: first };
+  return { known: `${cap(countryInText(mark.name))} is #1 of ${t.rows.length}, at ${mark.value}.`, mark, n: t.rows.length, start, told, options: first };
 }

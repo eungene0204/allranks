@@ -11,11 +11,11 @@ import { rankingGlance } from "./glance";
 import { narrativeEdges, nextQuestions, type NarrativeEdge } from "./narrative-graph";
 import { rankingDivergences, type Divergence } from "./rank-pairs";
 import { rankingDiscoveries, rankingInsightList, rankingStory } from "./story";
-import { keyTakeawayPoints, sameFinding } from "./takeaways";
+import { headlineSays, keyTakeawayPoints } from "./takeaways";
 import { rankingTiers, type TierProfile } from "./tiers";
 import type { Ranking } from "./types";
 
-// The ranking page as one argument: main finding → evidence → twist → next questions, in an order and length that follow the
+// The ranking page as one argument: main finding → the rest from most to least striking → next questions, in an order and length that follow the
 // data (src/lib/story-plan.ts). This module turns every analysis that has something to say into a scored beat, plans the story,
 // and writes the bridge before a chart section from the same
 // computed facts the sections print (src/lib/glance.ts, insight-engine.ts, tiers.ts, rank-pairs.ts). A bridge says why the
@@ -27,16 +27,19 @@ export type StoryBeat = Beat & { section?: ExplainerSection; takeaway?: string }
 
 export type NarrativeArc = {
   bridges: { context?: string; discovery?: string; contrast?: string; revelation?: string; explore?: string };
-  /** "Key Takeaways": up to three findings in story order (headline, main finding, twist, evidence). */
+  /** "Key Takeaways": up to three findings in story order. */
   takeaways: string[];
-  /** The story after Key Takeaways (src/lib/story-plan.ts): the main finding, then its evidence, with reviewed notes placed in. */
+  /** The story after Key Takeaways (src/lib/story-plan.ts): the main finding, then the rest (the twist included) from most to
+   *  least striking, with reviewed notes placed in. */
   story: StoryBeat[];
-  /** The result that cuts against the obvious reading, told last before the next questions. */
+  /** The story beat that cuts against the obvious reading: it is in `story`, and gets its own label. */
   twist?: StoryBeat;
   /** Analyses too weak for the story, strongest first: shown folded. */
   more: StoryBeat[];
   /** "What this measure shows — and what it doesn't": a definition, shown with the methodology. */
   reading?: ExplainerSection;
+  /** Reviewed notes on how the measure is defined and collected: shown with the methodology, not between findings. */
+  background: ExplainerSection[];
   /** Sentences already on the page in Key Takeaways, for sections that must not repeat them. */
   shown: string[];
   next: NarrativeEdge[];
@@ -118,7 +121,7 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   // Every analysis that has something to say, as a beat with a role and a strength.
   const beats: StoryBeat[] = sections.filter((s) => s.role === "evidence" || s.role === "twist")
     .map((s) => ({ key: `section:${s.heading}`, role: s.role as BeatRole, score: s.score ?? 0, section: s, takeaway: sectionTakeaway(s) }));
-  if (tiers) beats.push({ key: "tiers", role: "evidence", score: tierScore(r, tiers), takeaway: tiers.gap });
+  if (tiers) beats.push({ key: "tiers", role: "evidence", score: tierScore(r, tiers), descriptive: true, takeaway: tiers.gap });
   if (showDivergence) {
     const x = divergences[0].biggest.find((y) => y.here !== y.there);
     beats.push({ key: "divergence", role: "twist", score: x ? Math.min(1, 0.45 + Math.abs(x.here - x.there) / 40) : 0.3, takeaway: reversal(divergences[0]) || undefined });
@@ -130,28 +133,37 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   // Key Takeaways follow the story: the main finding, the twist, then the evidence and the remaining findings. The headline
   // is the H1 right above the chart, so a takeaway restating it (same numbers and names, any wording) is skipped.
   const headlineText = story.text !== r.title ? story.text : "";
-  const told = [plan.lead, plan.twist, ...plan.evidence].map((b) => b?.takeaway ?? "");
-  const parts = [perPerson?.takeaway ?? "", ...told, found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
+  const told = plan.scenes.map((b) => b.takeaway ?? "");
+  const parts = [perPerson?.takeaway ?? "", ...told, found[0]?.text ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
   const extra = sections.map(sectionTakeaway).map((t) => t ?? "");
-  const takeaways = keyTakeawayPoints([...parts, ...extra], [headlineText]);
+  // The two ends' medians fill a slot only when nothing more particular to this list does.
+  const takeaways = keyTakeawayPoints([...parts, ...extra, tiers?.gap ?? ""], [headlineText]);
   // "What stands out" lists only the findings neither the headline nor Key Takeaways already state; with none left it is not a beat.
-  const rest = found.filter((i) => !takeaways.some((t) => t.startsWith(i.text)) && !(headlineText && (headlineText.startsWith(i.text) || sameFinding(headlineText, i.text))));
-  if (!rest.length && beats.some((b) => b.key === "discoveries")) plan = planStory(beats.filter((b) => b.key !== "discoveries"));
+  const rest = found.filter((i) => !takeaways.some((t) => t.startsWith(i.text)) && !(headlineText && (headlineText.startsWith(i.text) || headlineSays(headlineText, i.text))));
+  // It is as strong as the best finding it still has to tell, not as the one Key Takeaways took from it.
+  const discoveries = beats.find((b) => b.key === "discoveries");
+  if (discoveries) {
+    if (rest.length) discoveries.score = Math.min(1, rest[0].score * 0.8);
+    plan = planStory(rest.length ? beats : beats.filter((b) => b !== discoveries));
+  }
   const named = [...new Set(rest.flatMap((i) => i.focus))].slice(0, 3);
   if (rest.length) bridges.discovery = `${rest.length === 1 ? "One more finding" : `${rest.length} more findings`} in the ${r.items.length} ${e.many}${named.length ? `, about ${nameList(named)}` : ""}:`;
 
   // Reviewed notes go where their position says, relative to the story: first after the main finding, after the regional
   // section wherever it landed, or at the end of the evidence.
-  const main = [...(plan.lead ? [plan.lead] : []), ...plan.evidence];
+  const main = [...plan.scenes];
   const more = [...plan.more];
   const asBeat = (n: ExplainerNote): StoryBeat => {
     const { position: _p, replaces: _r, ...section } = n;
     return { key: `note:${n.heading}`, role: "evidence", score: 1, section };
   };
-  const firstAt = plan.lead ? 1 : 0;
+  const firstAt = main.length ? 1 : 0;
+  const background: ExplainerSection[] = [];
   let inserted = 0;
   for (const n of notes) {
     const beat = asBeat(n);
+    // A definition never interrupts the findings; on a list with no finding to tell, it is the story.
+    if (n.position === "methodology" && plan.scenes.length) { background.push(beat.section!); continue; }
     if (n.position === "before-reading") { main.push(beat); continue; }
     if (n.position === "after-geography") {
       const inMain = main.findIndex((b) => b.section && GEOGRAPHY.test(b.section.heading));
@@ -162,9 +174,9 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
     main.splice(firstAt + inserted++, 0, beat);
   }
   // The contrast bridge reads "now the other end" only when the discoveries came before it.
-  const order = [...main, ...(plan.twist ? [plan.twist] : [])].map((b) => b.key);
+  const order = main.map((b) => b.key);
   if (tiers) bridges.contrast = contrastBridge(tiers, order.includes("discoveries") && order.indexOf("discoveries") < order.indexOf("tiers"), e.many);
 
   const next = nextQuestions(narrativeEdges(r, allRankings()));
-  return { bridges, takeaways, shown: takeaways, story: main, twist: plan.twist, more, reading, next };
+  return { bridges, takeaways, shown: takeaways, story: main, twist: plan.twist, more, reading, background, next };
 }

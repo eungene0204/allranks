@@ -27,6 +27,18 @@ export type ThemeStep = {
   reader?: boolean;
   /** "k of n" bars, drawn against the halfway mark. */
   bars?: { label: string; k: number; n: number }[];
+  /** A fixed group of countries on one measure, or on two shares of the same whole added up. */
+  compare?: StepCompare;
+};
+
+export type StepCompare = {
+  label: string;
+  /** Names of the stacked parts, when there are two. */
+  parts?: string[];
+  /** Highest first. `widths`: percent of the bar's full length, one per part. `on`: named by the step. */
+  rows: { code: string; name: string; flag: string; value: string; widths: number[]; on: boolean }[];
+  /** Countries of the group the source has no figure for. */
+  missing: string[];
 };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

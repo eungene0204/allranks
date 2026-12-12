@@ -4,6 +4,20 @@
 // `{c}` is the country's name as it reads inside a sentence ("the United States"). Links say "worth asking next", never
 // "causes". Every id must resolve to a published world country ranking (checked by scripts/question-graph-check.mts).
 
+/**
+ * The question the page's own answer raises first: it starts from what the reader has just learned (who is #1 here) and asks
+ * what that leaves open, never the same thing again. Each kind is answered from published rows only:
+ *   leader   #1 of another ranking of the same subject   total GDP → the largest per person
+ *   bottom   the other end of this list, below zero      inflation → where prices fell the most
+ *   within   this list's entries of at least `min`, by another ranking   big oil producers → the greenest electricity
+ *   derived  a division of two rankings (DERIVED in question-graph.ts) that does not start from this one
+ */
+export type Lead =
+  | { kind: "leader"; to: string; tag: string; ask: string; note?: string }
+  | { kind: "bottom"; tag: string; ask: string; /** "prices fell in {k} of {n}" */ says: string; note?: string }
+  | { kind: "within"; to: string; min: number; tag: string; ask: string; /** Who is compared: "countries that pump at least …" */ group: string; note?: string }
+  | { kind: "derived"; id: string };
+
 export type Topic = {
   /** Small label on the question card. */
   tag: string;
@@ -17,6 +31,7 @@ export type Topic = {
   note?: string;
   /** The unit as a reader should see it, where the stored one is a database label. */
   unit?: string;
+  lead?: Lead;
   to: string[];
 };
 
@@ -29,9 +44,13 @@ export const TOPICS: Record<string, Topic> = {
   "wdi-pa-nus-gdp-pli": { tag: "Cost level", ask: "Which country has the highest price level overall?", of: "Is everything else expensive in {c} too?", top: true, unit: "United States = 100",
     note: "The overall price level of the economy, with the United States set to 100.", to: ["gdp-per-capita-ppp", "big-mac", "inflation", "household-spending-per-capita-ppp"] },
   inflation: { tag: "Speed of change", ask: "Which country has the highest inflation?", of: "Are prices also rising fast in {c}?", top: true,
-    note: "Inflation is how fast prices change, not how high they are.", to: ["gdp-growth", "big-mac", "unemployment", "government-debt", "broad-money-growth"] },
+    note: "Inflation is how fast prices change, not how high they are.",
+    lead: { kind: "bottom", tag: "The other end", ask: "Where did prices fall the most?", says: "prices fell in {k} of the {n} countries", note: "Change in consumer prices over the year." },
+    to: ["gdp-growth", "big-mac", "unemployment", "government-debt", "broad-money-growth"] },
   "gdp-per-capita": { tag: "Income", ask: "Which country has the highest GDP per person?", of: "Is {c} also among the richest per person?", top: true,
-    note: "GDP per person is output per person, not what people take home.", to: ["gdp-per-capita-ppp", "happiness", "big-mac", "output-per-worker", "corruption-perceptions", "gdp-nominal"] },
+    note: "GDP per person is output per person, not what people take home.",
+    lead: { kind: "leader", to: "gdp-per-capita-ppp", tag: "Buying power", ask: "Which country is the richest once local prices are counted?", note: "The same GDP per person, adjusted for what a dollar buys locally." },
+    to: ["gdp-per-capita-ppp", "happiness", "big-mac", "output-per-worker", "corruption-perceptions", "gdp-nominal"] },
   "gdp-per-capita-ppp": { tag: "Buying power", ask: "Which country has the highest GDP per person once local prices are counted?", of: "How far does income in {c} really go?",
     note: "The same GDP per person, adjusted for what a dollar buys locally.", to: ["household-spending-per-capita-ppp", "gdp-per-capita", "happiness", "wdi-pa-nus-gdp-pli"] },
   "household-spending-per-capita-ppp": { tag: "Living standard", ask: "In which country do households spend the most per person?", of: "How much do households in {c} actually spend?",
@@ -41,24 +60,36 @@ export const TOPICS: Record<string, Topic> = {
   "domestic-savings-gdp": { tag: "Saving", ask: "Which country saves the biggest share of its GDP?", of: "How much of its GDP does {c} save?", to: ["government-debt", "investment-gdp", "gdp-growth", "household-spending-per-capita-ppp"] },
 
   // Size and growth
-  "gdp-nominal": { tag: "Economic size", ask: "Which country has the largest economy?", of: "How big is the economy of {c}?", to: ["gdp-per-capita", "gdp-ppp", "gdp-growth", "stock-market-cap", "military-spending-total"] },
+  "gdp-nominal": { tag: "Economic size", ask: "Which country has the largest economy?", of: "How big is the economy of {c}?",
+    lead: { kind: "leader", to: "gdp-per-capita", tag: "Per person", ask: "Which country has the largest economy per person?", note: "GDP per person is output per person, not what people take home." },
+    to: ["gdp-per-capita", "gdp-ppp", "gdp-growth", "stock-market-cap", "military-spending-total"] },
   "gdp-ppp": { tag: "Economic size", ask: "Which economy is the largest at local prices?", of: "How big is the economy of {c} at local prices?",
-    note: "Purchasing-power GDP counts what output would cost at common prices.", to: ["gdp-nominal", "gdp-per-capita-ppp", "population", "gdp-growth"] },
+    note: "Purchasing-power GDP counts what output would cost at common prices.",
+    lead: { kind: "leader", to: "gdp-per-capita-ppp", tag: "Per person", ask: "Which economy is the largest per person, at the same local prices?" },
+    to: ["gdp-nominal", "gdp-per-capita-ppp", "population", "gdp-growth"] },
   "gdp-growth": { tag: "Growth", ask: "Which economy is growing the fastest?", of: "Is the economy of {c} also growing fast?", top: true, to: ["gdp-per-capita", "investment-gdp", "population-growth", "inflation", "unemployment"] },
   "investment-gdp": { tag: "Investment", ask: "Which country invests the biggest share of its GDP?", of: "How much of its GDP does {c} invest?", to: ["gdp-growth", "domestic-savings-gdp", "fdi-inflows"] },
   "fdi-inflows": { tag: "Investment", ask: "Which country draws the most foreign investment?", of: "How much foreign investment does {c} draw?", to: ["corruption-perceptions", "gdp-nominal", "exports-gdp", "stock-market-cap"] },
   "exports-gdp": { tag: "Trade", ask: "Which economy depends most on exports?", of: "How much does {c} depend on exports?",
     note: "Re-exports can push this above 100% of GDP in trading hubs.", to: ["merchandise-exports", "gdp-per-capita", "fuel-export-share", "gdp-growth"] },
-  "merchandise-exports": { tag: "Trade", ask: "Which country exports the most goods?", of: "How much does {c} export?", to: ["exports-gdp", "gdp-nominal", "fuel-export-share", "vehicle-production"] },
+  "merchandise-exports": { tag: "Trade", ask: "Which country exports the most goods?", of: "How much does {c} export?",
+    lead: { kind: "leader", to: "exports-gdp", tag: "Next to GDP", ask: "Which economy depends most on what it sells abroad?", note: "Goods and services, as a share of GDP. Re-exports can push this above 100% in trading hubs." },
+    to: ["exports-gdp", "gdp-nominal", "fuel-export-share", "vehicle-production"] },
   "fuel-export-share": { tag: "Trade", ask: "Which country’s exports lean most on fuel?", of: "How much of what {c} exports is fuel?", to: ["oil-production", "gasoline", "renewable-electricity", "gdp-per-capita"] },
   "government-debt": { tag: "Public debt", ask: "Which government owes the most next to its economy?", of: "Is the government of {c} also deep in debt?", top: true,
     note: "Debt as a share of GDP, not in money.", to: ["gdp-growth", "inflation", "older-population", "military-spending", "gdp-nominal"] },
   "broad-money-growth": { tag: "Money", ask: "Where is the money supply growing the fastest?", of: "Is the money supply also growing fast in {c}?", top: true, to: ["inflation", "government-debt", "gdp-growth"] },
 
   // Wealth and markets
-  billionaires: { tag: "Wealth", ask: "Which country has the most billionaires?", of: "How many billionaires does {c} have?", to: ["gdp-nominal", "millionaires", "stock-market-cap", "gdp-per-capita", "happiness"] },
-  millionaires: { tag: "Wealth", ask: "Which country has the most millionaires?", of: "How many millionaires does {c} have?", to: ["billionaires", "population", "gdp-per-capita", "stock-market-cap"] },
-  "stock-market-cap": { tag: "Markets", ask: "Which country has the biggest stock market?", of: "How big is the stock market of {c}?", to: ["stock-market-cap-gdp", "billionaires", "gdp-nominal", "ai-private-investment", "listed-companies"] },
+  billionaires: { tag: "Wealth", ask: "Which country has the most billionaires?", of: "How many billionaires does {c} have?",
+    lead: { kind: "derived", id: "calc-millionaires-share" },
+    to: ["gdp-nominal", "millionaires", "stock-market-cap", "gdp-per-capita", "happiness"] },
+  millionaires: { tag: "Wealth", ask: "Which country has the most millionaires?", of: "How many millionaires does {c} have?",
+    lead: { kind: "derived", id: "calc-billionaires-per-person" },
+    to: ["billionaires", "population", "gdp-per-capita", "stock-market-cap"] },
+  "stock-market-cap": { tag: "Markets", ask: "Which country has the biggest stock market?", of: "How big is the stock market of {c}?",
+    lead: { kind: "leader", to: "stock-market-cap-gdp", tag: "Next to GDP", ask: "Which stock market is the biggest next to its own economy?" },
+    to: ["stock-market-cap-gdp", "billionaires", "gdp-nominal", "ai-private-investment", "listed-companies"] },
   "stock-market-cap-gdp": { tag: "Markets", ask: "Which stock market is biggest next to its economy?", of: "Is the stock market of {c} big for its economy?", top: true, to: ["stock-market-cap", "fdi-inflows", "gdp-per-capita", "listed-companies"] },
   "listed-companies": { tag: "Markets", ask: "Which country has the most listed companies?", of: "How many listed companies does {c} have?", to: ["stock-market-cap", "billionaires", "gdp-nominal"] },
 
@@ -87,7 +118,9 @@ export const TOPICS: Record<string, Topic> = {
   "pet-dog-ownership": { tag: "Pets", ask: "In which country does the biggest share of people have a dog?", of: "How many people in {c} have a dog?", to: ["pet-cat-ownership", "happiness", "urban-population"] },
 
   // People
-  population: { tag: "People", ask: "Which country has the most people?", of: "How many people live in {c}?", to: ["population-growth", "gdp-nominal", "older-population", "urban-population", "gdp-per-capita"] },
+  population: { tag: "People", ask: "Which country has the most people?", of: "How many people live in {c}?",
+    lead: { kind: "leader", to: "population-growth", tag: "Growth", ask: "And which country’s population is growing the fastest?" },
+    to: ["population-growth", "gdp-nominal", "older-population", "urban-population", "gdp-per-capita"] },
   "population-growth": { tag: "People", ask: "Which country’s population is growing the fastest?", of: "Is the population of {c} also growing fast?", top: true, to: ["youth-share", "net-migration", "gdp-growth", "population"] },
   "older-population": { tag: "Age", ask: "Which country has the oldest population?", of: "Is the population of {c} also among the oldest?", top: true,
     note: "The share of people aged 65 and over.", to: ["population-growth", "government-debt", "labor-force-participation", "net-migration", "gdp-growth"] },
@@ -110,7 +143,9 @@ export const TOPICS: Record<string, Topic> = {
   "vehicle-production": { tag: "Industry", ask: "Which country builds the most cars and trucks?", of: "How many vehicles does {c} build?", to: ["ev-market-share", "merchandise-exports", "gasoline", "gdp-nominal"] },
 
   // Energy
-  "oil-production": { tag: "Oil", ask: "Which country produces the most oil?", of: "How much oil does {c} produce?", to: ["gasoline", "oil-reserves", "fuel-export-share", "renewable-electricity", "gdp-per-capita"] },
+  "oil-production": { tag: "Oil", ask: "Which country produces the most oil?", of: "How much oil does {c} produce?",
+    lead: { kind: "within", to: "renewable-electricity", min: 1, tag: "Oil and electricity", ask: "Which big oil producer has the greenest electricity?", group: "countries that pump at least 1 million barrels a day and have electricity data", note: "Electricity produced at home; it says nothing about the oil a country sells." },
+    to: ["gasoline", "oil-reserves", "fuel-export-share", "renewable-electricity", "gdp-per-capita"] },
   "oil-reserves": { tag: "Oil", ask: "Which country has the most oil left in the ground?", of: "How much oil does {c} have in the ground?", to: ["oil-production", "gasoline", "gdp-per-capita"] },
   "renewable-electricity": { tag: "Electricity", ask: "Which country has the greenest electricity?", of: "How much of the electricity in {c} is renewable?", to: ["electricity-fossil-share", "electricity-nuclear-share", "ev-market-share", "gdp-per-capita"] },
   "electricity-fossil-share": { tag: "Electricity", ask: "Which country’s electricity leans most on fossil fuels?", of: "How much of the electricity in {c} comes from fossil fuels?", to: ["renewable-electricity", "oil-production", "electricity-nuclear-share"] },

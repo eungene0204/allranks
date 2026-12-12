@@ -102,7 +102,7 @@ for (const f of readdirSync(explainerDir).filter((x) => x.endsWith(".json")).sor
       ...(!s.heading?.trim() ? [`section ${i + 1}: heading missing`] : []),
       ...(!Array.isArray(s.paragraphs) || !s.paragraphs.length || s.paragraphs.some((p) => typeof p !== "string" || !p.trim()) ? [`section ${i + 1}: paragraphs must be non-empty strings`] : []),
       ...(s.replaces !== undefined && (!Array.isArray(s.replaces) || s.replaces.some((h) => typeof h !== "string")) ? [`section ${i + 1}: replaces must be a list of headings`] : []),
-      ...(s.position && !["first", "after-geography", "before-reading"].includes(s.position) ? [`section ${i + 1}: unknown position "${s.position}"`] : []),
+      ...(s.position && !["first", "after-geography", "before-reading", "methodology"].includes(s.position) ? [`section ${i + 1}: unknown position "${s.position}"`] : []),
       ...(!s.sources?.length || s.sources.some((x) => !x.title?.trim() || !/^https:\/\//.test(x.url ?? "")) ? [`section ${i + 1}: every section needs sources with a title and an https URL`] : []),
     ]),
   ];

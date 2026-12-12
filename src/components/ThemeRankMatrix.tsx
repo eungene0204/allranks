@@ -5,6 +5,7 @@ import { readerTables } from "@/lib/theme-stories";
 import { countryInfo } from "@/lib/data";
 import ThemeReaderStep from "./ThemeReaderStep";
 import StepBars from "./StepBars";
+import StepCompare from "./StepCompare";
 import ThemeScrolly from "./ThemeScrolly";
 
 /** Shade for a position: the first ten in the accent, darker nearer #1; the rest of the top half faint; below that, none. */
@@ -50,10 +51,11 @@ function StepCells({ m, step }: { m: RankMatrix; step: ThemeStep }) {
   </div>)}</div>;
 }
 
-/** What a step shows beside its words: the reader's country, its bars, or (phones only) its own cells of the matrix. */
+/** What a step shows beside its words: the reader's country, its bars, its group of countries, or (phones only) its own cells of the matrix. */
 function StepFigure({ id, m, step }: { id: string; m: RankMatrix; step: ThemeStep }) {
   if (step.reader) return <ThemeReaderStep id={id} tables={readerTables(m, step.cols, (c) => countryInfo(c)?.name)} />;
   if (step.bars) return <StepBars bars={step.bars} />;
+  if (step.compare) return <StepCompare data={step.compare} />;
   return <StepCells m={m} step={step} />;
 }
 

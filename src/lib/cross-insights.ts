@@ -1,7 +1,7 @@
 import type { Ranking } from "./types";
 import { classifySemantics, LOW_CONFIDENCE } from "./semantics.ts";
 import { relationBetween } from "./recommended-rankings.ts";
-import { spearman } from "./ranking-correlations.ts";
+import { placesOf, spearman } from "./ranking-correlations.ts";
 import { isCountryList } from "./entity.ts";
 
 // Cross-dataset insights: findings that only appear when two rankings are read together. Pure (scripts/insights-check.mts
@@ -142,9 +142,12 @@ export function crossInsights(rankings: Ranking[], name: CountryName, min = 0.6)
       });
       if (best >= 0 && gap >= n / 3) {
         const c = codes[best], who = name(c) ?? c;
+        // Printed as the tables count them (ties share the first place), not as the averages the correlation uses.
+        const placeA = placesOf(codes.map((k) => ma.get(k)!))[best], placeB = placesOf(codes.map((k) => mb.get(k)!))[best];
+        const toward = rho > 0 ? placeA : n + 1 - placeA;
         out.push({ kind: "pattern-breaker", a, b, focus: [who], points, quadrants, periods,
-          metrics: { rho, n, half1, half2, ra: Math.round(ra[best]), rb: Math.round(rb[best]), expected: Math.round(rho > 0 ? ra[best] : n + 1 - ra[best]) },
-          text: `${who} breaks the pattern: #${Math.round(ra[best])} for ${la} but #${Math.round(rb[best])} for ${lb}, where the overall pattern points to about #${Math.round(rho > 0 ? ra[best] : n + 1 - ra[best])} (${n} countries; #1 = highest value)`,
+          metrics: { rho, n, half1, half2, ra: placeA, rb: placeB, expected: toward },
+          text: `${who} breaks the pattern: #${placeA} for ${la} but #${placeB} for ${lb}, where the overall pattern points to about #${toward} (${n} countries; #1 = highest value)`,
           score: Math.round(strength * differentField * expected * 0.95 * 1000) / 1000 });
       }
     }

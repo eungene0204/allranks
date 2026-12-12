@@ -2,7 +2,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
-import { historyStory, type HistoryStory } from "./history-insights.ts";
+import { historyStory, positions, type HistoryStory } from "./history-insights.ts";
 import type { Ranking } from "./types";
 import { parseCsv } from "../../scripts/lib/csv.mts";
 import { isCountryList } from "./entity.ts";
@@ -36,9 +36,7 @@ function snapshotScale(r: Ranking, values: Map<string, number>) {
 }
 
 function rankInYear(values: Map<string, number>, country: string, order: Ranking["order"]) {
-  const sorted = [...values].sort(([a, av], [b, bv]) =>
-    (order === "asc" ? av - bv : bv - av) || (countryNames.get(a) ?? a).localeCompare(countryNames.get(b) ?? b));
-  return sorted.findIndex(([code]) => code === country) + 1;
+  return positions(values, [...values.keys()], order, (c) => countryNames.get(c) ?? c).get(country)!;
 }
 
 /** Every year's country values from the ranking's own source, scaled to the stored unit; null when they cannot be matched. */
@@ -152,12 +150,7 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
     if (shared.length >= MOVERS_MIN) { fromYear = r.year - back; then = candidate; codes = shared; break; }
   }
   if (!then) return null;
-  const positions = (values: Map<string, number>) => {
-    const sorted = [...codes].sort((a, b) => (r.order === "asc" ? values.get(a)! - values.get(b)! : values.get(b)! - values.get(a)!) ||
-      (countryNames.get(a) ?? a).localeCompare(countryNames.get(b) ?? b));
-    return new Map(sorted.map((code, i) => [code, i + 1]));
-  };
-  const [pNow, pThen] = [positions(now), positions(then)];
+  const [pNow, pThen] = [now, then].map((values) => positions(values, codes, r.order, (c) => countryNames.get(c) ?? c));
   // Positions that reshuffle between the years, or that barely move, have no movers worth showing.
   if (!rankMovesMeaningful(pThen, pNow).ok) return null;
   const all: Mover[] = codes.map((code) => ({ code, name: countryNames.get(code) ?? code, from: pThen.get(code)!, to: pNow.get(code)!,

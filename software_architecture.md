@@ -1,3 +1,11 @@
+2026-12-12: 인사이트 공개 순서(FR-187). `story-plan.ts` `planStory`는 `{scenes, twist, more}`를 돌려주고 `Beat.descriptive`(상·하위 중앙값)는 고유한 발견이 2개 미만일 때만 장면이 된다. `NarrativeArc.story`에 반전이 포함되고 `background`(정의 노트)가 추가됐다. 해설 노트의 `position`에 `methodology` 추가. `takeaways.ts` `headlineSays`·`sameFinding`은 숫자가 다르고 서로 다른 이름이 있으면 다른 사실로 본다. `rankingOpening(r, insights, …)`은 발견 목록 전체를 받고 `aside`를 돌려준다.
+
+2026-12-12: 홈 질문과 테마 답 연결(FR-186). `ThemeStep`에 `compare?: StepCompare`(고정한 나라 묶음의 한 지표, 또는 합산한 두 비중), 서버 컴포넌트 `src/components/StepCompare.tsx`(`.step-compare*`), `theme-stories.ts`의 reader에 `first`·`has`·`sum`·`compare` 추가. `themes/[id]/page.tsx`는 `Theme.hook`과 마지막 단계 제목을 첫머리에 쓴다(`.theme-answer`).
+
+2026-12-12: 다음 질문의 첫 질문(FR-185). `question-topics.ts`의 `Topic.lead`(`leader`·`bottom`·`within`·`derived`)를 `questionOptions`가 `kind: "lead"` 선택지로 계산하고, `pickQuestions`가 첫 단계 맨 앞에 둔다. `QuestionTrailData`는 `question`·`answer` 대신 `known`(사실 한 줄)을 싣는다. 인구 하한 `MIN_PEOPLE`은 `question-graph.ts`에 있고 `per-person-story.ts`가 함께 쓴다.
+
+2026-12-12: 동점 순위(FR-184). `ranking-correlations.ts`: `placesOf(values, order)`는 화면용 순위, `midranks`는 상관계수 전용, `crowded(places, place)`는 4개 이상이 공유하는 순위인지 판정. `explainer.ts`(`pairedRanks().places`)·`rank-pairs.ts`·`home-contrasts.ts`·`cross-insights.ts`가 쓰고, `ranking-history.ts`는 `history-insights.ts`의 `positions`를 쓴다. 검사: `scripts/rank-ties-check.mts`.
+
 2026-12-12: 인구 대비 역전 이야기(FR-183). 순수 모듈 `src/lib/per-person-story.ts`(`PER_PERSON_STORIES`: 랭킹 id → `question-graph.ts`의 파생 질문 id와 명사·수치 문구, `perPersonStory(r, population, name)`)와 서버 컴포넌트 `src/components/PerPersonStory.tsx`(넓은·좁은 화면용 슬로프 SVG 두 벌, `HistoryScrolly`·`ThemeReaderStep` 재사용, `.flip-*`). `ranking/[id]/page.tsx`는 이 이야기가 있으면 `rankingScrollStory`를 건너뛰고, `narrative.ts`는 같은 내용의 explainer 섹션(`PER_PERSON`)을 뺀다. 화면에 찍는 순위는 `ranking-correlations.ts`의 `placesOf`(동점은 같은 순위), 상관계수는 `midranks`를 쓴다.
 
 2026-12-12: 랭킹 첫 화면(FR-182). 새 순수 모듈 `src/lib/ranking-opening.ts`(`rankingOpening(r, best, chartStatesFigure)` → `{title, kicker?, rows, figure?, sentence?}`): 질문은 `question-topics.ts`의 `ask`, 행·숫자는 최상위 발견(`Insight.focus`·`figure`)에서 온다. `ranking/[id]/page.tsx`가 `.key-data`(`.key-rows` + `.hook-figure`) 또는 `.key-sentence`로 그리고, `.ranking-poster`는 `RankingShare`의 펼침 패널(`widePoster`·`posterAlt` prop, 누를 때만 로드)로 옮겼다. `src/lib/repeat.ts`는 쓰는 곳이 없어 삭제했다. `insights-check`가 전 랭킹의 첫 화면 중복·순위를 검사한다.

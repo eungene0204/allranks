@@ -7,8 +7,8 @@ import type { Ranking } from "../src/lib/types.ts";
 import { formatValue } from "../src/lib/format.ts";
 import { narrativeEdges } from "../src/lib/narrative-graph.ts";
 import { NOUNS, RANKING_STORIES } from "../src/lib/ranking-stories.ts";
-import { MIN_PEOPLE, PER_PERSON_STORIES, perPersonStory } from "../src/lib/per-person-story.ts";
-import { DERIVED } from "../src/lib/question-graph.ts";
+import { PER_PERSON_STORIES, perPersonStory } from "../src/lib/per-person-story.ts";
+import { DERIVED, MIN_PEOPLE } from "../src/lib/question-graph.ts";
 import { rankingScrollStory } from "../src/lib/scroll-story.ts";
 
 const read = <T,>(p: string): T => JSON.parse(readFileSync(p, "utf8")) as T;
