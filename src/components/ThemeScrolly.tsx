@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { currentPin, subscribePin } from "@/lib/pin";
+import { DEFAULT_READER } from "./ThemeReaderStep";
 import type { ThemeStep } from "@/lib/theme-scrolly";
 import { track } from "@/lib/track";
 
@@ -14,6 +16,7 @@ export default function ThemeScrolly({ id, steps, cells, children }: { id: strin
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const [live, setLive] = useState(false);
+  const reader = useSyncExternalStore(subscribePin, currentPin, () => "") || DEFAULT_READER;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,24 +41,29 @@ export default function ThemeScrolly({ id, steps, cells, children }: { id: strin
     const root = chart.current;
     if (!root) return;
     const step = live ? steps[active] : undefined;
-    const rows = new Set(step?.rows ?? []), cols = new Set(step?.cols ?? []);
+    // The reader's step lights their own row, when the matrix has it.
+    const own = step?.reader && root.querySelector(`tr[data-code="${reader}"]`) ? [reader] : undefined;
+    const rows = new Set(own ?? step?.rows ?? []), cols = new Set(step?.cols ?? []);
     root.querySelectorAll<HTMLElement>("[data-code]").forEach((tr) => tr.classList.toggle("scrolly-dim", rows.size > 0 && !rows.has(tr.dataset.code!)));
-    root.querySelectorAll<HTMLElement>("[data-col]").forEach((cell) => cell.classList.toggle("scrolly-col", cols.has(cell.dataset.col!)));
+    // A step that names no country marks its chapters by their headings only: outlining every cell would single out nothing.
+    root.querySelectorAll<HTMLElement>("[data-col]").forEach((cell) => cell.classList.toggle("scrolly-col", cols.has(cell.dataset.col!) && (rows.size > 0 || cell.tagName === "TH")));
     // Keep the highlighted cells inside the matrix's own scroll box: scroll that box only, never the page (scrollIntoView
     // would move the window too and fight the reader's scrolling).
     const box = root.querySelector<HTMLElement>(".matrix-scroll");
-    const target = (step?.rows[0] && step.cols[0] && root.querySelector<HTMLElement>(`tr[data-code="${step.rows[0]}"] td[data-col="${step.cols[0]}"]`))
-      || (step?.cols[0] && root.querySelector<HTMLElement>(`th[data-col="${step.cols[0]}"]`));
-    if (box && target) {
-      const b = box.getBoundingClientRect(), t = target.getBoundingClientRect();
+    const named = [...root.querySelectorAll<HTMLElement>("tbody tr:not(.scrolly-dim) td.scrolly-col")];
+    const targets = named.length ? named : [...root.querySelectorAll<HTMLElement>("th.scrolly-col")];
+    if (box && targets.length) {
+      // The box around every named cell; when it is larger than the view, its first corner wins (the step prints its own cells then).
+      const b = box.getBoundingClientRect(), rects = targets.map((el) => el.getBoundingClientRect());
+      const t = { left: Math.min(...rects.map((r) => r.left)), right: Math.max(...rects.map((r) => r.right)), top: Math.min(...rects.map((r) => r.top)), bottom: Math.max(...rects.map((r) => r.bottom)) };
       const sticky = box.querySelector<HTMLElement>("th[scope=row]")?.offsetWidth ?? 0;
       const head = box.querySelector<HTMLElement>("thead")?.offsetHeight ?? 0;
       let left = box.scrollLeft, top = box.scrollTop;
-      if (t.left < b.left + sticky || t.right > b.right) left += t.left - (b.left + sticky + (b.width - sticky - t.width) / 2);
-      if (t.top < b.top + head || t.bottom > b.bottom) top += t.top - (b.top + head + 8);
+      if (t.left < b.left + sticky || t.right > b.right) left += t.left - (b.left + sticky) - Math.max(0, (b.width - sticky - (t.right - t.left)) / 2);
+      if (named.length && (t.top < b.top + head || t.bottom > b.bottom)) top += t.top - (b.top + head) - Math.max(0, b.height - head - (t.bottom - t.top) - 8);
       box.scrollTo({ left, top, behavior: live ? "smooth" : "auto" });
     }
-  }, [active, steps, live]);
+  }, [active, steps, live, reader]);
 
   return <div className="scrolly theme-scrolly">
     <div className="scrolly-chart" ref={chart}>
@@ -66,9 +74,10 @@ export default function ThemeScrolly({ id, steps, cells, children }: { id: strin
       {steps.map((s, i) => <li key={s.chapter} data-step={i} ref={(el) => { stepRefs.current[i] = el; }} className={i === active ? "on" : undefined} aria-current={i === active ? "step" : undefined}>
         <div>
           <p className="theme-step-count">Step {String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</p>
-          <h3 className="theme-step-title">{s.title}.</h3>
+          <h3 className="theme-step-title">{s.title}{s.title.endsWith("?") ? "" : "."}</h3>
           {cells[i]}
           <p className="theme-step-text">{s.text}</p>
+          {s.ask && <p className="scrolly-ask">{s.ask}</p>}
         </div>
       </li>)}
     </ol>

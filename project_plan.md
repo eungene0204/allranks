@@ -1,3 +1,5 @@
+2026-12-12: 테마 6개의 후반부 긴장감을 살렸다(FR-179): 상위 10위 개수를 세던 단계를 두 번째 반전·관점 전환·독자의 나라·전체 관계로 바꿨다. 남은 일: 스크롤 이야기가 있는 랭킹 페이지 33개에 독자의 나라 단계를 더할지 검토.
+
 2026-12-12: 홈 Featured story 차트를 독자가 해석하지 않아도 되게 했다(FR-178): 실제 값 병기, 지표별 #1의 뜻, 결론 문장, 다음 질문 링크. 테마 6개 모두에 적용된다.
 
 2026-12-12: 질문 트레일(FR-177)을 넣었다. 랭킹을 노드, "다음에 물을 만한 것"을 간선으로 둔 질문 그래프로, 랭킹 페이지에서 답이 다음 질문을 계속 낳는다. 남은 일: 공동 1위 랭킹(renewable-electricity·urban-population·pet-dog-ownership 등)과 기업·도시 랭킹의 트레일, `question_trail_step` 데이터로 간선 순서 조정.
@@ -249,6 +251,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-12 | 테마 6개의 7단계 이야기(FR-179): `theme-stories.ts`, `ThemeReaderStep.tsx`, 비교표 보조 설명(`matrixNotes`), 행렬이 이름이 나온 칸 전체를 화면에 맞추고 열 제목을 고정. 공용 단계가 상위 10위 중복 국가를 행렬 12행만으로 세어 적게 표시하던 오류와 산점도 라벨의 모바일 가로 넘침 수정. 데스크톱·360px 확인, `lint`·`insights:check`·`design:check`·`seo:ci` 통과 |
 | 2026-12-12 | 홈 Featured story 해석(FR-178): `src/lib/measure-wording.ts`(테마 국가 표별 문구), `themeProfile`의 값·해석문·다음 질문, `insights:check` 검사 추가. 테마 6개 문장과 데스크톱·360px·다크 화면 확인 |
 | 2026-12-12 | 질문 트레일(FR-177): `question-topics.ts`(65개 주제·264개 연결), `question-graph.ts`(파생 질문 8개), `question-pick.ts`, `QuestionTrail.tsx`, `/api/questions/[table]/[country]`, 홈 빅맥 이야기·퀴즈에서 연결. 스크롤 이야기가 이미 답한 질문은 제외. 답 약 4,800개를 원본 JSON에서 재계산(불일치 0), 데스크톱 라이트·모바일 다크 브라우저 조작, `lint`·`design:check`·`seo:ci` 통과 |
 | 2026-12-12 | 홈 예측 퀴즈(FR-176): `src/lib/guess-quiz.ts`(손질문 14 + 제목형 자동 질문, 출제 풀 933개, 1위 동점·화면 중복 제외), `/api/guess-quiz`(무작위), 클라이언트 `GuessQuiz`(로드 시 무작위 교체·Next question), `.guess-quiz`·`.gq-*` CSS(토큰만). 데스크톱 라이트·모바일 다크 스크린샷, `lint`·`design:check` 통과 |

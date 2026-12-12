@@ -1,5 +1,5 @@
 import { countryInText } from "./insight-engine.ts";
-import { formatValue } from "./format.ts";
+import { formatValue, ranked } from "./format.ts";
 import { MEASURE_WORDING } from "./measure-wording.ts";
 import { classifySemantics } from "./semantics.ts";
 import type { LeaderFlip } from "./theme-story.ts";
@@ -21,6 +21,12 @@ export type ThemeStep = {
   text: string;
   rows: string[];
   cols: string[];
+  /** The question this step leaves open; the next step answers it. */
+  ask?: string;
+  /** The step places the reader's own country (ThemeReaderStep). */
+  reader?: boolean;
+  /** "k of n" bars, drawn against the halfway mark. */
+  bars?: { label: string; k: number; n: number }[];
 };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -35,6 +41,32 @@ function levelVsChange(m: RankMatrix, a: number, b: number): boolean {
   const t = (i: number) => classifySemantics(m.columns[i].ranking).type;
   const change = (x: string) => x === "rate-of-change" || x === "growth-rate";
   return (t(a) === "product-price" && change(t(b))) || (t(b) === "product-price" && change(t(a)));
+}
+
+/** The table whose first ten the matrix countries hold most, with every country of that first ten that is also in another one,
+ *  in table order. Those are counted over the full tables: the matrix shows at most 12 countries, so its rows would miss some. */
+function mostHeld(m: RankMatrix): { i: number; codes: string[] } {
+  const firstTen = m.columns.map((c) => ranked(c.ranking).filter((e) => e.rank <= 10).map((e) => e.country!));
+  const inMatrix = (i: number) => m.rows.filter((r) => (r.ranks[i] ?? 99) <= 10).length;
+  const i = m.columns.map((_, k) => k).sort((x, y) => inMatrix(y) - inMatrix(x))[0];
+  return { i, codes: firstTen[i].filter((c) => firstTen.some((other, j) => j !== i && other.includes(c))) };
+}
+
+const wholeTitle = (m: RankMatrix) => {
+  const N = m.columns.length, everywhere = m.rows.find((r) => r.top10 === N);
+  return everywhere ? `${cap(countryInText(everywhere.name))} is in the first ten of all ${N} tables` : `No country is in the first ten of all ${N} tables`;
+};
+
+/** First-ten counts as plain notes under the full table, for a theme whose steps tell a story of their own (theme-stories.ts). */
+export function matrixNotes(m: RankMatrix): string[] {
+  const most = m.rows.filter((r) => r.top10 === m.rows[0].top10).map((r) => countryInText(r.name));
+  const held = mostHeld(m);
+  return [
+    most.length > 3 ? `${most.length} countries are each in the first ten of ${m.rows[0].top10} of the ${m.columns.length} tables, the most of any.`
+      : `${cap(most.length > 1 ? `${most.slice(0, -1).join(", ")} and ${most[most.length - 1]}` : most[0])} ${most.length > 1 ? "are each" : "is"} in the first ten of ${m.rows[0].top10} of the ${m.columns.length} tables, the most of any country.`,
+    `${held.codes.length === 10 ? "All ten" : held.codes.length} of the first ten on ${low(m.columns[held.i].label)} are also in the first ten of at least one other table.`,
+    `${wholeTitle(m)}.`,
+  ];
 }
 
 /** Three to six steps, or none when the matrix has too little to step through (fewer than three rows or two steps of story). */
@@ -88,18 +120,18 @@ export function themeScrollSteps(m: RankMatrix, flip?: LeaderFlip): ThemeStep[] 
   }
 
   // 5. The chapter these countries hold most: the column with the most first-ten cells among the matrix rows.
-  const held = m.columns.map((_, i) => ({ i, codes: m.rows.filter((r) => (r.ranks[i] ?? 99) <= 10).map((r) => r.code) })).sort((x, y) => y.codes.length - x.codes.length)[0];
-  if (held && held.codes.length >= 3) {
-    const names = m.rows.filter((r) => held.codes.includes(r.code)).map((r) => countryInText(r.name));
-    steps.push({ chapter: "held", rows: held.codes, cols: [colId(held.i)],
+  const held = mostHeld(m);
+  if (held.codes.length >= 3) {
+    const nameOf = new Map(ranked(m.columns[held.i].ranking).map((e) => [e.country!, e.name]));
+    const names = held.codes.map((c) => countryInText(m.rows.find((r) => r.code === c)?.name ?? nameOf.get(c)!));
+    steps.push({ chapter: "held", rows: m.rows.filter((r) => held.codes.includes(r.code)).map((r) => r.code), cols: [colId(held.i)],
       title: `${held.codes.length} of the first ten on ${label(held.i)} also make the first ten elsewhere`,
       text: `${cap(names.slice(0, -1).join(", "))} and ${names[names.length - 1]} each appear in at least one other first ten in this theme.` });
   }
 
   // 6. The whole picture: is any country in every first ten?
-  const everywhere = m.rows.filter((r) => r.top10 === N);
   steps.push({ chapter: "whole", rows: [], cols: [],
-    title: everywhere.length ? `${cap(name(everywhere[0]))} is in the first ten of all ${N} tables` : `No country is in the first ten of all ${N} tables`,
+    title: wholeTitle(m),
     text: "Read across a row for one country in every chapter, or down a column for one chapter. Positions come from different sources and periods and are not added up." });
   return steps.length >= 4 ? steps : [];
 }
