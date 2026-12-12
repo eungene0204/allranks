@@ -1248,6 +1248,45 @@ a.pd-card:hover { border-color: var(--accent); }
   .bump-line path, .bump-line .viz-label, .scrolly-steps li { transition: none; }
 }
 
+/* Home scroll story (PriceStory, FR-175): one discovery per scroll. The chart is three rank strips; a step reveals one row or
+   one country. Hiding needs the script (data-live) and motion: without either, every row and dot shows at once. */
+.price-story { margin: 0 0 var(--space-6); padding: var(--space-5) var(--space-6) 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.price-story > h2 { margin: 0 0 var(--space-2); font: 700 var(--fs-4xl)/1.15 var(--font-serif); letter-spacing: -.01em; max-width: 30ch; text-wrap: balance; }
+.price-story-scrolly .scrolly-chart { padding-top: var(--space-3); }
+.price-story-scrolly .scrolly-chart { top: 104px; }
+.price-story-scrolly .scrolly-steps { padding-bottom: 20vh; }
+.ps-sources { margin: 0; padding: var(--space-3) 0 var(--space-4); border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--muted); }
+.price-story-scrolly .scrolly-steps li { font-size: var(--fs-read); }
+.scrolly-step-body { display: grid; gap: var(--space-2); min-width: 0; }
+.scrolly-ask { margin: 0; font: italic 400 var(--fs-dek)/1.4 var(--font-serif); color: var(--muted); }
+.ps-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.ps-figure { margin: 0; }
+.ps-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ps-figure figcaption { margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--muted); }
+.ps-title { font-size: var(--fs-sm); font-weight: 700; fill: var(--text); }
+.ps-period, .ps-end { font-weight: 400; fill: var(--muted); }
+.ps-end { font-size: var(--fs-2xs); }
+.ps-note { font-size: var(--fs-xs); font-weight: 700; fill: var(--chart-annotation); }
+.ps-axis { stroke: var(--chart-grid); stroke-width: 1; }
+.ps-tick { stroke: var(--chart-context); stroke-width: 1; opacity: .35; }
+.ps-mark circle { fill: var(--chart-focus); stroke: var(--surface); stroke-width: 2; }
+.ps-mark text { font-size: var(--fs-sm); font-weight: 800; fill: var(--text); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  .ps-row, .ps-mark, .ps-note { transition: opacity var(--dur-base) var(--ease-out); }
+  .price-story-scrolly .scrolly-chart[data-live] [data-name]:not(.hl) { opacity: 0; }
+}
+@media (max-width: 640px) {
+  .price-story { padding: var(--space-4) var(--space-4) 0; }
+  .price-story > h2 { font-size: var(--fs-2xl); }
+  /* Under the two-line phone header; SVG text sized in viewBox units, so larger numbers here read ~13px at 390px wide. */
+  .price-story-scrolly .scrolly-chart { top: 108px; }
+  /* One card at a time over the chart: a wider gap lets the last card clear the chart's top row before the next arrives. */
+  .price-story-scrolly .scrolly-steps { gap: 55vh; padding-top: 40vh; }
+  .ps-title, .ps-mark text { font-size: var(--fs-xl); }
+  .ps-note { font-size: var(--fs-lg); }
+  .ps-end { font-size: var(--fs-md); }
+}
+
 /* Typography by kind of data (requirement 8) */
 .ranking-story[data-tone="editorial"] .ranking-headline { font-family: var(--font-serif); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
 .ranking-story[data-tone="editorial"] .history-story h2, .ranking-story[data-tone="editorial"] .story-discoveries li span { font-family: var(--font-serif); }

@@ -25,7 +25,10 @@ import SourceLine from "@/components/SourceLine";
 import { sourceCredit } from "@/lib/publishers";
 import { EDITORIAL_BYLINE } from "@/lib/site";
 import { getCategory } from "@/lib/categories";
-import { allRankings, getRanking } from "@/lib/data";
+import { allRankings, countryInfo, getRanking } from "@/lib/data";
+import ScrollStory from "@/components/ScrollStory";
+import { rankingScrollStory } from "@/lib/scroll-story";
+import { narrativeEdges } from "@/lib/narrative-graph";
 import { flagEmoji, ranked, valueDigits } from "@/lib/format";
 import { classifySemantics, LOW_CONFIDENCE } from "@/lib/semantics";
 import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insights";
@@ -122,6 +125,9 @@ export default async function RankingPage({ params }: Props) {
   // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → evidence → twist → next questions, in an order and
   // length chosen from this ranking's own numbers; weaker analyses are folded under "More from the numbers".
   const arc = rankingNarrative(r);
+  // One discovery per scroll (src/lib/scroll-story.ts), wherever the data carry it: #1 → its lead → a related list it also
+  // leads → the twist → why both hold → South Korea when its place is a discovery. Rankings with too little to tell get none.
+  const scroll = rankingScrollStory(r, narrativeEdges(r, allRankings()), (code) => countryInfo(code)?.name);
   // The headline's country, carried to the next question's page ("Switzerland was #1 there; here it is #171").
   const lead = ranked(r).find((x) => x.country && story.focus.includes(x.name));
   const carry = lead?.country ? { code: lead.country, name: lead.name, rank: lead.rank, n: r.items.length } : undefined;
@@ -204,6 +210,11 @@ export default async function RankingPage({ params }: Props) {
       {/* When the change over time is the stronger story it leads, before the snapshot chart; it streams in (Suspense). */}
       <span id="story" className="section-anchor" />
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="lead" headlineScore={headlineScore} /></Suspense>}
+      {scroll && <ScrollStory story={scroll} id="scroll-story-title" links={[
+        ...(scroll.reader ? [{ href: `/country/${scroll.reader.code}`, label: `${scroll.reader.name}’s rankings →` }] : []),
+        { href: "#explore", label: "See the full table" },
+        { href: `/country/${scroll.lead.code}`, label: scroll.lead.name },
+      ]} />}
       {/* Key Takeaways (src/lib/takeaways.ts), then the story beats in the order the plan chose for this ranking. */}
       <KeyTakeaways points={arc.takeaways} summary={<>
         <p>

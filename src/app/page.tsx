@@ -36,6 +36,8 @@ import { columnDay } from "@/lib/columns";
 
 import { ContrastQuestion, HomeHook, LeaderSplitInterlude } from "@/components/HomeContrasts";
 import { Fragment } from "react";
+import ScrollStory from "@/components/ScrollStory";
+import { PRICE_STORY_IDS, priceStory } from "@/lib/price-story";
 
 const KEY_RANKING_IDS = ["gdp-nominal", "gdp-per-capita", "happiness", "big-mac", "internet-speed-fixed", "corruption-perceptions"];
 
@@ -69,8 +71,10 @@ export default function HomePage() {
   const strip = storyStrip(rankings, featured?.theme.id);
   // The hook and the interludes: contrasts between two lists of the same countries, none repeating a ranking the featured
   // story or the strip already tells (src/lib/home-contrasts.ts).
+  // The scroll story: one discovery per scroll, from the Big Mac's #1 to the reader's own country (src/lib/price-story.ts).
+  const story = priceStory(rankings, (c) => countryInfo(c)?.name);
   const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, columnDay(),
-    [...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
+    [...(story ? Object.values(PRICE_STORY_IDS) : []), ...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
   const [split1, split2] = contrasts.splits;
   return (
     <>
@@ -83,6 +87,11 @@ export default function HomePage() {
       {/* The first story is the featured one: a short question and the chart that answers it, then today's contrast. */}
       {featured && <FrontFeaturedStory story={featured} />}
       {contrasts.hook && <HomeHook c={contrasts.hook} />}
+      {story && <ScrollStory story={story} id="price-story-title" links={[
+        ...(story.reader ? [{ href: `/country/${story.reader.code}`, label: `${story.reader.name}’s rankings →` }] : []),
+        { href: "#home-countries-title", label: "Find your country" },
+        { href: `/country/${story.lead.code}`, label: story.lead.name },
+      ]} />}
 
       {/* Information hierarchy: featured story → story strip (two countries across three measures) → the globe coloured by a ranking → today's visual discovery → visual essays & columns → themes → latest &
           popular rankings. Stories first; the directory of rankings comes after them. */}
