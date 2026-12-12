@@ -34,6 +34,8 @@ import { CardTop3 } from "@/components/RankingCard";
 import { homeContrastPicks } from "@/lib/home-contrasts";
 import { columnDay } from "@/lib/columns";
 
+import GuessQuiz from "@/components/GuessQuiz";
+import { guessQuiz } from "@/lib/guess-quiz";
 import { ContrastQuestion, HomeHook, LeaderSplitInterlude } from "@/components/HomeContrasts";
 import { Fragment } from "react";
 import ScrollStory from "@/components/ScrollStory";
@@ -76,6 +78,18 @@ export default function HomePage() {
   const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, columnDay(),
     [...(story ? Object.values(PRICE_STORY_IDS) : []), ...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
   const [split1, split2] = contrasts.splits;
+  const layers = globeLayers(rankings);
+  // The quiz asks about a ranking nothing above or right below it already answers: not the featured story, the strip, the
+  // hook, the scroll story, or the globe's default layer (which labels its #1). The server renders one quiz; the browser swaps
+  // in a random one.
+  const quizExclude = [
+    ...(story ? Object.values(PRICE_STORY_IDS) : []),
+    ...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []),
+    ...(strip?.tracks.map((t) => t.ranking.id) ?? []),
+    ...(contrasts.hook ? [contrasts.hook.a.id, contrasts.hook.b.id] : []),
+    ...(layers[0] ? [layers[0].id] : []),
+  ];
+  const quiz = guessQuiz(rankings, columnDay(), quizExclude);
   return (
     <>
       {/* A publisher's front page: the H1 is a slim masthead (the claim and the counts), and the first thing to read is
@@ -97,6 +111,9 @@ export default function HomePage() {
           popular rankings → the globe coloured by a ranking → findings. Stories first; the directory of rankings comes after them. */}
       {/* The thread from one measure to the next: two countries followed across growth, income and prices. */}
       {strip && <FrontStoryStrip strip={strip} />}
+
+      {/* Guess first: the reader commits to an answer before the data shows it (src/lib/guess-quiz.ts). */}
+      {quiz && <GuessQuiz quiz={quiz} exclude={quizExclude} />}
 
       <section className="front front-today" aria-labelledby="home-daily-chart-title">
         <div className="front-main">
@@ -197,7 +214,7 @@ export default function HomePage() {
           </div>
           <CountrySearch countries={countries.map((c) => ({ code: c.code, name: c.name, flag: c.flag, count: c.appearances.length, aliases: countryAliases.get(c.code) }))} />
         </div>
-        <GlobeExplorer layers={globeLayers(rankings)} countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
+        <GlobeExplorer layers={layers} countries={countries.map(({ appearances, regional: _regional, ...country }) => ({
           ...country,
           appearanceCount: appearances.length,
           // Previews lead with widely known rankings (GDP, happiness…) before niche indicators.

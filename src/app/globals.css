@@ -1459,6 +1459,39 @@ a.pd-card:hover { border-color: var(--accent); }
 .is-name { font-weight: 700; font-size: var(--fs-base); }
 .is-vs { text-align: center; font: italic 700 var(--fs-lg) var(--font-serif); color: var(--accent-ink); }
 .ranking-rows .interlude { margin: var(--space-4) 0; }
+/* Guess first (GuessQuiz): four countries as radio rows; after the reveal each row shows its real place and value, the
+   answer in the accent and a missed pick muted. No green/red: being #1 is not "good" (docs/design-system.md §2). */
+.guess-quiz { margin: var(--space-6) 0; padding: var(--space-5) var(--space-6); border-radius: var(--radius); background: var(--accent-soft); }
+.guess-quiz .eyebrow { margin-bottom: var(--space-2); }
+.gq-q { margin: 0 0 var(--space-4); font: 700 var(--fs-3xl)/1.2 var(--font-serif); letter-spacing: -.01em; max-width: 40ch; }
+.gq-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; border: 0; min-width: 0; }
+.gq-option { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); cursor: pointer; transition: border-color var(--dur-fast) var(--ease-out); }
+.gq-option:hover, .gq-option.is-picked { border-color: var(--accent); }
+.gq-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gq-option input { margin: 0; accent-color: var(--accent); }
+.gq-name { flex: 1; font-weight: 600; font-size: var(--fs-base); }
+.gq-result { display: flex; align-items: baseline; gap: var(--space-2); }
+.gq-rank { font-weight: 800; }
+.gq-value { color: var(--muted); font-size: var(--fs-md); }
+.gq-options:disabled .gq-option { cursor: default; }
+.gq-option.is-answer { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.gq-option.is-answer .gq-rank { color: var(--accent-ink); }
+.gq-option.is-miss { border-color: var(--line); }
+.gq-option.is-miss .gq-name { color: var(--muted); }
+.gq-yours { font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.gq-reveal:disabled { opacity: .55; cursor: not-allowed; }
+.gq-answer p { margin: 0; }
+.gq-verdict { font-size: var(--fs-read); }
+.gq-verdict strong { color: var(--accent-ink); }
+.gq-answer .gq-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); font-size: var(--fs-md); }
+.gq-hint { margin: calc(-1 * var(--space-3)) 0 var(--space-4); font-size: var(--fs-md); color: var(--muted); }
+.guess-quiz.is-loading .gq-options, .guess-quiz.is-loading .gq-q { opacity: .5; transition: opacity var(--dur-base) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .gq-option { transition: none; } }
+@media (max-width: 640px) {
+  .guess-quiz { padding: var(--space-4); }
+  .gq-q { font-size: var(--fs-xl); }
+  .gq-options { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 900px) {
   .home-hook { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .home-hook .contrast-slope { max-width: 420px; }
