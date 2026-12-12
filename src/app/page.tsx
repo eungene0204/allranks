@@ -3,12 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(HOME_TITLE, "World rankings drawn as maps, charts and data stories — GDP, happiness, universities, prices and more, each traced to its original source and reference year.", "/");
 
+import { columnPoster } from "@/lib/column-poster";
 import { publishedColumns } from "@/lib/columns";
 import RankingCard from "@/components/RankingCard";
 import { FrontColumns, FrontFeature, FrontFeaturedStory, FrontStoryStrip, FrontLabel, FrontLead, FrontRow, FrontTile } from "@/components/HomeFront";
 import { featuredStory } from "@/lib/featured-story";
 import { storyStrip } from "@/lib/story-strip";
-import { anyPosterUrl } from "@/lib/poster-spec";
 import { getCategory } from "@/lib/categories";
 import { publishedCharts } from "@/lib/charts";
 import FooterFaq from "@/components/FooterFaq";
@@ -26,7 +26,7 @@ const countryAliases = new Map((countryList as { code: string; code3?: string; o
 import CrossInsights from "@/components/CrossInsights";
 import { HistoricalChanges, LatestDiscoveries, UnexpectedRankings } from "@/components/HomeDiscoveries";
 import { Suspense } from "react";
-import { allRankings, countryInfo, countrySummaries, getRanking } from "@/lib/data";
+import { allRankings, countryInfo, countrySummaries } from "@/lib/data";
 import { allLatestRankings, isPopularRanking, latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import Link from "next/link";
 import { toRankingCard, toRankingCards } from "@/lib/ranking-card";
@@ -65,8 +65,8 @@ export default function HomePage() {
   const feed = toRankingCards(allLatestRankings(rankings).filter((r) => !shown.has(r.id)).slice(0, 8));
   // Columns lead the page after the featured story and today's chart: the analysis, not the directory, comes first.
   const columns = publishedColumns().slice(0, 3).map((column) => {
-    const r = getRanking(column.rankingIds[0] ?? "");
-    return { column, poster: r ? anyPosterUrl(r, undefined, true) : undefined, category: r ? getCategory(r.category)?.name : undefined };
+    const p = columnPoster(column);
+    return { column, poster: p?.src, category: p && getCategory(p.ranking.category)?.name };
   });
   const featured = featuredStory();
   // A different theme from the featured story's, so the two lead stories never tell the same series on one day.

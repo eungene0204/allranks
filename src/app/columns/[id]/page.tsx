@@ -3,6 +3,7 @@ import ShareFollow from "@/components/ShareFollow";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { columnPoster } from "@/lib/column-poster";
 import { columnDateLabel, columnPath, getColumn, publishedColumns } from "@/lib/columns";
 import { getRanking } from "@/lib/data";
 import { pageMetadata, pageSchema } from "@/lib/seo";
@@ -33,6 +34,7 @@ export default async function ColumnPage({ params }: Props) {
   const page = pageSchema(path, column.title);
   const articleId = `${page.url}#article`;
   const rankings = column.rankingIds.map(getRanking).filter((ranking) => ranking !== undefined);
+  const poster = columnPoster(column);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
@@ -48,6 +50,12 @@ export default async function ColumnPage({ params }: Props) {
           <h1>{column.title}</h1>
           <p className="editorial-byline">AllRanks assistant · <time dateTime={column.publishedOn}>{columnDateLabel(column.publishedOn)}</time></p>
         </header>
+        {poster && <figure className="column-poster">
+          <Link href={`/ranking/${poster.ranking.id}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- infographic PNG drawn per ranking, CDN-cached */}
+            <img src={poster.src} alt={poster.alt} width={960} height={576} fetchPriority="high" decoding="async" />
+          </Link>
+        </figure>}
         <div className="prose">
           <p className="guide-answer">{column.summary}</p>
           {column.table && (
