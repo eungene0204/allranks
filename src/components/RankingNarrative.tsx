@@ -57,12 +57,13 @@ export function StoryMore({ count, children }: { count: number; children: ReactN
 }
 
 /** Next questions: the questions the findings leave open, each a link to the ranking that answers it. */
-export function StoryResolution({ next }: { next: NarrativeEdge[] }) {
+/** `carry`: the headline's country and its place here, stored on click so the next page can pick up the thread (StoryArrival). */
+export function StoryResolution({ next, carry }: { next: NarrativeEdge[]; carry?: { code: string; name: string; rank: number; n: number } }) {
   if (!next.length) return null;
   return <section className="story-resolution" aria-labelledby="resolution-title">
     <h2 id="resolution-title" className="next-questions-title">Next questions</h2>
     <ul className="next-questions">{next.map((e) => <li key={e.to.id}>
-      <Link href={`/ranking/${e.to.id}`} prefetch={false} data-track="next_story" data-relation={e.type}>
+      <Link href={`/ranking/${e.to.id}`} prefetch={false} data-track="next_story" data-relation={e.type} data-carry={JSON.stringify({ question: e.question, ...carry })}>
         <span className="next-question-tag">{NARRATIVE_LABEL[e.type]}</span>
         <strong>{e.question}</strong>
         <span className="next-question-target">{e.to.title} · {e.to.asOf ?? e.to.year} →</span>

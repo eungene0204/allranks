@@ -67,21 +67,22 @@ export default function HomePage() {
   // The hook and the interludes: contrasts between two lists of the same countries, none repeating a ranking the featured
   // story or the strip already tells (src/lib/home-contrasts.ts).
   const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, columnDay(),
-    [...(featured ? [featured.ranking.id] : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
+    [...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
   const [split1, split2] = contrasts.splits;
   return (
     <>
       {/* A publisher's front page: the H1 is a slim masthead (the claim and the counts), and the first thing to read is
-          today's contrast — one country near the top of one list and far down another — not the size of the catalogue. */}
+          the featured story — a short question over the chart that answers it — not the size of the catalogue. */}
       <section className="home-intro" aria-labelledby="home-headline">
         <h1 id="home-headline">See the world <em>through its rankings.</em></h1>
         <p>{all.length.toLocaleString("en-US")} rankings · {countries.length} countries · every number traced to its source.</p>
       </section>
+      {/* The first story is the featured one: a short question and the chart that answers it, then today's contrast. */}
+      {featured && <FrontFeaturedStory story={featured} />}
       {contrasts.hook && <HomeHook c={contrasts.hook} />}
 
       {/* Information hierarchy: featured story → story strip (two countries across three measures) → the globe coloured by a ranking → today's visual discovery → visual essays & columns → themes → latest &
           popular rankings. Stories first; the directory of rankings comes after them. */}
-      {featured && <FrontFeaturedStory story={featured} />}
       {/* The thread from one measure to the next: two countries followed across growth, income and prices. */}
       {strip && <FrontStoryStrip strip={strip} />}
 

@@ -126,12 +126,17 @@ export function scoreComparison(r: Ranking, c: NonNullable<ReturnType<typeof com
 }
 
 /**
- * Every eligible comparison for `r`, scored and ordered by recommendation score (ties: |ρ|, then id). The first `lead`
+ * Every eligible comparison for `r` that is related in subject (MIN_SEMANTIC), scored and ordered by recommendation score (ties: |ρ|, then id). The first `lead`
  * (the cards with scatter plots) skip near-duplicates of each other: two copies of one series (|ρ| ≥ 0.95 between them)
  * would show the same plot twice, so the second moves down behind the next distinct pick.
  */
+/** Below this semantic score (no named relation and a different category) a pair is not shown at all: a strong or weak ρ
+ *  between unrelated subjects (millionaires and fish ownership) has no story to tell, however tidy the scatter. */
+export const MIN_SEMANTIC = 0.3;
+
 export function recommendedComparisons(r: Ranking, comparisons: NonNullable<ReturnType<typeof compareRankings>>[], lookup: (id: string) => Ranking | undefined, lead = 3): ScoredComparison[] {
   const sorted = comparisons.map((c) => scoreComparison(r, c, lookup))
+    .filter((c) => c.criteria.semantic >= MIN_SEMANTIC)
     .sort((x, y) => y.score - x.score || Math.abs(y.rho) - Math.abs(x.rho) || x.ranking.id.localeCompare(y.ranking.id));
   const picked: ScoredComparison[] = [];
   const rest: ScoredComparison[] = [];

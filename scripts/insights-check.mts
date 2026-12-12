@@ -424,13 +424,19 @@ for (const t of THEMES) {
   for (const st of steps) {
     checked++;
     const cells = new Set(rows.filter((r) => st.rows.includes(r.code)).flatMap((r) => r.ranks.filter((k, i) => k !== undefined && st.cols.includes(tables[i].id)).map(String)));
-    const shown = [...st.text.matchAll(/#(\d+)/g)].map((x) => x[1]);
+    // The title is a finding too: its positions and counts are checked like the text's.
+    const said = `${st.title}. ${st.text}`;
+    const shown = [...said.matchAll(/#(\d+)/g)].map((x) => x[1]);
+    // "#171 of 185": the denominator is the table's length, not a position.
+    const lengths = new Set(tables.map((r) => String(r.items.length)));
+    const ofs = [...said.matchAll(/#\d+ of (\d+)/g)].map((x) => x[1]);
+    if (ofs.some((n) => !lengths.has(n))) failures.push(`theme scrolly ${t.id} "${st.chapter}": "of ${ofs.join(",")}" is not a table length`);
     if (shown.some((k) => !cells.has(k))) failures.push(`theme scrolly ${t.id} "${st.chapter}": ${shown.join(",")} not all in highlighted cells`);
-    if (CAUSAL.test(st.text) || JUDGEMENT.test(st.text)) failures.push(`theme scrolly ${t.id} "${st.chapter}": causal or value wording`);
+    if (CAUSAL.test(said) || JUDGEMENT.test(said)) failures.push(`theme scrolly ${t.id} "${st.chapter}": causal or value wording`);
   }
   if (steps.length) {
     const first = rows[0];
-    if (!steps[0].text.includes(`first ten of ${first.top10} of the ${tables.length} tables`)) failures.push(`theme scrolly ${t.id}: first step count`);
+    if (!steps[0].title.includes(`first ten of ${first.top10} of the ${tables.length} tables`)) failures.push(`theme scrolly ${t.id}: first step count`);
   }
 }
 // Theme leader flips (src/lib/theme-story.ts): recount both tables from the raw items. X must be the sole maximum of A and Y of

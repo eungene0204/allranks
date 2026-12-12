@@ -22,11 +22,14 @@ export function sameFinding(a: string, b: string): boolean {
   return shared.length >= 2 && shared.some((f) => x.names.has(f)) && shared.length >= small / 2;
 }
 
-/** Up to three distinct findings, in the order given; a later sentence restating an earlier finding is skipped. */
-export function keyTakeawayPoints(parts: string[]): string[] {
+/** Up to three distinct findings, in the order given; a later sentence restating an earlier finding is skipped, and so is
+ *  one restating anything in `told` (the page's headline: Key Takeaways add findings, they do not repeat the H1). */
+export function keyTakeawayPoints(parts: string[], told: string[] = []): string[] {
   const out: string[] = [];
+  const said = told.filter(Boolean).map(sentence);
   for (const p of [...new Set(parts.filter(Boolean).map(sentence))]) {
     if (out.length >= 3) break;
+    if (said.some((t) => t === p || sameFinding(t, p))) continue;
     if (!out.some((o) => sameFinding(o, p))) out.push(p);
   }
   return out;

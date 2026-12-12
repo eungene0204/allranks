@@ -10,7 +10,7 @@ import { rankingGlance } from "./glance";
 import { narrativeEdges, nextQuestions, type NarrativeEdge } from "./narrative-graph";
 import { rankingDivergences, type Divergence } from "./rank-pairs";
 import { rankingDiscoveries, rankingInsightList, rankingStory } from "./story";
-import { keyTakeawayPoints } from "./takeaways";
+import { keyTakeawayPoints, sameFinding } from "./takeaways";
 import { rankingTiers, type TierProfile } from "./tiers";
 import type { Ranking } from "./types";
 
@@ -124,13 +124,15 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   if (supportsStoryContext(r)) beats.push({ key: "context", role: "evidence", score: 0.35 });
 
   let plan = planStory(beats);
-  // Key Takeaways follow the story: the headline, the main finding, the twist, then the evidence and the remaining findings.
+  // Key Takeaways follow the story: the main finding, the twist, then the evidence and the remaining findings. The headline
+  // is the H1 right above the chart, so a takeaway restating it (same numbers and names, any wording) is skipped.
+  const headlineText = story.text !== r.title ? story.text : "";
   const told = [plan.lead, plan.twist, ...plan.evidence].map((b) => b?.takeaway ?? "");
-  const parts = [story.text !== r.title ? story.text : "", ...told, found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
+  const parts = [...told, found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
   const extra = sections.map(sectionTakeaway).map((t) => t ?? "");
-  const takeaways = keyTakeawayPoints([...parts, ...extra]);
-  // "What stands out" lists only the findings Key Takeaways did not already state; with none left it is not a beat.
-  const rest = found.filter((i) => !takeaways.some((t) => t.startsWith(i.text)));
+  const takeaways = keyTakeawayPoints([...parts, ...extra], [headlineText]);
+  // "What stands out" lists only the findings neither the headline nor Key Takeaways already state; with none left it is not a beat.
+  const rest = found.filter((i) => !takeaways.some((t) => t.startsWith(i.text)) && !(headlineText && (headlineText.startsWith(i.text) || sameFinding(headlineText, i.text))));
   if (!rest.length && beats.some((b) => b.key === "discoveries")) plan = planStory(beats.filter((b) => b.key !== "discoveries"));
   const named = [...new Set(rest.flatMap((i) => i.focus))].slice(0, 3);
   if (rest.length) bridges.discovery = `${rest.length === 1 ? "One more finding" : `${rest.length} more findings`} in the ${r.items.length} ${e.many}${named.length ? `, about ${nameList(named)}` : ""}:`;

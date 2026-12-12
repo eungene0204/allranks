@@ -7,6 +7,9 @@ export type Theme = {
   title: string;
   /** The question the theme report answers (data reports: key question → findings → chapters → sources and limits). */
   question: string;
+  /** The front page's short question (6–14 words, one idea): the featured story asks it over two countries' positions in the
+   *  theme's own tables, so the question and the chart are about the same thing. It must not imply a cause. */
+  hook?: string;
   /** One-line hook for cards. */
   dek: string;
   icon: string;
@@ -21,6 +24,7 @@ export type Theme = {
 export const THEMES: Theme[] = [
   {
     id: "ai-infrastructure",
+    hook: "Does leading on AI chips mean leading on every part of AI?",
     question: "Where is the computing power behind AI, and what does it take to run it?",
     title: "AI infrastructure: chips, power and data centers",
     dek: "Who has the computing power behind AI, how much electricity it draws, and where the money goes.",
@@ -34,6 +38,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "wealth-and-cost-of-living",
+    hook: "Does living in a richer country mean paying more for everything?",
     question: "How far apart are what countries produce per person, what people spend and what things cost?",
     title: "Wealth and the cost of living",
     dek: "Output per person, what households spend, and what everyday things cost — side by side.",
@@ -47,6 +52,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "aging-and-work",
+    hook: "Do the oldest countries also have the fewest people at work?",
     question: "How old are populations, and how many people of working age are there to support them?",
     title: "Aging populations and the labor market",
     dek: "Where populations are oldest and youngest, and how many people are working or looking for work.",
@@ -60,6 +66,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "energy-transition",
+    hook: "Do the countries that pump the most oil also run on clean power?",
     question: "How much of each country’s electricity is already clean, and how much still comes from fossil fuels?",
     title: "The energy transition: power, cars and oil",
     dek: "How each country makes its electricity, how fast electric cars are selling, and who still pumps the most oil.",
@@ -73,6 +80,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "trade-and-globalization",
+    hook: "Do the biggest traders also depend most on trade?",
     question: "Which economies depend most on trade and on money from abroad?",
     title: "Trade and globalization: goods, services, money",
     dek: "Who sells the most to the world, which economies depend most on trade, and how money crosses borders.",
@@ -86,6 +94,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: "innovation-and-digital",
+    hook: "Do the most connected countries also turn out the most research?",
     question: "Which countries turn research and connectivity into innovation output?",
     title: "Innovation and the digital economy",
     dek: "Innovation scores, internet speeds, software exports, AI use and math skills — the ingredients of a digital economy.",

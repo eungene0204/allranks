@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import RankBadge from "@/components/RankBadge";
 import { studioAllowed } from "@/lib/card";
+import ShareBar from "@/components/ShareBar";
+import { FrontFeaturedStory } from "@/components/HomeFront";
+import { featuredStories } from "@/lib/featured-story";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false, follow: false } };
 
@@ -102,6 +105,16 @@ export default async function DesignSystemPage({ searchParams }: Props) {
         <div className="keystat"><span className="ks-label">Keystat · .keystat</span><b className="num">$147,252</b><span className="ks-rank">#1 of 190</span></div>
         <div className="panel"><p className="eyebrow">Eyebrow · .eyebrow</p><p style={{ margin: 0 }}>Panel · <code>.panel</code> for grouped content without hover.</p></div>
       </div>
+    </section>
+
+    <section className="ds-section" id="ds-stories">
+      <h2 className="section">Data stories</h2>
+      <p className="muted">Share bar (<code>ShareBar</code>): labels inside when they fit, above the bar when not — extreme shares and long names.</p>
+      <div className="featured-story ds-share-bars">
+        {[0.01, 0.03, 0.05, 0.43, 0.9, 0.99].map((x) => <ShareBar key={x} lead={x === 0.43 ? "🇺🇸 United States" : "🇨🇫 Central African Republic"} share={x} />)}
+      </div>
+      <p className="muted">Every theme’s featured story (<code>src/lib/featured-story.ts</code>); the home page shows one a day.</p>
+      {featuredStories().map((s) => <FrontFeaturedStory key={s.theme.id} story={s} />)}
     </section>
   </>;
 }
