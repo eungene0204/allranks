@@ -10,7 +10,7 @@ import type { Ranking } from "./types";
 // can ask for a poster's URL without loading next/og.
 
 /** Bump when the poster layout changes; part of the image URL so browsers and the CDN never show an old design. */
-const POSTER_STYLE = 11;
+const POSTER_STYLE = 12;
 
 export type Tone = { bg: string; ink: string; muted: string; track: string; dots: string; light?: boolean };
 export const DARK: Tone = { bg: "#161616", ink: "#ffffff", muted: "#a3a3a3", track: "#ffffff14", dots: "#ffffff0b" };
@@ -129,7 +129,8 @@ function derivedSpec(r: Ranking, used: Set<string>, charts: Set<ChartKind>): Spe
   art.forEach((a) => used.add(a));
   const chart = derivedChart(r, charts);
   charts.add(chart);
-  const clean = r.title.replace(/:?\s*Top \d+$/i, "").replace(/\s*\b(19|20)\d{2}\b/g, "").replace(/\s+/g, " ").trim();
+  // A date in brackets goes with its brackets: "EU Countries (2025)" must not leave "EU Countries ()".
+  const clean = r.title.replace(/:?\s*Top \d+$/i, "").replace(/\s*\((?:19|20)\d{2}(?:[-–]\d{2,4}){0,2}\)|,\s*(?:19|20)\d{2}(?=\))/g, "").replace(/\s*\b(19|20)\d{2}\b/g, "").replace(/\s+/g, " ").trim();
   const by = clean.match(/^(.*?)\s+(by|in|per|of)\s+(.*)$/i);
   const head = by ? by[1] : clean;
   const words = head.split(" ");
