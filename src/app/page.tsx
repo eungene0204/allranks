@@ -50,11 +50,14 @@ export default function HomePage() {
   const keyRankings = KEY_RANKING_IDS.map((id) => rankings.find((r) => r.id === id)).filter((r) => r !== undefined).map((r) => toRankingCard(r));
   const keyIds = new Set(keyRankings.map((r) => r.id));
   const today = publishedCharts()[0];
-  // Every slot shows a different ranking: latest (left 6 + centre 3), popular (right 6), then the feed of other current editions.
+  // Every slot shows a different ranking: latest (the numbered index), popular (three posters, then tiles), then the feed of other current editions.
   const latestCards = toRankingCards(latestRankings);
-  const shown = new Set(latestRankings.map((r) => r.id));
-  const popularCards = toRankingCards(popularRankings.filter((r) => !shown.has(r.id) && !keyIds.has(r.id)).slice(0, 6));
+  // Today's chart already shows its ranking at the top: the popular list skips it.
+  const shown = new Set([...latestRankings.map((r) => r.id), ...(today ? [today.rankingId] : [])]);
+  const popularCards = toRankingCards(popularRankings.filter((r) => !shown.has(r.id) && !keyIds.has(r.id)).slice(0, 9));
   for (const r of popularCards) shown.add(r.id);
+  // "Just published": the newest editions in order, all but the one the lead slot shows when there is no daily chart.
+  const latestIndex = latestCards.filter((_, i) => today || i !== 6).slice(0, 6);
   const feed = toRankingCards(allLatestRankings(rankings).filter((r) => !shown.has(r.id)).slice(0, 8));
   // Columns lead the page after the featured story and today's chart: the analysis, not the directory, comes first.
   const columns = publishedColumns().slice(0, 3).map((column) => {
@@ -135,25 +138,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Latest & popular rankings: the numbered latest index beside the newest stories, then the popular tiles. */}
-      <section className="front front-rankings" aria-label="Latest and popular rankings">
-        <div className="front-main" aria-labelledby="home-latest-more-title">
-          <FrontLabel id="home-latest-more-title" title="Latest & popular rankings" href="/latest" more="All latest" />
-          <ol className="front-list">{latestCards.slice(today ? 6 : 7, 9).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
+      {/* Popular beside latest, each list named for what it is: the popular three with their posters full width, the newest
+          editions as a numbered index. The rest of the popular picks follow as tiles. */}
+      <section className="front front-rankings" aria-label="Popular and newest rankings">
+        <div className="front-main" aria-labelledby="home-popular-lead-title">
+          <FrontLabel id="home-popular-lead-title" title="Popular rankings" href="/popular" more="All popular" note="Hand-picked, high-interest topics" />
+          <ol className="front-list front-popular">{popularCards.slice(0, 3).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
         </div>
         <div className="front-latest" aria-labelledby="home-latest-title">
-          <FrontLabel id="home-latest-title" title="Latest" href="/latest" />
-          <ol className="front-list front-index">{latestCards.slice(0, 6).map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
+          <FrontLabel id="home-latest-title" title="Just published" href="/latest" more="All latest" note="Newest editions first" />
+          <ol className="front-list front-index">{latestIndex.map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
         </div>
       </section>
 
       {/* Interludes break the card rhythm: a question to answer, then two lists with different #1s. */}
       {contrasts.question && <ContrastQuestion c={contrasts.question} />}
 
-      <section className="popular-strip" aria-labelledby="home-popular-title">
-        <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
-        <ol className="tile-grid">{popularCards.map((r, i) => <FrontTile key={r.id} r={r} n={i + 1} />)}</ol>
-      </section>
+      {popularCards.length > 3 && <section className="popular-strip" aria-labelledby="home-popular-title">
+        <FrontLabel id="home-popular-title" title="More popular rankings" href="/popular" />
+        <ol className="tile-grid">{popularCards.slice(3).map((r, i) => <FrontTile key={r.id} r={r} n={i + 4} />)}</ol>
+      </section>}
 
       {split1 && <LeaderSplitInterlude s={split1} cardA={toRankingCard(split1.a)} cardB={toRankingCard(split1.b)} />}
 

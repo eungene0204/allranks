@@ -158,12 +158,14 @@ export const towerFits = (r: Ranking) => ranked(r).length >= 15 && ranked(r).sli
 
 export function TowerArt({ r, w, h, t, s, hero }: { r: Ranking; w: number; h: number; t: Tone; s: Spec; hero: string }) {
   const all = ranked(r);
-  const n = Math.min(all.length, Math.max(15, Math.min(24, Math.floor(h / 30))));
+  // The tall poster is shown at about a third of its size on a phone (1080px into ~370px): at most 14 rows, so each name and
+  // value is drawn at 30–34px and still reads at ~11px there. A longer list is the table's job, not the poster's.
+  const n = Math.min(all.length, Math.max(10, Math.min(14, Math.floor(h / 56))));
   const e = all.slice(0, n);
   const rowH = h / (n + 1);
-  const font = Math.min(26, Math.round(rowH * 0.62));
+  const font = Math.min(34, Math.round(rowH * 0.62));
   const flagD = Math.round(rowH * 0.8);
-  const nameW = Math.min(250, Math.max(...e.map((x) => x.name.length)) * font * 0.5 + 10);
+  const nameW = Math.min(300, Math.max(...e.map((x) => x.name.length)) * font * 0.5 + 10);
   const valueW = Math.max(...e.map((x) => formatValue(r, x.value).length)) * font * 1.15 * 0.6 + 16;
   const barX = nameW + flagD + 14;
   const barMax = w - barX - valueW;
@@ -174,7 +176,7 @@ export function TowerArt({ r, w, h, t, s, hero }: { r: Ranking; w: number; h: nu
   const heroD = Math.round(Math.min(h * 0.48, shortest * 0.85, 520));
   const bar = (i: number) => (i === 0 ? s.accent : `${t.light ? "#2b1d0e" : "#ffffff"}${i < 3 ? "55" : "30"}`);
   return <div style={{ display: "flex", position: "relative", width: w, height: h }}>
-    <div style={{ display: "flex", position: "absolute", right: 0, top: 0, fontSize: 18, fontWeight: 600, color: t.muted }}>{`Top ${n} of ${all.length}`}</div>
+    <div style={{ display: "flex", position: "absolute", right: 0, top: 0, fontSize: 26, fontWeight: 600, color: t.muted }}>{`Top ${n} of ${all.length}`}</div>
     {e.map((x, i) => {
       const y = (i + 1) * rowH;
       return <div key={x.name} style={{ display: "flex", alignItems: "center", position: "absolute", left: 0, top: y, height: rowH, width: w }}>

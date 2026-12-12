@@ -137,9 +137,12 @@ h2.section { font-size: var(--fs-xl); margin: 40px 0 14px; letter-spacing: -.02e
 .cards.ranking-rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .ranking-rows .ranking-card-shell { border-top: 1px solid var(--line); }
 .ranking-rows .semantic-hit { gap: 0; }
-.ranking-rows .semantic-why { margin: -10px 0 18px; padding-left: calc(46% + 28px); }
-.card.card-row { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); align-items: center; gap: 28px; padding: 18px 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.ranking-rows .semantic-why { margin: -10px 0 18px; padding-left: calc(56% + 28px); }
+.card.card-row { display: grid; grid-template-columns: minmax(0, 56%) minmax(0, 1fr); align-items: center; gap: 28px; padding: 18px 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 .card.card-row:hover .card-title { color: var(--accent); }
+/* The home feed column is ~700px: side by side, the poster would be ~300px and its text unreadable. Stack it, full width. */
+.more-main .card.card-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.more-main .card-row .card-body { padding-right: 0; }
 .card-row .card-cover { margin: 0; border-radius: var(--radius-sm); }
 .card-cover-empty { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; padding: 8%; background: radial-gradient(circle at 85% 15%, rgba(255,179,0,.28), transparent 45%), #13213a; color: var(--on-accent); }
 .card-cover-icon { font-size: 48px; line-height: 1; }
@@ -1429,11 +1432,12 @@ a.pd-card:hover { border-color: var(--accent); }
   .interlude-question .contrast-slope { grid-row: auto; grid-column: auto; }
   .is-pair { gap: var(--space-1); }
 }
-.front-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 16px; }
+.front-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 16px; }
 .front-label h2 { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 22px/1 var(--serif); letter-spacing: -.01em; }
 .front-label-tab { width: 10px; height: 22px; border-radius: 2px; background: var(--accent); }
 .front-label a { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
 .front-label a:hover { color: var(--accent); }
+.front-label-note { flex-basis: 100%; margin: 0; padding-left: 20px; font-size: var(--fs-sm); color: var(--muted); }
 .front { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: 40px; align-items: start; }
 .front-col { min-width: 0; }
 .front-img { display: block; overflow: hidden; border-radius: 0; background: var(--surface); aspect-ratio: 5 / 3; }
@@ -1468,6 +1472,11 @@ a.pd-card:hover { border-color: var(--accent); }
 .front-row.wide .front-img { aspect-ratio: 5 / 3; }
 .front-row .front-img img { object-position: left top; }
 .front-row.wide .front-img img { object-position: center; }
+.front-index .front-row .front-img { display: block; aspect-ratio: 5 / 3; margin-bottom: var(--space-2); }
+.front-index .front-row .front-img img { object-position: center; }
+/* Popular rankings: the poster is the story, so it takes the column's full width with the text under it. */
+.front-popular .front-row.wide a { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: 18px 0 22px; }
+.front-popular .front-row.wide h3 { font-size: var(--fs-xl); }
 
 /* Series band: full-bleed dark strip with a sideways list of theme reports. */
 .theme-band { margin: 52px calc(50% - 50vw) 0; padding: 40px 0; background: var(--accent-soft); border-block: 1px solid var(--line); }
@@ -1487,14 +1496,12 @@ a.pd-card:hover { border-color: var(--accent); }
 
 /* Popular: a strip of tiles with the popularity place stamped on each poster. */
 .popular-strip { margin-top: 48px; }
-.tile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 18px; }
+.tile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
 .front-tile a { display: block; }
-.front-tile-img { position: relative; display: block; }
-.front-tile-chart { display: flex; flex-direction: column; justify-content: center; aspect-ratio: 5 / 3; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
-.front-tile a:hover .front-tile-chart { border-color: var(--accent); }
-.front-tile-chart .card-top3.mini .ct-name { white-space: normal; line-height: 1.2; }
-.front-stamp { position: absolute; left: 0; top: calc(100% + 10px); padding: 2px 8px; background: var(--text); color: var(--bg); font: 700 12px/1.2 var(--serif); letter-spacing: .04em; }
-.front-tile .front-kicker { margin-top: 40px; }
+.front-tile .front-img { margin-bottom: var(--space-2); }
+.front-stamp { flex: none; border-radius: var(--radius-sm); padding: 2px 8px; background: var(--text); color: var(--bg); font: 700 12px/1.2 var(--serif); letter-spacing: .04em; }
+.front-tile-meta { display: flex; align-items: center; gap: var(--space-2); margin-bottom: 4px; }
+.front-tile .front-kicker { margin: 0; }
 .front-tile h3 { margin: 0; font-size: var(--fs-dek); line-height: 1.3; }
 .front-tile a:hover h3 { color: var(--accent); }
 
@@ -1512,13 +1519,13 @@ a.pd-card:hover { border-color: var(--accent); }
 
 @media (max-width: 960px) {
   .front { grid-template-columns: minmax(0, 1fr); }
-  .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more-feed { grid-template-columns: minmax(0, 1fr); }
   .more-side { position: static; }
 }
 @media (max-width: 640px) {
   .front { gap: 30px; }
-  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-grid { grid-template-columns: minmax(0, 1fr); }
   .front-row.wide a { grid-template-columns: 38% minmax(0, 1fr); }
   .theme-band { padding: 28px 0; }
   .theme-band-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -1714,14 +1721,17 @@ a.pd-card:hover { border-color: var(--accent); }
 .featured-more { margin: 18px 0 0; font-size: var(--fs-md); font-weight: 700; }
 .front-essays .front-columns { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .front-columns li + li { border-top: 1px solid var(--line); padding-top: 16px; }
-.front-columns a { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-areas: "img kicker" "img title" "img dek"; column-gap: 14px; align-content: start; }
+/* The poster is the column's picture: full width of the list on every screen (a 38% thumbnail in the ~380px side column
+   drew it at ~146px, too small to read). */
+.front-columns a { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "kicker" "title" "dek"; align-content: start; }
+.front-columns .front-img { margin-bottom: 10px; }
 .front-columns .front-img { grid-area: img; aspect-ratio: 5 / 3; }
 .front-columns .front-kicker { grid-area: kicker; margin-top: 0; }
 .front-columns h3 { grid-area: title; margin: 0; font: 700 17px/1.3 var(--serif); }
 .front-columns .front-dek { grid-area: dek; font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .front-columns a:hover h3 { color: var(--accent); }
 .front-rankings { margin-top: 48px; }
-@media (max-width: 640px) { .featured-story { padding: 22px 18px 18px; } .front-columns a { grid-template-columns: 1fr; grid-template-areas: "img" "kicker" "title" "dek"; } }
+@media (max-width: 640px) { .featured-story { padding: 22px 18px 18px; } }
 
 /* Internal catalogue page (/design-system). */
 .ds-section { margin-bottom: var(--space-7); }

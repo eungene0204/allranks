@@ -15,11 +15,12 @@ import type { StoryStrip } from "@/lib/story-strip";
 const DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 /** A section label: an accent tab, a serif title and an optional "all" link. */
-export function FrontLabel({ id, title, href, more = "All" }: { id: string; title: string; href?: string; more?: string }) {
+export function FrontLabel({ id, title, href, more = "All", note }: { id: string; title: string; href?: string; more?: string; note?: string }) {
   return (
     <div className="front-label">
       <h2 id={id}><span className="front-label-tab" aria-hidden="true" />{title}</h2>
       {href && <Link href={href}>{more} →</Link>}
+      {note && <p className="front-label-note">{note}</p>}
     </div>
   );
 }
@@ -68,26 +69,26 @@ export function FrontRow({ r, wide = false, n }: { r: RankingCardData; wide?: bo
         {n !== undefined && <span className="front-num" aria-hidden="true">{String(n).padStart(2, "0")}</span>}
         {wide && <Poster r={r} />}
         <span className="front-row-text">
+          {/* Numbered index: a small poster carries the headline and the top rows, so the text is only kicker and title. */}
+          {n !== undefined && <Poster r={r} />}
           <Kicker r={r} />
           <h3>{r.title}</h3>
-          {r.headline && <p className="front-dek">{r.headline}</p>}
-          <CardTop3 r={r} mini />
+          {n === undefined && r.headline && <p className="front-dek">{r.headline}</p>}
+          {n === undefined && <CardTop3 r={r} mini />}
         </span>
       </Link>
     </li>
   );
 }
 
-/** A popular ranking as a tile: its top three drawn as bars in a chart panel, the popularity place stamped under it. */
+/** A popular ranking as a tile: its poster with the popularity place stamped on the corner, then kicker and title. */
 export function FrontTile({ r, n }: { r: RankingCardData; n: number }) {
   return (
     <li className="front-tile">
       <Link href={`/ranking/${r.id}`} prefetch={false}>
-        <span className="front-tile-img">
-          <span className="front-tile-chart">{r.top.length >= 2 ? <CardTop3 r={r} mini /> : <span className="front-img-empty" aria-hidden="true">{r.icon}</span>}</span>
-          <span className="front-stamp" aria-hidden="true">No. {n}</span>
-        </span>
-        <Kicker r={r} />
+        {/* The same format as the other home lists: the ranking's poster, then kicker and title. */}
+        <Poster r={r} />
+        <span className="front-tile-meta"><span className="front-stamp" aria-hidden="true">No. {n}</span><Kicker r={r} /></span>
         <h3>{r.title}</h3>
       </Link>
     </li>
