@@ -479,6 +479,18 @@ for (const t of THEMES) {
     for (const s of story) {
       const shown = tables.filter((r) => s.cols.includes(r.id));
       const printed = shown.flatMap((r) => r.items.filter((i) => i.country === lead || s.rows.includes(i.country!)).map((i) => formatValue(r, i.value)));
+      // Two shares of one whole added up for a named country (stacked bars).
+      if (s.compare?.parts) for (const c of s.rows) printed.push(formatValue(shown[0], shown.reduce((x, r) => x + r.items.find((i) => i.country === c)!.value, 0)));
+      if (s.compare) {
+        const { rows: bars, missing, parts } = s.compare;
+        const measured = (parts ? s.cols : s.cols.slice(-1)).map((id) => tables.find((r) => r.id === id)!);
+        const ten = [...tables.find((r) => r.id === "oil-production")!.items].sort((x, y) => y.value - x.value).slice(0, 10).map((i) => i.country!);
+        const total = (c: string) => { const v = measured.map((r) => r.items.find((i) => i.country === c)?.value); return v.includes(undefined) ? undefined : (v as number[]).reduce((x, y) => x + y, 0); };
+        const want = ten.filter((c) => total(c) !== undefined).sort((x, y) => total(y)! - total(x)!);
+        if (bars.map((b) => `${b.code} ${b.value}`).join() !== want.map((c) => `${c} ${formatValue(measured[0], total(c)!)}`).join() || missing.length !== ten.length - want.length) failures.push(`theme story ${t.id} "${s.chapter}": compared countries differ from the tables`);
+        const max = measured[0].suffix.trim() === "%" ? 100 : total(want[0])!;
+        if (bars.some((b) => Math.abs(b.widths.reduce((x, y) => x + y, 0) - (total(b.code)! / max) * 100) > 1e-6 || b.on !== s.rows.includes(b.code))) failures.push(`theme story ${t.id} "${s.chapter}": bar lengths or accents`);
+      }
       const other = new Set(shown.flatMap((r) => [String(r.items.length), String(r.year)]));
       for (const [fig] of `${s.title} ${s.text}`.replace(/#\d+(?: of \d+)?|H100s/g, "").matchAll(/-?\$?\d[\d,.]*(?<=\d)[BTMK%]?/g))
         if (!printed.some((v) => v === fig || v.startsWith(`${fig} `)) && !other.has(fig) && !FIXED.has(fig)) failures.push(`theme story ${t.id} "${s.chapter}": ${fig} is not a highlighted value`);

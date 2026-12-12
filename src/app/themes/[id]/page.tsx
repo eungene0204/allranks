@@ -53,9 +53,11 @@ export default async function ThemePage({ params }: Props) {
     </nav>
     <section className="theme-question" id="question" aria-labelledby="theme-question-title">
       <p className="section-eyebrow" id="theme-question-title">The question</p>
-      <p className="theme-question-text">{theme.question}</p>
+      {/* The front page's question, word for word, with the story's conclusion under it: whoever followed it finds its answer first. */}
+      <p className="theme-question-text">{(story && theme.hook) || theme.question}</p>
+      {story && <p className="theme-answer"><b>Short answer:</b> {story.steps[story.steps.length - 1].title}. <a href="#matrix">See how, in {story.steps.length} steps ↓</a></p>}
     </section>
-    <div className="theme-intro prose">{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
+    <div className="theme-intro prose">{story && theme.hook && <p><b>Also in this report:</b> {theme.question}</p>}{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
     {flip && <ThemeLeaderFlip flip={flip} />}
     {matrix && <ThemeRankMatrix id={theme.id} matrix={story?.matrix ?? matrix} steps={story?.steps ?? themeScrollSteps(matrix, flip)} notes={story && matrixNotes(matrix)} added={story?.added} />}
     {relations.length > 0 && <section className="theme-relations" id="relations" aria-labelledby="theme-relations-title">

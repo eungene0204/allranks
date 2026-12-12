@@ -1,3 +1,5 @@
+2026-12-12: 홈 질문과 테마 답 연결(FR-186). `ThemeStep`에 `compare?: StepCompare`(고정한 나라 묶음의 한 지표, 또는 합산한 두 비중), 서버 컴포넌트 `src/components/StepCompare.tsx`(`.step-compare*`), `theme-stories.ts`의 reader에 `first`·`has`·`sum`·`compare` 추가. `themes/[id]/page.tsx`는 `Theme.hook`과 마지막 단계 제목을 첫머리에 쓴다(`.theme-answer`).
+
 2026-12-12: 다음 질문의 첫 질문(FR-185). `question-topics.ts`의 `Topic.lead`(`leader`·`bottom`·`within`·`derived`)를 `questionOptions`가 `kind: "lead"` 선택지로 계산하고, `pickQuestions`가 첫 단계 맨 앞에 둔다. `QuestionTrailData`는 `question`·`answer` 대신 `known`(사실 한 줄)을 싣는다. 인구 하한 `MIN_PEOPLE`은 `question-graph.ts`에 있고 `per-person-story.ts`가 함께 쓴다.
 
 2026-12-12: 동점 순위(FR-184). `ranking-correlations.ts`: `placesOf(values, order)`는 화면용 순위, `midranks`는 상관계수 전용, `crowded(places, place)`는 4개 이상이 공유하는 순위인지 판정. `explainer.ts`(`pairedRanks().places`)·`rank-pairs.ts`·`home-contrasts.ts`·`cross-insights.ts`가 쓰고, `ranking-history.ts`는 `history-insights.ts`의 `positions`를 쓴다. 검사: `scripts/rank-ties-check.mts`.

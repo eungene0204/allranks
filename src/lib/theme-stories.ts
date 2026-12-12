@@ -1,7 +1,7 @@
 import { countryInText, possessive } from "./insight-engine.ts";
 import { flagEmoji, formatValue, ranked } from "./format.ts";
 import type { RankMatrix } from "./theme-content";
-import type { ThemeStep } from "./theme-scrolly";
+import type { StepCompare, ThemeStep } from "./theme-scrolly";
 import type { Ranking } from "./types";
 
 // Each theme's own seven steps (FR-179): one line of argument instead of counts of first-ten places, so the tension holds to
@@ -65,6 +65,23 @@ function reader(m: RankMatrix, name: Name) {
     depth: (id: string, code: string) => rank(id, code) / column(id).n,
     /** The country alone at #1. */
     leader: (id: string) => { const [x, y] = ranked(column(id).ranking); need(Boolean(x.country) && y?.rank !== 1); return x.country!; },
+    /** The first `k` countries of a table, when no tie straddles the cut. */
+    first: (id: string, k: number) => { const e = ranked(column(id).ranking); need(e[k]?.rank === k + 1 && e.slice(0, k).every((x) => x.country)); return e.slice(0, k).map((x) => x.country!); },
+    has: (id: string, code: string) => column(id).ranking.items.some((x) => x.country === code),
+    /** Two shares of the same whole, added and printed like the first. */
+    sum: (a: string, b: string, code: string) => formatValue(column(a).ranking, entry(a, code).value + entry(b, code).value),
+    /** The group on one measure, or on two shares added up. Bars run to 100% for shares, else to the group's highest value. */
+    compare: (codes: string[], ids: string[], on: string[], label: string, parts?: string[]): StepCompare => {
+      const full = (code: string) => ids.every((id) => column(id).ranking.items.some((x) => x.country === code));
+      const called = (code: string) => name(code) ?? code;
+      const rows = codes.filter(full).map((code) => ({ code, values: ids.map((id) => entry(id, code).value) }))
+        .map((r) => ({ ...r, total: r.values.reduce((x, y) => x + y, 0) })).sort((x, y) => y.total - x.total);
+      need(rows.length > 2 && on.every(full));
+      const { ranking } = column(ids[0]);
+      const max = ranking.suffix.trim() === "%" ? 100 : rows[0].total;
+      return { label, parts, missing: codes.filter((c) => !full(c)).map((c) => countryInText(called(c))),
+        rows: rows.map((r) => ({ code: r.code, name: called(r.code), flag: flagEmoji(r.code), value: formatValue(ranking, r.total), widths: r.values.map((v) => (v / max) * 100), on: on.includes(r.code) })) };
+    },
     period: (id: string) => String(column(id).ranking.asOf ?? column(id).ranking.year),
     c: (code: string) => countryInText(m.rows.find((r) => r.code === code)?.name ?? name(code) ?? code),
     /** The closing step: cols = the base table, then one table per bar. */
@@ -194,35 +211,45 @@ function aging(q: Reader): ThemeStep[] {
   ];
 }
 
+/** The front page asks whether the biggest oil producers run on clean power, so the ten of them are compared at every turn. */
 function energy(q: Reader): ThemeStep[] {
   const OIL = "oil-production", FOSSIL = "electricity-fossil-share", GREEN = "renewable-electricity", COAL = "electricity-coal-share", EV = "ev-market-share", NUCLEAR = "electricity-nuclear-share";
-  const lead = "KW", clean = "NO", mixed = "CN", atom = q.leader(NUCLEAR);
-  need(q.rank(OIL, lead) <= 10 && q.rank(FOSSIL, lead) <= 5);
-  need(q.depth(OIL, clean) < 0.15 && q.rank(GREEN, clean) <= 5);
-  need(q.rank(COAL, mixed) <= 10 && q.rank(EV, mixed) <= 10);
-  need(q.depth(GREEN, atom) > 0.5 && q.depth(FOSSIL, atom) > 0.75);
+  const ten = q.first(OIL, 10), top = ten[0], tenth = ten[9];
+  const by = (id: string) => ten.filter((c) => q.has(id, c)).sort((a, b) => q.amount(id, b) - q.amount(id, a));
+  const [f1, f2] = by(FOSSIL), [g1, g2] = by(GREEN);
+  need(q.amount(FOSSIL, f2) > 90 && q.amount(GREEN, g2) > 50 && q.rank(OIL, g1) < q.rank(OIL, f1));
+  const clean = "NO";
+  need(q.rank(OIL, clean) > 10 && q.depth(OIL, clean) < 0.15 && q.amount(GREEN, clean) > 95 && q.amount(GREEN, clean) > q.amount(GREEN, g1));
+  // Nuclear changes the order of two of the ten, and outweighs renewables in a third.
+  const up = "US", down = "CN", atom = "RU";
+  need([up, down, atom].every((c) => ten.includes(c)) && q.amount(GREEN, down) > q.amount(GREEN, up) && q.amount(NUCLEAR, atom) > q.amount(GREEN, atom));
+  need(q.amount(GREEN, up) + q.amount(NUCLEAR, up) > q.amount(GREEN, down) + q.amount(NUCLEAR, down));
   return [
-    { chapter: "question", rows: [lead], cols: [OIL],
+    { chapter: "question", rows: [top, tenth], cols: [OIL],
       title: "Do big oil producers run on fossil fuels?",
-      text: `Start with ${q.c(lead)}: ${q.place(OIL, lead)} on oil production, at ${q.val(OIL, lead)} barrels a day.`,
-      ask: "What keeps the lights on there?" },
-    { chapter: "expected", rows: [lead], cols: [OIL, FOSSIL],
-      title: `${cap(q.c(lead))} makes ${q.val(FOSSIL, lead)} of its electricity from fossil fuels`,
-      text: `That is ${q.place(FOSSIL, lead)}. An oil producer that runs on fossil fuels, just as you might expect.`,
-      ask: "So do all oil producers look like this?" },
-    { chapter: "twist", rows: [clean], cols: [OIL, GREEN],
-      title: `Yet ${q.c(clean)} pumps oil too, and makes ${q.val(GREEN, clean)} of its electricity from renewables`,
-      text: `It is ${q.place(OIL, clean)} on oil production and ${q.place(GREEN, clean)} on renewable electricity. What a country sells and what it runs on can be different fuels.`,
-      ask: "Do electric cars go with clean electricity, then?" },
-    { chapter: "second-twist", rows: [mixed], cols: [COAL, EV],
-      title: `${cap(q.c(mixed))} is #${q.rank(EV, mixed)} on electric cars, and #${q.rank(COAL, mixed)} on coal power`,
-      text: `Electric cars are ${q.val(EV, mixed)} of new car sales there, while coal makes ${q.val(COAL, mixed)} of the electricity. Cars and power plants can change at different speeds.`,
-      ask: "Are renewables the only way off fossil fuels?" },
-    { chapter: "lens", rows: [atom], cols: [GREEN, NUCLEAR, FOSSIL],
-      title: `Count nuclear too, and ${q.c(atom)} looks very different`,
-      text: `It is only ${q.place(GREEN, atom)} on renewables, but #1 on nuclear power, at ${q.val(NUCLEAR, atom)} of its electricity. Fossil fuels make ${q.val(FOSSIL, atom)}, ${q.place(FOSSIL, atom)}.`,
-      ask: "And where does your country land?" },
-    q.yours([GREEN, NUCLEAR, FOSSIL, EV, OIL], "What about where you live?", "Pick a country to see its electricity, its new cars and its oil side by side."),
+      text: `Start with the ten biggest, from ${q.c(top)} at ${q.val(OIL, top)} barrels a day to ${q.c(tenth)} at ${q.val(OIL, tenth)}.`,
+      compare: q.compare(ten, [OIL], [top, tenth], `Oil production, barrels a day, ${q.period(OIL)}`),
+      ask: "What keeps the lights on in these ten?" },
+    { chapter: "expected", rows: [f1, f2], cols: [FOSSIL],
+      title: `${cap(q.c(f1))} makes ${q.val(FOSSIL, f1)} of its electricity from fossil fuels, and ${q.c(f2)} ${q.val(FOSSIL, f2)}`,
+      text: "Big oil producers that run on fossil fuels, just as you might expect.",
+      compare: q.compare(ten, [FOSSIL], [f1, f2], `Electricity from fossil fuels, ${q.period(FOSSIL)}`),
+      ask: "So do all ten look like this?" },
+    { chapter: "twist", rows: [g1, g2], cols: [OIL, GREEN],
+      title: `Yet ${q.c(g1)} makes ${q.val(GREEN, g1)} of its electricity from renewables, and ${q.c(g2)} ${q.val(GREEN, g2)}`,
+      text: `${cap(q.c(g2))} is #${q.rank(OIL, g2)} on oil production and ${q.c(g1)} #${q.rank(OIL, g1)}, ahead of ${q.c(f1)}. The ten run on very different mixes.`,
+      compare: q.compare(ten, [GREEN], [g1, g2], `Electricity from renewables, ${q.period(GREEN)}`),
+      ask: "Can an oil producer go almost entirely without fossil-fuel power?" },
+    { chapter: "second-twist", rows: [clean], cols: [OIL, GREEN, FOSSIL],
+      title: `${cap(q.c(clean))} is #${q.rank(OIL, clean)} on oil, and makes ${q.val(GREEN, clean)} of its electricity from renewables`,
+      text: `Fossil fuels make just ${q.val(FOSSIL, clean)}. The two tables count different things: oil production is what a country pumps, wherever it is used; the electricity shares are what its own power plants run on.`,
+      ask: "Are renewables the only power that is not fossil?" },
+    { chapter: "lens", rows: [up, down, atom], cols: [GREEN, NUCLEAR],
+      title: `Count nuclear too, and ${q.c(up)} passes ${q.c(down)}`,
+      text: `On renewables alone, ${q.c(down)} is ahead, ${q.val(GREEN, down)} to ${q.val(GREEN, up)}. With nuclear, ${q.c(up)} reaches ${q.sum(GREEN, NUCLEAR, up)} and ${q.c(down)} ${q.sum(GREEN, NUCLEAR, down)}. ${cap(q.c(atom))} gets more from nuclear (${q.val(NUCLEAR, atom)}) than from renewables (${q.val(GREEN, atom)}).`,
+      compare: q.compare(ten, [GREEN, NUCLEAR], [up, down, atom], `Electricity from renewables and nuclear, ${q.period(GREEN)}`, ["Renewables", "Nuclear"]),
+      ask: "And what does your country run on?" },
+    q.yours([GREEN, NUCLEAR, FOSSIL, EV, OIL], "What powers the country where you live?", "Pick a country to see its electricity, its new cars and its oil side by side."),
     q.conclusion(OIL, [[FOSSIL, "flat"], [GREEN, "flat"], [COAL, "flat"]],
       "Pumping more oil says little about how a country makes its electricity",
       `Each bar takes the upper half of countries on oil production and counts how many are also in the upper half for that measure. ${HALF} All three sit close to that mark.`),
