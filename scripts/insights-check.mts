@@ -16,7 +16,8 @@ import { crossInsights } from "../src/lib/cross-insights.ts";
 import { isPopularRanking } from "../src/lib/home-rankings.ts";
 import { THEMES } from "../src/lib/themes.ts";
 import { themeLeaderFlip } from "../src/lib/theme-story.ts";
-import { themeScrollSteps } from "../src/lib/theme-scrolly.ts";
+import { themeProfile, themeScrollSteps } from "../src/lib/theme-scrolly.ts";
+import { MEASURE_WORDING } from "../src/lib/measure-wording.ts";
 import { RANK_PAIRS } from "../src/lib/rank-pair-list.ts";
 import { narrativeEdges, nextQuestions } from "../src/lib/narrative-graph.ts";
 import { moverLabels } from "../src/lib/mover-labels.ts";
@@ -420,6 +421,32 @@ for (const t of THEMES) {
     .filter((r) => r.top10 >= 2).sort((a, b) => b.top10 - a.top10 || a.ranks.reduce<number>((x, k) => x + (k ?? 999), 0) - b.ranks.reduce<number>((x, k) => x + (k ?? 999), 0) || a.name.localeCompare(b.name)).slice(0, 12);
   if (rows.length < 3) continue;
   const m = { columns: tables.map((r) => ({ ranking: r, label: r.short ?? r.title, worse: false, n: r.items.length })), rows };
+  // The home profile's reading (themeProfile): every table has its wording, "#1 = most" holds, each printed figure is the raw
+  // row's, and whoever the sentence says has more does, by the raw figures ("far" only at double or beyond).
+  for (const r of tables) if (!MEASURE_WORDING[r.id] || r.order !== "desc" || !MEASURE_WORDING[r.id].more.includes("{c}")) failures.push(`measure wording: ${r.id} (${t.id}) is missing, malformed or lists low values first`);
+  const p = themeProfile(m);
+  if (p) {
+    checked++;
+    const raw = (id: string, code: string) => tables.find((r) => r.id === id)!.items.find((i) => i.country === code)?.value;
+    for (const c of p.countries) p.cols.forEach((col, i) => {
+      const v = raw(col.id, c.code);
+      if ((v === undefined ? undefined : formatValue(tables.find((r) => r.id === col.id)!, v)) !== c.values[i]) failures.push(`theme profile ${t.id}: ${c.code} on ${col.id} prints ${c.values[i]}, raw ${v}`);
+    });
+    if (!p.reading) failures.push(`theme profile ${t.id}: no reading`);
+    else {
+      for (const [code, id] of p.marks) {
+        const [win, lose] = [raw(id, code)!, raw(id, p.countries.find((c) => c.code !== code)!.code)!];
+        const [before, after] = MEASURE_WORDING[id].more.split("{far}");
+        // The template's words between its slots, and the winner's name in the same clause.
+        const words = (after ?? before).split("{c}").sort((x, y) => y.length - x.length)[0].trim();
+        const clause = p.reading.split(/, (?:while|but) /).find((x) => x.includes(words));
+        if (!(win > lose) || !clause?.includes(countries.get(code)!.name)) failures.push(`theme profile ${t.id}: "${p.reading}" disagrees with ${id} (${win} against ${lose})`);
+        if (after !== undefined && clause?.includes(`far ${words}`) && win < 2 * lose) failures.push(`theme profile ${t.id}: "far" on ${id} for ${win} against ${lose}`);
+      }
+      if (CAUSAL.test(p.reading) || JUDGEMENT.test(p.reading)) failures.push(`theme profile ${t.id}: causal or value wording`);
+    }
+    if (p.next && !tables.some((r) => r.id === p.next!.id)) failures.push(`theme profile ${t.id}: next question has no table`);
+  }
   const steps = themeScrollSteps(m, themeLeaderFlip(rs));
   for (const st of steps) {
     checked++;

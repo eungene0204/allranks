@@ -1,4 +1,6 @@
 import { countryInText } from "./insight-engine.ts";
+import { formatValue } from "./format.ts";
+import { MEASURE_WORDING } from "./measure-wording.ts";
 import { classifySemantics } from "./semantics.ts";
 import type { LeaderFlip } from "./theme-story.ts";
 import type { RankMatrix } from "./theme-content";
@@ -107,13 +109,55 @@ export function themeScrollSteps(m: RankMatrix, flip?: LeaderFlip): ThemeStep[] 
  *  second country's lowest — at most four, in chapter order. Undefined when neither country has a place in the lower half of
  *  a table (no surprise to show). Pure: checked by scripts/insights-check.mts. */
 export type ThemeProfile = {
-  cols: { id: string; label: string; n: number; period: string }[];
-  countries: { code: string; name: string; flag: string; ranks: (number | undefined)[] }[];
+  /** `hint`: the unit and what #1 means ("barrels per day · #1 = most oil"). */
+  cols: { id: string; label: string; n: number; period: string; hint?: string }[];
+  /** `values`: the printed figure behind each rank, so the size of a gap shows next to the order. */
+  countries: { code: string; name: string; flag: string; ranks: (number | undefined)[]; values: (string | undefined)[] }[];
   /** "Switzerland is #1 on Big Mac price but #171 of 185 on inflation." */
   surprise: string;
-  /** The two cells the surprise names: [country code, column id]. */
+  /** What the two countries' figures say, in words: "China produces far more oil, while Denmark generates a far larger share
+   *  of its electricity from renewables." Undefined when the two share no table they differ on (the surprise stands in). */
+  reading?: string;
+  /** The question the reading leads to, and the table that answers it. */
+  next?: { question: string; id: string };
+  /** The cells the reading (or else the surprise) names: [country code, column id]. */
   marks: [string, string][];
 };
+
+/** Values within 10% of the larger one are "close": no one is said to have more. */
+const CLOSE = 0.1;
+
+/** The reading and the next question. `cols` are matrix column indexes; `strong` and `weak` the lead's highest and lowest. */
+function profileReading(m: RankMatrix, lead: Row, other: Row, cols: number[], strong: number, weak: number): Pick<ThemeProfile, "reading" | "next" | "marks"> | undefined {
+  type Pair = { i: number; top: Row; far: boolean; close: boolean; gap: number };
+  const pairs = cols.flatMap((i): Pair[] => {
+    const r = m.columns[i].ranking;
+    const value = (row: Row) => r.items.find((x) => x.country === row.code)?.value;
+    const a = value(lead), b = value(other);
+    if (a === undefined || b === undefined || !MEASURE_WORDING[r.id]) return [];
+    const hi = Math.max(a, b), lo = Math.min(a, b);
+    // Double, and for a share also ten points apart: 0.2% against 0.1% is not "far more".
+    const far = lo > 0 && hi >= 2 * lo && (r.suffix.trim() !== "%" || hi - lo >= 10);
+    const close = hi - lo <= CLOSE * Math.max(Math.abs(a), Math.abs(b)) || formatValue(r, a) === formatValue(r, b);
+    return [{ i, top: a >= b ? lead : other, far, close, gap: Math.abs(lead.ranks[i]! - other.ranks[i]!) / m.columns[i].n }];
+  });
+  const widest = (row: Row, prefer: number) => pairs.filter((p) => p.top === row && !p.close).sort((x, y) => Number(y.i === prefer) - Number(x.i === prefer) || y.gap - x.gap)[0];
+  const mine = widest(lead, strong), theirs = widest(other, weak);
+  const first = mine ?? theirs;
+  if (!first) return undefined;
+  const wording = (p: Pair) => MEASURE_WORDING[m.columns[p.i].ranking.id];
+  const say = (p: Pair) => wording(p).more.replace("{c}", countryInText(p.top.name)).replace("{far}", p.far ? "far " : "");
+  const alike = pairs.find((p) => p.close && p.i === weak) ?? pairs.find((p) => p.close);
+  const reading = mine && theirs ? `${say(mine)}, while ${say(theirs)}`
+    : alike ? `${say(first)}, but the two are close on ${/\bshare\b/i.test(m.columns[alike.i].label) ? "the " : ""}${low(m.columns[alike.i].label)}` : say(first);
+  // Ask about the leaders of a table neither country already leads: "who is #1?" is not a question when the chart shows it.
+  const asked = [first, theirs, alike, ...pairs].find((p) => p && lead.ranks[p.i] !== 1 && other.ranks[p.i] !== 1);
+  return {
+    reading: `${cap(reading)}.`,
+    next: asked && { question: `What about ${wording(asked).leaders}?`, id: m.columns[asked.i].ranking.id },
+    marks: [mine, theirs].flatMap((p): [string, string][] => (p ? [[p.top.code, m.columns[p.i].ranking.id]] : [])),
+  };
+}
 
 export function themeProfile(m: RankMatrix): ThemeProfile | undefined {
   if (m.rows.length < 2) return undefined;
@@ -131,9 +175,13 @@ export function themeProfile(m: RankMatrix): ThemeProfile | undefined {
   const idx = [...new Set([0, g.b.i, g.w.i, ...(wo ? [wo.i] : [])])].slice(0, 4).sort((x, y) => x - y);
   const label = (i: number) => low(m.columns[i].label);
   return {
-    cols: idx.map((i) => ({ id: m.columns[i].ranking.id, label: m.columns[i].label, n: m.columns[i].n, period: String(m.columns[i].ranking.asOf ?? m.columns[i].ranking.year) })),
-    countries: [lead, other].map((r) => ({ code: r.code, name: r.name, flag: r.flag, ranks: idx.map((i) => r.ranks[i]) })),
+    cols: idx.map((i) => ({ id: m.columns[i].ranking.id, label: m.columns[i].label, n: m.columns[i].n, period: String(m.columns[i].ranking.asOf ?? m.columns[i].ranking.year), hint: MEASURE_WORDING[m.columns[i].ranking.id]?.hint })),
+    countries: [lead, other].map((r) => ({ code: r.code, name: r.name, flag: r.flag, ranks: idx.map((i) => r.ranks[i]), values: idx.map((i) => {
+      const { ranking } = m.columns[i], v = ranking.items.find((x) => x.country === r.code)?.value;
+      return v === undefined ? undefined : formatValue(ranking, v);
+    }) })),
     surprise: `${cap(countryInText(lead.name))} is #${g.b.k} on ${label(g.b.i)} but #${g.w.k} of ${m.columns[g.w.i].n} on ${label(g.w.i)}.`,
     marks: [[lead.code, m.columns[g.b.i].ranking.id], [lead.code, m.columns[g.w.i].ranking.id]],
+    ...profileReading(m, lead, other, idx, g.b.i, g.w.i),
   };
 }

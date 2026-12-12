@@ -118,8 +118,8 @@ export function FrontFeature({ chart }: { chart: PublishedChart }) {
 
 /**
  * The featured story (src/lib/featured-story.ts). Profile: the theme's short question, then two countries' positions in a
- * few of its tables — each a track from #1 to the last, the dot at the country's place — with the two cells of the surprise
- * marked, and the surprise in one line under it. Share: the ranking's leader against everyone else as one bar, with the
+ * few of its tables — each a track from #1 to the last, the dot at the country's place, with the figure behind it — then what the two
+ * countries' figures say in one sentence (its cells marked) and the next question, linked to the table that answers it. Share: the ranking's leader against everyone else as one bar, with the
  * denominator spelled out (the listed rows, not the source's wider total).
  */
 export function FrontFeaturedStory({ story: s }: { story: FeaturedStory }) {
@@ -141,9 +141,9 @@ export function FrontFeaturedStory({ story: s }: { story: FeaturedStory }) {
                   const hit = marked.has(`${c.code}|${col.id}`);
                   return (
                     <li key={col.id} className={hit ? "fp-row hit" : "fp-row"}>
-                      <Link href={`/ranking/${col.id}`} prefetch={false} className="fp-label">{col.label}</Link>
+                      <Link href={`/ranking/${col.id}`} prefetch={false} className="fp-label">{col.label}{col.hint && <small>{col.hint}</small>}</Link>
                       <span className="fp-track" aria-hidden="true">{k !== undefined && <i style={{ left: `${(((k - 1) / Math.max(col.n - 1, 1)) * 100).toFixed(1)}%` }} />}</span>
-                      <span className="fp-rank">{k === undefined ? "not listed" : <>#{k}<small> / {col.n}</small></>}</span>
+                      <span className="fp-rank">{k === undefined ? "not listed" : <>{c.values[i]}<small>#{k} / {col.n}</small></>}</span>
                     </li>
                   );
                 })}
@@ -151,8 +151,9 @@ export function FrontFeaturedStory({ story: s }: { story: FeaturedStory }) {
             </div>
           ))}
         </div>
-        <p className="fp-axis">Each line runs from #1 (left) to the last listed country (right). Tables: {p.cols.map((c) => `${c.label} ${c.period}`).join(" · ")}.</p>
-        <p className="featured-turn">{p.surprise} Where else does the pattern break?</p>
+        <p className="featured-reading">{p.reading ?? p.surprise}</p>
+        {p.next && <p className="featured-turn"><Link href={`/ranking/${p.next.id}`} prefetch={false}>{p.next.question} →</Link></p>}
+        <p className="fp-axis">Each line runs from #1 (left) to the last listed country (right). #1 is the highest figure, not a grade. Tables: {p.cols.map((c) => `${c.label} ${c.period}`).join(" · ")}.</p>
         {more}
       </section>
     );

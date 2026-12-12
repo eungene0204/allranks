@@ -1805,10 +1805,12 @@ a.pd-card:hover { border-color: var(--accent); }
 .fp-track { position: relative; height: 4px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg) 22%, transparent); }
 .fp-track i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--bg); }
 .fp-rank { min-width: 8ch; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
-.fp-rank small { font-size: var(--fs-xs); font-weight: 600; opacity: .7; }
+.fp-label small { display: block; font-size: var(--fs-xs); font-weight: 400; opacity: .8; }
+.fp-rank small { display: block; font-size: var(--fs-xs); font-weight: 600; opacity: .7; }
 .fp-row.hit .fp-label { opacity: 1; font-weight: 700; }
 .fp-row.hit .fp-track i { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--accent); box-shadow: 0 0 0 2px var(--text); }
 .fp-row.hit .fp-rank { color: var(--accent); }
+.fp-row.hit .fp-rank small { opacity: 1; }
 .fp-axis { margin: var(--space-3) 0 0; font-size: var(--fs-xs); opacity: .7; }
 /* Share bar (ShareBar): labels inside the segments when they fit, above the bar when not (data-labels set by measurement). */
 .share-bar { min-width: 0; max-width: 100%; }
@@ -1832,6 +1834,7 @@ a.pd-card:hover { border-color: var(--accent); }
 }
 .featured-text { margin: 18px 0 0; font-size: var(--fs-read); line-height: 1.5; max-width: 70ch; }
 .featured-text a { opacity: .75; text-decoration: underline; text-underline-offset: 2px; }
+.featured-reading { margin: var(--space-5) 0 0; font: 700 var(--fs-xl)/1.35 var(--serif); max-width: 60ch; }
 .featured-turn { margin: 8px 0 0; font: italic 18px/1.5 var(--serif); }
 .featured-more { margin: 18px 0 0; font-size: var(--fs-md); font-weight: 700; }
 .front-essays .front-columns { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
