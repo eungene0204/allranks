@@ -1,0 +1,87 @@
+{
+  "id": "eu-tourism-international-vs-total-nights-2025",
+  "title": "Italy Led EU Guest Nights in 2025. Spain Led Nights Spent by International Guests",
+  "summary": "Italy recorded 535.5 million guest nights in tourist accommodation in 2025, the most in the EU. Spain led among non-resident guests with 328.9 million nights, 27.3 million more than Italy.",
+  "edition": "Eurostat annual accommodation statistics, 2025 reference year, October 2026 release",
+  "sourceReview": "On 2026-12-13 the AllRanks assistant (Codex) matched all 27 country counts and the EU aggregate across filtered and full Eurostat API extracts, reconciled domestic plus foreign nights to the totals for every area, checked the published coverage notes and recalculated all shares and ranking positions.",
+  "rankingIds": [
+    "eu-international-tourist-accommodation-nights-2025",
+    "eu-tourist-accommodation-nights-2025"
+  ],
+  "table": {
+    "caption": "Guest nights in covered tourist accommodation in 2025. Counts are in millions and shares use the unrounded counts.",
+    "headers": [
+      "Area",
+      "All guest nights (million)",
+      "International guest nights (million)",
+      "International share"
+    ],
+    "rows": [
+      [
+        "Italy",
+        "535.5",
+        "301.6",
+        "56.3%"
+      ],
+      [
+        "Spain",
+        "512.9",
+        "328.9",
+        "64.1%"
+      ],
+      [
+        "Germany",
+        "440.2",
+        "83.1",
+        "18.9%"
+      ],
+      [
+        "Croatia",
+        "94.8",
+        "85.6",
+        "90.3%"
+      ],
+      [
+        "European Union",
+        "3,144.7",
+        "1,538.7",
+        "48.9%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Domestic guests explain the change at the top",
+      "paragraphs": [
+        "Italy led Spain by 22.6 million nights overall. Italy recorded 49.9 million more nights from resident guests, which outweighed Spain’s advantage among visitors from abroad. Non-resident guests accounted for 64.1% of recorded nights in Spain and 56.3% in Italy."
+      ]
+    },
+    {
+      "title": "Croatia moves up when the table counts international nights",
+      "paragraphs": [
+        "Croatia ranked ninth in total nights and sixth in international nights. International visitors made up 90.3% of its nights, compared with 48.9% across the EU and 18.9% in Germany.",
+        "Eurostat classifies guests by residence and counts each night of each guest’s stay. The results cover hotels, holiday and other short-stay accommodation and campsites in the reporting system. Coverage of small establishments varies by country. Italy added some private rentals and Lithuania added rural tourism homesteads in 2025, which matters when comparing with earlier years."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-13",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat non-resident guest nights",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=FOR&unit=NR&nace_r2=I551-I553"
+    },
+    {
+      "title": "Eurostat all guest nights",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=TOTAL&unit=NR&nace_r2=I551-I553"
+    },
+    {
+      "title": "Eurostat resident guest nights",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=DOM&unit=NR&nace_r2=I551-I553"
+    },
+    {
+      "title": "Eurostat accommodation statistics and coverage",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_annual_results_for_the_accommodation_sector"
+    }
+  ]
+}

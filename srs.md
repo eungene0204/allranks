@@ -945,3 +945,7 @@ The RSS feed lists recent verified columns alongside ranking updates. Column tim
 - Rank all 27 EU members by the 2025 long-term unemployment rate (12 months or more, % of the labour force) from lowest to highest, disclosing definition-differs flags and the many one-decimal ties.
 - Equal published values share the rank of the first entry in the tie for any tie size (1, 2, 2, 2, 5), in tables and every surface that uses `ranked()`.
 - Publish two verified December 12 columns on deprivation rates versus headcounts and on long-term unemployment shares.
+
+## 2026-12-13 EU renewable energy and international guest nights
+
+The site shows the revised 2025 renewable electricity shares and adds 2025 renewable heating/cooling shares and international guest-night counts for all 27 EU members. The rankings exclude the EU aggregates. The two verified columns compare the electricity and heating/cooling shares and the total and international guest-night counts.

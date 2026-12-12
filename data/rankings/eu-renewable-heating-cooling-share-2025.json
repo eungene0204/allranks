@@ -1,0 +1,161 @@
+{
+  "id": "eu-renewable-heating-cooling-share-2025",
+  "title": "Renewable Share of Heating and Cooling in EU Countries (2025)",
+  "category": "energy",
+  "icon": "♨️",
+  "desc": "Renewable energy as a share of final energy used for heating and cooling in all 27 EU member states in 2025 under Eurostat’s Renewable Energy Directive accounting.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 3,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, SHARES (nrg_ind_ren)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_HEAT_CL&unit=PC",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-13 (Korea time), the AllRanks assistant (Codex) matched all 27 country observations and the EU aggregate in the filtered API and full 2025 extract. The 11 December 2026 API update supersedes the earlier provisional figures in Eurostat’s explanatory article. The current API rows carry no flags. Ranked by the published three-decimal shares, excluding the EU aggregate and non-members."
+  },
+  "updatedAt": "2026-12-12T15:02:30.122865+00:00",
+  "items": [
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 73.089
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 67.636
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 65.784
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 64.002
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 61.461
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 57.944
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 55.899
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 49.521
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 42.918
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 42.72
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 34.622
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 32.525
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 32.219
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 31.97
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 30.415
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 27.692
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 26.679
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 24.565
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 22.924
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 22.56
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 21.028
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 19.659
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 19.435
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 19.281
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 12.684
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 11.886
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 8.87
+    }
+  ]
+}

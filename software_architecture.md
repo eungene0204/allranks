@@ -929,3 +929,7 @@ The two Eurostat snapshots (housing cost overburden, youth NEET rate) use manual
 ## 2026-12-12 daily ranking snapshots
 
 The two Eurostat snapshots (severe material and social deprivation, long-term unemployment) use manual JSON with parameterized API source URLs, ascending order and four new source-access records. `ranked()` in `src/lib/format.ts` now carries the previous entry's rank through a tie, matching `positions()` in `src/lib/history-insights.ts`; the old index-based rule mis-ranked the third and later members of a tie.
+
+## 2026-12-13 daily ranking snapshots
+
+The Eurostat SHARES electricity and heating/cooling snapshots store the three-decimal API observations in manual ranking JSON. The international guest-night snapshot preserves whole-night counts from the annual accommodation API. Today's two columns link each comparison to its source rankings through the existing Korea-date publication flow.

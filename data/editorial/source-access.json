@@ -3649,6 +3649,62 @@
       "bytesRead": 67239,
       "checkedAt": "2026-12-11T15:01:52.000Z",
       "title": "Eurostat glossary: Long-term unemployment"
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_ELC&unit=PC",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_ELC&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4718
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_HEAT_CL&unit=PC",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_HEAT_CL&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4731
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=FOR&unit=NR&nace_r2=I551-I553",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=FOR&unit=NR&nace_r2=I551-I553",
+      "contentType": "application/json",
+      "bytesRead": 4614
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=TOTAL&unit=NR&nace_r2=I551-I553",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=TOTAL&unit=NR&nace_r2=I551-I553",
+      "contentType": "application/json",
+      "bytesRead": 4616
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=DOM&unit=NR&nace_r2=I551-I553",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=DOM&unit=NR&nace_r2=I551-I553",
+      "contentType": "application/json",
+      "bytesRead": 4608
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 122231
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_annual_results_for_the_accommodation_sector",
+      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_annual_results_for_the_accommodation_sector",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 115967
     }
   ]
 }

@@ -1,0 +1,161 @@
+{
+  "id": "eu-international-tourist-accommodation-nights-2025",
+  "title": "International Guest Nights in EU Tourist Accommodation (2025)",
+  "category": "economy",
+  "icon": "🧳",
+  "desc": "Nights spent by non-resident guests in hotels and similar accommodation, short-stay accommodation and campsites across all 27 EU member states in 2025.",
+  "unit": "guest nights",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Annual accommodation statistics (tour_occ_ninat)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?lang=en&time=2025&freq=A&c_resid=FOR&unit=NR&nace_r2=I551-I553",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_annual_results_for_the_accommodation_sector"
+    ],
+    "verified": true,
+    "note": "On 2026-12-13 (Korea time), the AllRanks assistant (Codex) matched all 27 country observations and the EU aggregate in the filtered API and full 2025 extract. The 12 October 2026 annual series counts guest nights by country of residence. All domestic and foreign counts reconcile to destination totals. Italy and Lithuania expanded reporting coverage in 2025. Ranked by whole-night counts, excluding the EU aggregate and non-members."
+  },
+  "updatedAt": "2026-12-12T15:02:30.122865+00:00",
+  "items": [
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 328928184
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 301619611
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 150756068
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 131051335
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 97020394
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 85604505
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 83075445
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 63849984
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 60022455
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 26740457
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 24718901
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 23360818
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 20217607
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 17711865
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 17423320
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 17062738
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 16189122
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 16083286
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 13344515
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 11757807
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 7188335
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 5407029
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 5332372
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 4230163
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 3797929
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 3177126
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 3076322
+    }
+  ]
+}

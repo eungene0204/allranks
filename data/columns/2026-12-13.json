@@ -1,0 +1,83 @@
+{
+  "id": "eu-renewable-electricity-and-heat-2025",
+  "title": "Malta Ranks Fifth in Renewable Heating and Cooling and Last in Renewable Electricity",
+  "summary": "In 2025, renewables supplied 61.5% of Malta’s heating and cooling energy and 11.2% of its gross electricity consumption. Malta ranked fifth in the EU on the first measure and 27th on the second.",
+  "edition": "Eurostat SHARES, 2025 reference year, 11 December 2026 API update",
+  "sourceReview": "On 2026-12-13 the AllRanks assistant (Codex) matched both sets of 27 national observations, the EU aggregates and observation flags across the full and filtered Eurostat extracts, and checked the sector definitions against Eurostat’s SHARES explanation.",
+  "rankingIds": [
+    "eu-renewable-heating-cooling-share-2025",
+    "eu-renewable-electricity-consumption-share-2025"
+  ],
+  "table": {
+    "caption": "2025 shares and their difference, calculated at the precision published in the Eurostat API.",
+    "headers": [
+      "Area",
+      "Electricity",
+      "Heating and cooling",
+      "Electricity minus heating and cooling (percentage points)"
+    ],
+    "rows": [
+      [
+        "Malta",
+        "11.174%",
+        "61.461%",
+        "-50.287"
+      ],
+      [
+        "Sweden",
+        "90.916%",
+        "73.089%",
+        "+17.827"
+      ],
+      [
+        "Austria",
+        "88.966%",
+        "42.918%",
+        "+46.048"
+      ],
+      [
+        "Estonia",
+        "45.260%",
+        "67.636%",
+        "-22.376"
+      ],
+      [
+        "European Union",
+        "50.764%",
+        "28.511%",
+        "+22.253"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The sector changes the order",
+      "paragraphs": [
+        "Malta’s renewable share for heating and cooling was 50.3 percentage points higher than its electricity share. Sweden led both EU rankings, with 90.9% for electricity and 73.1% for heating and cooling. Austria came second on electricity and had a 42.9% renewable share for heating and cooling."
+      ]
+    },
+    {
+      "title": "The two shares have different denominators",
+      "paragraphs": [
+        "The EU aggregate was 50.8% for electricity and 28.5% for heating and cooling, a difference of 22.3 percentage points. Eurostat divides renewable electricity by gross electricity consumption. The heating and cooling indicator uses energy consumed for those purposes and can include renewable heat from sources such as biomass and ambient heat captured by eligible heat pumps.",
+        "Each percentage describes the mix within that sector. The shares alone cannot tell how much renewable energy a country consumed in absolute terms. The table uses the December API update and the prose rounds to one decimal place."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-13",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat electricity series",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_ELC&unit=PC"
+    },
+    {
+      "title": "Eurostat heating and cooling series",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_HEAT_CL&unit=PC"
+    },
+    {
+      "title": "Eurostat renewable energy methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics"
+    }
+  ]
+}

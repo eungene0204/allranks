@@ -1086,3 +1086,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Filled both 12-12 column slots: deprivation rates versus headcounts (Germany and France hold 34.0% of the EU's 26.9 million severely deprived people), and long-term unemployment as a share of the labour force versus a share of the unemployed (Slovakia and Spain).
 - Fixed the table's competition rank for ties of three or more (`ranked()` gave 7, 7, 8 instead of 7, 7, 7).
 - The build wrote the Daily Chart for 12-12 (`billionaires`).
+
+## 2026-12-13 daily collection
+
+- Matched 81 country observations and three EU aggregates across the full and filtered Eurostat API extracts. Updated the electricity ranking and added separate heating/cooling and international guest-night rankings.
+- Verified that resident and non-resident nights reconcile to the published totals. Filled both editorial slots with Malta's sector comparison and Spain and Italy's guest-night comparison.
+- The production build generated the 2026-12-13 Daily Chart from the data-centers ranking.
