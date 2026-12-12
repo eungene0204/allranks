@@ -7,6 +7,8 @@ import type { Ranking } from "../src/lib/types.ts";
 import { formatValue } from "../src/lib/format.ts";
 import { narrativeEdges } from "../src/lib/narrative-graph.ts";
 import { NOUNS, RANKING_STORIES } from "../src/lib/ranking-stories.ts";
+import { MIN_PEOPLE, PER_PERSON_STORIES, perPersonStory } from "../src/lib/per-person-story.ts";
+import { DERIVED } from "../src/lib/question-graph.ts";
 import { rankingScrollStory } from "../src/lib/scroll-story.ts";
 
 const read = <T,>(p: string): T => JSON.parse(readFileSync(p, "utf8")) as T;
@@ -77,6 +79,32 @@ for (const r of rankings) {
     console.log(`\n== ${r.id}: ${story.title}`);
     for (const s of story.steps) console.log(`  - ${s.text}${s.bars ? ` [${s.bars.map((b) => `${b.label} ${b.k}/${b.n}`).join("; ")}]` : ""}${s.ask ? `\n      ? ${s.ask}` : ""}`);
   }
+}
+
+// Per-person stories (FR-183): both columns recounted inside the common sample, and every country that would outrank the
+// winner but for the population floor is named in the story.
+const population = byId.get("population")!;
+for (const id of Object.keys(PER_PERSON_STORIES)) {
+  const r = byId.get(id);
+  const d = DERIVED.find((x) => x.id === PER_PERSON_STORIES[id].derived);
+  if (!r || !d || d.a !== id || d.b !== "population") { failures.push(`per person ${id}: not published, or not divided by population`); continue; }
+  const s = perPersonStory(r, population, (c) => names.get(c));
+  if (!s) { console.warn(`Per-person story ${id}: the order no longer turns over; the page falls back to its scroll story.`); continue; }
+  const people = (c: string) => population.items.find((i) => i.country === c)?.value;
+  const both = r.items.filter((i) => (people(i.country!) ?? 0) >= MIN_PEOPLE).map((i) => ({ code: i.country!, total: i.value, per: i.value / people(i.country!)! }));
+  if (both.length !== s.rows.length) failures.push(`per person ${id}: ${s.rows.length} rows, recount ${both.length}`);
+  for (const x of both) {
+    const row = s.rows.find((y) => y.code === x.code);
+    const total = 1 + both.filter((y) => y.total > x.total).length, per = 1 + both.filter((y) => y.per > x.per).length;
+    if (row?.total !== total || row.per !== per) failures.push(`per person ${id}: ${x.code} #${row?.total} → #${row?.per}, recount #${total} → #${per}`);
+    if (row && Math.abs(Number(row.perValue.replace(/[^\d.]/g, "")) - x.per * d.scale) > 0.5 * 10 ** -d.decimals + 1e-6) failures.push(`per person ${id}: ${x.code} prints ${row.perValue}`);
+  }
+  if (s.leader.total !== 1 || s.winner.per !== 1) failures.push(`per person ${id}: ${s.leader.code} and ${s.winner.code} are not the two leaders`);
+  const top = Math.max(...both.map((x) => x.per));
+  for (const i of r.items) { const p = people(i.country!); if (p && p < MIN_PEOPLE && i.value / p > top && !s.steps.floor.includes(names.get(i.country!)!)) failures.push(`per person ${id}: ${i.country} would lead but is not named`); }
+  const text = [s.title, ...Object.values(s.steps), s.takeaway, s.sample, s.note];
+  for (const t of text) if (CAUSAL.test(t) || JUDGEMENT.test(t) || /undefined|NaN/.test(t)) failures.push(`per person ${id}: wording in "${t}"`);
+  if (want.includes(id)) console.log(`\n== ${id} (per person)\n${text.map((t) => `  - ${t}`).join("\n")}`);
 }
 console.log(`Ranking stories: ${told} pages (${picked} of ${Object.keys(RANKING_STORIES).length} hand-picked); ${failures.length} errors.`);
 if (failures.length) { console.error(failures.slice(0, 50).join("\n")); process.exitCode = 1; }

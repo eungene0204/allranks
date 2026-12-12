@@ -952,6 +952,16 @@ a.pd-card:hover { border-color: var(--accent); }
 .page-head .ranking-kicker { display: block; margin-bottom: 10px; font-size: clamp(14px, 1.8vw, 16px); font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--muted); }
 .page-head .ranking-kicker::before { content: ""; display: inline-block; width: 8px; height: .9em; margin-right: 8px; background: var(--accent); vertical-align: -1px; border-radius: 2px; }
 .page-head .ranking-headline { display: block; max-width: 30ch; text-wrap: balance; }
+.page-head .ranking-headline[data-long] { max-width: 44ch; font-size: var(--fs-4xl); letter-spacing: -.015em; }
+/* Key data under the title: who and how much on the left, the one number that sums it up on the right. */
+.key-data { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-7); margin-top: var(--space-4); }
+.key-rows { flex: 1 1 300px; max-width: 460px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.key-rows li { display: flex; align-items: baseline; gap: var(--space-2); padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-lg); }
+.key-rows .key-rank { min-width: 2.6em; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.key-rows .key-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.key-rows strong { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.key-data .hook-figure { flex: 0 1 auto; margin: 0 !important; }
+.page-head .key-sentence { margin: 14px 0 0; max-width: 60ch; font-size: var(--fs-lg); line-height: 1.5; color: var(--text); }
 .ranking-hero { margin: 18px 0 0; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
 .ranking-hero figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ranking-hero-meta { margin: 10px 0 0; font-size: var(--fs-sm); }
@@ -961,6 +971,8 @@ a.pd-card:hover { border-color: var(--accent); }
 .ranking-share button, .ranking-share-row > a { padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--bg); color: var(--text); font: inherit; font-size: var(--fs-md); text-decoration: none; cursor: pointer; }
 .ranking-share button:hover, .ranking-share-row > a:hover { border-color: var(--accent); color: var(--accent); }
 .ranking-share button:focus-visible, .ranking-share-row > a:focus-visible, .ranking-embed textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ranking-share .ranking-share-main { border-color: var(--accent-solid); background: var(--accent-solid); color: var(--on-accent); font-weight: 600; }
+.ranking-share .ranking-share-main:hover { color: var(--on-accent); filter: brightness(1.08); }
 .ranking-share-label { margin-left: 6px; color: var(--muted); }
 .ranking-embed { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); font-size: var(--fs-sm); }
 .ranking-embed label { display: block; color: var(--muted); }
@@ -1329,6 +1341,28 @@ a.pd-card:hover { border-color: var(--accent); }
   .ps-note { font-size: var(--fs-lg); }
   .ps-end { font-size: var(--fs-md); }
 }
+
+/* Per-person story (FR-183): a slope chart, "by number" → "for its population". Same reveal rules as the rank strips above. */
+.flip-figure .flip-compact { display: none; }
+.flip-head { font-size: var(--fs-sm); font-weight: 700; fill: var(--muted); }
+.flip-axis { stroke: var(--chart-grid); stroke-width: 1; }
+.flip-line { stroke: var(--chart-context); stroke-width: 1; opacity: .35; }
+.flip-dot { fill: var(--chart-context); opacity: .5; }
+.flip-mark line { stroke: var(--text); stroke-width: 2.5; }
+.flip-mark circle { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; }
+.flip-mark text { font-size: var(--fs-sm); font-weight: 800; fill: var(--text); font-variant-numeric: tabular-nums; }
+.flip-mark .flip-value { font-weight: 400; fill: var(--muted); }
+.flip-mark.flip-winner line { stroke: var(--chart-focus); stroke-width: 3.5; }
+.flip-mark.flip-winner circle { fill: var(--chart-focus); }
+.flip-mark.flip-winner text { fill: var(--chart-annotation); }
+.flip-text { margin: 0; font-size: var(--fs-dek); line-height: 1.5; color: var(--muted); }
+.flip-table { width: 100%; border-collapse: collapse; font-size: var(--fs-dek); }
+.flip-table th, .flip-table td { padding: var(--space-2) var(--space-1); border-bottom: 1px solid var(--line); text-align: left; }
+.flip-table thead th { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); vertical-align: bottom; }
+.flip-table td { font-weight: 800; font-variant-numeric: tabular-nums; }
+.flip-table .flip-winner td:last-child { color: var(--chart-annotation); }
+@media (prefers-reduced-motion: no-preference) { .flip-figure [data-name] { transition: opacity var(--dur-base) var(--ease-out); } }
+@media (max-width: 640px) { .flip-figure .flip-wide { display: none; } .flip-figure .flip-compact { display: block; max-width: 420px; margin-inline: auto; } }
 
 /* Typography by kind of data (requirement 8) */
 .ranking-story[data-tone="editorial"] .ranking-headline { font-family: var(--font-serif); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
@@ -1886,7 +1920,8 @@ a.pd-card:hover { border-color: var(--accent); }
 .ds-share-bars { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 /* Ranking opening: headline → poster → live chart → tools (share, at a glance, pin, page nav). */
 .story-hook-tools { margin-top: var(--space-3); }
-.ranking-poster { margin: 18px 0 0; }
+.ranking-poster { margin: 14px 0 0; }
+.ranking-poster figcaption { margin-top: var(--space-3); }
 .ranking-poster a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .12); }
 .ranking-poster img { display: block; width: 100%; height: auto; background: var(--surface); }
 @media (max-width: 640px) { .ranking-poster { margin-inline: -4px; } }

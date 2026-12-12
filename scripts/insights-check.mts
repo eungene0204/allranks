@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import type { Ranking } from "../src/lib/types.ts";
 import { extractInsights, discoveryInsights, type Insight } from "../src/lib/insight-engine.ts";
+import { rankingOpening } from "../src/lib/ranking-opening.ts";
 import { isAdditive } from "../src/lib/viz.ts";
 import { formatValue, parseFormatted, ranked } from "../src/lib/format.ts";
 import { checkPolish } from "../src/lib/headline-polish.ts";
@@ -528,6 +529,26 @@ for (const t of THEMES) {
   if (Math.abs(shown - (m >= 10 ? Math.round(m) : Math.round(m * 10) / 10)) > 1e-9) failures.push(`theme ${t.id}: flip figure ${f.figure} != ${m.toFixed(2)}`);
   if (!(xa > ya && yb > xb && m >= xa / ya)) failures.push(`theme ${t.id}: flip order is wrong`);
   console.log(`Theme flip ${t.id}: ${f.a.id} → ${f.b.id}, ${f.figure}`);
+}
+// Opening screen of a ranking page (FR-182): the title never states the conclusion, the conclusion is printed at most once, every
+// key-data row is a real row of the table, and a question is answered by #1 right under it.
+for (const r of rankings) {
+  const [best] = extractInsights(r, (code) => countries.get(code));
+  const o = rankingOpening(r, best);
+  const fail = (why: string) => failures.push(`opening ${r.id}: ${why}`);
+  checked++;
+  if (best && o.title === best.text) fail("the title repeats the conclusion");
+  if (o.sentence && (o.figure || o.rows.length)) fail("the conclusion sentence repeats the key data");
+  if (best && !o.sentence && !o.figure && !o.rows.length) fail("no key data");
+  for (const x of o.rows) {
+    const item = r.items.find((i) => i.name === x.name);
+    if (!item) { fail(`"${x.name}" is not an entry`); continue; }
+    const place = 1 + r.items.filter((i) => (r.order === "asc" ? i.value < item.value : i.value > item.value)).length;
+    if (x.rank !== place) fail(`${x.name} is #${place}, not #${x.rank}`);
+  }
+  const leader = ranked(r)[0].name;
+  if (o.kicker && !o.rows.some((x) => x.name === leader) && !o.sentence?.includes(leader)) fail(`the question is not answered by ${leader}`);
+  if (o.figure && /undefined|NaN/.test(`${o.figure.value} ${o.figure.caption}`)) fail("unprintable figure");
 }
 console.log(`Insight check: ${checked} findings across ${rankings.length} public rankings; ${failures.length} errors.`);
 if (failures.length) { console.error(failures.slice(0, 50).join("\n")); process.exitCode = 1; }

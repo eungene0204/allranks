@@ -105,6 +105,12 @@ function rankingTable(r: Ranking): Table | undefined {
   return { id: r.id, rows, at: indexed(rows), format: (v) => formatValue(r, v), unit: topic(r.id)?.unit ?? r.unit, sources: [source(r)], multiple: allowsMultiple(r) };
 }
 
+/** Prints a derived figure: "10.4%", "$2,900". */
+export function derivedFormat(d: Derived): (v: number) => string {
+  const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: d.decimals, maximumFractionDigits: d.decimals });
+  return (v) => `${d.prefix ?? ""}${fmt.format(v)}${d.suffix ?? ""}`;
+}
+
 function derivedTable(d: Derived, byId: Map<string, Ranking>): Table | undefined {
   const a = byId.get(d.a), b = byId.get(d.b);
   if (!a || !b) return undefined;
@@ -114,8 +120,7 @@ function derivedTable(d: Derived, byId: Map<string, Ranking>): Table | undefined
     .sort((x, y) => y.value - x.value);
   if (raw.length < 10) return undefined;
   const rows = raw.map((x) => ({ ...x, rank: raw.findIndex((y) => y.value === x.value) + 1 }));
-  const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: d.decimals, maximumFractionDigits: d.decimals });
-  return { id: d.id, rows, at: indexed(rows), format: (v) => `${d.prefix ?? ""}${fmt.format(v)}${d.suffix ?? ""}`, unit: d.unit, sources: [source(a), source(b)], multiple: true };
+  return { id: d.id, rows, at: indexed(rows), format: derivedFormat(d), unit: d.unit, sources: [source(a), source(b)], multiple: true };
 }
 
 const tableFor = (id: string, byId: Map<string, Ranking>): Table | undefined => {

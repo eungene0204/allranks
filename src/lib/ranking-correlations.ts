@@ -25,6 +25,10 @@ export function countryValues(r: Ranking): Map<string, number> | undefined {
   return values;
 }
 
+/** Competition ranks ("13, 13, 15"), as the ranking tables print them. Higher value = nearer #1. For places shown to readers;
+ *  midranks (ties share an average) are for correlations. */
+export const placesOf = (values: number[]) => values.map((v) => 1 + values.filter((x) => x > v).length);
+
 /** Midranks handle ties; ranks are recomputed within the paired sample. */
 export function midranks(values: number[], order: Ranking["order"]): number[] {
   const sorted = values.map((value, index) => ({ value, index })).sort((a, b) => order === "asc" ? a.value - b.value : b.value - a.value);
