@@ -1186,6 +1186,49 @@ a.pd-card:hover { border-color: var(--accent); }
 .next-question-tag { font-size: var(--fs-2xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-solid, var(--accent)); }
 .next-question-target { font-size: var(--fs-sm); font-weight: 600; }
 .next-question-why { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+/* Question trail (src/components/QuestionTrail.tsx): answered steps down a line, then the questions that branch from the last one. */
+.question-trail { margin: var(--space-6) 0 var(--space-2); padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); scroll-margin-top: var(--space-8); }
+.question-trail h2.next-questions-title { margin: 0 0 var(--space-1); }
+.qt-intro { margin: 0 0 var(--space-5); font-size: var(--fs-dek); color: var(--muted); }
+.qt-steps { list-style: none; margin: 0; padding: 0; }
+.qt-step { position: relative; padding: 0 0 var(--space-5) var(--space-5); border-left: 2px solid var(--line); margin-left: 6px; scroll-margin-top: var(--space-8); }
+.qt-step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--gray); background: var(--surface); }
+.qt-step.is-current::before { border-color: var(--accent); background: var(--accent); }
+.qt-q { margin: 0; font: 700 var(--fs-lg)/1.3 var(--font-serif); outline: none; }
+.qt-step:not(.is-current) .qt-q { font-size: var(--fs-base); color: var(--muted); }
+.qt-step.is-current .qt-q { font-size: var(--fs-2xl); }
+.qt-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-xs); }
+.qt-a { margin: var(--space-1) 0 0; font-size: var(--fs-md); max-width: 70ch; }
+.qt-step.is-current .qt-a { margin-top: var(--space-2); font-size: var(--fs-read); line-height: 1.5; }
+.qt-note { margin: var(--space-2) 0 0; font-size: var(--fs-md); color: var(--muted); max-width: 70ch; }
+.qt-source { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.qt-source a { color: inherit; }
+.qt-strip { display: flex; align-items: center; gap: var(--space-4); max-width: 560px; margin: var(--space-5) 0 var(--space-3); font-size: var(--fs-xs); color: var(--muted); }
+.qt-track { position: relative; flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--chart-context-soft); }
+.qt-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--chart-context); transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--surface); }
+.qt-dot.is-focus { background: var(--chart-focus); z-index: 1; }
+.qt-dot > span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: var(--fs-base); line-height: 1; }
+.qt-dot:not(.is-focus) > span { bottom: auto; top: 14px; }
+.qt-strip:has(.qt-dot + .qt-dot) { margin-bottom: var(--space-6); }
+.qt-back { margin: 0; padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.qt-back:focus-visible, .qt-choice button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-xs); }
+/* The branch: the line from the last answer runs along the top of the choices, one stem into each. */
+.qt-choices { position: relative; list-style: none; margin: 0 0 0 6px; padding: var(--space-5) 0 0; display: grid; gap: var(--space-3); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 2px solid var(--line); }
+.qt-choice { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); transition: border-color var(--dur-fast) var(--ease-out); }
+.qt-choice::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: var(--space-5); border-left: 2px solid var(--line); }
+.qt-choice:hover { border-color: var(--accent); }
+.qt-choice button { flex: 1; display: grid; gap: var(--space-1); align-content: start; width: 100%; padding: var(--space-3) var(--space-4) var(--space-2); border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.qt-choice .next-question-tag { color: var(--accent-ink); }
+.qt-choice strong { font-size: var(--fs-base); line-height: 1.35; }
+.qt-choice .qt-source { margin: 0; padding: 0 var(--space-4) var(--space-3); font-size: var(--fs-xs); }
+.qt-status, .qt-foot { margin: var(--space-3) 0 0; font-size: var(--fs-md); color: var(--muted); }
+@media (max-width: 640px) {
+  .question-trail { padding: var(--space-4); }
+  .qt-step.is-current .qt-q { font-size: var(--fs-xl); }
+  .qt-choices { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid var(--line); padding: 0 0 0 var(--space-5); }
+  .qt-choice::before { left: calc(-1 * var(--space-5)); top: 50%; bottom: auto; height: 0; width: var(--space-5); border-left: 0; border-top: 2px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { .qt-choice { transition: none; } }
 .story-discoveries { margin: 28px 0; }
 .story-discoveries h2 { margin: 0 0 10px; }
 .story-discoveries ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

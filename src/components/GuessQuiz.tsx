@@ -70,6 +70,7 @@ export default function GuessQuiz({ quiz: initial, exclude }: { quiz: Quiz; excl
             </p>
             <p className="gq-links">
               <button type="button" className="btn btn-primary btn-sm" onClick={() => void draw(false)} disabled={loading}>Next question →</button>
+              <Link href={`/ranking/${quiz.rankingId}#next-questions`}>What does that make you ask?</Link>
               <Link href={`/ranking/${quiz.rankingId}`}>See all {quiz.n} in {quiz.rankingTitle} ({quiz.period})</Link>
             </p>
           </div>}

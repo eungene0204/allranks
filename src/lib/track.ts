@@ -9,7 +9,7 @@ export type TrackEvent =
   | "story_start" | "story_step_view" | "story_complete" | "story_exit"
   | "chart_interaction" | "chart_view_change" | "country_pin" | "country_compare"
   | "guess_start" | "guess_submit" | "guess_skip"
-  | "next_question_view" | "next_question_click" | "second_story_start"
+  | "next_question_view" | "next_question_click" | "second_story_start" | "question_trail_step"
   | "full_ranking_view" | "source_expand" | "source_click" | "share_click" | "infographic_download";
 
 const viewport = () => (window.innerWidth < 640 ? "mobile" : window.innerWidth < 1024 ? "tablet" : "desktop");

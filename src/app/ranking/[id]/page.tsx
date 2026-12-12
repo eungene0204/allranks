@@ -36,6 +36,9 @@ import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSum
 import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
 import { Bridge, ExplainerBlock, KeyTakeaways, StoryMore, StoryResolution, StoryStage } from "@/components/RankingNarrative";
+import QuestionTrail from "@/components/QuestionTrail";
+import { questionTrail } from "@/lib/question-graph";
+import { topic } from "@/lib/question-topics";
 import StoryMetrics from "@/components/StoryMetrics";
 import { rankingNarrative } from "@/lib/narrative";
 import PinCountry from "@/components/PinCountry";
@@ -131,6 +134,8 @@ export default async function RankingPage({ params }: Props) {
   // The headline's country, carried to the next question's page ("Switzerland was #1 there; here it is #171").
   const lead = ranked(r).find((x) => x.country && story.focus.includes(x.name));
   const carry = lead?.country ? { code: lead.country, name: lead.name, rank: lead.rank, n: r.items.length } : undefined;
+  const trail = questionTrail(r, allRankings(), (code) => countryInfo(code)?.name,
+    scroll?.rows.flatMap((row) => Object.keys(row.marks).map((country) => ({ table: row.id, country }))));
   const poster = anyPosterUrl(r, "tall");
   const widePoster = anyPosterUrl(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
@@ -235,7 +240,9 @@ export default async function RankingPage({ params }: Props) {
       <StoryMore count={arc.more.length}>
         {arc.more.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} bridge={false} />)}
       </StoryMore>
-      <StoryResolution next={arc.next} carry={carry} />
+      {/* One question leads to the next (src/lib/question-graph.ts): answered in place for country lists; other lists, and those
+          with a shared #1, keep the plain links. */}
+      {trail ? <QuestionTrail key={r.id} id={r.id} title={`${r.title} (${r.asOf ?? r.year})`} unit={topic(r.id)?.unit ?? r.unit} data={trail} /> : <StoryResolution next={arc.next} carry={carry} />}
       <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>
       <Bridge text={arc.bridges.explore} />
@@ -249,7 +256,7 @@ export default async function RankingPage({ params }: Props) {
       <RankingContext ranking={r} />
       <RankingReading ranking={r} />
       <ShareFollow path={path} title={headline !== r.title ? `${r.title}: ${headline}` : r.title} />
-      <RecommendedRankings ranking={r} exclude={arc.next.map((e) => e.to.id)} />
+      <RecommendedRankings ranking={r} exclude={trail ? trail.options.flatMap((q) => q.sources.map((s) => s.id)) : arc.next.map((e) => e.to.id)} />
     </div>
   );
 }

@@ -102,6 +102,7 @@ export default function HomePage() {
       {featured && <FrontFeaturedStory story={featured} />}
       {contrasts.hook && <HomeHook c={contrasts.hook} />}
       {story && <ScrollStory story={story} id="price-story-title" links={[
+        { href: `/ranking/${PRICE_STORY_IDS.price}#next-questions`, label: "Keep asking →" },
         ...(story.reader ? [{ href: `/country/${story.reader.code}`, label: `${story.reader.name}’s rankings →` }] : []),
         { href: "#home-countries-title", label: "Find your country" },
         { href: `/country/${story.lead.code}`, label: story.lead.name },
