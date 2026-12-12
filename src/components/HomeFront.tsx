@@ -5,6 +5,7 @@ import { columnDateLabel, columnPath, type Column } from "@/lib/columns";
 import type { FeaturedStory } from "@/lib/featured-story";
 import type { RankingCardData } from "@/lib/types";
 import { CardTop3 } from "./RankingCard";
+import ShareBar from "./ShareBar";
 import type { StoryStrip } from "@/lib/story-strip";
 
 // The home page's front: a publisher's layout (three columns — latest, today's feature, popular — then a series band and a
@@ -14,11 +15,12 @@ import type { StoryStrip } from "@/lib/story-strip";
 const DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 /** A section label: an accent tab, a serif title and an optional "all" link. */
-export function FrontLabel({ id, title, href, more = "All" }: { id: string; title: string; href?: string; more?: string }) {
+export function FrontLabel({ id, title, href, more = "All", note }: { id: string; title: string; href?: string; more?: string; note?: string }) {
   return (
     <div className="front-label">
       <h2 id={id}><span className="front-label-tab" aria-hidden="true" />{title}</h2>
       {href && <Link href={href}>{more} →</Link>}
+      {note && <p className="front-label-note">{note}</p>}
     </div>
   );
 }
@@ -67,26 +69,26 @@ export function FrontRow({ r, wide = false, n }: { r: RankingCardData; wide?: bo
         {n !== undefined && <span className="front-num" aria-hidden="true">{String(n).padStart(2, "0")}</span>}
         {wide && <Poster r={r} />}
         <span className="front-row-text">
+          {/* Numbered index: a small poster carries the headline and the top rows, so the text is only kicker and title. */}
+          {n !== undefined && <Poster r={r} />}
           <Kicker r={r} />
           <h3>{r.title}</h3>
-          {r.headline && <p className="front-dek">{r.headline}</p>}
-          <CardTop3 r={r} mini />
+          {n === undefined && r.headline && <p className="front-dek">{r.headline}</p>}
+          {n === undefined && <CardTop3 r={r} mini />}
         </span>
       </Link>
     </li>
   );
 }
 
-/** A popular ranking as a tile: its top three drawn as bars in a chart panel, the popularity place stamped under it. */
+/** A popular ranking as a tile: its poster with the popularity place stamped on the corner, then kicker and title. */
 export function FrontTile({ r, n }: { r: RankingCardData; n: number }) {
   return (
     <li className="front-tile">
       <Link href={`/ranking/${r.id}`} prefetch={false}>
-        <span className="front-tile-img">
-          <span className="front-tile-chart">{r.top.length >= 2 ? <CardTop3 r={r} mini /> : <span className="front-img-empty" aria-hidden="true">{r.icon}</span>}</span>
-          <span className="front-stamp" aria-hidden="true">No. {n}</span>
-        </span>
-        <Kicker r={r} />
+        {/* The same format as the other home lists: the ranking's poster, then kicker and title. */}
+        <Poster r={r} />
+        <span className="front-tile-meta"><span className="front-stamp" aria-hidden="true">No. {n}</span><Kicker r={r} /></span>
         <h3>{r.title}</h3>
       </Link>
     </li>
@@ -115,22 +117,55 @@ export function FrontFeature({ chart }: { chart: PublishedChart }) {
 }
 
 /**
- * The featured story (src/lib/featured-story.ts): a theme series led by its most striking share, drawn as one wide bar —
- * the leader against everyone else — with the theme's question as the headline and its leader flip as the turn.
+ * The featured story (src/lib/featured-story.ts). Profile: the theme's short question, then two countries' positions in a
+ * few of its tables — each a track from #1 to the last, the dot at the country's place — with the two cells of the surprise
+ * marked, and the surprise in one line under it. Share: the ranking's leader against everyone else as one bar, with the
+ * denominator spelled out (the listed rows, not the source's wider total).
  */
 export function FrontFeaturedStory({ story: s }: { story: FeaturedStory }) {
+  const more = <p className="featured-more"><Link href={`/themes/${s.theme.id}`}>Explore the story: {s.chapters} rankings in “{s.theme.title}” →</Link></p>;
+  if (s.kind === "profile") {
+    const p = s.profile;
+    const marked = new Set(p.marks.map(([c, id]) => `${c}|${id}`));
+    return (
+      <section className="featured-story" aria-labelledby="featured-story-title">
+        <p className="featured-kicker">Featured story · {s.theme.title}</p>
+        <h2 id="featured-story-title"><Link href={`/themes/${s.theme.id}`}>{s.question}</Link></h2>
+        <div className="fp-grid">
+          {p.countries.map((c) => (
+            <div key={c.code} className="fp-country">
+              <p className="fp-name"><Link href={`/country/${c.code}`}>{c.flag} {c.name}</Link></p>
+              <ul>
+                {p.cols.map((col, i) => {
+                  const k = c.ranks[i];
+                  const hit = marked.has(`${c.code}|${col.id}`);
+                  return (
+                    <li key={col.id} className={hit ? "fp-row hit" : "fp-row"}>
+                      <Link href={`/ranking/${col.id}`} prefetch={false} className="fp-label">{col.label}</Link>
+                      <span className="fp-track" aria-hidden="true">{k !== undefined && <i style={{ left: `${(((k - 1) / Math.max(col.n - 1, 1)) * 100).toFixed(1)}%` }} />}</span>
+                      <span className="fp-rank">{k === undefined ? "not listed" : <>#{k}<small> / {col.n}</small></>}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="fp-axis">Each line runs from #1 (left) to the last listed country (right). Tables: {p.cols.map((c) => `${c.label} ${c.period}`).join(" · ")}.</p>
+        <p className="featured-turn">{p.surprise} Where else does the pattern break?</p>
+        {more}
+      </section>
+    );
+  }
   const pct = Math.round(s.share * 100);
   return (
     <section className="featured-story" aria-labelledby="featured-story-title">
-      <p className="featured-kicker">Featured story · Theme series</p>
-      <h2 id="featured-story-title"><Link href={`/themes/${s.theme.id}`}>{s.theme.question}</Link></h2>
-      <div className="featured-bar" role="img" aria-label={`${s.leader.name} ${pct}%, all others ${100 - pct}%`}>
-        <span className="featured-bar-lead" style={{ flexBasis: `${pct}%` }}>{s.leader.flag} {s.leader.name} · {pct}%</span>
-        <span className="featured-bar-rest">{pct <= 85 ? `Others · ${100 - pct}%` : ""}</span>
-      </div>
-      <p className="featured-text">{s.text}. <Link href={`/ranking/${s.ranking.id}`} prefetch={false}>{s.ranking.title}, {s.ranking.asOf ?? s.ranking.year} →</Link></p>
+      <p className="featured-kicker">Featured story · {s.theme.title}</p>
+      <h2 id="featured-story-title"><Link href={`/ranking/${s.ranking.id}`} prefetch={false}>{s.ranking.title}: how much does #1 hold?</Link></h2>
+      <ShareBar lead={`${s.leader.flag} ${s.leader.name}`.trim()} share={s.share} />
+      <p className="featured-text">{pct}% of the total across the {s.listed} entries listed in this ranking ({s.ranking.asOf ?? s.ranking.year}). The source’s own total can cover more; the share here uses the listed rows. <Link href={`/ranking/${s.ranking.id}`} prefetch={false}>{s.ranking.title} →</Link></p>
       {s.turn && <p className="featured-turn">{s.turn}</p>}
-      <p className="featured-more"><Link href={`/themes/${s.theme.id}`}>{s.chapters} rankings tell the story of {s.theme.title.split(":")[0].toLowerCase().replace(/^ai\b/, "AI")} → Read the series</Link></p>
+      {more}
     </section>
   );
 }

@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import "./scripts/ranking-catalog.mts";
 
 const nextConfig: NextConfig = {
+  // Pin the root to this folder. A git worktree under .claude/worktrees/ also sees the parent checkout's
+  // package-lock.json; Turbopack then roots there, watches this folder's .next/dev/logs, and every browser
+  // log it writes triggers a rebuild and a full page reload, in a loop.
+  turbopack: { root: import.meta.dirname },
   // Card posters read their fonts and Fluent Emoji images by computed path, which file tracing cannot follow.
   outputFileTracingIncludes: {
     "/ranking/\\[id\\]/poster": ["./assets/poster-art/**/*", "./assets/fonts/**/*"],

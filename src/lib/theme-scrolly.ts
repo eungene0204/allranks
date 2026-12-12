@@ -1,58 +1,139 @@
 import { countryInText } from "./insight-engine.ts";
+import { classifySemantics } from "./semantics.ts";
 import type { LeaderFlip } from "./theme-story.ts";
 import type { RankMatrix } from "./theme-content";
 
 // Theme scrollytelling (FR-155): the rank matrix (countries × chapters) stays in view while the reader scrolls through a few
 // steps, each a chapter of the theme's story told from the matrix itself. A step names its rows (countries) and columns
-// (chapters); the matrix dims the rest. Every sentence is read off the matrix cells, so it can never disagree with the chart.
-// Pure: checked by scripts/insights-check.mts.
+// (chapters); the matrix dims the rest, and on phones the step shows just those cells (ThemeScrolly). The step's title is the
+// finding itself ("Switzerland: #1 on Big Mac price, #171 of 185 on inflation"), so the titles alone tell the story. Every
+// title and sentence is read off the matrix cells, so it can never disagree with the chart. Pure: checked by
+// scripts/insights-check.mts.
 
-export type ThemeStep = { chapter: string; text: string; rows: string[]; cols: string[] };
+export type ThemeStep = {
+  /** Stable id of the step's kind (analytics, React keys): "regular", "flip", "gap", "second", "held", "whole". */
+  chapter: string;
+  /** The finding as a headline, computed from the cells. */
+  title: string;
+  /** One or two sentences that add what the title does not say. */
+  text: string;
+  rows: string[];
+  cols: string[];
+};
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** "AI supercomputers", "GDP per person" keep their capitals; "Share of children" → "share of children". */
-const low = (label: string) => (/^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label);
+/** "AI supercomputers", "GDP per person", "Big Mac price" keep their capitals; "Share of children" → "share of children". */
+const low = (label: string) => (/^[A-Z][a-z]+(?:\s+[a-z(]|$)/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label);
 const ord = (k: number | undefined) => (k === undefined ? "not listed" : `#${k}`);
+
+type Row = RankMatrix["rows"][number];
+
+/** A price level against a rate of change: the two answer different questions, which is the plain reading of the gap. */
+function levelVsChange(m: RankMatrix, a: number, b: number): boolean {
+  const t = (i: number) => classifySemantics(m.columns[i].ranking).type;
+  const change = (x: string) => x === "rate-of-change" || x === "growth-rate";
+  return (t(a) === "product-price" && change(t(b))) || (t(b) === "product-price" && change(t(a)));
+}
 
 /** Three to six steps, or none when the matrix has too little to step through (fewer than three rows or two steps of story). */
 export function themeScrollSteps(m: RankMatrix, flip?: LeaderFlip): ThemeStep[] {
   if (m.rows.length < 3) return [];
   const steps: ThemeStep[] = [];
+  const N = m.columns.length;
   const colId = (i: number) => m.columns[i].ranking.id;
-  const top = (row: RankMatrix["rows"][number]) => row.ranks.flatMap((k, i) => (k !== undefined && k <= 10 ? [i] : []));
+  const top = (row: Row) => row.ranks.flatMap((k, i) => (k !== undefined && k <= 10 ? [i] : []));
+  const listed = (row: Row) => row.ranks.map((k, i) => ({ k, i })).filter((x): x is { k: number; i: number } => x.k !== undefined);
+  const bestOf = (row: Row) => listed(row).sort((x, y) => x.k - y.k || x.i - y.i)[0];
+  /** The row's lowest position relative to its table's length (#135 of 162 is lower than #99 of 185). */
+  const weakestOf = (row: Row) => listed(row).sort((x, y) => y.k / m.columns[y.i].n - x.k / m.columns[x.i].n || x.i - y.i)[0];
   const [first, second] = m.rows;
-  const name = (row: RankMatrix["rows"][number]) => countryInText(row.name);
+  const name = (row: Row) => countryInText(row.name);
+  const label = (i: number) => low(m.columns[i].label);
 
-  // 1. The country that keeps coming up.
-  steps.push({ chapter: "Who keeps coming up", rows: [first.code], cols: top(first).map(colId),
-    text: `${cap(name(first))} is in the first ten of ${first.top10} of the ${m.columns.length} tables.` });
+  // 1. The country that keeps coming up: the title counts its first-ten places, the text names its highest one.
+  const b1 = bestOf(first);
+  steps.push({ chapter: "regular", rows: [first.code], cols: top(first).map(colId),
+    title: `${cap(name(first))} is in the first ten of ${first.top10} of the ${N} tables`,
+    text: b1 ? `Its highest place is ${ord(b1.k)} on ${label(b1.i)}. Each table has its own source and year.` : "Each table has its own source and year." });
 
   // 2. Two leaders: the theme's first-place swap, when both countries and both tables are in the matrix.
   const ia = flip ? m.columns.findIndex((c) => c.ranking.id === flip.a.id) : -1;
   const ib = flip ? m.columns.findIndex((c) => c.ranking.id === flip.b.id) : -1;
   const rx = flip && m.rows.find((r) => r.code === flip.x.code), ry = flip && m.rows.find((r) => r.code === flip.y.code);
-  if (flip && ia >= 0 && ib >= 0 && rx && ry) steps.push({ chapter: "Two leaders", rows: [rx.code, ry.code], cols: [colId(ia), colId(ib)],
-    text: `On ${low(m.columns[ia].label)}, ${countryInText(rx.name)} is ${ord(rx.ranks[ia])} and ${countryInText(ry.name)} ${ord(ry.ranks[ia])}; on ${low(m.columns[ib].label)}, ${countryInText(ry.name)} is ${ord(ry.ranks[ib])} and ${countryInText(rx.name)} ${ord(rx.ranks[ib])}.` });
+  if (flip && ia >= 0 && ib >= 0 && rx && ry && rx.ranks[ia] === 1 && ry.ranks[ib] === 1) steps.push({ chapter: "flip", rows: [rx.code, ry.code], cols: [colId(ia), colId(ib)],
+    title: `${cap(countryInText(rx.name))} is #1 on ${label(ia)}, ${countryInText(ry.name)} on ${label(ib)}`,
+    text: `Swap the tables and the order changes: on ${label(ia)}, ${countryInText(ry.name)} is ${ord(ry.ranks[ia])}; on ${label(ib)}, ${countryInText(rx.name)} is ${ord(rx.ranks[ib])}.` });
 
-  // 3. The most frequent country's weakest chapter: its lowest position, or a table that does not list it.
-  const weak = first.ranks.map((k, i) => ({ k, i })).sort((x, y) => (y.k ?? Infinity) - (x.k ?? Infinity))[0];
-  if (weak && (weak.k === undefined || weak.k > 10)) steps.push({ chapter: "A gap in the pattern", rows: [first.code], cols: [colId(weak.i)],
-    text: weak.k === undefined ? `${cap(name(first))} is not listed in ${low(m.columns[weak.i].label)}, which can mean the source does not cover it.`
-      : `On ${low(m.columns[weak.i].label)}, ${name(first)} is ${ord(weak.k)} of ${m.columns[weak.i].n}.` });
+  // 3. The most frequent country's weakest chapter: its lowest position for the table's length, or a table that does not list it.
+  const missing = first.ranks.findIndex((k) => k === undefined);
+  const w1 = weakestOf(first);
+  if (missing >= 0) steps.push({ chapter: "gap", rows: [first.code], cols: [colId(missing)],
+    title: `${cap(name(first))} is not listed in ${label(missing)}`,
+    text: "A missing country can mean the source does not cover it, not that it ranks last." });
+  else if (w1 && b1 && w1.k > 10 && w1.k / m.columns[w1.i].n > 0.5) steps.push({ chapter: "gap", rows: [first.code], cols: [colId(b1.i), colId(w1.i)],
+    title: `${cap(name(first))}: ${ord(b1.k)} on ${label(b1.i)}, ${ord(w1.k)} of ${m.columns[w1.i].n} on ${label(w1.i)}`,
+    text: levelVsChange(m, b1.i, w1.i)
+      ? "A price level says how expensive something is; a rate of change says how fast prices moved during the year. The two can sit far apart."
+      : `The same country can sit near the top of one table and in the lower half of another: each measures something different.` });
 
-  // 4. Another regular, when it is not already one of the two leaders.
+  // 4. Another regular, when it is not already one of the two leaders: its highest place in the title, its lowest in the text.
   if (second && !steps.some((s) => s.rows.includes(second.code))) {
-    const best = second.ranks.map((k, i) => ({ k, i })).filter((x) => x.k !== undefined).sort((x, y) => x.k! - y.k!)[0];
-    steps.push({ chapter: "Another regular", rows: [second.code], cols: top(second).map(colId),
-      text: `${cap(name(second))} is in the first ten of ${second.top10} tables${best ? `, highest at ${ord(best.k)} on ${low(m.columns[best.i].label)}` : ""}.` });
+    const best = bestOf(second), weak = weakestOf(second);
+    const lowNote = weak && weak.k > 10 && weak.k / m.columns[weak.i].n > 0.5;
+    steps.push({ chapter: "second", rows: [second.code], cols: [...new Set([...top(second), ...(lowNote ? [weak.i] : [])])].map(colId),
+      title: `${cap(name(second))} is in the first ten of ${second.top10} tables${best ? `, ${ord(best.k)} on ${label(best.i)}` : ""}`,
+      text: lowNote ? `Yet on ${label(weak.i)} it is ${ord(weak.k)} of ${m.columns[weak.i].n}.` : `Its places elsewhere stay in the upper half of each table.` });
   }
 
   // 5. The chapter these countries hold most: the column with the most first-ten cells among the matrix rows.
   const held = m.columns.map((_, i) => ({ i, codes: m.rows.filter((r) => (r.ranks[i] ?? 99) <= 10).map((r) => r.code) })).sort((x, y) => y.codes.length - x.codes.length)[0];
-  if (held && held.codes.length >= 3) steps.push({ chapter: "One chapter, the same names", rows: held.codes, cols: [colId(held.i)],
-    text: `${held.codes.length} of the first ten on ${low(m.columns[held.i].label)} are countries that also make the first ten elsewhere in this theme.` });
+  if (held && held.codes.length >= 3) {
+    const names = m.rows.filter((r) => held.codes.includes(r.code)).map((r) => countryInText(r.name));
+    steps.push({ chapter: "held", rows: held.codes, cols: [colId(held.i)],
+      title: `${held.codes.length} of the first ten on ${label(held.i)} also make the first ten elsewhere`,
+      text: `${cap(names.slice(0, -1).join(", "))} and ${names[names.length - 1]} each appear in at least one other first ten in this theme.` });
+  }
 
-  // 6. The whole picture.
-  steps.push({ chapter: "The whole picture", rows: [], cols: [], text: `Read across a row for one country in every chapter, or down a column for one chapter. Positions come from different sources and periods and are not added up.` });
+  // 6. The whole picture: is any country in every first ten?
+  const everywhere = m.rows.filter((r) => r.top10 === N);
+  steps.push({ chapter: "whole", rows: [], cols: [],
+    title: everywhere.length ? `${cap(name(everywhere[0]))} is in the first ten of all ${N} tables` : `No country is in the first ten of all ${N} tables`,
+    text: "Read across a row for one country in every chapter, or down a column for one chapter. Positions come from different sources and periods and are not added up." });
   return steps.length >= 4 ? steps : [];
+}
+
+/** The front page's featured profile: two countries' positions across a few of the theme's tables, and the one gap that
+ *  breaks the first country's pattern. Columns: the first chapter, the lead country's highest and lowest places, and the
+ *  second country's lowest — at most four, in chapter order. Undefined when neither country has a place in the lower half of
+ *  a table (no surprise to show). Pure: checked by scripts/insights-check.mts. */
+export type ThemeProfile = {
+  cols: { id: string; label: string; n: number; period: string }[];
+  countries: { code: string; name: string; flag: string; ranks: (number | undefined)[] }[];
+  /** "Switzerland is #1 on Big Mac price but #171 of 185 on inflation." */
+  surprise: string;
+  /** The two cells the surprise names: [country code, column id]. */
+  marks: [string, string][];
+};
+
+export function themeProfile(m: RankMatrix): ThemeProfile | undefined {
+  if (m.rows.length < 2) return undefined;
+  const listed = (row: Row) => row.ranks.map((k, i) => ({ k, i })).filter((x): x is { k: number; i: number } => x.k !== undefined);
+  const best = (row: Row) => listed(row).sort((x, y) => x.k - y.k || x.i - y.i)[0];
+  const weak = (row: Row) => listed(row).sort((x, y) => y.k / m.columns[y.i].n - x.k / m.columns[x.i].n || x.i - y.i)[0];
+  const gapOf = (row: Row) => { const b = best(row), w = weak(row); return b && w && w.k > 10 && w.k / m.columns[w.i].n > 0.5 ? { b, w } : undefined; };
+  const [a, second] = m.rows;
+  const ga = gapOf(a), gb = gapOf(second);
+  const lead = ga ? a : gb ? second : undefined;
+  const g = ga ?? gb;
+  if (!lead || !g) return undefined;
+  const other = lead === a ? second : a;
+  const wo = weak(other);
+  const idx = [...new Set([0, g.b.i, g.w.i, ...(wo ? [wo.i] : [])])].slice(0, 4).sort((x, y) => x - y);
+  const label = (i: number) => low(m.columns[i].label);
+  return {
+    cols: idx.map((i) => ({ id: m.columns[i].ranking.id, label: m.columns[i].label, n: m.columns[i].n, period: String(m.columns[i].ranking.asOf ?? m.columns[i].ranking.year) })),
+    countries: [lead, other].map((r) => ({ code: r.code, name: r.name, flag: r.flag, ranks: idx.map((i) => r.ranks[i]) })),
+    surprise: `${cap(countryInText(lead.name))} is #${g.b.k} on ${label(g.b.i)} but #${g.w.k} of ${m.columns[g.w.i].n} on ${label(g.w.i)}.`,
+    marks: [[lead.code, m.columns[g.b.i].ranking.id], [lead.code, m.columns[g.w.i].ranking.id]],
+  };
 }

@@ -10,7 +10,7 @@ import type { Ranking } from "./types";
 // can ask for a poster's URL without loading next/og.
 
 /** Bump when the poster layout changes; part of the image URL so browsers and the CDN never show an old design. */
-const POSTER_STYLE = 10;
+const POSTER_STYLE = 11;
 
 export type Tone = { bg: string; ink: string; muted: string; track: string; dots: string; light?: boolean };
 export const DARK: Tone = { bg: "#161616", ink: "#ffffff", muted: "#a3a3a3", track: "#ffffff14", dots: "#ffffff0b" };

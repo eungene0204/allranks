@@ -12,19 +12,48 @@ function shade(rank: number | undefined, n: number): string | undefined {
 }
 
 /**
+ * A step's own cells, for phones (where the whole matrix would not fit): each country it names, with its position in each
+ * chapter it names and the table's length, plus a track placing the position between #1 and the last. Steps naming many
+ * countries and one chapter (the "same names" step) list the countries under that chapter instead.
+ */
+function StepCells({ m, step }: { m: RankMatrix; step: ThemeStep }) {
+  const cols = m.columns.map((c, i) => ({ c, i })).filter(({ c }) => step.cols.includes(c.ranking.id));
+  const rows = m.rows.filter((r) => step.rows.includes(r.code));
+  if (!rows.length || !cols.length) return null;
+  const line = (label: string, k: number | undefined, n: number, key: string) => (
+    <li key={key}>
+      <span className="tsc-label">{label}</span>
+      <span className="tsc-track" aria-hidden="true">{k !== undefined && <i style={{ left: `${(((k - 1) / Math.max(n - 1, 1)) * 100).toFixed(1)}%` }} />}</span>
+      <span className={k !== undefined && k <= 10 ? "tsc-rank top" : "tsc-rank"}>{k === undefined ? "not listed" : <>#{k}<small> / {n}</small></>}</span>
+    </li>
+  );
+  if (cols.length === 1 && rows.length > 2) {
+    const { c, i } = cols[0];
+    return <div className="theme-step-cells">
+      <p className="tsc-head">{c.label}</p>
+      <ul>{rows.map((r) => line(`${r.flag} ${r.name}`, r.ranks[i], c.n, r.code))}</ul>
+    </div>;
+  }
+  return <div className="theme-step-cells">{rows.map((r) => <div key={r.code}>
+    <p className="tsc-head">{r.flag} {r.name}</p>
+    <ul>{cols.map(({ c, i }) => line(c.label, r.ranks[i], c.n, c.ranking.id))}</ul>
+  </div>)}</div>;
+}
+
+/**
  * Countries × chapters (src/lib/theme-content.ts rankMatrix): one row per country that is in the first ten of at least two
  * tables, one column per country table, each cell its position there. Reading across a row shows one country through every
  * chapter at once; reading down a column shows how much of the theme the same few countries hold.
  */
-export default function ThemeRankMatrix({ matrix: m, steps = [] }: { matrix: RankMatrix; steps?: ThemeStep[] }) {
+export default function ThemeRankMatrix({ id, matrix: m, steps = [] }: { id: string; matrix: RankMatrix; steps?: ThemeStep[] }) {
   // data-code / data-col let the scrollytelling steps (ThemeScrolly) pick out rows and chapters.
-  const table = <div className="matrix-scroll">
+  const table = <div className="matrix-scroll" tabIndex={0} role="region" aria-label="Countries by chapter: positions in each table">
       <table className="matrix-table">
         <thead><tr>
           <th scope="col" className="matrix-corner">Country</th>
           {m.columns.map((c) => <th key={c.ranking.id} scope="col" data-col={c.ranking.id}>
             <Link href={`/ranking/${c.ranking.id}`}>{c.label}</Link>
-            <span>#1 = {c.ranking.order === "asc" ? "lowest" : "highest"}{c.worse ? " · higher is worse" : ""} · {c.n}</span>
+            <span>#1 = {c.ranking.order === "asc" ? "lowest" : "highest"}{c.worse ? " · higher is worse" : ""} · {c.n} · {c.ranking.asOf ?? c.ranking.year}</span>
           </th>)}
         </tr></thead>
         <tbody>{m.rows.map((row) => <tr key={row.code} data-code={row.code}>
@@ -40,7 +69,14 @@ export default function ThemeRankMatrix({ matrix: m, steps = [] }: { matrix: Ran
   return <section className="theme-matrix" id="matrix" aria-labelledby="theme-matrix-title">
     <h2 id="theme-matrix-title">The same countries across every chapter</h2>
     <p className="muted">Each row is a country in the first ten of at least two tables; each cell is its position in that table. Darker means nearer #1. “#1” follows each table’s own order, so in a column marked “higher is worse” it is the worst result, not the best.</p>
-    {steps.length ? <ThemeScrolly steps={steps}>{table}</ThemeScrolly> : table}
+    {steps.length ? <>
+      <ThemeScrolly id={id} steps={steps} cells={steps.map((s) => <StepCells key={s.chapter} m={m} step={s} />)}>{table}</ThemeScrolly>
+      {/* Phones: the whole matrix on request, scrolling inside its own box so the page never scrolls sideways. */}
+      <details className="matrix-full">
+        <summary>View full comparison ({m.rows.length} countries × {m.columns.length} tables)</summary>
+        {table}
+      </details>
+    </> : table}
     <p className="comparison-note">“—”: not listed in that table, which can mean the source does not cover the country. Positions come from different sources and periods; the matrix does not add them into an overall score.</p>
   </section>;
 }

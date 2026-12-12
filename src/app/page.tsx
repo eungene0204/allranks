@@ -50,11 +50,14 @@ export default function HomePage() {
   const keyRankings = KEY_RANKING_IDS.map((id) => rankings.find((r) => r.id === id)).filter((r) => r !== undefined).map((r) => toRankingCard(r));
   const keyIds = new Set(keyRankings.map((r) => r.id));
   const today = publishedCharts()[0];
-  // Every slot shows a different ranking: latest (left 6 + centre 3), popular (right 6), then the feed of other current editions.
+  // Every slot shows a different ranking: latest (the numbered index), popular (three posters, then tiles), then the feed of other current editions.
   const latestCards = toRankingCards(latestRankings);
-  const shown = new Set(latestRankings.map((r) => r.id));
-  const popularCards = toRankingCards(popularRankings.filter((r) => !shown.has(r.id) && !keyIds.has(r.id)).slice(0, 6));
+  // Today's chart already shows its ranking at the top: the popular list skips it.
+  const shown = new Set([...latestRankings.map((r) => r.id), ...(today ? [today.rankingId] : [])]);
+  const popularCards = toRankingCards(popularRankings.filter((r) => !shown.has(r.id) && !keyIds.has(r.id)).slice(0, 9));
   for (const r of popularCards) shown.add(r.id);
+  // "Just published": the newest editions in order, all but the one the lead slot shows when there is no daily chart.
+  const latestIndex = latestCards.filter((_, i) => today || i !== 6).slice(0, 6);
   const feed = toRankingCards(allLatestRankings(rankings).filter((r) => !shown.has(r.id)).slice(0, 8));
   // Columns lead the page after the featured story and today's chart: the analysis, not the directory, comes first.
   const columns = publishedColumns().slice(0, 3).map((column) => {
@@ -67,21 +70,22 @@ export default function HomePage() {
   // The hook and the interludes: contrasts between two lists of the same countries, none repeating a ranking the featured
   // story or the strip already tells (src/lib/home-contrasts.ts).
   const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, columnDay(),
-    [...(featured ? [featured.ranking.id] : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
+    [...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
   const [split1, split2] = contrasts.splits;
   return (
     <>
       {/* A publisher's front page: the H1 is a slim masthead (the claim and the counts), and the first thing to read is
-          today's contrast — one country near the top of one list and far down another — not the size of the catalogue. */}
+          the featured story — a short question over the chart that answers it — not the size of the catalogue. */}
       <section className="home-intro" aria-labelledby="home-headline">
         <h1 id="home-headline">See the world <em>through its rankings.</em></h1>
         <p>{all.length.toLocaleString("en-US")} rankings · {countries.length} countries · every number traced to its source.</p>
       </section>
+      {/* The first story is the featured one: a short question and the chart that answers it, then today's contrast. */}
+      {featured && <FrontFeaturedStory story={featured} />}
       {contrasts.hook && <HomeHook c={contrasts.hook} />}
 
       {/* Information hierarchy: featured story → story strip (two countries across three measures) → the globe coloured by a ranking → today's visual discovery → visual essays & columns → themes → latest &
           popular rankings. Stories first; the directory of rankings comes after them. */}
-      {featured && <FrontFeaturedStory story={featured} />}
       {/* The thread from one measure to the next: two countries followed across growth, income and prices. */}
       {strip && <FrontStoryStrip strip={strip} />}
 
@@ -134,25 +138,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Latest & popular rankings: the numbered latest index beside the newest stories, then the popular tiles. */}
-      <section className="front front-rankings" aria-label="Latest and popular rankings">
-        <div className="front-main" aria-labelledby="home-latest-more-title">
-          <FrontLabel id="home-latest-more-title" title="Latest & popular rankings" href="/latest" more="All latest" />
-          <ol className="front-list">{latestCards.slice(today ? 6 : 7, 9).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
+      {/* Popular beside latest, each list named for what it is: the popular three with their posters full width, the newest
+          editions as a numbered index. The rest of the popular picks follow as tiles. */}
+      <section className="front front-rankings" aria-label="Popular and newest rankings">
+        <div className="front-main" aria-labelledby="home-popular-lead-title">
+          <FrontLabel id="home-popular-lead-title" title="Popular rankings" href="/popular" more="All popular" note="Hand-picked, high-interest topics" />
+          <ol className="front-list front-popular">{popularCards.slice(0, 3).map((r) => <FrontRow key={r.id} r={r} wide />)}</ol>
         </div>
         <div className="front-latest" aria-labelledby="home-latest-title">
-          <FrontLabel id="home-latest-title" title="Latest" href="/latest" />
-          <ol className="front-list front-index">{latestCards.slice(0, 6).map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
+          <FrontLabel id="home-latest-title" title="Just published" href="/latest" more="All latest" note="Newest editions first" />
+          <ol className="front-list front-index">{latestIndex.map((r, i) => <FrontRow key={r.id} r={r} n={i + 1} />)}</ol>
         </div>
       </section>
 
       {/* Interludes break the card rhythm: a question to answer, then two lists with different #1s. */}
       {contrasts.question && <ContrastQuestion c={contrasts.question} />}
 
-      <section className="popular-strip" aria-labelledby="home-popular-title">
-        <FrontLabel id="home-popular-title" title="Popular" href="/popular" />
-        <ol className="tile-grid">{popularCards.map((r, i) => <FrontTile key={r.id} r={r} n={i + 1} />)}</ol>
-      </section>
+      {popularCards.length > 3 && <section className="popular-strip" aria-labelledby="home-popular-title">
+        <FrontLabel id="home-popular-title" title="More popular rankings" href="/popular" />
+        <ol className="tile-grid">{popularCards.slice(3).map((r, i) => <FrontTile key={r.id} r={r} n={i + 4} />)}</ol>
+      </section>}
 
       {split1 && <LeaderSplitInterlude s={split1} cardA={toRankingCard(split1.a)} cardB={toRankingCard(split1.b)} />}
 

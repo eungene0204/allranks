@@ -17,6 +17,7 @@ import RankingContext from "@/components/RankingContext";
 import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz, { vizHighlightsFocus } from "@/components/RankingViz";
 import { pickViz } from "@/lib/viz";
+import { figureInHeadline } from "@/lib/repeat";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
 import { anyPosterUrl } from "@/lib/poster-spec";
@@ -35,6 +36,7 @@ import { Bridge, ExplainerBlock, KeyTakeaways, StoryMore, StoryResolution, Story
 import StoryMetrics from "@/components/StoryMetrics";
 import { rankingNarrative } from "@/lib/narrative";
 import PinCountry from "@/components/PinCountry";
+import StoryArrival from "@/components/StoryArrival";
 import { rankingGlance } from "@/lib/glance";
 import ShareFollow from "@/components/ShareFollow";
 import RankingMovers from "@/components/RankingMovers";
@@ -111,12 +113,18 @@ export default async function RankingPage({ params }: Props) {
   const headline = story.text;
   // The waffle chart opens with the same share in large type; printing it twice in a row is repetition, not emphasis.
   const best = rankingInsightList(r)[0];
-  const figure = pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share") ? undefined : rankingHookFigure(r);
+  // Nor is a figure the headline already states ("3.8×" under "…costs 3.8 times as much…", "58%" under "…account for 58%…"):
+  // the chart right below proves the headline, and the number reads once.
+  const hookFigure = pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share") ? undefined : rankingHookFigure(r);
+  const figure = hookFigure && !figureInHeadline(hookFigure.value, story.text) ? hookFigure : undefined;
   const themes = themesForRanking(r.id);
   const focus = vizHighlightsFocus(r) ? story.focus : [];
   // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → evidence → twist → next questions, in an order and
   // length chosen from this ranking's own numbers; weaker analyses are folded under "More from the numbers".
   const arc = rankingNarrative(r);
+  // The headline's country, carried to the next question's page ("Switzerland was #1 there; here it is #171").
+  const lead = ranked(r).find((x) => x.country && story.focus.includes(x.name));
+  const carry = lead?.country ? { code: lead.country, name: lead.name, rank: lead.rank, n: r.items.length } : undefined;
   const poster = anyPosterUrl(r, "tall");
   const widePoster = anyPosterUrl(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
@@ -154,7 +162,19 @@ export default async function RankingPage({ params }: Props) {
           By <Link href="/editorial-policy">{EDITORIAL_BYLINE}</Link> · Updated <time dateTime={contentModified(r)}>{BYLINE_DAY.format(new Date(contentModified(r)))}</time>
           {" "}· Data: {(() => { const c = sourceCredit(r.source); return c.publisherUrl ? <a href={c.publisherUrl} target="_blank" rel="noopener noreferrer">{c.publisher}</a> : c.publisher; })()}
         </p>
-        {/* Share bar in the opening screen, right under the poster and byline, at the same spot on every ranking: placed
+      </div>
+      {/* The live chart (HTML/SVG, real text, sized for the screen) follows the poster: the poster is the opening image, the
+          chart is where the reader explores the same data. */}
+      <figure className="ranking-hero ranking-hero-lead">
+        <RankingViz ranking={r} />
+        <figcaption>
+          {focus.length > 0 && <p className="ranking-hero-meta">Highlighted: {focus.join(", ")}. Every other entry is grey.</p>}
+          <SourceLine ranking={r} note={false} />
+        </figcaption>
+      </figure>
+      <div className="story-hook-tools">
+        <StoryArrival id={r.id} title={r.title} period={String(r.asOf ?? r.year)} rows={glance?.rows ?? null} n={r.items.length} />
+        {/* Share bar in the opening screen, right under the poster and chart, at the same spot on every ranking: placed
             after the story it sat thousands of pixels down on long stories (military-spending) and readers never found it. */}
         <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
           postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} xImage={anyPosterUrl(r, undefined, true)} />
@@ -184,13 +204,6 @@ export default async function RankingPage({ params }: Props) {
       {/* When the change over time is the stronger story it leads, before the snapshot chart; it streams in (Suspense). */}
       <span id="story" className="section-anchor" />
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="lead" headlineScore={headlineScore} /></Suspense>}
-      <figure className="ranking-hero">
-        <RankingViz ranking={r} />
-        <figcaption>
-          {focus.length > 0 && <p className="ranking-hero-meta">Highlighted: {focus.join(", ")}. Every other entry is grey.</p>}
-          <SourceLine ranking={r} note={false} />
-        </figcaption>
-      </figure>
       {/* Key Takeaways (src/lib/takeaways.ts), then the story beats in the order the plan chose for this ranking. */}
       <KeyTakeaways points={arc.takeaways} summary={<>
         <p>
@@ -211,7 +224,7 @@ export default async function RankingPage({ params }: Props) {
       <StoryMore count={arc.more.length}>
         {arc.more.map((b) => <RankingStoryBeat key={b.key} ranking={r} beat={b} arc={arc} bridge={false} />)}
       </StoryMore>
-      <StoryResolution next={arc.next} />
+      <StoryResolution next={arc.next} carry={carry} />
       <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>
       <Bridge text={arc.bridges.explore} />

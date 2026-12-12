@@ -7,6 +7,7 @@ import { headlineValue } from "@/lib/story";
 import type { Ranking } from "@/lib/types";
 import { NoteAnchor, NoteLabel } from "./viz/Annotation";
 import { isCountryList } from "@/lib/entity";
+import LabelFit from "./viz/LabelFit";
 
 const GROUPS = 5; // fifths of the list, best first; each gets a shade class s0 (strongest) … s4
 
@@ -34,22 +35,24 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
   });
   const fmt = (v: number) => formatValue(r, v);
 
-  // Country names sit on the map where they fit, best-ranked first; crowded ones (Europe, the Gulf) stay hover-only.
+  // Country names sit on the map where they fit, the story's subject first and then best-ranked; crowded ones (Europe, the
+  // Gulf) stay hover-only. Placement is estimated here and checked against the real text in the browser (LabelFit).
   const anchored = e.flatMap((x) => {
     const c = countryCoords(x.country);
     const p = c && projectPoint(c.lat, c.lng);
-    return p ? [{ x, p }] : [];
-  });
-  // 343px is the plot on a 375px phone: names that only fit on a wide map are hidden there. The headline's subject is always labelled.
+    return p ? [{ x, p, hl: focus.includes(x.name) }] : [];
+  }).sort((a, b) => Number(b.hl) - Number(a.hl));
+  // 343px is the plot on a 375px phone: names that only fit on a wide map are hidden there. The headline's subject is always
+  // labelled, with its value — so its estimated width includes the value.
   const sides = placeLabelsResponsive(
-    anchored.map(({ x, p }) => ({ x: p[0], y: p[1], r: 0, text: x.name })),
+    anchored.map(({ x, p, hl }) => ({ x: p[0], y: p[1], r: 0, text: hl ? `${x.name} ${headlineValue(r, x.value)}` : x.name })),
     { w: MAP_W, h: MAP_H },
-    { minScale: 343 / MAP_W, wideScale: 600 / MAP_W, keep: (i) => focus.includes(anchored[i].x.name) },
+    { minScale: 343 / MAP_W, wideScale: 600 / MAP_W, keep: (i) => anchored[i].hl },
   );
 
   return (
     <figure className="rank-map">
-      <div
+      <LabelFit
         className="rank-map-plot"
         role="img"
         aria-label={`World map of ${r.title}: ${e[0].name} ranks first, ${e[1].name} second, ${e[2].name} third.`}
@@ -75,7 +78,7 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
         </svg>
         {anchored.map(({ x, p }, i) => {
           // The headline's subject is always labelled, with its value, even where the map is crowded.
-          const hl = focus.includes(x.name);
+          const { hl } = anchored[i];
           const { side, wide } = sides[i];
           return side ? (
             <NoteAnchor key={x.country} left={`${(p[0] / MAP_W) * 100}%`} top={`${(p[1] / MAP_H) * 100}%`}>
@@ -83,7 +86,7 @@ export default function RankingMap({ ranking: r, focus = [] }: { ranking: Rankin
             </NoteAnchor>
           ) : null;
         })}
-      </div>
+      </LabelFit>
       <figcaption className="map-legend" aria-label="Legend">
         {groups.map(({ g, from, to }) =>
           from !== undefined && to !== undefined ? (

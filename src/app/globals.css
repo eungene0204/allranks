@@ -137,9 +137,12 @@ h2.section { font-size: var(--fs-xl); margin: 40px 0 14px; letter-spacing: -.02e
 .cards.ranking-rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .ranking-rows .ranking-card-shell { border-top: 1px solid var(--line); }
 .ranking-rows .semantic-hit { gap: 0; }
-.ranking-rows .semantic-why { margin: -10px 0 18px; padding-left: calc(46% + 28px); }
-.card.card-row { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); align-items: center; gap: 28px; padding: 18px 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.ranking-rows .semantic-why { margin: -10px 0 18px; padding-left: calc(56% + 28px); }
+.card.card-row { display: grid; grid-template-columns: minmax(0, 56%) minmax(0, 1fr); align-items: center; gap: 28px; padding: 18px 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 .card.card-row:hover .card-title { color: var(--accent); }
+/* The home feed column is ~700px: side by side, the poster would be ~300px and its text unreadable. Stack it, full width. */
+.more-main .card.card-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.more-main .card-row .card-body { padding-right: 0; }
 .card-row .card-cover { margin: 0; border-radius: var(--radius-sm); }
 .card-cover-empty { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-3); height: 100%; padding: 8%; background: radial-gradient(circle at 85% 15%, rgba(255,179,0,.28), transparent 45%), #13213a; color: var(--on-accent); }
 .card-cover-icon { font-size: 48px; line-height: 1; }
@@ -1139,10 +1142,6 @@ a.pd-card:hover { border-color: var(--accent); }
 .hook-figure span { font-size: var(--fs-dek); color: var(--muted); max-width: 28ch; }
 /* Infographic poster at the top of a ranking page: the landscape poster (5:3) across the full column on wide
    screens, the portrait poster (4:5) on phones. Width and height come from the <img>/<source> attributes. */
-.ranking-poster { margin: 18px 0 0; }
-.ranking-poster a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .12); }
-.ranking-poster img { display: block; width: 100%; height: auto; background: var(--surface); }
-@media (max-width: 640px) { .ranking-poster { margin-inline: -4px; } }
 .hook-meta { margin-top: 10px !important; font-size: var(--fs-sm); }
 .hook-meta a { color: var(--accent); }
 .byline { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--muted); }
@@ -1236,7 +1235,8 @@ a.pd-card:hover { border-color: var(--accent); }
 .scrolly-steps li { display: flex; gap: var(--space-3); align-items: baseline; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--line); background: var(--bg); border-radius: 0 10px 10px 0; opacity: .5; transition: opacity .3s, border-color .3s; }
 .scrolly-steps li.on { opacity: 1; border-left-color: var(--chart-focus); }
 @media (max-width: 800px) {
-  .scrolly { grid-template-columns: 1fr; }
+  /* minmax(0, …): a plain 1fr track grows to its widest child (a wide table) and pushes the page sideways. */
+  .scrolly { grid-template-columns: minmax(0, 1fr); }
   .scrolly-chart { top: 56px; z-index: 1; background: var(--surface); padding-bottom: var(--space-2); }
   .scrolly-steps { padding: var(--space-4) 0; gap: 24vh; }
   .scrolly-steps li { opacity: 1; position: relative; z-index: var(--z-raised); box-shadow: var(--shadow); }
@@ -1352,9 +1352,9 @@ a.pd-card:hover { border-color: var(--accent); }
 
 /* The reader's pinned country (src/components/PinCountry.tsx): an outline in the chart and table, never the accent colour. */
 .pin-country { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; max-width: 760px; font-size: var(--fs-md); }
-.pin-country label { display: flex; align-items: center; gap: var(--space-2); }
+.pin-country label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; max-width: 100%; }
 .pin-label { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); white-space: nowrap; }
-.pin-country select { font: inherit; font-size: var(--fs-md); padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); max-width: 15em; }
+.pin-country select { font: inherit; font-size: var(--fs-md); padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); max-width: min(15em, 100%); min-width: 0; }
 .pin-result { margin: 0 !important; flex: 1 1 18em; line-height: 1.45; }
 .pin-clear { margin-left: 8px; font: inherit; font-size: var(--fs-xs); color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 
@@ -1432,11 +1432,12 @@ a.pd-card:hover { border-color: var(--accent); }
   .interlude-question .contrast-slope { grid-row: auto; grid-column: auto; }
   .is-pair { gap: var(--space-1); }
 }
-.front-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 16px; }
+.front-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 16px; }
 .front-label h2 { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 22px/1 var(--serif); letter-spacing: -.01em; }
 .front-label-tab { width: 10px; height: 22px; border-radius: 2px; background: var(--accent); }
 .front-label a { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
 .front-label a:hover { color: var(--accent); }
+.front-label-note { flex-basis: 100%; margin: 0; padding-left: 20px; font-size: var(--fs-sm); color: var(--muted); }
 .front { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: 40px; align-items: start; }
 .front-col { min-width: 0; }
 .front-img { display: block; overflow: hidden; border-radius: 0; background: var(--surface); aspect-ratio: 5 / 3; }
@@ -1471,6 +1472,11 @@ a.pd-card:hover { border-color: var(--accent); }
 .front-row.wide .front-img { aspect-ratio: 5 / 3; }
 .front-row .front-img img { object-position: left top; }
 .front-row.wide .front-img img { object-position: center; }
+.front-index .front-row .front-img { display: block; aspect-ratio: 5 / 3; margin-bottom: var(--space-2); }
+.front-index .front-row .front-img img { object-position: center; }
+/* Popular rankings: the poster is the story, so it takes the column's full width with the text under it. */
+.front-popular .front-row.wide a { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: 18px 0 22px; }
+.front-popular .front-row.wide h3 { font-size: var(--fs-xl); }
 
 /* Series band: full-bleed dark strip with a sideways list of theme reports. */
 .theme-band { margin: 52px calc(50% - 50vw) 0; padding: 40px 0; background: var(--accent-soft); border-block: 1px solid var(--line); }
@@ -1490,14 +1496,12 @@ a.pd-card:hover { border-color: var(--accent); }
 
 /* Popular: a strip of tiles with the popularity place stamped on each poster. */
 .popular-strip { margin-top: 48px; }
-.tile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 18px; }
+.tile-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
 .front-tile a { display: block; }
-.front-tile-img { position: relative; display: block; }
-.front-tile-chart { display: flex; flex-direction: column; justify-content: center; aspect-ratio: 5 / 3; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
-.front-tile a:hover .front-tile-chart { border-color: var(--accent); }
-.front-tile-chart .card-top3.mini .ct-name { white-space: normal; line-height: 1.2; }
-.front-stamp { position: absolute; left: 0; top: calc(100% + 10px); padding: 2px 8px; background: var(--text); color: var(--bg); font: 700 12px/1.2 var(--serif); letter-spacing: .04em; }
-.front-tile .front-kicker { margin-top: 40px; }
+.front-tile .front-img { margin-bottom: var(--space-2); }
+.front-stamp { flex: none; border-radius: var(--radius-sm); padding: 2px 8px; background: var(--text); color: var(--bg); font: 700 12px/1.2 var(--serif); letter-spacing: .04em; }
+.front-tile-meta { display: flex; align-items: center; gap: var(--space-2); margin-bottom: 4px; }
+.front-tile .front-kicker { margin: 0; }
 .front-tile h3 { margin: 0; font-size: var(--fs-dek); line-height: 1.3; }
 .front-tile a:hover h3 { color: var(--accent); }
 
@@ -1515,13 +1519,13 @@ a.pd-card:hover { border-color: var(--accent); }
 
 @media (max-width: 960px) {
   .front { grid-template-columns: minmax(0, 1fr); }
-  .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .more-feed { grid-template-columns: minmax(0, 1fr); }
   .more-side { position: static; }
 }
 @media (max-width: 640px) {
   .front { gap: 30px; }
-  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-grid { grid-template-columns: minmax(0, 1fr); }
   .front-row.wide a { grid-template-columns: 38% minmax(0, 1fr); }
   .theme-band { padding: 28px 0; }
   .theme-band-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -1591,16 +1595,40 @@ a.pd-card:hover { border-color: var(--accent); }
 .matrix-table th[scope="row"] a { color: inherit; }
 .matrix-table td { color: var(--muted); }
 .matrix-table td.matrix-top { color: var(--text); font-weight: 700; }
-/* Theme scrollytelling (ThemeScrolly, FR-155): the matrix is the sticky chart; a step dims the rows it does not name and
-   outlines its chapters. Narrow screens stack the matrix over the steps; reduced motion keeps a static matrix and a list. */
+/* Theme scrollytelling (ThemeScrolly, FR-155). Wide screens: the matrix is the sticky chart; a step dims the rows it does
+   not name and outlines its chapters. Up to 900px: no sticky matrix — each step shows its own cells (.theme-step-cells) and
+   the full matrix opens on request (.matrix-full) inside its own scroll box. Reduced motion keeps a static matrix and a list. */
 .theme-scrolly { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
-.theme-scrolly .scrolly-chart .story-eyebrow { margin-bottom: var(--space-2); }
-.theme-scrolly .matrix-scroll { max-height: 70vh; overflow: auto; }
+.theme-scrolly .scrolly-chart .story-eyebrow { margin-bottom: var(--space-2); text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
+.theme-scrolly .matrix-scroll { max-height: 70vh; overflow: auto; overscroll-behavior: contain; }
+.theme-scrolly .scrolly-steps li > div { min-width: 0; }
 .matrix-table tr { transition: opacity .3s; }
 .matrix-table tr.scrolly-dim { opacity: .25; }
 .matrix-table th.scrolly-col, .matrix-table tr:not(.scrolly-dim) td.scrolly-col { outline: 2px solid var(--chart-focus); outline-offset: -2px; }
-.theme-step-chapter { display: block; margin-bottom: 4px; font-size: var(--fs-sm); letter-spacing: .02em; color: var(--chart-annotation); }
-@media (max-width: 800px) { .theme-scrolly { grid-template-columns: 1fr; } .theme-scrolly .matrix-scroll { max-height: 46vh; } }
+.theme-step-count { margin: 0 0 var(--space-1); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--chart-annotation); font-variant-numeric: tabular-nums; }
+.theme-step-title { margin: 0 0 var(--space-2); font: 700 var(--fs-lg)/1.3 var(--serif); text-wrap: balance; }
+.theme-step-text { margin: var(--space-2) 0 0; font-size: var(--fs-md); line-height: 1.55; color: var(--muted); }
+.theme-step-cells { display: none; }
+.theme-step-cells ul { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 6px; }
+.theme-scrolly .theme-step-cells li { opacity: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.theme-step-cells li { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 5fr) auto; gap: var(--space-2); align-items: center; font-size: var(--fs-md); }
+.tsc-head { margin: var(--space-2) 0 6px; font-weight: 700; }
+.tsc-label { min-width: 0; overflow-wrap: anywhere; }
+.tsc-track { position: relative; height: 4px; border-radius: var(--radius-pill); background: var(--line); }
+.tsc-track i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--chart-focus); }
+.tsc-rank { min-width: 7ch; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.tsc-rank.top { color: var(--text); }
+.tsc-rank small { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.matrix-full { display: none; margin-top: var(--space-3); }
+.matrix-full summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--accent-ink); }
+.matrix-full .matrix-scroll { max-height: 70svh; overflow: auto; overscroll-behavior: contain; }
+@media (max-width: 900px) {
+  .theme-scrolly { grid-template-columns: minmax(0, 1fr); }
+  .theme-scrolly .scrolly-chart { display: none; }
+  .theme-scrolly .scrolly-steps { gap: var(--space-4); padding: var(--space-3) 0; }
+  .theme-scrolly .scrolly-steps li { opacity: 1; box-shadow: none; }
+  .theme-step-cells, .matrix-full { display: block; }
+}
 @media (prefers-reduced-motion: reduce) { .matrix-table tr { transition: none; } }
 .matrix-table tbody tr:last-child > * { border-bottom: 0; }
 .theme-scatter { margin: 18px 0 24px; }
@@ -1651,24 +1679,59 @@ a.pd-card:hover { border-color: var(--accent); }
 @media (max-width: 640px) {
   .ss-tracks > li { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 16px 0 30px; }
 }
-.featured-bar { display: flex; height: clamp(64px, 9vw, 96px); border-radius: var(--radius-md); overflow: hidden; font-weight: 800; }
-.featured-bar > span { display: flex; align-items: center; justify-content: center; padding: 0 14px; white-space: nowrap; overflow: hidden; }
-.featured-bar-lead { background: var(--accent); color: var(--on-accent); font-size: clamp(18px, 3.2vw, 34px); }
-.featured-bar-rest { flex: 1; background: color-mix(in srgb, var(--bg) 22%, transparent); font-size: clamp(14px, 2vw, 22px); }
+/* Featured profile (FrontFeaturedStory, kind "profile"): two countries, a few tables, one track per table from #1 to last. */
+.fp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-6); }
+.fp-country { min-width: 0; }
+.fp-name { margin: 0 0 var(--space-2); font: 700 var(--fs-lg)/1.2 var(--serif); }
+.fp-country ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fp-row { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 6fr) auto; gap: var(--space-3); align-items: center; font-size: var(--fs-md); }
+.fp-label { min-width: 0; overflow-wrap: anywhere; opacity: .85; text-decoration: none; }
+.fp-label:hover, .fp-label:focus-visible { text-decoration: underline; opacity: 1; }
+.fp-track { position: relative; height: 4px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg) 22%, transparent); }
+.fp-track i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--bg); }
+.fp-rank { min-width: 8ch; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fp-rank small { font-size: var(--fs-xs); font-weight: 600; opacity: .7; }
+.fp-row.hit .fp-label { opacity: 1; font-weight: 700; }
+.fp-row.hit .fp-track i { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--accent); box-shadow: 0 0 0 2px var(--text); }
+.fp-row.hit .fp-rank { color: var(--accent); }
+.fp-axis { margin: var(--space-3) 0 0; font-size: var(--fs-xs); opacity: .7; }
+/* Share bar (ShareBar): labels inside the segments when they fit, above the bar when not (data-labels set by measurement). */
+.share-bar { min-width: 0; max-width: 100%; }
+.share-bar-legend { display: none; flex-wrap: wrap; justify-content: space-between; gap: 2px var(--space-3); margin: 0 0 6px; font-size: var(--fs-md); }
+.share-bar-key { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.share-bar-key b { font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+.share-bar-key.lead b { color: var(--accent); }
+.share-bar-key.rest { margin-left: auto; text-align: right; justify-content: flex-end; opacity: .85; }
+.share-bar-key b { white-space: nowrap; }
+.share-bar-track { display: flex; height: clamp(44px, 9vw, 96px); border-radius: var(--radius-md); overflow: hidden; font-weight: 800; }
+.share-bar-seg { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+.share-bar-seg.lead { flex-shrink: 0; background: var(--accent); color: var(--on-accent); font-size: clamp(18px, 3.2vw, 34px); }
+.share-bar-seg.rest { flex: 1 1 0; background: color-mix(in srgb, var(--bg) 22%, transparent); font-size: clamp(14px, 2vw, 22px); }
+.share-bar-in { padding: 0 12px; }
+.share-bar[data-labels="outside"] .share-bar-legend { display: flex; }
+.share-bar[data-labels="outside"] .share-bar-in { visibility: hidden; }
+@media (max-width: 640px) {
+  .share-bar:not([data-labels]) .share-bar-legend { display: flex; }
+  .share-bar:not([data-labels]) .share-bar-in { visibility: hidden; }
+  .fp-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .featured-text { margin: 18px 0 0; font-size: var(--fs-read); line-height: 1.5; max-width: 70ch; }
 .featured-text a { opacity: .75; text-decoration: underline; text-underline-offset: 2px; }
 .featured-turn { margin: 8px 0 0; font: italic 18px/1.5 var(--serif); }
 .featured-more { margin: 18px 0 0; font-size: var(--fs-md); font-weight: 700; }
 .front-essays .front-columns { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .front-columns li + li { border-top: 1px solid var(--line); padding-top: 16px; }
-.front-columns a { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-areas: "img kicker" "img title" "img dek"; column-gap: 14px; align-content: start; }
+/* The poster is the column's picture: full width of the list on every screen (a 38% thumbnail in the ~380px side column
+   drew it at ~146px, too small to read). */
+.front-columns a { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "kicker" "title" "dek"; align-content: start; }
+.front-columns .front-img { margin-bottom: 10px; }
 .front-columns .front-img { grid-area: img; aspect-ratio: 5 / 3; }
 .front-columns .front-kicker { grid-area: kicker; margin-top: 0; }
 .front-columns h3 { grid-area: title; margin: 0; font: 700 17px/1.3 var(--serif); }
 .front-columns .front-dek { grid-area: dek; font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .front-columns a:hover h3 { color: var(--accent); }
 .front-rankings { margin-top: 48px; }
-@media (max-width: 640px) { .featured-story { padding: 22px 18px 18px; } .front-columns a { grid-template-columns: 1fr; grid-template-areas: "img" "kicker" "title" "dek"; } }
+@media (max-width: 640px) { .featured-story { padding: 22px 18px 18px; } }
 
 /* Internal catalogue page (/design-system). */
 .ds-section { margin-bottom: var(--space-7); }
@@ -1683,3 +1746,19 @@ a.pd-card:hover { border-color: var(--accent); }
 .ds-bar { display: block; height: 12px; background: var(--accent); border-radius: var(--radius-mark); }
 .ds-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-4) 0; }
 .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+.ds-share-bars { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+/* Ranking opening: headline → poster → live chart → tools (share, at a glance, pin, page nav). */
+.story-hook-tools { margin-top: var(--space-3); }
+.ranking-poster { margin: 18px 0 0; }
+.ranking-poster a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, .12); }
+.ranking-poster img { display: block; width: 100%; height: auto; background: var(--surface); }
+@media (max-width: 640px) { .ranking-poster { margin-inline: -4px; } }
+.viz-note.fit-hidden { visibility: hidden; }
+/* The thread from the previous story (StoryArrival): where the reader came from, one country across both tables, a way back. */
+.story-arrival { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--chart-focus); background: var(--surface); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.story-arrival-kicker { margin: 0; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--chart-annotation); }
+.story-arrival-q { margin: 4px 0 0; font: 700 var(--fs-lg)/1.3 var(--serif); }
+.story-arrival-fact { margin: 6px 0 0; font-size: var(--fs-md); }
+.story-arrival-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin: 8px 0 0; font-size: var(--fs-sm); font-weight: 700; }
+/* Dark mode inverts the featured panel to light: accent text there uses the AA-contrast accent. */
+:root[data-theme="dark"] .fp-row.hit .fp-rank, :root[data-theme="dark"] .share-bar-key.lead b { color: var(--accent-solid); }
