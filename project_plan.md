@@ -1,4 +1,6 @@
-2026-12-12: 랭킹 페이지 이야기 확장(FR-180): 잘 알려진 랭킹 44개에 손으로 고른 이야기를 쓰고, 기존 33개에 독자의 나라와 전체 관계 단계를 더했다(모두 77개). 뺀 랭킹 3개: net-migration·military-budget-share(1위가 전쟁 중인 우크라이나), broad-money-growth(아래 데이터 문제). 남은 일: `broad-money-growth`의 그레나다 1,169%는 세계은행 원자료의 2024년 통화량이 앞뒤 해의 약 10분의 1로 기록된 데서 나온 값이므로 제외 여부 결정.
+2026-12-12: `broad-money-growth`에서 그레나다를 뺐다(85 → 84개국, 1위 아르헨티나). 세계은행의 2024년 통화량이 앞뒤 해의 약 10분의 1로 기록돼 증가율이 1,169%로 나왔다. 원자료가 고쳐지면 다음 갱신 때 자동으로 돌아온다.
+
+2026-12-12: 랭킹 페이지 이야기 확장(FR-180): 잘 알려진 랭킹 44개에 손으로 고른 이야기를 쓰고, 기존 33개에 독자의 나라와 전체 관계 단계를 더했다(모두 77개). 뺀 랭킹 3개: net-migration·military-budget-share(1위가 전쟁 중인 우크라이나), broad-money-growth(당시 1위 값이 원자료 오류).
 
 2026-12-12: 테마 6개의 후반부 긴장감을 살렸다(FR-179): 상위 10위 개수를 세던 단계를 두 번째 반전·관점 전환·독자의 나라·전체 관계로 바꿨다.
 
@@ -253,6 +255,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-12 | 원자료 오류값 제외: `src/lib/source-errors.ts`(수집기와 추이 API 공용), `broad-money-growth`의 그레나다 제외. 세계은행 통화량·GDP 대비 통화량과 대조, 추이 API의 2025년 순위·국가 수(84)가 표와 일치 |
 | 2026-12-12 | 랭킹 페이지 이야기 확장(FR-180): `ranking-stories.ts`(44개), `scroll-story.ts`의 공용 마무리 2단계, `StepBars.tsx`, 순위 띠 라벨 겹침 해소, `npm run stories:check`(prebuild). 77개 이야기의 순위·값·막대를 원본에서 재계산(불일치 0), 78쪽(홈 포함)을 1280px·360px 브라우저에서 라벨 겹침 검사, `lint`·`insights:check`·`questions:check`·`design:check`·`seo:ci` 통과 |
 | 2026-12-12 | 테마 6개의 7단계 이야기(FR-179): `theme-stories.ts`, `ThemeReaderStep.tsx`, 비교표 보조 설명(`matrixNotes`), 행렬이 이름이 나온 칸 전체를 화면에 맞추고 열 제목을 고정. 공용 단계가 상위 10위 중복 국가를 행렬 12행만으로 세어 적게 표시하던 오류와 산점도 라벨의 모바일 가로 넘침 수정. 데스크톱·360px 확인, `lint`·`insights:check`·`design:check`·`seo:ci` 통과 |
 | 2026-12-12 | 홈 Featured story 해석(FR-178): `src/lib/measure-wording.ts`(테마 국가 표별 문구), `themeProfile`의 값·해석문·다음 질문, `insights:check` 검사 추가. 테마 6개 문장과 데스크톱·360px·다크 화면 확인 |
