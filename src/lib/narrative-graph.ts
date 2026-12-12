@@ -49,7 +49,7 @@ const seriesKey = (r: Ranking) => r.source.url ? `${r.source.url}|${r.unit}|${r.
 const isRebasing = (question: string, a: Semantics, b: Semantics) => a.ratio !== b.ratio
   && ![a.type, b.type].includes("product-price") && (a.type === b.type || /\b(?:as a share|their share|per 100,000|per person)\b/i.test(question));
 /** Targets whose order is not a measurement to compare (national currencies, projections, yes/no lists, unknown kinds). */
-const UNCOMPARABLE = new Set(["local-currency-amount", "projection", "binary-indicator", "unclassified"]);
+export const UNCOMPARABLE = new Set(["local-currency-amount", "projection", "binary-indicator", "unclassified"]);
 
 /** Rank correlation over the countries two tables share, allowing different periods (for curated pairs). */
 function pairRho(a: Ranking, b: Ranking): { rho: number; n: number } | undefined {
