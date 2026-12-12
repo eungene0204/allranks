@@ -1209,7 +1209,8 @@ a.pd-card:hover { border-color: var(--accent); }
 .qt-q { margin: 0; font: 700 var(--fs-lg)/1.3 var(--font-serif); outline: none; }
 .qt-step:not(.is-current) .qt-q { font-size: var(--fs-base); color: var(--muted); }
 .qt-step.is-current .qt-q { font-size: var(--fs-2xl); }
-.qt-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-xs); }
+.qt-known { margin: 0; font-size: var(--fs-read); font-weight: 600; outline: none; }
+.qt-q:focus-visible, .qt-known:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-xs); }
 .qt-a { margin: var(--space-1) 0 0; font-size: var(--fs-md); max-width: 70ch; }
 .qt-step.is-current .qt-a { margin-top: var(--space-2); font-size: var(--fs-read); line-height: 1.5; }
 .qt-note { margin: var(--space-2) 0 0; font-size: var(--fs-md); color: var(--muted); max-width: 70ch; }

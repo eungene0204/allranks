@@ -2,7 +2,7 @@ import type { Ranking } from "./types";
 import { flagEmoji, formatValue, ranked } from "./format.ts";
 import { countryInText } from "./insight-engine.ts";
 import { placesOf } from "./ranking-correlations.ts";
-import { DERIVED, derivedFormat } from "./question-graph.ts";
+import { DERIVED, derivedFormat, MIN_PEOPLE } from "./question-graph.ts";
 import type { ReaderTables } from "./theme-stories.ts";
 
 // The main story of a ranking whose order turns over once population is counted (FR-183): the leader on the total → "but what
@@ -19,9 +19,6 @@ export const PER_PERSON_STORIES: Record<string, Spec> = {
   millionaires: { derived: "calc-millionaires-share", noun: "millionaires", says: "its millionaires equal {v} of the population", short: "{v}" },
   billionaires: { derived: "calc-billionaires-per-person", noun: "billionaires", says: "it has {v} billionaires per million people", short: "{v} per million" },
 };
-
-/** In millions, the population ranking's unit. */
-export const MIN_PEOPLE = 1;
 
 export type FlipRow = { code: string; name: string; flag: string; /** Places within the common sample. */ total: number; per: number; totalValue: string; perValue: string };
 export type PerPersonStory = {
@@ -91,7 +88,6 @@ export function perPersonStory(r: Ranking, population: Ranking | undefined, name
       cols: [{ id: r.id, label: `Number of ${spec.noun}`, n }, { id: d.id, label: `${cap(spec.noun)} relative to population`, n }],
       rows: rows.map((x) => ({ code: x.code, name: x.name, flag: x.flag, cells: [{ rank: x.total, value: x.totalValue }, { rank: x.per, value: x.perValue }] })).sort((a, b) => a.name.localeCompare(b.name)),
     },
-    // The smaller countries too: the trail's own division has no population floor, and the story has already named its #1.
-    answers: [r.id, d.id].flatMap((table) => [leader.code, winner.code, reader, ...ahead.map((x) => x.code)].map((country) => ({ table, country }))),
+    answers: [r.id, d.id].flatMap((table) => [leader.code, winner.code, reader].map((country) => ({ table, country }))),
   };
 }

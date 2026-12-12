@@ -3,7 +3,7 @@ import { isCountryList, rankingEntity } from "./entity.ts";
 import { formatValue, ranked } from "./format.ts";
 import { countryInText, isOrdinal, nameInText, profileRanking, times } from "./insight-engine.ts";
 import type { Divergence } from "./rank-pairs.ts";
-import { countryValues, midranks, placesOf, spearman } from "./ranking-correlations.ts";
+import { countryValues, crowded, midranks, placesOf, spearman } from "./ranking-correlations.ts";
 import { classifySemantics, semanticReading } from "./semantics.ts";
 import type { TierProfile } from "./tiers.ts";
 import type { RankedEntry, Ranking } from "./types";
@@ -133,7 +133,8 @@ function reading(r: Ranking): ExplainerSection | null {
 type Lookup = (id: string) => Ranking | undefined;
 const pct = (x: number) => (x >= 0.095 ? `${Math.round(x * 100)}%` : x >= 0.0095 ? `${(x * 100).toFixed(1)}%` : `${(x * 100).toPrecision(1)}%`);
 
-/** Positions of the shared countries in both tables, recounted within the shared sample (ties share an average). */
+/** Positions of the shared countries in both tables, recounted within the shared sample as midranks, for the correlation. `places` are the same
+ *  positions as a reader sees them (ties share the first place, as in the table). */
 function pairedRanks(r: Ranking, other: Ranking, transform?: (code: string, value: number) => number | undefined) {
   const left = countryValues(r), right = countryValues(other);
   if (!left || !right) return null;
@@ -144,7 +145,8 @@ function pairedRanks(r: Ranking, other: Ranking, transform?: (code: string, valu
   const cs = codes.filter((_, k) => keep[k]);
   const here = midranks(vals.filter((_, k) => keep[k]) as number[], r.order);
   const there = midranks(cs.map((c) => right.get(c)!), other.order);
-  return { codes: cs, here, there, rho: spearman(here, there) };
+  const places = { here: placesOf(vals.filter((_, k) => keep[k]) as number[], r.order), there: placesOf(cs.map((c) => right.get(c)!), other.order) };
+  return { codes: cs, here, there, places, rho: spearman(here, there) };
 }
 
 /** "Does income explain it?": the rank correlation with GDP per person, and the countries furthest from what income predicts. */
@@ -153,7 +155,7 @@ function income(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explainer
   if (!gdp || /gdp|gni|income/i.test(`${r.id} ${r.title}`) || NO_LEAGUE.has(editorialProfile(r).id)) return null;
   const pr = pairedRanks(r, gdp);
   if (!pr || pr.rho === undefined || Math.abs(pr.rho) > 0.95) return null;
-  const { rho, codes, here, there } = pr;
+  const { rho, codes, places } = pr;
   const n = codes.length;
   const name = (c: string) => countryInText(countryOf(c)?.name ?? c);
   const top = r.order === "asc" ? "nearer the top of this list (lower values)" : "nearer the top of this list";
@@ -169,7 +171,7 @@ function income(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explainer
   }
   if (Math.abs(rho) >= 0.3) {
     // Entries far from what income predicts: near the top here but far down by income, and the reverse.
-    const idx = codes.map((c, k) => ({ c, h: Math.round(here[k]), t: Math.round(there[k]) }));
+    const idx = codes.map((c, k) => ({ c, h: places.here[k], t: places.there[k] })).filter((x) => !crowded(places.here, x.h));
     const gap = Math.max(20, Math.round(n / 5));
     const sign = rho > 0 ? 1 : -1;
     const above = idx.filter((x) => x.h <= 20 && sign * (x.t - x.h) >= gap).sort((a, b) => sign * (b.t - b.h) - sign * (a.t - a.h)).slice(0, 3);
@@ -213,8 +215,8 @@ function perPerson(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explai
   const name = (c: string) => countryInText(countryOf(c)?.name ?? c);
   // Both places are counted inside that one sample, and ties share a place as in the table (#13, #13, #15).
   const total = countryValues(r)!;
-  const totals = placesOf(per.codes.map((c) => total.get(c)!)), pers = placesOf(per.codes.map((c) => total.get(c)! / popOf.get(c)!));
-  const rows = per.codes.map((c, k) => ({ c, per: pers[k] }));
+  const totals = placesOf(per.codes.map((c) => total.get(c)!));
+  const rows = per.codes.map((c, k) => ({ c, per: per.places.here[k] }));
   const raw = new Map(per.codes.map((c, k) => [c, totals[k]]));
   const firstPer = rows.find((x) => x.per === 1);
   const leader = per.codes[totals.indexOf(1)];

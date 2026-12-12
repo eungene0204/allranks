@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import type { Ranking } from "../src/lib/types.ts";
 import { isCountryList } from "../src/lib/entity.ts";
 import { formatValue } from "../src/lib/format.ts";
-import { DERIVED, questionOptions, questionTrail, type QuestionOption } from "../src/lib/question-graph.ts";
+import { DERIVED, MIN_PEOPLE, questionOptions, questionTrail, type QuestionOption } from "../src/lib/question-graph.ts";
 import { pickQuestions, stateKey } from "../src/lib/question-pick.ts";
 import { perPersonStory } from "../src/lib/per-person-story.ts";
 import { rankingScrollStory, storyAnswers } from "../src/lib/scroll-story.ts";
@@ -31,6 +31,12 @@ for (const [id, t] of Object.entries(TOPICS)) {
   if (new Set(t.to).size !== t.to.length || t.to.includes(id)) failures.push(`topic ${id}: repeated or self link`);
   for (const to of t.to) if (!TOPICS[to]) failures.push(`topic ${id} → ${to}: no topic`);
 }
+for (const [id, t] of Object.entries(TOPICS)) {
+  const l = t.lead;
+  if (!l) continue;
+  if (l.kind === "derived" ? !DERIVED.some((d) => d.id === l.id) : !l.ask.endsWith("?")) failures.push(`topic ${id}: lead is not a question or a derived table`);
+  if ((l.kind === "leader" || l.kind === "within") && !byId.has(l.to)) failures.push(`topic ${id}: lead to ${l.to}, not published`);
+}
 for (const d of DERIVED) for (const id of [d.a, d.b, ...d.to]) if (!byId.has(id)) failures.push(`derived ${d.id}: ${id} not published`);
 const reached = new Set(["big-mac"]);
 for (const id of reached) for (const to of TOPICS[id]?.to ?? []) reached.add(to);
@@ -52,11 +58,18 @@ function checkOption(where: string, q: QuestionOption) {
     if (!q.answer.includes(m.value)) failures.push(`${where}: value ${m.value} not in the answer`);
     if (d) {
       const get = (id: string, c: string) => byId.get(id)!.items.find((i) => i.country === c)?.value;
-      const at = (c: string) => { const a = get(d.a, c), b = get(d.b, c); return a && b && a > 0 && b > 0 ? (d.invert ? b / a : a / b) * d.scale : undefined; };
+      const at = (c: string) => { const a = get(d.a, c), b = get(d.b, c); return a && b && a > 0 && b > 0 && (d.b !== "population" || b >= MIN_PEOPLE) ? (d.invert ? b / a : a / b) * d.scale : undefined; };
       const all = byId.get(d.a)!.items.flatMap((i) => at(i.country!) ?? []);
       const v = at(m.code)!;
       if (all.length !== q.n || 1 + all.filter((x) => x > v).length !== m.rank) failures.push(`${where}: derived rank of ${m.code} not recomputed`);
       if (Math.abs(Number(m.value.replace(/[^\d.]/g, "")) - v) > 0.5 * 10 ** -d.decimals + 1e-6) failures.push(`${where}: derived value ${m.value} vs ${v}`);
+    } else if (q.kind === "lead" && q.sources.length > 1) {
+      // "within": places recounted among this list's entries over the threshold that the other list also has.
+      const own = byId.get(q.sources[0].id)!, other = byId.get(q.sources[1].id)!, l = TOPICS[own.id].lead;
+      const min = l?.kind === "within" ? l.min : Infinity;
+      const group = other.items.filter((i) => (own.items.find((x) => x.country === i.country)?.value ?? -Infinity) >= min);
+      const v = group.find((i) => i.country === m.code)?.value;
+      if (v === undefined || group.length !== q.n || 1 + group.filter((i) => i.value > v).length !== m.rank || formatValue(other, v) !== m.value) failures.push(`${where}: ${m.code} not recomputed within the group`);
     } else {
       const r = byId.get(q.next.table)!, v = r.items.find((i) => i.country === m.code)!.value;
       if (rawRank(r, v) !== m.rank || formatValue(r, v) !== m.value) failures.push(`${where}: ${m.code} is #${rawRank(r, v)} ${formatValue(r, v)}, shown #${m.rank} ${m.value}`);
@@ -69,6 +82,10 @@ const DEPTH = 8;
 for (const id of Object.keys(TOPICS)) {
   const root = pageTrail(byId.get(id)!);
   if (!root) { console.log(`  note: ${id} has a shared #1 or too few questions; the page keeps its plain next-question cards`); continue; }
+  for (const q of root.options) if (q.question === TOPICS[id].ask) failures.push(`trail ${id}: asks the page's own question again`);
+  if (!root.known.includes(root.mark.value) || /\?/.test(root.known)) failures.push(`trail ${id}: "${root.known}" is not what the page has shown`);
+  // A hand-written lead comes first, unless the page has already answered it or the data no longer support it.
+  if (TOPICS[id].lead && !["lead", "derived"].includes(pickQuestions(root.options, [], root.told)[0]?.kind)) console.warn(`  note: ${id}: its lead question is not offered`);
   for (let path = 0; path < 3; path++) {
     const trail: QuestionOption[] = [];
     let options = root.options;
@@ -98,7 +115,7 @@ const walk = process.argv.indexOf("--walk");
 if (walk > 0) {
   const root = pageTrail(byId.get(process.argv[walk + 1])!);
   if (root) {
-    console.log(`${root.question} → ${root.answer}`);
+    console.log(`${root.known}`);
     const trail: QuestionOption[] = [];
     let options = root.options;
     for (let step = 0; step < 6; step++) {

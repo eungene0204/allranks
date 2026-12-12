@@ -1,6 +1,6 @@
 import type { Ranking } from "./types";
 import { RANK_PAIRS, type RankPair } from "./rank-pair-list.ts";
-import { countryValues, midranks, spearman } from "./ranking-correlations.ts";
+import { countryValues, midranks, placesOf, spearman } from "./ranking-correlations.ts";
 import { flagEmoji, formatValue, ranked } from "./format.ts";
 import { measureLabel } from "./cross-insights.ts";
 
@@ -89,8 +89,10 @@ export function homeContrasts(rankings: Ranking[], name: (code: string) => strin
     // Both directions: the country can lead either list of the pair.
     for (const [a, b, labelA, labelB, ra, rb, periods] of [[s.x, s.y, s.labelX, s.labelY, s.rx, s.ry, s.periods], [s.y, s.x, s.labelY, s.labelX, s.ry, s.rx, s.periods && [s.periods[1], s.periods[0]]]] as const) {
       const va = countryValues(a)!, vb = countryValues(b)!;
+      const pa = placesOf(s.codes.map((c) => va.get(c)!)), pb = placesOf(s.codes.map((c) => vb.get(c)!));
       s.codes.forEach((code, i) => {
-        if (ra[i] > 5 || !Number.isInteger(ra[i]) || !Number.isInteger(rb[i]) || rb[i] <= n * 0.4) return;
+        // Untied on both lists: the average position is the place itself.
+        if (ra[i] > 5 || ra[i] !== pa[i] || rb[i] !== pb[i] || rb[i] <= n * 0.4) return;
         const score = Math.round(((rb[i] - ra[i]) / n) * 1000) / 1000;
         if (best && best.score >= score) return;
         best = { pair: s.pair, a, b, labelA, labelB, n, country: country(code, name),
@@ -116,7 +118,7 @@ export function leaderSplits(rankings: Ranking[], name: (code: string) => string
     const ia = s.codes.indexOf(la), ib = s.codes.indexOf(lb);
     if (la === lb || ia < 0 || ib < 0) continue;
     out.push({ pair: s.pair, a: s.x, b: s.y, labelA: s.labelX, labelB: s.labelY,
-      leaderA: country(la, name), leaderB: country(lb, name), leaderAOnB: Math.round(s.ry[ia]), leaderBOnA: Math.round(s.rx[ib]), n: s.codes.length });
+      leaderA: country(la, name), leaderB: country(lb, name), leaderAOnB: placesOf(s.codes.map((c) => countryValues(s.y)!.get(c)!))[ia], leaderBOnA: placesOf(s.codes.map((c) => countryValues(s.x)!.get(c)!))[ib], n: s.codes.length });
   }
   // The further each leader falls in the other list, the stronger the split.
   return out.sort((p, q) => (q.leaderAOnB + q.leaderBOnA) / q.n - (p.leaderAOnB + p.leaderBOnA) / p.n || p.a.id.localeCompare(q.a.id));
