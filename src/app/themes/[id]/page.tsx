@@ -12,7 +12,9 @@ import { FigureMark } from "@/components/FigureMark";
 import StoryMetrics from "@/components/StoryMetrics";
 import ThemeLeaderFlip from "@/components/ThemeLeaderFlip";
 import ThemeRankMatrix from "@/components/ThemeRankMatrix";
-import { themeScrollSteps } from "@/lib/theme-scrolly";
+import { matrixNotes, themeScrollSteps } from "@/lib/theme-scrolly";
+import { themeStory } from "@/lib/theme-stories";
+import { countryInfo } from "@/lib/data";
 import { ScatterPlot } from "@/components/viz/Scatter";
 
 export const dynamicParams = false;
@@ -33,6 +35,9 @@ export default async function ThemePage({ params }: Props) {
   const plotted = new Set(scatters.map((x) => x.relation));
   const textRelations = relations.filter((x) => !plotted.has(x));
   const guides = theme.guideIds.map(getReadingGuide).filter((g) => g !== undefined);
+  // The theme's own story keeps the first-ten counts as notes under the table; when a claim of it no longer holds, the generic
+  // steps go through them instead.
+  const story = matrix && themeStory(theme.id, matrix, (c) => countryInfo(c)?.name);
   const page = pageSchema(path, theme.title, "CollectionPage");
   return <>
     <JsonLd data={{ "@context": "https://schema.org", ...page,
@@ -52,7 +57,7 @@ export default async function ThemePage({ params }: Props) {
     </section>
     <div className="theme-intro prose">{theme.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
     {flip && <ThemeLeaderFlip flip={flip} />}
-    {matrix && <ThemeRankMatrix id={theme.id} matrix={matrix} steps={themeScrollSteps(matrix, flip)} />}
+    {matrix && <ThemeRankMatrix id={theme.id} matrix={story?.matrix ?? matrix} steps={story?.steps ?? themeScrollSteps(matrix, flip)} notes={story && matrixNotes(matrix)} added={story?.added} />}
     {relations.length > 0 && <section className="theme-relations" id="relations" aria-labelledby="theme-relations-title">
       <h2 id="theme-relations-title">Read together</h2>
       <p className="muted">Associations between chapters of this theme, computed on the countries both tables share. They describe how the lists line up, not why.</p>

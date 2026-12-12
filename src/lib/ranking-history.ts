@@ -6,6 +6,7 @@ import { historyStory, type HistoryStory } from "./history-insights.ts";
 import type { Ranking } from "./types";
 import { parseCsv } from "../../scripts/lib/csv.mts";
 import { isCountryList } from "./entity.ts";
+import { misrecorded } from "./source-errors.ts";
 import { rankChangeFit, rankMovesMeaningful } from "./change-fit.ts";
 
 type WorldBankRow = { countryiso3code: string; date: string; value: number | null };
@@ -59,7 +60,7 @@ export async function annualSeries(r: Ranking): Promise<AnnualSeries | null> {
   for (const row of raw) {
     const code = countryCodes.get(row.countryiso3code);
     const year = Number(row.date);
-    if (!code || row.value === null || !Number.isFinite(row.value) || !Number.isInteger(year)) continue;
+    if (!code || row.value === null || !Number.isFinite(row.value) || !Number.isInteger(year) || misrecorded(indicator, code, row.value)) continue;
     const values = byYear.get(year) ?? new Map<string, number>();
     values.set(code, row.value);
     byYear.set(year, values);

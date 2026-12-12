@@ -18,7 +18,7 @@ const SPECS: Spec[] = [
   ["bank-private-credit", "Bank Credit to the Private Sector", "economy", "💳", "Domestic credit supplied to the private sector by banks relative to GDP.", "FD.AST.PRVT.GD.ZS", "pct"],
   ["import-reserve-cover", "Foreign Reserves in Months of Imports", "economy", "🛡️", "International reserves measured in months of goods and services imports.", "FI.RES.TOTL.MO", "months"],
   ["broad-money-gdp", "Largest Money Supplies Relative to GDP", "economy", "💵", "Broad money as a share of GDP.", "FM.LBL.BMNY.GD.ZS", "pct"],
-  ["broad-money-growth", "Fastest Money Supply Growth", "economy", "📈", "Annual percentage growth in broad money.", "FM.LBL.BMNY.ZG", "pct"],
+  ["broad-money-growth", "Fastest Money Supply Growth", "economy", "📈", "Annual percentage growth in broad money. Grenada is left out: the World Bank’s 2024 money supply for it is about a tenth of the years on either side, which looks like a recording error.", "FM.LBL.BMNY.ZG", "pct"],
   ["stock-trading-gdp", "Most Stock Trading Relative to GDP", "markets", "📊", "Value of stocks traded during the year as a share of GDP.", "CM.MKT.TRAD.GD.ZS", "pct"],
   ["voice-accountability", "Voice and Accountability", "society", "🗳️", "World Bank governance score for citizen participation, freedom of expression and a free media; higher is better.", "GOV_WGI_VA_SC", "score"],
   ["human-capital-education", "Human Capital: Education", "education", "🎓", "World Bank Human Capital Index Plus education pillar score, both sexes.", "HD_HCIP_EDUC_TO", "score"],

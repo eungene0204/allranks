@@ -1,3 +1,4 @@
+import { misrecorded } from "../../src/lib/source-errors.ts";
 import { getJson } from "../lib/http.mts";
 import type { Ctx, Fetched, Item } from "../lib/types.mts";
 
@@ -23,7 +24,7 @@ export function worldBank(opts: { indicator: string; scale?: number; minCountrie
     const byYear = new Map<number, Item[]>();
     for (const r of rows) {
       const c = countries.byCode3.get(r.countryiso3code); // aggregates ("World", "EU", …) aren't countries
-      if (!c || r.value == null) continue;
+      if (!c || r.value == null || misrecorded(indicator, c.code, r.value)) continue;
       const list = byYear.get(+r.date) ?? [];
       list.push({ name: c.name, country: c.code, value: r.value * scale });
       byYear.set(+r.date, list);

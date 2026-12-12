@@ -16,7 +16,8 @@ import { crossInsights } from "../src/lib/cross-insights.ts";
 import { isPopularRanking } from "../src/lib/home-rankings.ts";
 import { THEMES } from "../src/lib/themes.ts";
 import { themeLeaderFlip } from "../src/lib/theme-story.ts";
-import { themeProfile, themeScrollSteps } from "../src/lib/theme-scrolly.ts";
+import { matrixNotes, themeProfile, themeScrollSteps } from "../src/lib/theme-scrolly.ts";
+import { readerTables, themeStory } from "../src/lib/theme-stories.ts";
 import { MEASURE_WORDING } from "../src/lib/measure-wording.ts";
 import { RANK_PAIRS } from "../src/lib/rank-pair-list.ts";
 import { narrativeEdges, nextQuestions } from "../src/lib/narrative-graph.ts";
@@ -448,11 +449,54 @@ for (const t of THEMES) {
     if (p.next && !tables.some((r) => r.id === p.next!.id)) failures.push(`theme profile ${t.id}: next question has no table`);
   }
   const steps = themeScrollSteps(m, themeLeaderFlip(rs));
-  for (const st of steps) {
+  const told = themeStory(t.id, m, (c) => countries.get(c)?.name);
+  const story = told?.steps;
+  // Countries in the first ten of `r` and of another table, over the full tables (not the matrix's 12 rows).
+  const heldIn = (i: number) => codes.filter((c) => (posOf[i].get(c) ?? 99) <= 10 && posOf.some((p, j) => j !== i && (p.get(c) ?? 99) <= 10)).length;
+  const heldStep = steps.find((s) => s.chapter === "held");
+  const heldCount = heldStep && heldIn(tables.findIndex((r) => r.id === heldStep.cols[0]));
+  if (heldStep && !heldStep.title.startsWith(`${heldCount} of the first ten`)) failures.push(`theme scrolly ${t.id}: "${heldStep.title}", recount ${heldCount}`);
+  if (!told || !story) console.warn(`Theme story ${t.id}: a claim no longer holds in the data; the page shows the generic steps.`);
+  else {
+    const raw = (id: string) => new Map(tables.find((r) => r.id === id)!.items.map((i) => [i.country!, i.value]));
+    // Bars recounted by position (the upper half of a sorted list), not by the engine's medians. cols = base table, then bars.
+    for (const s of story) if (s.bars) {
+      const base = raw(s.cols[0]);
+      if (s.bars.length !== s.cols.length - 1) failures.push(`theme story ${t.id}: bars and chapters do not match`);
+      s.bars.forEach((bar, b) => {
+        const other = raw(s.cols[b + 1]), shared = [...base.keys()].filter((c) => other.has(c));
+        const upper = (v: Map<string, number>) => new Set(shared.filter((c) => shared.filter((o) => v.get(o)! >= v.get(c)!).length <= shared.length / 2));
+        const high = upper(base), alsoHigh = upper(other);
+        const k = [...high].filter((c) => alsoHigh.has(c)).length;
+        if (bar.k !== k || bar.n !== high.size) failures.push(`theme story ${t.id}: ${s.cols[b + 1]} bar ${bar.k} of ${bar.n}, recount ${k} of ${high.size}`);
+      });
+    }
+    // Every figure in a step is the printed value of a row and chapter it highlights (or of the lead country's, for a
+    // comparison), a table's length, a reference year, or one of the fixed numbers in the measures' own definitions.
+    const lead = story[0].rows[0];
+    const FIXED = new Set(["100", "100%", "15", "65"]);
+    for (const s of story) {
+      const shown = tables.filter((r) => s.cols.includes(r.id));
+      const printed = shown.flatMap((r) => r.items.filter((i) => i.country === lead || s.rows.includes(i.country!)).map((i) => formatValue(r, i.value)));
+      const other = new Set(shown.flatMap((r) => [String(r.items.length), String(r.year)]));
+      for (const [fig] of `${s.title} ${s.text}`.replace(/#\d+(?: of \d+)?|H100s/g, "").matchAll(/-?\$?\d[\d,.]*(?<=\d)[BTMK%]?/g))
+        if (!printed.some((v) => v === fig || v.startsWith(`${fig} `)) && !other.has(fig) && !FIXED.has(fig)) failures.push(`theme story ${t.id} "${s.chapter}": ${fig} is not a highlighted value`);
+      for (const c of s.rows) if (!told.matrix.rows.some((r) => r.code === c)) failures.push(`theme story ${t.id} "${s.chapter}": ${c} has no row`);
+      if (!s.reader) continue;
+      for (const row of readerTables(m, s.cols, (c) => countries.get(c)?.name).rows) row.cells.forEach((cell, i) => {
+        const r = tables.find((x) => x.id === s.cols[i])!;
+        const v = r.items.find((x) => x.country === row.code)?.value;
+        if (v === undefined ? cell !== null : cell?.rank !== 1 + r.items.filter((x) => x.value > v).length || cell.value !== formatValue(r, v)) failures.push(`theme story ${t.id}: reader row ${row.code} on ${r.id}`);
+      });
+    }
+    const notes = matrixNotes(m).join(" ");
+    if (!notes.includes(`first ten of ${rows[0].top10} of the ${tables.length} tables`) || (heldStep && !notes.includes(`${heldCount === 10 ? "All ten" : heldCount} of the first ten on`))) failures.push(`theme story ${t.id}: table notes "${notes}"`);
+  }
+  for (const st of [...steps, ...(story ?? [])]) {
     checked++;
-    const cells = new Set(rows.filter((r) => st.rows.includes(r.code)).flatMap((r) => r.ranks.filter((k, i) => k !== undefined && st.cols.includes(tables[i].id)).map(String)));
+    const cells = new Set((told?.matrix.rows ?? rows).filter((r) => st.rows.includes(r.code)).flatMap((r) => r.ranks.filter((k, i) => k !== undefined && st.cols.includes(tables[i].id)).map(String)));
     // The title is a finding too: its positions and counts are checked like the text's.
-    const said = `${st.title}. ${st.text}`;
+    const said = `${st.title}. ${st.text} ${st.ask ?? ""}`;
     const shown = [...said.matchAll(/#(\d+)/g)].map((x) => x[1]);
     // "#171 of 185": the denominator is the table's length, not a position.
     const lengths = new Set(tables.map((r) => String(r.items.length)));
