@@ -3,7 +3,7 @@ import { isCountryList, rankingEntity } from "./entity.ts";
 import { formatValue, ranked } from "./format.ts";
 import { countryInText, isOrdinal, nameInText, profileRanking, times } from "./insight-engine.ts";
 import type { Divergence } from "./rank-pairs.ts";
-import { countryValues, midranks, spearman } from "./ranking-correlations.ts";
+import { countryValues, midranks, placesOf, spearman } from "./ranking-correlations.ts";
 import { classifySemantics, semanticReading } from "./semantics.ts";
 import type { TierProfile } from "./tiers.ts";
 import type { RankedEntry, Ranking } from "./types";
@@ -193,6 +193,9 @@ function income(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explainer
   return { heading, paragraphs: out, takeaway, role, score };
 }
 
+/** The per-person section's heading, which a page telling it as its main story leaves out (src/lib/narrative.ts). */
+export const PER_PERSON = "Adjusted for Population, the Order Changes";
+
 /** Totals partly measure size: re-rank per person and say who moves. Only for amounts that add up (counts, output, emissions…). */
 function perPerson(r: Ranking, lookup: Lookup, countryOf: CountryLookup): ExplainerSection | null {
   const p = profileRanking(r);
@@ -208,18 +211,21 @@ function perPerson(r: Ranking, lookup: Lookup, countryOf: CountryLookup): Explai
   const per = pairedRanks(r, pop, (c, v) => (popOf.get(c)! >= 1 ? v / popOf.get(c)! : undefined));
   if (!per) return null;
   const name = (c: string) => countryInText(countryOf(c)?.name ?? c);
-  const rows = per.codes.map((c, k) => ({ c, per: Math.round(per.here[k]) }));
-  const raw = new Map(sized.codes.map((c, k) => [c, Math.round(sized.here[k])]));
+  // Both places are counted inside that one sample, and ties share a place as in the table (#13, #13, #15).
+  const total = countryValues(r)!;
+  const totals = placesOf(per.codes.map((c) => total.get(c)!)), pers = placesOf(per.codes.map((c) => total.get(c)! / popOf.get(c)!));
+  const rows = per.codes.map((c, k) => ({ c, per: pers[k] }));
+  const raw = new Map(per.codes.map((c, k) => [c, totals[k]]));
   const firstPer = rows.find((x) => x.per === 1);
-  const leader = sized.codes[sized.here.indexOf(Math.min(...sized.here))];
+  const leader = per.codes[totals.indexOf(1)];
   const leaderPer = rows.find((x) => x.c === leader);
   if (!firstPer || !leaderPer || firstPer.c === leader) return null;
   const climbers = rows.filter((x) => x.per <= 10 && (raw.get(x.c) ?? 0) - x.per >= 15 && x.c !== firstPer.c).sort((a, b) => a.per - b.per).slice(0, 3);
   const out = [
     `The order follows population ${sized.rho >= 0.7 ? "closely" : "in part"} (rank correlation with population ${sized.rho.toFixed(2)}): big countries post big totals. Divide by population and the picture changes.`,
-    `Per person, among the ${rows.length} countries with at least one million people, ${name(firstPer.c)} would be first (it is #${raw.get(firstPer.c)} on the total), while ${name(leader)}, first on the total, would be #${leaderPer.per}.${climbers.length ? ` ${cap(list(climbers.map((x) => `${name(x.c)} rises from #${raw.get(x.c)} to #${x.per}`)))}.` : ""}`,
+    `Among the ${rows.length} countries with at least one million people, ${name(firstPer.c)} would be first per person (it is #${raw.get(firstPer.c)} of them on the total), while ${name(leader)}, first on the total, would be #${leaderPer.per}.${climbers.length ? ` ${cap(list(climbers.map((x) => `${name(x.c)} rises from #${raw.get(x.c)} to #${x.per}`)))}.` : ""}`,
   ];
-  return { heading: "Adjusted for Population, the Order Changes", paragraphs: out, role: "twist", score: clamp01(0.6 + leaderPer.per / 60), takeaway: `Per person, ${name(firstPer.c)} would lead and ${name(leader)} would be #${leaderPer.per}` };
+  return { heading: PER_PERSON, paragraphs: out, role: "twist", score: clamp01(0.6 + leaderPer.per / 60), takeaway: `Per person, ${name(firstPer.c)} would lead and ${name(leader)} would be #${leaderPer.per}` };
 }
 
 /** Athletes, universities, cities: which countries hold far more (or fewer) entries than their share of the world's people. */

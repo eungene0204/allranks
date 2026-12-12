@@ -17,7 +17,7 @@ import RankingContext from "@/components/RankingContext";
 import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz, { vizHighlightsFocus } from "@/components/RankingViz";
 import { pickViz } from "@/lib/viz";
-import { figureInHeadline } from "@/lib/repeat";
+import { rankingOpening } from "@/lib/ranking-opening";
 import RankingTable from "@/components/RankingTable";
 import RankingShare from "@/components/RankingShare";
 import { anyPosterUrl } from "@/lib/poster-spec";
@@ -28,11 +28,13 @@ import { getCategory } from "@/lib/categories";
 import { allRankings, countryInfo, getRanking } from "@/lib/data";
 import ScrollStory from "@/components/ScrollStory";
 import { rankingScrollStory, storyAnswers } from "@/lib/scroll-story";
+import { perPersonStory } from "@/lib/per-person-story";
+import PerPersonStory from "@/components/PerPersonStory";
 import { narrativeEdges } from "@/lib/narrative-graph";
 import { flagEmoji, ranked, valueDigits } from "@/lib/format";
 import { classifySemantics, LOW_CONFIDENCE } from "@/lib/semantics";
 import { rankingSearchTitle, rankingSnippet, rankingSummary } from "@/lib/insights";
-import { rankingCitation, rankingHookFigure, rankingInsightList, rankingPlainSummary, rankingStory } from "@/lib/story";
+import { rankingCitation, rankingInsightList, rankingPlainSummary, rankingStory } from "@/lib/story";
 import { entityNoun } from "@/lib/insight-engine";
 import { canonicalUrl } from "@/lib/seo";
 import { Bridge, ExplainerBlock, KeyTakeaways, StoryMore, StoryResolution, StoryStage } from "@/components/RankingNarrative";
@@ -117,12 +119,9 @@ export default async function RankingPage({ params }: Props) {
   const glance = rankingGlance(r);
   const headlineScore = rankingInsightList(r)[0]?.score ?? 0;
   const headline = story.text;
-  // The waffle chart opens with the same share in large type; printing it twice in a row is repetition, not emphasis.
+  // Title → key data → chart, each with its own job (src/lib/ranking-opening.ts). The waffle chart opens with the share in large type.
   const best = rankingInsightList(r)[0];
-  // Nor is a figure the headline already states ("3.8×" under "…costs 3.8 times as much…", "58%" under "…account for 58%…"):
-  // the chart right below proves the headline, and the number reads once.
-  const hookFigure = pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share") ? undefined : rankingHookFigure(r);
-  const figure = hookFigure && !figureInHeadline(hookFigure.value, story.text) ? hookFigure : undefined;
+  const opening = rankingOpening(r, best, pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share"));
   const themes = themesForRanking(r.id);
   const focus = vizHighlightsFocus(r) ? story.focus : [];
   // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → evidence → twist → next questions, in an order and
@@ -130,12 +129,14 @@ export default async function RankingPage({ params }: Props) {
   const arc = rankingNarrative(r);
   // One discovery per scroll (src/lib/scroll-story.ts), wherever the data carry it: #1 → its lead → a related list it also
   // leads → the twist → why both hold → South Korea when its place is a discovery. Rankings with too little to tell get none.
-  const scroll = rankingScrollStory(r, narrativeEdges(r, allRankings()), (code) => countryInfo(code)?.name, allRankings());
+  // Where the order turns over once population is counted, that is the main story instead (src/lib/per-person-story.ts, FR-183).
+  const perPerson = perPersonStory(r, getRanking("population"), (code) => countryInfo(code)?.name);
+  const scroll = perPerson ? undefined : rankingScrollStory(r, narrativeEdges(r, allRankings()), (code) => countryInfo(code)?.name, allRankings());
   // The headline's country, carried to the next question's page ("Switzerland was #1 there; here it is #171").
   const lead = ranked(r).find((x) => x.country && story.focus.includes(x.name));
   const carry = lead?.country ? { code: lead.country, name: lead.name, rank: lead.rank, n: r.items.length } : undefined;
   const trail = questionTrail(r, allRankings(), (code) => countryInfo(code)?.name,
-    storyAnswers(scroll));
+    perPerson?.answers ?? storyAnswers(scroll));
   const poster = anyPosterUrl(r, "tall");
   const widePoster = anyPosterUrl(r);
   // Three parts on one URL (no extra pages, so SEO and links are unchanged):
@@ -149,23 +150,23 @@ export default async function RankingPage({ params }: Props) {
       <StoryMetrics kind="ranking" id={r.id} />
       <div className="page-head story-hook">
         <Breadcrumbs items={[{ name: c.name, path: `/category/${c.id}` }, { name: r.title, path }]} />
-        {/* The conclusion is the headline; the ranking's own title stays inside the H1 as its kicker, so the topic keywords remain. */}
+        {/* The title asks, the key data answer, the chart shows everyone. The conclusion sentence is the headline of the
+            infographic poster, which opens from "Share this infographic", so the page never prints it twice (FR-182). */}
         <h1 className="ranking-h1">
-          <span className="ranking-kicker">{r.title}</span>
-          {headline !== r.title && <span className="ranking-headline">{headline}</span>}
+          {opening.kicker && <span className="ranking-kicker">{opening.kicker}</span>}
+          <span className="ranking-headline" data-long={opening.title.length > 70 || undefined}>{opening.title}</span>
         </h1>
-        {/* The infographic poster leads the page, as on an editorial infographic site: headline, then the picture.
-            Wide screens get the 1200×720 landscape poster across the full column (a portrait one that wide would be
-            taller than the screen); phones get the 1080×1350 portrait poster, the same image as the share bar's download. */}
-        {widePoster && poster && <figure className="ranking-poster">
-          <a href={widePoster} title="Open the full-size poster">
-            <picture>
-              <source media="(max-width: 640px)" srcSet={poster} width={1080} height={1350} />
-              <img src={widePoster} width={1200} height={720} alt={`Infographic: ${r.title}${headline !== r.title ? `. ${headline}` : ""}`} loading="eager" fetchPriority="high" decoding="async" />
-            </picture>
-          </a>
-        </figure>}
-        {figure && <p className="hook-figure"><strong>{figure.value}</strong><span>{figure.caption}</span></p>}
+        {(opening.rows.length > 0 || opening.figure) && <div className="key-data">
+          {opening.rows.length > 0 && <ol className="key-rows" aria-label="Key figures">
+            {opening.rows.map((x) => <li key={`${x.rank}-${x.name}`}>
+              <span className="key-rank">#{x.rank}</span>
+              <span className="key-name">{x.flag && <span aria-hidden="true">{x.flag} </span>}{x.name}</span>
+              {x.value && <strong>{x.value}</strong>}
+            </li>)}
+          </ol>}
+          {opening.figure && <p className="hook-figure"><strong>{opening.figure.value}</strong> <span>{opening.figure.caption}</span></p>}
+        </div>}
+        {opening.sentence && <p className="key-sentence">{opening.sentence}.</p>}
         <p className="hook-meta">{r.editionYear && r.editionYear !== r.year ? `${r.editionYear} edition, ${r.asOf ?? r.year} data` : `Data for ${r.asOf ?? r.year}`} · {r.items.length} {r.items.length === 1 ? "entry" : entityNoun(r)} · Unit: {r.unit}
         </p>
         {/* Byline: who prepared the page, when, and from whose numbers (E-E-A-T). The desk links to how pages are checked. */}
@@ -174,8 +175,7 @@ export default async function RankingPage({ params }: Props) {
           {" "}· Data: {(() => { const c = sourceCredit(r.source); return c.publisherUrl ? <a href={c.publisherUrl} target="_blank" rel="noopener noreferrer">{c.publisher}</a> : c.publisher; })()}
         </p>
       </div>
-      {/* The live chart (HTML/SVG, real text, sized for the screen) follows the poster: the poster is the opening image, the
-          chart is where the reader explores the same data. */}
+      {/* The live chart (HTML/SVG, real text, sized for the screen): every entry, right under the key data. */}
       <figure className="ranking-hero ranking-hero-lead">
         <RankingViz ranking={r} />
         <figcaption>
@@ -185,10 +185,11 @@ export default async function RankingPage({ params }: Props) {
       </figure>
       <div className="story-hook-tools">
         <StoryArrival id={r.id} title={r.title} period={String(r.asOf ?? r.year)} rows={glance?.rows ?? null} n={r.items.length} />
-        {/* Share bar in the opening screen, right under the poster and chart, at the same spot on every ranking: placed
-            after the story it sat thousands of pixels down on long stories (military-spending) and readers never found it. */}
+        {/* Share bar in the opening screen, right under the chart, at the same spot on every ranking: placed
+            after the story it sat thousands of pixels down on long stories (military-spending) and readers never found it.
+            The infographic poster opens from its first button. */}
         <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-          postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} xImage={anyPosterUrl(r, undefined, true)} />
+          postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} widePoster={widePoster} posterAlt={`Infographic: ${r.title}${headline !== r.title ? `. ${headline}` : ""}`} xImage={anyPosterUrl(r, undefined, true)} />
         {/* At a glance: #1, the median and the gap, then the reader's pinned country on the same terms (src/lib/glance.ts). */}
         {glance && <dl className="glance" aria-label="At a glance">
           <div><dt>#1</dt><dd>{glance.leader.value}</dd><span>{glance.leader.name}</span></div>
@@ -215,6 +216,7 @@ export default async function RankingPage({ params }: Props) {
       {/* When the change over time is the stronger story it leads, before the snapshot chart; it streams in (Suspense). */}
       <span id="story" className="section-anchor" />
       {hasHistory && <Suspense fallback={null}><RankingHistoryStory ranking={r} slot="lead" headlineScore={headlineScore} /></Suspense>}
+      {perPerson && <PerPersonStory story={perPerson} id="scroll-story-title" storyId={r.id} />}
       {scroll && <ScrollStory story={scroll} id="scroll-story-title" storyId={r.id} links={[
         { href: "#explore", label: "See the full table" },
         { href: `/country/${scroll.lead.code}`, label: scroll.lead.name },

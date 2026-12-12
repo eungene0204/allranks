@@ -1,3 +1,7 @@
+2026-12-12: `millionaires`의 메인 이야기를 인구 대비 역전으로 바꿨다(FR-183): 접혀 있던 "Adjusted for Population" 분석을 첫 스크롤 이야기로 올리고 슬로프 차트로 보인다(공통 표본 33개국에서 스위스 13위 → 1위, 미국 1위 → 4위). `billionaires`에도 적용했다(68개국에서 홍콩 8위 → 1위, 미국 1위 → 8위). 남은 일: 같은 방식이 어울리는 다른 총량 랭킹 선정.
+
+2026-12-12: 랭킹 첫 화면의 헤드라인 중복을 없앴다(FR-182): 제목은 질문(없으면 랭킹 이름), 핵심 데이터(항목·값·큰 숫자), 실제 차트 순이고, 포스터는 공유 바의 "Share this infographic" 버튼에서 연다. 모든 랭킹에 적용된다.
+
 2026-12-12: `broad-money-growth`에서 그레나다를 뺐다(85 → 84개국, 1위 아르헨티나). 세계은행의 2024년 통화량이 앞뒤 해의 약 10분의 1로 기록돼 증가율이 1,169%로 나왔다. 원자료가 고쳐지면 다음 갱신 때 자동으로 돌아온다.
 
 2026-12-12: 랭킹 페이지 이야기 확장(FR-180): 잘 알려진 랭킹 44개에 손으로 고른 이야기를 쓰고, 기존 33개에 독자의 나라와 전체 관계 단계를 더했다(모두 77개). 뺀 랭킹 3개: net-migration·military-budget-share(1위가 전쟁 중인 우크라이나), broad-money-growth(당시 1위 값이 원자료 오류).
@@ -255,6 +259,8 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-12 | 인구 대비 역전 이야기(FR-183): `per-person-story.ts`, `PerPersonStory.tsx`(슬로프 차트), `millionaires`·`billionaires`에 적용, 억만장자 해설 노트에서 인구 기준이 다른 1인당 수치 문장 삭제. 모든 총량 랭킹의 "Adjusted for Population" 분석에서 총량 순위와 인구 대비 순위를 같은 표본에서 세고 동점을 표와 같게 표시(스위스 #14 → #13). `stories:check`가 두 순위를 원본에서 재계산 |
+| 2026-12-12 | 랭킹 첫 화면 헤드라인 중복 제거(FR-182): `src/lib/ranking-opening.ts`, 질문형 H1(질문이 있는 랭킹 62개, 나머지는 랭킹 이름), 핵심 데이터 블록, 포스터를 "Share this infographic" 패널로 이동, `insights:check`에 첫 화면 검사 추가 |
 | 2026-12-12 | 원자료 오류값 제외: `src/lib/source-errors.ts`(수집기와 추이 API 공용), `broad-money-growth`의 그레나다 제외. 세계은행 통화량·GDP 대비 통화량과 대조, 추이 API의 2025년 순위·국가 수(84)가 표와 일치 |
 | 2026-12-12 | 랭킹 페이지 이야기 확장(FR-180): `ranking-stories.ts`(44개), `scroll-story.ts`의 공용 마무리 2단계, `StepBars.tsx`, 순위 띠 라벨 겹침 해소, `npm run stories:check`(prebuild). 77개 이야기의 순위·값·막대를 원본에서 재계산(불일치 0), 78쪽(홈 포함)을 1280px·360px 브라우저에서 라벨 겹침 검사, `lint`·`insights:check`·`questions:check`·`design:check`·`seo:ci` 통과 |
 | 2026-12-12 | 테마 6개의 7단계 이야기(FR-179): `theme-stories.ts`, `ThemeReaderStep.tsx`, 비교표 보조 설명(`matrixNotes`), 행렬이 이름이 나온 칸 전체를 화면에 맞추고 열 제목을 고정. 공용 단계가 상위 10위 중복 국가를 행렬 12행만으로 세어 적게 표시하던 오류와 산점도 라벨의 모바일 가로 넘침 수정. 데스크톱·360px 확인, `lint`·`insights:check`·`design:check`·`seo:ci` 통과 |

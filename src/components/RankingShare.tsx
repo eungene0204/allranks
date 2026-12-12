@@ -11,11 +11,12 @@ const FORMATS = [
 ] as const;
 
 
-/** Share bar in the ranking page's opening screen (under the poster and byline): post on X with the card attached, copy link, download branded cards and the portrait
+/** Share bar in the ranking page's opening screen (under the chart): open the infographic poster, post on X with the card attached, copy link, download branded cards and the portrait
  *  infographic poster (`poster`; `xImage` is attached to X posts, both from anyPosterUrl), copy an embed snippet with a credit link. */
-export default function RankingShare({ id, title, rows, summary, citation, postText, poster, xImage }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string; xImage?: string }) {
+export default function RankingShare({ id, title, rows, summary, citation, postText, poster, widePoster, posterAlt, xImage }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string; widePoster?: string; posterAlt?: string; xImage?: string }) {
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
+  const [infographic, setInfographic] = useState(false);
   const [fallback, setFallback] = useState("");
   const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const path = `/ranking/${encodeURIComponent(id)}`;
@@ -104,6 +105,7 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
 
   return <div className="ranking-share" aria-label="Share this ranking">
     <div className="ranking-share-row">
+      {poster && widePoster && <button type="button" className="ranking-share-main" aria-expanded={infographic} aria-controls="share-infographic" onClick={() => setInfographic((v) => !v)}>Share this infographic</button>}
       <button type="button" title="Opens X with the text and link; the infographic poster is attached (phones) or copied to paste (desktop)"
         onPointerEnter={() => void loadImage().catch(() => {})} onFocus={() => void loadImage().catch(() => {})} onClick={postOnX}>Post on X</button>
       <button type="button" onClick={() => copy(url, "Link copied.")}>Copy link</button>
@@ -115,6 +117,20 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
       {poster && <a href={`${poster}&download=1`} download={`allranks-${id}-poster.png`} title="Infographic poster · 1080×1350 (4:5) · Instagram, X, Threads">Poster</a>}
       <span className="muted" role="status">{status}</span>
     </div>
+    {/* The designed poster carries the conclusion as its own headline; it loads only when asked for. */}
+    {infographic && poster && widePoster && <figure className="ranking-poster" id="share-infographic">
+      <a href={widePoster} target="_blank" rel="noopener noreferrer" title="Open the full-size infographic">
+        <picture>
+          <source media="(max-width: 640px)" srcSet={poster} width={1080} height={1350} />
+          <img src={widePoster} width={1200} height={720} alt={posterAlt ?? `Infographic: ${title}`} decoding="async" />
+        </picture>
+      </a>
+      <figcaption className="ranking-share-row">
+        <button type="button" onClick={postOnX}>Post on X</button>
+        <a href={`${widePoster}&download=1`} download={`allranks-${id}-infographic.png`} title="1200×720">Download landscape</a>
+        <a href={`${poster}&download=1`} download={`allranks-${id}-poster.png`} title="1080×1350 (4:5)">Download portrait</a>
+      </figcaption>
+    </figure>}
     {fallback && <textarea className="ranking-share-fallback" aria-label="Text to copy" readOnly rows={6} value={fallback} onFocus={(e) => e.currentTarget.select()} />}
     {open && <div className="ranking-embed" id="embed-code">
       <label htmlFor="embed-snippet">Paste this into your article or blog. The chart updates with the data; please keep the credit link.</label>

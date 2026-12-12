@@ -1,9 +1,10 @@
 import "server-only";
 import { allRankings, countryInfo, getRanking } from "./data";
-import { rankingExplainer, type ExplainerSection } from "./explainer";
+import { PER_PERSON, rankingExplainer, type ExplainerSection } from "./explainer";
 import { explainerNotes, type ExplainerNote } from "./explainer-notes";
 import { isCountryList, rankingEntity } from "./entity";
 import { allowsMultiple, profileRanking } from "./insight-engine";
+import { perPersonStory } from "./per-person-story";
 import { planStory, type Beat, type BeatRole } from "./story-plan";
 import { pickViz } from "./viz";
 import { rankingGlance } from "./glance";
@@ -105,8 +106,10 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   const notes = explainerNotes(r.id);
   const replaced = new Set(notes.flatMap((n) => n.replaces ?? []));
   const showDivergence = divergences.length > 0;
+  // Told above as the page's main story (FR-183): not folded below a second time.
+  const perPerson = perPersonStory(r, getRanking("population"), (code) => countryInfo(code)?.name);
   const sections = rankingExplainer(r, countryInfo, { tiers, divergences, lookup: getRanking })
-    .filter((s) => !replaced.has(s.heading) && !(showDivergence && s.heading === OTHER_MEASURE));
+    .filter((s) => !replaced.has(s.heading) && !(perPerson && s.heading === PER_PERSON) && !(showDivergence && s.heading === OTHER_MEASURE));
   const reading = sections.find((s) => s.role === "definition");
   // The explainer's region sentence would restate a regional finding the engine already made.
   const regional = [rankingInsightList(r)[0], ...found].some((i) => i && (i.kind === "regional-cluster" || i.kind === "country-concentration"));
@@ -128,7 +131,7 @@ export function rankingNarrative(r: Ranking): NarrativeArc {
   // is the H1 right above the chart, so a takeaway restating it (same numbers and names, any wording) is skipped.
   const headlineText = story.text !== r.title ? story.text : "";
   const told = [plan.lead, plan.twist, ...plan.evidence].map((b) => b?.takeaway ?? "");
-  const parts = [...told, found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
+  const parts = [perPerson?.takeaway ?? "", ...told, found[0]?.text ?? "", tiers?.gap ?? "", reversal(divergences[0]), found[1]?.text ?? ""];
   const extra = sections.map(sectionTakeaway).map((t) => t ?? "");
   const takeaways = keyTakeawayPoints([...parts, ...extra], [headlineText]);
   // "What stands out" lists only the findings neither the headline nor Key Takeaways already state; with none left it is not a beat.

@@ -22,7 +22,7 @@ export type Topic = {
 
 export const TOPICS: Record<string, Topic> = {
   // Prices and income
-  "big-mac": { tag: "Prices", ask: "Which country has the most expensive Big Mac?", of: "What does a Big Mac cost in {c}?",
+  "big-mac": { tag: "Prices", ask: "Where is a Big Mac most expensive?", of: "What does a Big Mac cost in {c}?",
     to: ["gdp-per-capita", "inflation", "gasoline", "wdi-pa-nus-gdp-pli", "gdp-per-capita-ppp"] },
   gasoline: { tag: "Prices", ask: "Which country has the most expensive gasoline?", of: "What does gasoline cost in {c}?",
     note: "Pump prices include taxes and subsidies.", to: ["oil-production", "gdp-per-capita", "ev-market-share", "inflation", "big-mac"] },
