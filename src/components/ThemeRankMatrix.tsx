@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { RankMatrix } from "@/lib/theme-content";
 import type { ThemeStep } from "@/lib/theme-scrolly";
-import { CLEAR_LEAN, readerTables } from "@/lib/theme-stories";
+import { readerTables } from "@/lib/theme-stories";
 import { countryInfo } from "@/lib/data";
 import ThemeReaderStep from "./ThemeReaderStep";
+import StepBars from "./StepBars";
 import ThemeScrolly from "./ThemeScrolly";
 
 /** Shade for a position: the first ten in the accent, darker nearer #1; the rest of the top half faint; below that, none. */
@@ -47,14 +48,6 @@ function StepCells({ m, step }: { m: RankMatrix; step: ThemeStep }) {
     <p className="tsc-head">{r.flag} {r.name}</p>
     <ul>{cols.map(({ c, i }) => line(c.label, r.ranks[i], c.n, c.ranking.id))}</ul>
   </div>)}</div>;
-}
-
-/** "k of n" bars against the halfway mark: accented when clearly past it or short of it, grey when about half. */
-function StepBars({ bars }: { bars: NonNullable<ThemeStep["bars"]> }) {
-  return <ul className="theme-step-bars">{bars.map((b) => <li key={b.label}>
-    <span>{b.label}</span><b>{b.k} of {b.n}</b>
-    <span className={Math.abs(b.k / b.n - 0.5) >= CLEAR_LEAN ? "tsb-track over" : "tsb-track"} aria-hidden="true"><i style={{ width: `${((b.k / b.n) * 100).toFixed(1)}%` }} /></span>
-  </li>)}<li className="tsb-key" aria-hidden="true"><span>half</span></li></ul>;
 }
 
 /** What a step shows beside its words: the reader's country, its bars, or (phones only) its own cells of the matrix. */

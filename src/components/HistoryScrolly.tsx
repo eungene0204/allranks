@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FigureMark } from "@/components/FigureMark";
 
-/** `ask`: the reader's likely reaction, the question the next step answers. `extra`: links shown under the step's text. */
-export type ScrollyStep = { text: string; focus: string[]; tone?: Record<string, "up" | "down">; figure?: { value: string; caption: string; label: string }; ask?: string; extra?: ReactNode };
+/** `ask`: the reader's likely reaction, the question the next step answers. `body`: a figure
+ * between the text and `ask`. `extra`: links under both. */
+export type ScrollyStep = { text: string; focus: string[]; tone?: Record<string, "up" | "down">; figure?: { value: string; caption: string; label: string }; ask?: string; body?: ReactNode; extra?: ReactNode };
 
 /**
  * Scrollytelling for a change-over-time chart (requirement 13), used only when there are at least two findings to step through.
@@ -42,8 +43,9 @@ export default function HistoryScrolly({ steps, children, className }: { steps: 
       {/* The first step's sentence is the section's <h2>; its step keeps the figure only, so the text is not printed twice. */}
       {steps.map((s, i) => <li key={i} data-step={i} ref={(el) => { stepRefs.current[i] = el; }} className={i === active ? "on" : undefined} aria-current={i === active ? "step" : undefined}>
         {s.figure && <FigureMark className="story-figure" figure={s.figure} />}
-        {s.ask || s.extra ? <div className="scrolly-step-body">
+        {s.ask || s.body || s.extra ? <div className="scrolly-step-body">
           {s.text && <span>{s.text}{/[.?!]$/.test(s.text) ? "" : "."}</span>}
+          {s.body}
           {s.ask && <p className="scrolly-ask">{s.ask}</p>}
           {s.extra}
         </div> : s.text && <span>{s.text}.</span>}

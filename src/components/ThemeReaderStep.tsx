@@ -10,16 +10,16 @@ export const DEFAULT_READER = "KR";
 /** The story step about the reader's own country: the pinned one (src/lib/pin.ts), changeable here, in each of the tables. */
 export default function ThemeReaderStep({ id, tables: { cols, rows } }: { id: string; tables: ReaderTables }) {
   const pin = useSyncExternalStore(subscribePin, currentPin, () => "");
-  const row = rows.find((r) => r.code === pin) ?? rows.find((r) => r.code === DEFAULT_READER) ?? rows[0];
-  if (!row) return null;
+  const row = rows.find((r) => r.code === pin) ?? (pin ? undefined : rows.find((r) => r.code === DEFAULT_READER));
   return <div className="theme-reader">
     <label>
       <span>Your country</span>
-      <select value={row.code} onChange={(e) => { setPin(e.target.value); track("country_pin", { story_id: id, country: e.target.value }); }}>
+      <select value={row?.code ?? ""} onChange={(e) => { setPin(e.target.value); track("country_pin", { story_id: id, country: e.target.value }); }}>
+        {!row && <option value="" disabled>{pin ? "Not in this list: pick another" : "Pick a country"}</option>}
         {rows.map((r) => <option key={r.code} value={r.code}>{r.flag} {r.name}</option>)}
       </select>
     </label>
-    <ul aria-live="polite" aria-label={`${row.name} in each table`}>
+    {row && <ul aria-live="polite" aria-label={`${row.name} in each table`}>
       {cols.map((c, i) => {
         const cell = row.cells[i];
         return <li key={c.id}>
@@ -29,7 +29,7 @@ export default function ThemeReaderStep({ id, tables: { cols, rows } }: { id: st
           <span className={cell && cell.rank <= 10 ? "tsc-rank top" : "tsc-rank"}>{cell ? <>#{cell.rank}<small> / {c.n}</small></> : "not listed"}</span>
         </li>;
       })}
-    </ul>
-    <p className="theme-reader-key">Left end of each line = #1, the highest figure.</p>
+    </ul>}
+    {row && <p className="theme-reader-key">Left end of each line = #1.</p>}
   </div>;
 }

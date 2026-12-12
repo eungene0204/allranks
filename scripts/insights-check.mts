@@ -465,7 +465,7 @@ for (const t of THEMES) {
       if (s.bars.length !== s.cols.length - 1) failures.push(`theme story ${t.id}: bars and chapters do not match`);
       s.bars.forEach((bar, b) => {
         const other = raw(s.cols[b + 1]), shared = [...base.keys()].filter((c) => other.has(c));
-        const upper = (v: Map<string, number>) => new Set(shared.filter((c) => shared.filter((o) => v.get(o)! < v.get(c)!).length > shared.filter((o) => v.get(o)! > v.get(c)!).length));
+        const upper = (v: Map<string, number>) => new Set(shared.filter((c) => shared.filter((o) => v.get(o)! >= v.get(c)!).length <= shared.length / 2));
         const high = upper(base), alsoHigh = upper(other);
         const k = [...high].filter((c) => alsoHigh.has(c)).length;
         if (bar.k !== k || bar.n !== high.size) failures.push(`theme story ${t.id}: ${s.cols[b + 1]} bar ${bar.k} of ${bar.n}, recount ${k} of ${high.size}`);

@@ -7,7 +7,7 @@ import { isCountryList } from "../src/lib/entity.ts";
 import { formatValue } from "../src/lib/format.ts";
 import { DERIVED, questionOptions, questionTrail, type QuestionOption } from "../src/lib/question-graph.ts";
 import { pickQuestions, stateKey } from "../src/lib/question-pick.ts";
-import { rankingScrollStory } from "../src/lib/scroll-story.ts";
+import { rankingScrollStory, storyAnswers } from "../src/lib/scroll-story.ts";
 import { narrativeEdges } from "../src/lib/narrative-graph.ts";
 import { TOPICS } from "../src/lib/question-topics.ts";
 
@@ -36,7 +36,7 @@ for (const id of reached) for (const to of TOPICS[id]?.to ?? []) reached.add(to)
 for (const id of Object.keys(TOPICS)) if (!reached.has(id)) failures.push(`topic ${id}: no path from big-mac`);
 
 /** The trail as the ranking page builds it: without what its scroll story already told. */
-const shownIn = (r: Ranking) => rankingScrollStory(r, narrativeEdges(r, rankings), name)?.rows.flatMap((row) => Object.keys(row.marks).map((country) => ({ table: row.id, country }))) ?? [];
+const shownIn = (r: Ranking) => storyAnswers(rankingScrollStory(r, narrativeEdges(r, rankings), name, rankings));
 const pageTrail = (r: Ranking) => questionTrail(r, rankings, name, shownIn(r));
 
 /** Raw rank: 1 + the rows that beat it. */

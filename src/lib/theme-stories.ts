@@ -39,8 +39,10 @@ const LEANS: Record<Lean, (x: number) => boolean> = {
 
 /** Of the countries above the median of `base` (among those in both tables), how many are also above the median of `other`. */
 export function upperHalf(base: Ranking, other: Ranking): { k: number; n: number } {
-  const o = new Map(other.items.map((i) => [i.country, i.value]));
-  const shared = base.items.flatMap((i) => (i.country && o.has(i.country) ? [{ x: i.value, y: o.get(i.country)! }] : []));
+  // "Upper" follows each list's own order, so in a list that puts low values first it is the low half.
+  const up = (r: Ranking, v: number) => (r.order === "asc" ? -v : v);
+  const o = new Map(other.items.map((i) => [i.country, up(other, i.value)]));
+  const shared = base.items.flatMap((i) => (i.country && o.has(i.country) ? [{ x: up(base, i.value), y: o.get(i.country)! }] : []));
   const mx = median(shared.map((s) => s.x)), my = median(shared.map((s) => s.y));
   const upper = shared.filter((s) => s.x > mx);
   return { k: upper.filter((s) => s.y > my).length, n: upper.length };
@@ -321,10 +323,14 @@ export type ReaderTables = { cols: { id: string; label: string; n: number }[]; r
 
 /** Every country listed in the first of these tables and in at least two more, by name. */
 export function readerTables(m: RankMatrix, ids: string[], name: Name): ReaderTables {
-  const columns = ids.flatMap((id) => m.columns.filter((c) => c.ranking.id === id));
+  return readerRows(ids.flatMap((id) => m.columns.filter((c) => c.ranking.id === id)), name, 3);
+}
+
+/** Every country listed in the first table and in at least `min` of them. */
+export function readerRows(columns: { ranking: Ranking; label: string; n: number }[], name: Name, min: number): ReaderTables {
   const lists = columns.map((c) => new Map(ranked(c.ranking).map((e) => [e.country!, { rank: e.rank, value: formatValue(c.ranking, e.value) }])));
   const rows = columns[0].ranking.items.map((item) => ({
     code: item.country!, name: name(item.country!) ?? item.name, flag: flagEmoji(item.country!), cells: lists.map((l) => l.get(item.country!) ?? null),
-  })).filter((r) => r.cells.filter(Boolean).length >= 3).sort((a, b) => a.name.localeCompare(b.name));
+  })).filter((r) => r.cells.filter(Boolean).length >= min).sort((a, b) => a.name.localeCompare(b.name));
   return { cols: columns.map((c) => ({ id: c.ranking.id, label: c.label, n: c.n })), rows };
 }

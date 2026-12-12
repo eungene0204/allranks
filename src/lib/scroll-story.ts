@@ -5,13 +5,17 @@ import { measureLabel as rawLabel } from "./cross-insights.ts";
 import { UNCOMPARABLE, type NarrativeEdge, type NarrativeEdgeType } from "./narrative-graph.ts";
 import { classifySemantics } from "./semantics.ts";
 import { isPopularRanking } from "./home-rankings.ts";
+import { NOUNS, RANKING_STORIES, type StorySpec } from "./ranking-stories.ts";
+import { countryInText, possessive } from "./insight-engine.ts";
+import { CLEAR_LEAN, readerRows, upperHalf, type ReaderTables } from "./theme-stories.ts";
 
 // Scroll stories (FR-175): one discovery per scroll, each step ending on the reader's likely question, which the next step
 // answers. The chart is a stack of rank strips (src/components/ScrollStory.tsx); each step reveals one row or one country.
 // The home page tells a hand-shaped one (src/lib/price-story.ts); a ranking page builds its own here, from its data:
 //   1. #1 and its value → 2. how far ahead (× the last place, or #2) → 3. a related list #1 also leads (top 10)
 //   → 4. the twist: a list where #1 sits in the bottom half → 5. why both can be true (when the link names the difference)
-//   → 6. South Korea on the same rows, only when its own place is a discovery (readerReason).
+//   → 6. the reader's own country on the same lists → 7. how the lists line up across every country.
+// About 44 well-known rankings have hand-picked turns (src/lib/ranking-stories.ts, FR-180); the rest use their story edges.
 // Steps 3 and 4 come from the ranking's story edges (src/lib/narrative-graph.ts); a ranking with neither gets no story.
 // No sentence is invented: every rank and value is read from the rows, every "why" from the edge's own reason.
 // Pure (no server-only imports) so scripts can recompute it.
@@ -27,12 +31,18 @@ export type StoryRow = {
   /** A short annotation shown at the row's right when a step focuses "note". */
   note?: string;
 };
-export type StoryStep = { text: string; ask?: string; focus: string[]; figure?: { value: string; caption: string; label: string } };
+export type StoryStep = { text: string; ask?: string; focus: string[]; figure?: { value: string; caption: string; label: string };
+  /** The step shows the reader's own country (ScrollStoryData.tables). */
+  yours?: true;
+  /** "k of n" bars against the halfway mark: the closing step. */
+  bars?: { id: string; label: string; k: number; n: number }[] };
 export type ScrollStoryData = {
   title: string; rows: StoryRow[]; steps: StoryStep[];
   lead: StoryMark;
-  /** South Korea, only when the story has a step about it. */
+  /** South Korea, only when the story has a step about it (the home page's story). */
   reader?: StoryMark;
+  /** Every country's places on the story's lists, for the reader's step. */
+  tables?: ReaderTables;
 };
 
 /** The country a closing step may add, when its own places are worth a step. */
@@ -41,6 +51,9 @@ export const STORY_READER = "KR";
 type Name = (code: string) => string | undefined;
 const period = (r: Ranking) => String(r.asOf ?? r.year);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** A country as a sentence's subject ("The United States") and inside one ("the United States"). */
+const The = (m: { name: string }) => cap(countryInText(m.name));
+const the = (m: { name: string }) => countryInText(m.name);
 /** The measure's name in a sentence, with the title's acronyms kept ("GNI, Atlas method", not "gni, atlas method"). */
 function measureLabel(r: Ranking): string {
   const acronyms = new Map((r.title.match(/\b[A-Z][A-Z0-9&]+\b/g) ?? []).map((w) => [w.toLowerCase(), w]));
@@ -104,11 +117,121 @@ const EXPLAINS: NarrativeEdgeType[] = ["CONTRASTS", "RANK_REVERSAL", "NORMALIZES
 /** The edge's reason as a clause: a curated pair's question without the statistics ("Total size vs output per person"). */
 const reasonClause = (e: NarrativeEdge) => e.reason.replace(/:\s*the two orders agree only weakly.*$/, "").replace(/\s*\(ρ = .*\)$/, "").trim();
 
+/** The gap: × the last place when both are positive and the ratio is readable, else × #2, else the two values. */
+function gapStep(r: Ranking, row0: StoryRow, name: Name): { code: string; step: (lead: StoryMark) => StoryStep; mark: StoryMark; big: boolean } {
+  const list = countries(r), top = list[0], last = list.at(-1)!, second = list[1], n = row0.n;
+  const hi = (a: number, b: number) => (r.order === "asc" ? b / a : a / b);
+  // A list with negative values (growth, governance estimates) has no true zero, so "×" says nothing: print the two values.
+  const ratioScale = list.every((e) => e.value >= 0);
+  const useLast = ratioScale && last.value > 0 && top.value > 0 && list.at(-2)?.value !== last.value && hi(top.value, last.value) <= 1000 && hi(top.value, last.value) >= 1.5;
+  const other = useLast ? last : second;
+  const ratio = ratioScale && other.value > 0 && top.value > 0 ? hi(top.value, other.value) : undefined;
+  const o = storyRow(r, "r0", "", [other.country], name).marks[other.country];
+  return { code: other.country, mark: o, big: ratio !== undefined && ratio >= 1.5, step: (lead) => ({
+    text: useLast
+      ? r.order === "asc"
+        ? `${o.flag} ${the(o)}, last of the ${n}, is at ${o.value}: ${times(ratio!)} ${possessive(the(lead))} figure`
+        : `That is ${times(ratio!)} ${o.flag} ${the(o)} (${o.value}), last of the ${n}`
+      : ratio !== undefined && ratio >= 1.1
+        ? `${r.order === "asc" ? `#2 ${o.flag} ${the(o)} is at ${o.value}, ${times(ratio)} ${possessive(the(lead))} figure` : `That is ${times(ratio)} #2 ${o.flag} ${the(o)} (${o.value})`}`
+        : ratio !== undefined ? `#2 ${o.flag} ${the(o)} is close behind at ${o.value}` : `#2 ${o.flag} ${the(o)} is at ${o.value}`,
+    focus: ["row-r0", `r0-${lead.code}`, `r0-${o.code}`],
+    figure: ratio !== undefined && ratio >= 1.1 ? { value: times(ratio), caption: o.name, label: `vs ${useLast ? "last place" : "#2"}` } : { value: "#2", caption: o.name, label: o.name },
+  }) };
+}
+
+const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0]);
+
+/** What a story has already answered, for the questions that follow it: each named country on each list, and the reader's. */
+export const storyAnswers = (s: ScrollStoryData | undefined): { table: string; country: string }[] => s?.rows.flatMap((row) =>
+  [...new Set([...Object.keys(row.marks), ...(s.tables ? [STORY_READER] : [])])].map((country) => ({ table: row.id, country }))) ?? [];
+
+/** The two closing steps of a ranking's story: the reader's country on its lists, then how those lists line up with this one. */
+function closing(lists: { r: Ranking; row: StoryRow; noun: string }[], name: Name): { steps: StoryStep[]; tables?: ReaderTables } {
+  const [own, ...rest] = lists;
+  // Every dot of the story stays lit: these steps look back over all of it.
+  const rows = lists.flatMap((l) => [`row-${l.row.key}`, ...Object.keys(l.row.marks).map((c) => `${l.row.key}-${c}`)]);
+  const bars = rest.map((l) => ({ id: l.r.id, label: l.row.label, noun: l.noun, ...upperHalf(own.r, l.r) })).filter((b) => b.n >= 10);
+  const lean = (b: { k: number; n: number }) => (b.k / b.n >= 0.5 + CLEAR_LEAN ? "up" : b.k / b.n <= 0.5 - CLEAR_LEAN ? "down" : "flat");
+  const of = (x: string) => bars.filter((b) => lean(b) === x).map((b) => b.noun);
+  const up = of("up"), down = of("down"), flat = of("flat");
+  const leaning = [up.length ? `high on ${and(up)}` : "", down.length ? `low on ${and(down)}` : ""].filter(Boolean).join(" but ");
+  const text = leaning
+    ? `Across all countries, those high on ${own.noun} tend to be ${leaning}${flat.length ? `; there is no clear link with ${and(flat)}` : ""}`
+    : `Across all countries, being high on ${own.noun} says little about ${and(flat)}`;
+  const tables = readerRows(lists.map((l) => ({ ranking: l.r, label: l.row.label, n: l.row.n })), name, 2);
+  return { tables, steps: [
+    { text: "Pick a country to see its place on each of these lists", ask: bars.length ? "Is there a pattern across all countries?" : undefined, focus: rows, yours: true },
+    ...(bars.length ? [{ text, focus: rows, bars: bars.map(({ id, label, k, n }) => ({ id, label, k, n })) }] : []),
+  ] };
+}
+
+/** A hand-picked story (RANKING_STORIES), without the turns the data no longer support; undefined when no surprise is left. */
+function pickedStory(r: Ranking, spec: StorySpec, byId: Map<string, Ranking>, name: Name): ScrollStoryData | undefined {
+  const list = countries(r), top = list[0];
+  if (!top || list.length < 20 || list[1]?.rank === 1) return undefined;
+  const L = top.country;
+  const at = (id: string, code: string) => { const o = byId.get(id), l = o && countries(o); const e = l?.find((x) => x.country === code); return e && !crowdedPlace(l!.map((x) => x.rank), e.rank) ? { rank: e.rank, n: l!.length } : undefined; };
+  /** A surprise must be a real one: in the first ninth of the list, or past #20 and out of the first eighth. */
+  const holds = (t: { to: string; up?: true } | undefined, code: string) => { const p = t && at(t.to, code); return Boolean(p && (t!.up ? p.rank <= p.n / 9 : p.rank > 20 && p.rank > p.n / 8)); };
+  const first = spec.also && at(spec.also.to, L);
+  const also = first && first.rank <= Math.max(10, first.n / 10) ? spec.also : undefined;
+  const twist = holds(spec.twist, L) ? spec.twist : undefined;
+  const o = spec.other;
+  const other = o && o.country !== L && list.some((e) => e.country === o.country && e.rank <= 10) && holds(o, o.country) ? o : undefined;
+  if (!twist && !other) return undefined;
+
+  const noun = NOUNS[r.id];
+  const ids = [...new Set([also?.to, twist?.to, other?.to].filter((x) => x !== undefined))];
+  const gap = gapStep(r, { n: list.length } as StoryRow, name);
+  const key = (id: string) => `r${ids.indexOf(id) + 1}`;
+  const label = (x: Ranking) => cap(NOUNS[x.id].replace(/^the (?=share|number|overall|rule|innovation|military)/, ""));
+  const row0 = storyRow(r, "r0", label(r), [L, ...(gap.code !== other?.country ? [gap.code] : []), ...(other ? [other.country] : [])], name);
+  const rows = [row0, ...ids.map((id) => storyRow(byId.get(id)!, key(id), label(byId.get(id)!), [...(id === also?.to || id === twist?.to ? [L] : []), ...(id === other?.to ? [other!.country] : [])], name))];
+  const mark = (id: string, code: string) => rows.find((x) => x.id === id)!.marks[code];
+  const n = (id: string) => rows.find((x) => x.id === id)!.n;
+  const lead = row0.marks[L];
+  const down = (rank: number, of: number) => (rank > of / 2 ? `down at #${rank}` : `only #${rank}`);
+  const steps: StoryStep[] = [];
+  const shown = ["row-r0", `r0-${L}`];
+  const add = (step: StoryStep, ask: string) => { steps[steps.length - 1].ask = ask; steps.push(step); };
+  steps.push({ text: `${lead.flag} ${The(lead)} is #1 of ${row0.n} for ${noun}: ${lead.value}`, focus: [...shown], figure: { value: "#1", caption: `of ${row0.n}`, label: `of ${row0.n} countries` } });
+  add(gap.step(lead), "How far ahead is that?");
+  if (also) {
+    const m = mark(also.to, L);
+    shown.push(`row-${key(also.to)}`, `${key(also.to)}-${L}`);
+    add({ text: `${The(lead)} is also #${m.rank} of ${n(also.to)} for ${NOUNS[also.to]} (${m.value})`, focus: [...shown],
+      figure: { value: `#${m.rank}`, caption: NOUNS[also.to], label: NOUNS[also.to] } }, also.ask);
+  }
+  if (twist) {
+    const m = mark(twist.to, L);
+    shown.push(`row-${key(twist.to)}`, `${key(twist.to)}-${L}`);
+    add({ text: `${twist.up ? `Yet it is also #${m.rank}` : `Yet it is ${down(m.rank, n(twist.to))}`} of ${n(twist.to)} for ${NOUNS[twist.to]} (${m.value}). ${twist.why}`, focus: [...shown],
+      figure: { value: `#${m.rank}`, caption: NOUNS[twist.to], label: NOUNS[twist.to] } }, twist.ask);
+  }
+  if (other) {
+    const here = row0.marks[other.country], m = mark(other.to, other.country);
+    add({ text: `${m.flag} ${The(m)} is #${here.rank} for ${noun}, ${other.up ? `and #${m.rank}` : `but ${down(m.rank, n(other.to))}`} of ${n(other.to)} for ${NOUNS[other.to]} (${m.value}). ${other.why}`,
+      focus: [...new Set([...shown, `row-${key(other.to)}`, `r0-${other.country}`, `${key(other.to)}-${other.country}`])],
+      figure: { value: `#${m.rank}`, caption: m.name, label: m.name } }, spec.twist && !twist ? "Does that hold for others near the top?" : other.ask);
+  }
+  const end = closing(rows.map((row) => ({ r: byId.get(row.id)!, row, noun: NOUNS[row.id] })), name);
+  steps[steps.length - 1].ask = "Where does your country land?";
+  const turn = twist ? mark(twist.to, L) : mark(other!.to, other!.country);
+  const title = twist
+    ? `${The(lead)} is #1 for ${noun}. So why is it${twist.up ? " also" : ""} #${turn.rank} for ${NOUNS[twist.to]}?`
+    : `${The(turn)} is #${row0.marks[other!.country].rank} for ${noun}. So why is it #${turn.rank} for ${NOUNS[other!.to]}?`;
+  return { title, rows, steps: [...steps, ...end.steps], lead, tables: end.tables };
+}
+
 /**
  * The scroll story for one ranking, or undefined when it has too little to tell: no single #1 country, or neither a related
  * list the #1 also leads nor a twist. `edges` are the ranking's story edges over the published rankings.
  */
-export function rankingScrollStory(r: Ranking, edges: NarrativeEdge[], name: Name): ScrollStoryData | undefined {
+export function rankingScrollStory(r: Ranking, edges: NarrativeEdge[], name: Name, rankings: Ranking[]): ScrollStoryData | undefined {
+  const spec = Object.hasOwn(RANKING_STORIES, r.id) ? RANKING_STORIES[r.id] : undefined;
+  const picked = spec && pickedStory(r, spec, new Map([r.id, ...Object.keys(NOUNS)].flatMap((id) => { const x = rankings.find((y) => y.id === id); return x ? [[id, x] as const] : []; })), name);
+  if (picked) return picked;
   if (r.scope || !countryValues(r) || !measurable(r) || !readable(r) || missingGiants(r)) return undefined;
   const list = countries(r);
   const top = list[0];
@@ -144,52 +267,34 @@ export function rankingScrollStory(r: Ranking, edges: NarrativeEdge[], name: Nam
   const twist = pick(TWIST_ORDER, (e, rank, n) => e.to.id !== related?.to.id && rank > n / 2 && (e.basis?.rho ?? 0) >= 0);
   if (!related && !twist) return undefined;
 
-  // The gap: × the last place when both are positive and the ratio is readable, else × #2, else the two values.
-  const last = list.at(-1)!, second = list[1];
-  const hi = (a: number, b: number) => (r.order === "asc" ? b / a : a / b);
-  // A list with negative values (growth, governance estimates) has no true zero, so "×" says nothing: print the two values.
-  const ratioScale = list.every((e) => e.value >= 0);
-  const useLast = ratioScale && last.value > 0 && top.value > 0 && list.at(-2)?.value !== last.value && hi(top.value, last.value) <= 1000 && hi(top.value, last.value) >= 1.5;
-  const other = useLast ? last : second;
-  const ratio = ratioScale && other.value > 0 && top.value > 0 ? hi(top.value, other.value) : undefined;
-
   // Two measures that read the same ("military spending" as % of GDP and in dollars) each get their unit.
   const base0 = measureLabel(r);
   const lab = (o: Ranking) => { const l = measureLabel(o); return o.id !== r.id && l === base0 ? `${l} (${o.unit})` : l; };
   const same = [related, twist].some((e) => e && measureLabel(e.to) === base0);
   const label = same ? `${base0} (${r.unit})` : base0;
   const rl = related ? lab(related.to) : "", tl = twist ? lab(twist.to) : "";
-  const row0 = storyRow(r, "r0", cap(label), [L, other.country, reader], name);
+  const gap = gapStep(r, { n: list.length } as StoryRow, name);
+  const row0 = storyRow(r, "r0", cap(label), [L, gap.code, reader], name);
   const rows = [row0];
   const relRow = related && storyRow(related.to, "r1", cap(rl), [L, reader], name);
   const twRow = twist && storyRow(twist.to, "r2", cap(tl), [L, reader], name);
   if (relRow) rows.push(relRow);
   if (twRow) rows.push(twRow);
 
-  const lead = row0.marks[L], o = row0.marks[other.country];
+  const lead = row0.marks[L];
   const n = row0.n;
   const base = ["row-r0", `r0-${L}`];
   const steps: StoryStep[] = [];
-  steps.push({ text: `${lead.flag} ${lead.name} is #1 of ${n} for ${label}: ${lead.value}`,
+  steps.push({ text: `${lead.flag} ${The(lead)} is #1 of ${n} for ${label}: ${lead.value}`,
     ask: "How far ahead is that?", focus: base, figure: { value: "#1", caption: `of ${n}`, label: `of ${n} countries` } });
 
-  const big = ratio !== undefined && ratio >= 1.5;
-  const gapText = useLast
-    ? r.order === "asc"
-      ? `${o.flag} ${o.name}, last of the ${n}, is at ${o.value}: ${times(ratio!)} ${lead.name}’s figure`
-      : `That is ${times(ratio!)} ${o.flag} ${o.name} (${o.value}), last of the ${n}`
-    : ratio !== undefined && ratio >= 1.1
-      ? `${r.order === "asc" ? `#2 ${o.flag} ${o.name} is at ${o.value}, ${times(ratio)} ${lead.name}’s figure` : `That is ${times(ratio)} #2 ${o.flag} ${o.name} (${o.value})`}`
-      : ratio !== undefined ? `#2 ${o.flag} ${o.name} is close behind at ${o.value}` : `#2 ${o.flag} ${o.name} is at ${o.value}`;
-  const nextAsk = related ? (big ? "What sets it so far apart?" : "So what sets it apart?") : "So it leads everything?";
-  steps.push({ text: gapText, ask: nextAsk, focus: [...base, `r0-${o.code}`],
-    figure: ratio !== undefined && ratio >= 1.1 ? { value: times(ratio), caption: o.name, label: `vs ${useLast ? "last place" : "#2"}` } : { value: "#2", caption: o.name, label: o.name } });
+  steps.push({ ...gap.step(lead), ask: related ? (gap.big ? "What sets it so far apart?" : "So what sets it apart?") : "So it leads everything?" });
 
   const shown = [...base];
   if (related && relRow) {
     const m = relRow.marks[L];
     shown.push("row-r1", `r1-${L}`);
-    steps.push({ text: `${lead.name} is also #${m.rank} of ${relRow.n} for ${rl} (${m.value}, ${relRow.period})`,
+    steps.push({ text: `${The(lead)} is also #${m.rank} of ${relRow.n} for ${rl} (${m.value}, ${relRow.period})`,
       ask: twist ? `So it’s all about ${rl}?` : "What about other countries?", focus: [...shown],
       figure: { value: `#${m.rank}`, caption: rl, label: rl } });
   }
@@ -205,20 +310,14 @@ export function rankingScrollStory(r: Ranking, edges: NarrativeEdge[], name: Nam
       ask: "Ah — two different measures.", focus: [...shown] });
   }
 
-  // South Korea closes the story only when its own places are a discovery, and not when the steps already named it.
-  const k = row0.marks[reader];
-  const reason = reader !== L && reader !== other.country ? readerReason(rows, reader) : undefined;
-  if (k && reason) {
-    const rk = (row: StoryRow | undefined, l: string) => row?.marks[reader] ? `${l} #${row.marks[reader].rank} of ${row.n}` : undefined;
-    const parts = [`${label} #${k.rank} of ${n} (${k.value})`, rk(relRow, rl), rk(twRow, tl)].filter(Boolean);
-    steps.push({ text: `${k.flag} ${k.name} ${reason}: ${parts.join("; ")}`,
-      focus: rows.flatMap((row) => [`row-${row.key}`, `${row.key}-${reader}`]) });
-  }
-  // Beyond the hand-picked lists, #1, its lead and one more list are too little for a story: it needs a twist or a closing step.
-  if (steps.length < 4 && !isPopularRanking(r.id)) return undefined;
+  // Beyond the hand-picked lists, #1, its lead and one more list are too little for a story: it needs a twist, or lists far
+  // enough apart for a reader's country to be worth placing on them (tested with South Korea).
+  const reason = reader !== L && reader !== gap.code ? readerReason(rows, reader) : undefined;
+  if (steps.length + (reason ? 1 : 0) < 4 && !isPopularRanking(r.id)) return undefined;
+  const end = closing([{ r, row: row0, noun: label }, ...(related && relRow ? [{ r: related.to, row: relRow, noun: rl }] : []), ...(twist && twRow ? [{ r: twist.to, row: twRow, noun: tl }] : [])], name);
+  steps[steps.length - 1].ask = "Where does your country land?";
   const title = twist && twRow
-    ? `${lead.name} leads ${label}. So why is it #${twRow.marks[L].rank} for ${tl}?`
-    : `${lead.name} leads ${label} — and #${relRow!.marks[L].rank} for ${rl}`;
-  const named = reader === L || reader === other.country;
-  return { title, rows: reason || named ? rows : withoutMark(rows, reader), steps, lead, reader: reason ? k : undefined };
+    ? `${The(lead)} leads ${label}. So why is it #${twRow.marks[L].rank} for ${tl}?`
+    : `${The(lead)} leads ${label} — and #${relRow!.marks[L].rank} for ${rl}`;
+  return { title, rows: reader === L || reader === gap.code ? rows : withoutMark(rows, reader), steps: [...steps, ...end.steps], lead, tables: end.tables };
 }
