@@ -19,6 +19,8 @@ export type Opening = {
   rows: OpeningRow[];
   figure?: { value: string; caption: string };
   sentence?: string;
+  /** What the first three hold together, when the number shown is #1's own share. */
+  aside?: string;
 };
 
 /** Findings about how a list is made up: their rows are the top three, not one example entry. */
@@ -43,7 +45,8 @@ function caption(r: Ranking, best: Insight, figure: NonNullable<Insight["figure"
 }
 
 /** `chartStatesFigure`: the chart right below already opens with this number in large type (the waffle's share). */
-export function rankingOpening(r: Ranking, best: Insight | undefined, chartStatesFigure = false): Opening {
+export function rankingOpening(r: Ranking, insights: Insight[], chartStatesFigure = false): Opening {
+  const [best] = insights;
   const all = ranked(r);
   const ask = all[1]?.rank === 1 ? undefined : topic(r.id)?.ask; // a shared #1 does not answer "which country"
   const head = ask ? { title: ask, kicker: r.title } : { title: r.title };
@@ -53,5 +56,9 @@ export function rankingOpening(r: Ranking, best: Insight | undefined, chartState
   if (!best.figure && !composition) return { ...head, rows: [], sentence: best.text };
   const shown = composition ? all.slice(0, 3) : best.focus.slice(0, 3).flatMap((name) => all.find((x) => x.name === name) ?? []);
   const rows = shown.map((x) => ({ rank: x.rank, name: x.name, flag: x.flag, ...(isOrdinal(r) ? {} : { value: headlineValue(r, x.value) }) }));
+  // One entry holding 30% or more on its own is the more striking number; the three together follow in words (FR-187).
+  const own = best.kind === "concentration" ? insights.find((i) => i.kind === "leader-share") : undefined;
+  if (own?.figure) return { ...head, rows, figure: { value: own.figure.value, caption: `${own.figure.caption} alone` },
+    ...(chartStatesFigure ? {} : { aside: `Together, the top three hold ${best.figure!.value}` }) };
   return { ...head, rows, ...(best.figure && !chartStatesFigure ? { figure: { value: best.figure.value, caption: caption(r, best, best.figure) } } : {}) };
 }
