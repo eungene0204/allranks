@@ -237,7 +237,7 @@ src/
   lib/site.ts                        배포 환경변수(ADSENSE_CLIENT, CONTACT_EMAIL, SITE_URL)
   app/
     layout.tsx, tokens.css(디자인 토큰, globals.css보다 먼저 import), globals.css, not-found.tsx, sitemap.ts, robots.ts(전체 허용·검색 포함·사이트맵 위치)
-    page.tsx                         홈 (Featured story → 스토리 스트립 → 값으로 칠한 지구본 → 오늘의 차트·컬럼 → 테마 → 최신·인기 → 발견 섹션)
+    page.tsx                         홈 (Featured story → 스토리 스트립 → 오늘의 차트·컬럼 → 테마 → 최신·인기 → 값으로 칠한 지구본 → 발견 섹션)
     popular/page.tsx                 전체 인기 세계 랭킹 목록
     latest/page.tsx                  전체 최신 세계 랭킹 목록
     ranking/[id]/page.tsx            랭킹 상세 (헤드라인 → 대표 시각화+핵심 요약 → 공유/임베드 → 표)
