@@ -1,0 +1,161 @@
+{
+  "id": "eu-renewable-transport-energy-share-2025",
+  "title": "Renewable Share of Transport Energy in EU Countries (2025)",
+  "category": "energy",
+  "icon": "🚗",
+  "desc": "Renewable energy share in transport across the 27 EU member states under RED III accounting. The broader transport coverage creates a break with the 2024 methodology.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 3,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, SHARES (nrg_ind_ren)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_TRA&unit=PC",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-14 (Korea time), the AllRanks assistant (Codex) matched all 27 EU member-state observations and the EU aggregate, including flags, across the complete and filtered Eurostat API extracts. Member states are sorted by published values and the EU aggregate is excluded. The 11 December API update supplies 2025 results at three-decimal precision under RED III. The methodology article also discusses 2024 figures calculated under RED II."
+  },
+  "updatedAt": "2026-12-13T15:01:28.294829+00:00",
+  "items": [
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 21.82
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 18.626
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 18.164
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 15.746
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 14.52
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 12.943
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 10.95
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 10.916
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 10.576
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 10.159
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 9.934
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 9.245
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 9.16
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 9.153
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 8.971
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 8.523
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 8.037
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 7.272
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 7.119
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 7.069
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 7.0
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 6.45
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 5.846
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 5.406
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 5.355
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1.356
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 0.196
+    }
+  ]
+}

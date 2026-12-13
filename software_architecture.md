@@ -933,3 +933,8 @@ The two Eurostat snapshots (severe material and social deprivation, long-term un
 ## 2026-12-13 daily ranking snapshots
 
 The Eurostat SHARES electricity and heating/cooling snapshots store the three-decimal API observations in manual ranking JSON. The international guest-night snapshot preserves whole-night counts from the annual accommodation API. Today's two columns link each comparison to its source rankings through the existing Korea-date publication flow.
+
+## 2026-12-14 daily publication data
+
+- Added three verified Eurostat snapshots through the existing ranking schema and source-access ledger. The Q3 labour snapshots use the same age band and seasonal adjustment, with separate denominators. The renewable transport snapshot uses 2025 RED III accounting.
+- The two editorial entries use the existing daily column slots. The prebuild selector writes the Daily Chart record used by the archive and RSS feed.

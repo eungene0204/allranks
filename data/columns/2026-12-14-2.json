@@ -1,0 +1,75 @@
+{
+  "id": "eu-renewable-transport-red-iii-2025",
+  "title": "Sweden Still Leads EU Renewable Transport Under Broader Accounting Rules",
+  "summary": "Sweden led the EU’s 2025 renewable transport ranking at 21.8%, followed by Finland and the Netherlands. The EU’s reported share was 9.7%, compared with 11.2% under the previous year’s rules.",
+  "edition": "Eurostat SHARES, 2024 and 2025 reference years, 11 December 2026 API update",
+  "sourceReview": "On 2026-12-14 (Korea time), the AllRanks assistant (Codex) matched all 27 EU member-state observations and the EU aggregate, including flags, across the complete and filtered Eurostat API extracts. Checked both years, recalculated the ordering and differences at published precision, and verified the change in scope against Eurostat’s methodology.",
+  "rankingIds": [
+    "eu-renewable-transport-energy-share-2025"
+  ],
+  "table": {
+    "caption": "Reported shares at API precision. Eurostat applies RED II to 2024 and RED III to 2025.",
+    "headers": [
+      "Area",
+      "2024 share",
+      "2025 share",
+      "Reported difference (percentage points)"
+    ],
+    "rows": [
+      [
+        "Sweden",
+        "26.399%",
+        "21.820%",
+        "-4.579"
+      ],
+      [
+        "Finland",
+        "20.331%",
+        "18.626%",
+        "-1.705"
+      ],
+      [
+        "Netherlands",
+        "19.746%",
+        "18.164%",
+        "-1.582"
+      ],
+      [
+        "European Union",
+        "11.200%",
+        "9.696%",
+        "-1.504"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The same countries lead both tables",
+      "paragraphs": [
+        "Sweden, Finland and the Netherlands held the top three positions in both years. Sweden’s reported share was 4.6 percentage points lower in 2025, and the EU aggregate was 1.5 points lower. The table shows differences at API precision and the text rounds to one decimal place."
+      ]
+    },
+    {
+      "title": "The transport denominator widened in 2025",
+      "paragraphs": [
+        "Eurostat switched from the RED II rules to RED III beginning with the 2025 reference year. Eurostat identifies broader transport coverage as a reason the reported share can be lower. A share can fall when the denominator grows even if the amount of renewable energy used stays the same. These reported differences alone cannot establish how renewable transport energy use changed."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-14",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat renewable transport share, 2025",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_TRA&unit=PC"
+    },
+    {
+      "title": "Eurostat renewable transport share, 2024",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2024&freq=A&nrg_bal=REN_TRA&unit=PC"
+    },
+    {
+      "title": "Eurostat renewable energy accounting methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics"
+    }
+  ]
+}

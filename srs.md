@@ -949,3 +949,8 @@ The RSS feed lists recent verified columns alongside ranking updates. Column tim
 ## 2026-12-13 EU renewable energy and international guest nights
 
 The site shows the revised 2025 renewable electricity shares and adds 2025 renewable heating/cooling shares and international guest-night counts for all 27 EU members. The rankings exclude the EU aggregates. The two verified columns compare the electricity and heating/cooling shares and the total and international guest-night counts.
+
+## 2026-12-14 ranking and editorial coverage
+
+- The public catalogue includes Q3 2026 employment and labour market slack for EU residents aged 20–64 and the 2025 renewable transport share for all 27 EU members.
+- The two daily columns explain how employment and slack can coexist and how the 2025 transport accounting change affects year-to-year comparisons.

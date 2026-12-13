@@ -1,0 +1,161 @@
+{
+  "id": "eu-labour-market-slack-20-64-2026-q3",
+  "title": "EU Labour Market Slack, Ages 20–64 (Q3 2026)",
+  "category": "society",
+  "icon": "💼",
+  "desc": "Seasonally adjusted unmet need for work as a share of the extended labour force aged 20–64 in all 27 EU member states in Q3 2026. The measure includes unemployment, underemployment and two groups outside the standard labour force.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, EU Labour Force Survey (lfsi_sla_q)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_sla_q?lang=en&time=2026-Q3&freq=Q&wstatus=SLACK&s_adj=SA&sex=T&age=Y20-64&unit=PC_ELF",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_labour_market_-_quarterly_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-14 (Korea time), the AllRanks assistant (Codex) matched all 27 EU member-state observations and the EU aggregate, including flags, across the complete and filtered Eurostat API extracts. Member states are sorted by published values and the EU aggregate is excluded. The 11 December release flags France and Spain for differing definitions. Equal published values share rank."
+  },
+  "updatedAt": "2026-12-13T15:01:28.294829+00:00",
+  "items": [
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 18.7
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 17.2
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 15.0
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 14.4
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 14.4
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 14.1
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 11.8
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 11.6
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 11.3
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 11.3
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 11.2
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 11.0
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 10.0
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 9.7
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 9.3
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 9.0
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 9.0
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 7.8
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 7.2
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 6.8
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 6.5
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 6.3
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 5.6
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 5.4
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 5.3
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 5.3
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 3.9
+    }
+  ]
+}

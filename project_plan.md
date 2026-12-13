@@ -1092,3 +1092,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Matched 81 country observations and three EU aggregates across the full and filtered Eurostat API extracts. Updated the electricity ranking and added separate heating/cooling and international guest-night rankings.
 - Verified that resident and non-resident nights reconcile to the published totals. Filled both editorial slots with Malta's sector comparison and Spain and Italy's guest-night comparison.
 - The production build generated the 2026-12-13 Daily Chart from the data-centers ranking.
+
+## 2026-12-14 daily collection
+
+- Verified 81 national rows and three EU aggregates across full and filtered Eurostat extracts for employment, labour market slack and renewable transport. Also verified the 2024 transport comparison against the current API release.
+- Filled both editorial slots with the employment and slack comparison and the RED III transport analysis.
+- The prebuild selector generated the 2026-12-14 Daily Chart from the nominal GDP ranking.

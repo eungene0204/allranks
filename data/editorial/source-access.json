@@ -3692,7 +3692,7 @@
     },
     {
       "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
-      "checkedAt": "2026-12-12T15:02:30.122865+00:00",
+      "checkedAt": "2026-12-13T15:01:28.294829+00:00",
       "status": 200,
       "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
       "contentType": "text/html; charset=UTF-8",
@@ -3705,6 +3705,46 @@
       "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Tourism_statistics_-_annual_results_for_the_accommodation_sector",
       "contentType": "text/html; charset=UTF-8",
       "bytesRead": 115967
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_q?lang=en&time=2026-Q3&freq=Q&indic_em=EMP_LFS&s_adj=SA&sex=T&age=Y20-64&unit=PC_POP",
+      "checkedAt": "2026-12-13T15:01:28.294829+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_q?lang=en&time=2026-Q3&freq=Q&indic_em=EMP_LFS&s_adj=SA&sex=T&age=Y20-64&unit=PC_POP",
+      "contentType": "application/json",
+      "bytesRead": 4962
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_sla_q?lang=en&time=2026-Q3&freq=Q&wstatus=SLACK&s_adj=SA&sex=T&age=Y20-64&unit=PC_ELF",
+      "checkedAt": "2026-12-13T15:01:28.294829+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_sla_q?lang=en&time=2026-Q3&freq=Q&wstatus=SLACK&s_adj=SA&sex=T&age=Y20-64&unit=PC_ELF",
+      "contentType": "application/json",
+      "bytesRead": 4918
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_TRA&unit=PC",
+      "checkedAt": "2026-12-13T15:01:28.294829+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2025&freq=A&nrg_bal=REN_TRA&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4693
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2024&freq=A&nrg_bal=REN_TRA&unit=PC",
+      "checkedAt": "2026-12-13T15:01:28.294829+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2024&freq=A&nrg_bal=REN_TRA&unit=PC",
+      "contentType": "application/json",
+      "bytesRead": 4737
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_labour_market_-_quarterly_statistics",
+      "checkedAt": "2026-12-13T15:01:28.294829+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_labour_market_-_quarterly_statistics",
+      "contentType": "text/html; charset=UTF-8",
+      "bytesRead": 102169
     }
   ]
 }

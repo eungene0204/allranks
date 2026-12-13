@@ -1,0 +1,72 @@
+{
+  "id": "eu-employment-and-labour-market-slack-2026-q3",
+  "title": "Sweden Had One of the EU’s Highest Employment Rates and Above-Average Labour Market Slack",
+  "summary": "In Q3 2026, Sweden ranked fifth in the EU for employment among adults aged 20–64, at 82.3%. Its labour market slack was 14.1%, 2.9 percentage points above the EU rate.",
+  "edition": "Eurostat EU Labour Force Survey, Q3 2026, 11 December 2026 release",
+  "sourceReview": "On 2026-12-14 (Korea time), the AllRanks assistant (Codex) matched both indicators for all 27 EU member states and the EU aggregate, including flags, across the complete and filtered Eurostat API extracts. The review used the same age and seasonal-adjustment filters for both tables, checked the denominators against Eurostat’s methodology and recalculated ranks and gaps.",
+  "rankingIds": [
+    "eu-employment-rate-20-64-2026-q3",
+    "eu-labour-market-slack-20-64-2026-q3"
+  ],
+  "table": {
+    "caption": "Seasonally adjusted rates for ages 20–64 at Eurostat’s published one-decimal precision.",
+    "headers": [
+      "Area",
+      "Employment rate",
+      "Labour market slack"
+    ],
+    "rows": [
+      [
+        "Sweden",
+        "82.3%",
+        "14.1%"
+      ],
+      [
+        "Finland",
+        "76.1%",
+        "18.7%"
+      ],
+      [
+        "Malta",
+        "85.7%",
+        "3.9%"
+      ],
+      [
+        "European Union",
+        "76.4%",
+        "11.2%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "High employment can coexist with unmet demand for work",
+      "paragraphs": [
+        "Sweden had the sixth-highest slack rate in the EU. Finland had the highest, at 18.7%, which was 7.5 percentage points above the EU aggregate, while its employment rate ranked nineteenth. Malta led employment at 85.7% and had the lowest slack rate at 3.9%."
+      ]
+    },
+    {
+      "title": "Who counts in each rate",
+      "paragraphs": [
+        "The employment rate uses the entire population in the age group. Slack uses the extended labour force, which includes people already employed or unemployed and certain people outside the standard labour force. Eurostat counts part-time workers who want and are available for more hours among those with unmet demand for work.",
+        "A part-time worker can therefore count in employment and in slack. Because each rate uses its own denominator, the two percentages cannot be added to calculate a share of the population."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-14",
+  "verified": true,
+  "sources": [
+    {
+      "title": "Eurostat quarterly employment",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_emp_q?lang=en&time=2026-Q3&freq=Q&indic_em=EMP_LFS&s_adj=SA&sex=T&age=Y20-64&unit=PC_POP"
+    },
+    {
+      "title": "Eurostat quarterly labour market slack",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_sla_q?lang=en&time=2026-Q3&freq=Q&wstatus=SLACK&s_adj=SA&sex=T&age=Y20-64&unit=PC_ELF"
+    },
+    {
+      "title": "Eurostat quarterly labour market methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_labour_market_-_quarterly_statistics"
+    }
+  ]
+}
