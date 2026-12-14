@@ -954,3 +954,8 @@ The site shows the revised 2025 renewable electricity shares and adds 2025 renew
 
 - The public catalogue includes Q3 2026 employment and labour market slack for EU residents aged 20–64 and the 2025 renewable transport share for all 27 EU members.
 - The two daily columns explain how employment and slack can coexist and how the 2025 transport accounting change affects year-to-year comparisons.
+
+## 2026-12-15 municipal waste coverage
+
+- The catalogue compares 2024 municipal waste generated, recycled and composted or digested in kilograms per resident for 26 reporting EU members. Each ranking identifies Romania as missing.
+- The columns distinguish recycling weight from a recycling rate and explain that biological recycling is part of total recycling.

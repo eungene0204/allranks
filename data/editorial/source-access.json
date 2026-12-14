@@ -3745,6 +3745,38 @@
       "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=EU_labour_market_-_quarterly_statistics",
       "contentType": "text/html; charset=UTF-8",
       "bytesRead": 102169
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm",
+      "checkedAt": "2026-12-14T15:01:41.220433+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm",
+      "contentType": "text/html",
+      "bytesRead": 205293
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=GEN",
+      "checkedAt": "2026-12-14T15:01:41.220433+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=GEN",
+      "contentType": "application/json",
+      "bytesRead": 4039
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY",
+      "checkedAt": "2026-12-14T15:01:41.220433+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY",
+      "contentType": "application/json",
+      "bytesRead": 4012
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY_C_D",
+      "checkedAt": "2026-12-14T15:01:41.220433+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY_C_D",
+      "contentType": "application/json",
+      "bytesRead": 4046
     }
   ]
 }

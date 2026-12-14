@@ -1,0 +1,66 @@
+{
+  "id": "luxembourg-composting-digestion-2024",
+  "title": "Luxembourg Led the EU in Composting and Digestion per Person",
+  "summary": "Luxembourg recorded 181 kg of municipal waste composted or digested per resident in 2024, 2 kg ahead of Denmark. Austria ranked third on this measure but first for recycling overall.",
+  "publishedOn": "2026-12-15",
+  "edition": "Eurostat municipal waste, 2024 observations updated 15 October 2026",
+  "verified": true,
+  "sourceReview": "On 2026-12-15 KST the AllRanks assistant (Codex) checked names, kilograms per resident and flags for all 27 EU members against full and filtered Eurostat extracts updated 15 October 2026. Romania had no observation. Spain is estimated, France and Sweden have series breaks. Equal values share rank. The assistant reviewed Eurostat’s treatment definitions and recalculated the comparisons from whole kilograms.",
+  "rankingIds": [
+    "eu-municipal-waste-composted-or-digested-per-capita-2024",
+    "eu-municipal-waste-recycled-per-capita-2024"
+  ],
+  "table": {
+    "caption": "Annual kilograms per resident, at published precision. Rankings cover the 26 EU members with data. Romania had no observation.",
+    "headers": [
+      "Country",
+      "Composted or digested",
+      "All recycling"
+    ],
+    "rows": [
+      [
+        "Luxembourg",
+        "181 kg",
+        "412 kg"
+      ],
+      [
+        "Denmark",
+        "179 kg",
+        "350 kg"
+      ],
+      [
+        "Austria",
+        "174 kg",
+        "471 kg"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A seven-kilogram lead reverses",
+      "paragraphs": [
+        "Luxembourg led Austria by 7 kg per person in biological recycling. Once material recycling enters the comparison, Austria leads Luxembourg by 59 kg per person. Denmark sits between the two on biological treatment but trails both on total recycling."
+      ]
+    },
+    {
+      "title": "Why the two columns overlap",
+      "paragraphs": [
+        "Composting breaks down organic matter with oxygen. Anaerobic digestion works without it. Eurostat groups the two processes together here, so the figures cannot tell us which process accounts for Luxembourg’s lead. Both already count toward the recycling total. Adding the columns would count that waste twice."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat municipal waste composted or digested",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY_C_D"
+    },
+    {
+      "title": "Eurostat municipal waste recycled",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY"
+    },
+    {
+      "title": "Eurostat municipal waste definitions and coverage",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm"
+    }
+  ]
+}

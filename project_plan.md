@@ -1098,3 +1098,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Verified 81 national rows and three EU aggregates across full and filtered Eurostat extracts for employment, labour market slack and renewable transport. Also verified the 2024 transport comparison against the current API release.
 - Filled both editorial slots with the employment and slack comparison and the RED III transport analysis.
 - The prebuild selector generated the 2026-12-14 Daily Chart from the nominal GDP ranking.
+
+## 2026-12-15 daily collection
+
+- Cross-checked 78 national observations in three municipal waste series against Eurostat extracts. Check for Romanian data when Eurostat revises the series.
+- Filled both editorial slots with comparisons of generation and recycling, and of biological treatment and total recycling.
+- The Daily Chart selector chose internet-speed-fixed for the technology edition.

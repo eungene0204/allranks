@@ -1,0 +1,82 @@
+{
+  "id": "austria-denmark-municipal-waste-2024",
+  "title": "Austria and Denmark Were 17 kg Apart on Waste Generation but 121 kg Apart on Recycling",
+  "summary": "In 2024, Austria generated 775 kg of municipal waste per resident and Denmark 758 kg. They ranked first and second for waste generated, but Denmark fell to fifth when ranked by kilograms recycled.",
+  "publishedOn": "2026-12-15",
+  "edition": "Eurostat municipal waste, 2024 observations updated 15 October 2026",
+  "verified": true,
+  "sourceReview": "On 2026-12-15 KST the AllRanks assistant (Codex) checked names, kilograms per resident and flags for all 27 EU members against full and filtered Eurostat extracts updated 15 October 2026. Romania had no observation. Spain is estimated, France and Sweden have series breaks. Cyprus is provisional. Equal values share rank. The assistant reviewed Eurostat’s treatment definitions and recalculated the comparisons from whole kilograms.",
+  "rankingIds": [
+    "eu-municipal-waste-generated-per-capita-2024",
+    "eu-municipal-waste-recycled-per-capita-2024"
+  ],
+  "table": {
+    "caption": "Annual kilograms per resident, at published precision. Rankings cover the 26 EU members with data. Romania had no observation.",
+    "headers": [
+      "Country",
+      "Generated",
+      "Recycled"
+    ],
+    "rows": [
+      [
+        "Austria",
+        "775 kg",
+        "471 kg"
+      ],
+      [
+        "Denmark",
+        "758 kg",
+        "350 kg"
+      ],
+      [
+        "Germany",
+        "616 kg",
+        "425 kg"
+      ],
+      [
+        "Luxembourg",
+        "730 kg",
+        "412 kg"
+      ],
+      [
+        "Belgium",
+        "699 kg",
+        "396 kg"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Where the order changes",
+      "paragraphs": [
+        "Austria led both lists, recycling 471 kg per resident. Germany generated 142 kg less waste per person than Denmark yet recycled 75 kg more, placing second for recycling. Luxembourg and Belgium also came in ahead of Denmark on that measure."
+      ]
+    },
+    {
+      "title": "What a high total tells us",
+      "paragraphs": [
+        "A country with a larger waste stream has more material available to recycle. Kilograms recycled per resident measure the volume by weight that went through recycling. To compare the fraction recycled, the denominator would have to change from residents to waste generated."
+      ]
+    },
+    {
+      "title": "Whose waste counts",
+      "paragraphs": [
+        "Eurostat includes waste from households alongside similar waste from shops, offices and public institutions. The figures cannot tell us how much an individual household threw away."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat municipal waste generated",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=GEN"
+    },
+    {
+      "title": "Eurostat municipal waste recycled",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=RCY"
+    },
+    {
+      "title": "Eurostat municipal waste definitions and coverage",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm"
+    }
+  ]
+}

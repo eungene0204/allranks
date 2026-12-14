@@ -938,3 +938,7 @@ The Eurostat SHARES electricity and heating/cooling snapshots store the three-de
 
 - Added three verified Eurostat snapshots through the existing ranking schema and source-access ledger. The Q3 labour snapshots use the same age band and seasonal adjustment, with separate denominators. The renewable transport snapshot uses 2025 RED III accounting.
 - The two editorial entries use the existing daily column slots. The prebuild selector writes the Daily Chart record used by the archive and RSS feed.
+
+## 2026-12-15 daily publication data
+
+- Three manual snapshots use Eurostat env_wasmun with KG_HAB and operations GEN, RCY and RCY_C_D. The source ledger records the filtered extracts and definitions. Missing observations are omitted, while reported zeros remain in the ranking.
