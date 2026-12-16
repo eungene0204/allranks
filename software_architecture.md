@@ -1,3 +1,5 @@
+2026-12-16: `home-scroll-story.ts`는 `data/home-scroll-stories.json`에 지정된 편집판을 한국 날짜 기준 3일간 게시한다. 기존 공개 랭킹으로 이야기의 순위·값을 계산한다. 홈은 시간 단위 ISR을 사용하고, 이야기의 실제 랭킹을 대비 차트와 퀴즈 후보에서 제외한다.
+
 2026-12-12: 컬럼 본문 포스터(FR-188). 새 모듈 `src/lib/column-poster.ts`(`columnPoster(column)` → `{ranking, src, alt}`)를 홈과 `columns/[id]/page.tsx`가 함께 쓴다. `poster-spec.ts` `derivedSpec`이 괄호 안 날짜를 괄호째 지운다.
 
 2026-12-12: 인사이트 공개 순서(FR-187). `story-plan.ts` `planStory`는 `{scenes, twist, more}`를 돌려주고 `Beat.descriptive`(상·하위 중앙값)는 고유한 발견이 2개 미만일 때만 장면이 된다. `NarrativeArc.story`에 반전이 포함되고 `background`(정의 노트)가 추가됐다. 해설 노트의 `position`에 `methodology` 추가. `takeaways.ts` `headlineSays`·`sameFinding`은 숫자가 다르고 서로 다른 이름이 있으면 다른 사실로 본다. `rankingOpening(r, insights, …)`은 발견 목록 전체를 받고 `aside`를 돌려준다.

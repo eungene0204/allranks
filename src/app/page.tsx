@@ -39,7 +39,9 @@ import { guessQuiz } from "@/lib/guess-quiz";
 import { ContrastQuestion, HomeHook, LeaderSplitInterlude } from "@/components/HomeContrasts";
 import { Fragment } from "react";
 import ScrollStory from "@/components/ScrollStory";
-import { PRICE_STORY_IDS, priceStory } from "@/lib/price-story";
+import { homeScrollStory } from "@/lib/home-scroll-story";
+
+export const revalidate = 3600;
 
 const KEY_RANKING_IDS = ["gdp-nominal", "gdp-per-capita", "happiness", "big-mac", "internet-speed-fixed", "corruption-perceptions"];
 
@@ -73,23 +75,24 @@ export default function HomePage() {
   const strip = storyStrip(rankings, featured?.theme.id);
   // The hook and the interludes: contrasts between two lists of the same countries, none repeating a ranking the featured
   // story or the strip already tells (src/lib/home-contrasts.ts).
-  // The scroll story: one discovery per scroll, from the Big Mac's #1 to the reader's own country (src/lib/price-story.ts).
-  const story = priceStory(rankings, (c) => countryInfo(c)?.name);
-  const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, columnDay(),
-    [...(story ? Object.values(PRICE_STORY_IDS) : []), ...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
+  const day = columnDay();
+  const scroll = homeScrollStory(rankings, (c) => countryInfo(c)?.name, day);
+  const storyRankingIds = scroll?.story.rows.map((row) => row.id) ?? [];
+  const contrasts = homeContrastPicks(rankings, (c) => countryInfo(c)?.name, day,
+    [...storyRankingIds, ...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []), ...(strip?.tracks.map((t) => t.ranking.id) ?? [])]);
   const [split1, split2] = contrasts.splits;
   const layers = globeLayers(rankings);
   // The quiz asks about a ranking nothing above or right below it already answers: not the featured story, the strip, the
   // hook, the scroll story, or the globe's default layer (which labels its #1). The server renders one quiz; the browser swaps
   // in a random one.
   const quizExclude = [
-    ...(story ? Object.values(PRICE_STORY_IDS) : []),
+    ...storyRankingIds,
     ...(featured ? (featured.kind === "share" ? [featured.ranking.id] : featured.profile.cols.map((c) => c.id)) : []),
     ...(strip?.tracks.map((t) => t.ranking.id) ?? []),
     ...(contrasts.hook ? [contrasts.hook.a.id, contrasts.hook.b.id] : []),
     ...(layers[0] ? [layers[0].id] : []),
   ];
-  const quiz = guessQuiz(rankings, columnDay(), quizExclude);
+  const quiz = guessQuiz(rankings, day, quizExclude);
   return (
     <>
       {/* A publisher's front page: the H1 is a slim masthead (the claim and the counts), and the first thing to read is
@@ -101,11 +104,11 @@ export default function HomePage() {
       {/* The first story is the featured one: a short question and the chart that answers it, then today's contrast. */}
       {featured && <FrontFeaturedStory story={featured} />}
       {contrasts.hook && <HomeHook c={contrasts.hook} />}
-      {story && <ScrollStory story={story} id="price-story-title" links={[
-        { href: `/ranking/${PRICE_STORY_IDS.price}#next-questions`, label: "Keep asking →" },
-        ...(story.reader ? [{ href: `/country/${story.reader.code}`, label: `${story.reader.name}’s rankings →` }] : []),
+      {scroll && <ScrollStory story={scroll.story} id="price-story-title" links={[
+        { href: `/ranking/${scroll.id}`, label: "Explore the ranking →" },
+        ...(scroll.story.reader ? [{ href: `/country/${scroll.story.reader.code}`, label: `${scroll.story.reader.name}’s rankings →` }] : []),
         { href: "#home-countries-title", label: "Find your country" },
-        { href: `/country/${story.lead.code}`, label: story.lead.name },
+        { href: `/country/${scroll.story.lead.code}`, label: scroll.story.lead.name },
       ]} />}
 
       {/* Information hierarchy: featured story → story strip (two countries across three measures) → today's visual discovery → visual essays & columns → themes → latest &
