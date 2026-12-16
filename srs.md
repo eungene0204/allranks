@@ -959,3 +959,8 @@ The site shows the revised 2025 renewable electricity shares and adds 2025 renew
 
 - The catalogue compares 2024 municipal waste generated, recycled and composted or digested in kilograms per resident for 26 reporting EU members. Each ranking identifies Romania as missing.
 - The columns distinguish recycling weight from a recycling rate and explain that biological recycling is part of total recycling.
+
+## 2026-12-16 municipal waste coverage
+
+- The catalogue compares landfill and other disposal and combined incineration and energy recovery across 26 reporting EU countries for 2024. Romania has no reported observation in either series.
+- The two columns explain the disposal gap after the top three and what combined incineration and energy recovery figures measure.

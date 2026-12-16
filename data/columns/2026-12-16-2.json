@@ -1,0 +1,61 @@
+{
+  "id": "denmark-belgium-municipal-waste-incineration-2024",
+  "title": "Denmark Led the EU in Municipal Waste Incineration and Energy Recovery per Person",
+  "summary": "Denmark recorded 389 kg per resident in Eurostat’s combined incineration and energy recovery category in 2024. Belgium followed at 302 kg, a difference of 87 kg per resident.",
+  "publishedOn": "2026-12-16",
+  "edition": "Eurostat municipal waste, 2024 observations updated 15 October 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-municipal-waste-landfilled-or-otherwise-disposed-per-capita-2024",
+    "eu-municipal-waste-incinerated-or-used-for-energy-recovery-per-capita-2024"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat landfill and other disposal",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=DSP_L_OTH"
+    },
+    {
+      "title": "Eurostat incineration and energy recovery",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=DSP_I_RCV_E"
+    },
+    {
+      "title": "Eurostat definitions and coverage",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm"
+    }
+  ],
+  "sourceReview": "On 2026-12-16 KST the AllRanks assistant (Codex) compared both operations for all 27 EU members in the full and filtered Eurostat API responses, reviewed the operation definitions and recalculated differences from the published whole-kilogram values. Romania had no observation. Denmark and Belgium had no flags in either operation.",
+  "table": {
+    "caption": "2024 kilograms per resident at Eurostat’s published precision.",
+    "headers": [
+      "Country",
+      "Landfill and other disposal",
+      "Incineration and energy recovery"
+    ],
+    "rows": [
+      [
+        "Denmark",
+        "15",
+        "389"
+      ],
+      [
+        "Belgium",
+        "1",
+        "302"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The two countries compare differently on disposal",
+      "paragraphs": [
+        "Denmark and Belgium led the combined incineration and energy recovery ranking. In the landfill and other disposal category, Denmark recorded 15 kg per resident and Belgium recorded 1 kg. Belgium had the lowest reported value among the 26 EU members with data."
+      ]
+    },
+    {
+      "title": "How to read the energy recovery figure",
+      "paragraphs": [
+        "The combined category counts waste mass in two operations, incineration classified as disposal (D10) and energy recovery (R1). Kilograms per person give the scale of treatment. Comparing how much energy the two countries produced would require energy output data."
+      ]
+    }
+  ]
+}

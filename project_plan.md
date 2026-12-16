@@ -1104,3 +1104,8 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 - Cross-checked 78 national observations in three municipal waste series against Eurostat extracts. Check for Romanian data when Eurostat revises the series.
 - Filled both editorial slots with comparisons of generation and recycling, and of biological treatment and total recycling.
 - The Daily Chart selector chose internet-speed-fixed for the technology edition.
+
+## 2026-12-16 daily collection
+
+- Matched 52 national observations and two EU aggregates against the full and filtered Eurostat extracts, including observation flags. Filled both Korea-date editorial slots with verified comparisons.
+- The build selected elderly-population-count for the Daily Chart. Local checks confirmed both rankings, both column pages and their listings, and the chart archive and feed.

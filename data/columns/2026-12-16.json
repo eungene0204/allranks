@@ -1,0 +1,71 @@
+{
+  "id": "cyprus-malta-greece-municipal-waste-disposal-2024",
+  "title": "Cyprus, Malta and Greece Led the EU in Landfill and Other Disposal per Person",
+  "summary": "Cyprus recorded 456 kg of municipal waste per resident in Eurostat’s landfill and other disposal category in 2024, just 8 kg above Malta. Greece was third at 428 kg, then the figure fell by 173 kg to Portugal.",
+  "publishedOn": "2026-12-16",
+  "edition": "Eurostat municipal waste, 2024 observations updated 15 October 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-municipal-waste-landfilled-or-otherwise-disposed-per-capita-2024",
+    "eu-municipal-waste-incinerated-or-used-for-energy-recovery-per-capita-2024"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat landfill and other disposal",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=DSP_L_OTH"
+    },
+    {
+      "title": "Eurostat incineration and energy recovery",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=DSP_I_RCV_E"
+    },
+    {
+      "title": "Eurostat definitions and coverage",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm"
+    }
+  ],
+  "sourceReview": "On 2026-12-16 KST the AllRanks assistant (Codex) compared both operations for all 27 EU members in the full and filtered Eurostat API responses, reviewed the operation definitions and recalculated differences from the published whole-kilogram values. Romania had no observation. The four countries in the table had no flags in either operation.",
+  "table": {
+    "caption": "2024 kilograms per resident at Eurostat’s published precision.",
+    "headers": [
+      "Country",
+      "Landfill and other disposal",
+      "Incineration and energy recovery"
+    ],
+    "rows": [
+      [
+        "Cyprus",
+        "456",
+        "17"
+      ],
+      [
+        "Malta",
+        "448",
+        "13"
+      ],
+      [
+        "Greece",
+        "428",
+        "9"
+      ],
+      [
+        "Portugal",
+        "255",
+        "110"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Where the gap opens",
+      "paragraphs": [
+        "The first three countries were within 28 kg per resident of one another. Portugal, the next highest country, recorded 255 kg. The same four countries show a different order on incineration and energy recovery, where Portugal recorded 110 kg and each of the first three recorded under 20 kg."
+      ]
+    },
+    {
+      "title": "What the disposal category covers",
+      "paragraphs": [
+        "Eurostat groups landfill with other disposal operations under codes D1–D7 and D12. The figures express mass per resident. Comparing shares of municipal waste would require a denominator for each country. Eurostat attributes treatment of exported municipal waste to the country that generated it."
+      ]
+    }
+  ]
+}

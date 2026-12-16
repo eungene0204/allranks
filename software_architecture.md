@@ -942,3 +942,7 @@ The Eurostat SHARES electricity and heating/cooling snapshots store the three-de
 ## 2026-12-15 daily publication data
 
 - Three manual snapshots use Eurostat env_wasmun with KG_HAB and operations GEN, RCY and RCY_C_D. The source ledger records the filtered extracts and definitions. Missing observations are omitted, while reported zeros remain in the ranking.
+
+## 2026-12-16 daily publication data
+
+- Two verified manual snapshots use the existing Eurostat municipal waste schema and source-access ledger with operations DSP_L_OTH and DSP_I_RCV_E. Both use kilograms per resident.

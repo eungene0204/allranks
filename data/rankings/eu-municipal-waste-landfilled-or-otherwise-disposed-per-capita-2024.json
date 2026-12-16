@@ -1,0 +1,156 @@
+{
+  "id": "eu-municipal-waste-landfilled-or-otherwise-disposed-per-capita-2024",
+  "title": "EU Municipal Waste Landfilled or Otherwise Disposed per Person (2024)",
+  "category": "energy",
+  "icon": "♻️",
+  "desc": "Annual kilograms per resident in 26 EU countries reporting for 2024. Romania has no observation. Covers landfill and other disposal operations D1–D7 and D12.",
+  "unit": "kg",
+  "prefix": "",
+  "suffix": " kg",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2024,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Municipal waste by waste management operations (env_wasmun)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=DSP_L_OTH",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/env_wasmun_esms.htm"
+    ],
+    "verified": true,
+    "note": "On 2026-12-16 KST the AllRanks assistant (Codex) checked country names, values, order, units and flags for all 27 EU members against full and filtered Eurostat extracts updated 15 October 2026. Romania has no observation. Eurostat flags: Germany (i), Spain (e), France (b), Sweden (be). Equal values share rank. Covers landfill and other disposal operations D1–D7 and D12."
+  },
+  "updatedAt": "2026-12-16T00:12:23.700963+00:00",
+  "items": [
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 456
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 448
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 428
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 255
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 247
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 244
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 220
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 216
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 213
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 186
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 142
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 116
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 93
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 88
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 75
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 54
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 48
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 26
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 22
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 20
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 15
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 7
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 3
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 3
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 2
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 1
+    }
+  ]
+}
