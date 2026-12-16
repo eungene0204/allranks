@@ -1,0 +1,142 @@
+{
+  "id": "eu-household-gas-prices-2026-h1",
+  "title": "EU Household Natural Gas Prices (First Half of 2026)",
+  "category": "energy",
+  "icon": "🔥",
+  "desc": "Average household retail prices in euros per kWh, including taxes and levies, for the first half of 2026. Covers 23 EU countries with published prices for the 20–199 GJ annual consumption band. Poland’s observation is confidential. Cyprus, Malta and Finland do not report household natural gas prices.",
+  "unit": "EUR/kWh",
+  "prefix": "€",
+  "suffix": "/kWh",
+  "decimals": 4,
+  "order": "desc",
+  "year": 2026,
+  "asOf": "2026-06",
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat (nrg_pc_202)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?lang=en&time=2026-S1&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_price_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-17 KST the AllRanks assistant (Codex) matched all 27 EU members’ labels, values and flags in the full and filtered 2026-S1 Eurostat extracts updated 19 October 2026. Sorted all 23 published observations by euros per kWh including taxes and levies. Equal values share rank. Annual consumption band: 20–199 GJ. Poland’s observation is confidential. Cyprus, Malta and Finland do not report household natural gas prices. Nominal unit prices do not measure annual bills or purchasing power."
+  },
+  "updatedAt": "2026-12-16T15:01:23.333907+00:00",
+  "items": [
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 0.2201
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 0.1622
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 0.1347
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 0.1256
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 0.124
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 0.1211
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 0.1183
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 0.1156
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 0.1137
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 0.0901
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 0.0859
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 0.0859
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 0.0846
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 0.0812
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 0.0796
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 0.0787
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 0.0771
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 0.0654
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 0.0629
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 0.0626
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 0.0594
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 0.0502
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 0.033
+    }
+  ]
+}

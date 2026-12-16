@@ -964,3 +964,8 @@ The site shows the revised 2025 renewable electricity shares and adds 2025 renew
 
 - The catalogue compares landfill and other disposal and combined incineration and energy recovery across 26 reporting EU countries for 2024. Romania has no reported observation in either series.
 - The two columns explain the disposal gap after the top three and what combined incineration and energy recovery figures measure.
+
+## 2026-12-17 household energy price coverage
+
+- Rank first-half 2026 tax-inclusive household electricity and piped gas prices in euros per kWh for Eurostat’s medium consumption bands. Electricity covers 27 EU countries and gas covers 23 with published observations.
+- Publish two December 17 columns covering the Ireland–Hungary electricity price gap and the Portugal–Netherlands gas price comparison after adjusting for purchasing power.

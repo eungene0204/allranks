@@ -948,3 +948,7 @@ The Eurostat SHARES electricity and heating/cooling snapshots store the three-de
 ## 2026-12-16 daily publication data
 
 - Two verified manual snapshots use the existing Eurostat municipal waste schema and source-access ledger with operations DSP_L_OTH and DSP_I_RCV_E. Both use kilograms per resident.
+
+## 2026-12-17 daily publication data
+
+- The existing editorial pipeline publishes the two Eurostat household energy price datasets and the two December 17 columns. The chart prebuild records the Korea-date selection in the daily archive.

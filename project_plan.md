@@ -1111,3 +1111,8 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 
 - Matched 52 national observations and two EU aggregates against the full and filtered Eurostat extracts, including observation flags. Filled both Korea-date editorial slots with verified comparisons.
 - The build selected elderly-population-count for the Daily Chart. Local checks confirmed both rankings, both column pages and their listings, and the chart archive and feed.
+
+## 2026-12-17 daily collection
+
+- Verified 50 published Eurostat electricity and gas observations across two rankings, including coverage, source flags and consumption bands. Prepared both daily columns and retained the home story schedule with the next edition on December 19.
+- Validation and lint passed, and the production build selected World Bank data on the time to obtain an electrical connection. Local HTTP checks confirmed both rankings, both columns and their listings, the active AI home story, and the chart archive and RSS feed.

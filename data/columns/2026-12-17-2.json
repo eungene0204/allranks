@@ -1,0 +1,61 @@
+{
+  "id": "portugal-netherlands-household-gas-purchasing-power-2026-h1",
+  "title": "Portugal Overtakes the Netherlands on Household Gas Prices Adjusted for Purchasing Power",
+  "summary": "Household gas cost €0.1256 per kWh in Portugal and €0.1622 in the Netherlands in the first half of 2026. Once adjusted for national price levels, Portugal moved from fourth to second among reporting EU members and the Netherlands moved from second to third.",
+  "publishedOn": "2026-12-17",
+  "edition": "Eurostat household energy prices, first half of 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-household-gas-prices-2026-h1"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat household gas price dataset, 2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?lang=en&time=2026-S1&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR"
+    },
+    {
+      "title": "Eurostat gas price methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_price_statistics"
+    }
+  ],
+  "sourceReview": "On 2026-12-17 KST the AllRanks assistant (Codex) compared the full and filtered Eurostat extracts updated 19 October 2026, reviewed the consumption band and checked the published rates and ordering. Compared nominal EUR and PPS values and order for reporting EU members. Confirmed the PPS leaders against Eurostat’s methodology article and rounded only the displayed PPS values.",
+  "table": {
+    "caption": "Tax-inclusive prices for medium-consumption households. Purchasing power standards are shown per 100 kWh, rounded to one decimal.",
+    "headers": [
+      "Country",
+      "Euro per kWh",
+      "PPS per 100 kWh"
+    ],
+    "rows": [
+      [
+        "Sweden",
+        "€0.2201",
+        "17.7"
+      ],
+      [
+        "Netherlands",
+        "€0.1622",
+        "13.8"
+      ],
+      [
+        "Portugal",
+        "€0.1256",
+        "15.0"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Sweden leads on both measures",
+      "paragraphs": [
+        "Sweden had the highest price in euros, at €0.2201 per kWh, and the highest purchasing-power-adjusted price, at 17.7 per 100 kWh. Portugal and the Netherlands changed places because the adjustment expresses the same product price relative to each country’s general price level."
+      ]
+    },
+    {
+      "title": "The comparison covers piped gas",
+      "paragraphs": [
+        "Eurostat uses the 20–199 GJ annual consumption band and includes taxes and levies. The rankings cover 23 EU members with published prices. Purchasing power standards adjust for national price levels. A household’s spending and ability to pay also depend on its gas use and income."
+      ]
+    }
+  ]
+}

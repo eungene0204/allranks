@@ -3793,6 +3793,38 @@
       "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?lang=en&time=2024&freq=A&unit=KG_HAB&wst_oper=DSP_I_RCV_E",
       "contentType": "application/json",
       "bytesRead": 4059
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=en&time=2026-S1&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR",
+      "checkedAt": "2026-12-16T15:01:23.333907+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=en&time=2026-S1&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR",
+      "contentType": "application/json",
+      "bytesRead": 5641
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics",
+      "checkedAt": "2026-12-16T15:01:23.333907+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics",
+      "contentType": "text/html",
+      "bytesRead": 166563
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?lang=en&time=2026-S1&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR",
+      "checkedAt": "2026-12-16T15:01:23.333907+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?lang=en&time=2026-S1&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR",
+      "contentType": "application/json",
+      "bytesRead": 5340
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_price_statistics",
+      "checkedAt": "2026-12-16T15:01:23.333907+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_price_statistics",
+      "contentType": "text/html",
+      "bytesRead": 164866
     }
   ]
 }

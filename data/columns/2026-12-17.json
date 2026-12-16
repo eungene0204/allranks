@@ -1,0 +1,66 @@
+{
+  "id": "ireland-hungary-household-electricity-price-gap-2026-h1",
+  "title": "The Same 1,000 kWh Cost €273.20 More at Ireland’s Household Rate Than Hungary’s",
+  "summary": "Ireland had the EU’s highest household electricity unit price in the first half of 2026, at €0.3871 per kWh. Hungary had the lowest, at €0.1139. At those rates, the same 1,000 kWh would cost €273.20 more in Ireland.",
+  "publishedOn": "2026-12-17",
+  "edition": "Eurostat household energy prices, first half of 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-household-electricity-prices-2026-h1"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat household electricity price dataset, 2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=en&time=2026-S1&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR"
+    },
+    {
+      "title": "Eurostat electricity price methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics"
+    }
+  ],
+  "sourceReview": "On 2026-12-17 KST the AllRanks assistant (Codex) compared the full and filtered Eurostat extracts updated 19 October 2026, reviewed the consumption band and checked the published rates and ordering. Checked all 27 member observations and the EU aggregate and calculated the example costs at the source’s four-decimal precision.",
+  "table": {
+    "caption": "First-half 2026 prices including taxes and levies. Example costs apply the published average rate to 1,000 kWh.",
+    "headers": [
+      "Market",
+      "Euro per kWh",
+      "Cost at 1,000 kWh"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "€0.3871",
+        "€387.10"
+      ],
+      [
+        "Germany",
+        "€0.3618",
+        "€361.80"
+      ],
+      [
+        "EU weighted average",
+        "€0.2832",
+        "€283.20"
+      ],
+      [
+        "Hungary",
+        "€0.1139",
+        "€113.90"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The spread is visible even near the top",
+      "paragraphs": [
+        "Germany ranked second at €0.3618 per kWh. Applying that rate to 1,000 kWh gives €361.80, compared with €387.10 in Ireland and €283.20 at the EU weighted average."
+      ]
+    },
+    {
+      "title": "What the example holds constant",
+      "paragraphs": [
+        "Eurostat measures prices for households that consume 2,500–4,999 kWh a year. The calculation applies each national rate to the same slice of consumption. Actual annual spending depends on how much a household uses, and euro prices alone cannot show how much of its income goes toward electricity."
+      ]
+    }
+  ]
+}
