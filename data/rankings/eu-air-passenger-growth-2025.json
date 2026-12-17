@@ -1,0 +1,161 @@
+{
+  "id": "eu-air-passenger-growth-2025",
+  "title": "EU Countries by Air Passenger Growth (2025)",
+  "category": "economy",
+  "icon": "✈️",
+  "desc": "Percentage change in air passengers carried from 2024 to 2025, across all 27 EU members. Includes national and international transport and all schedules. Growth rates depend on the starting level.",
+  "unit": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat (avia_paoc)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&time=2024&time=2025&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_passenger_transport_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-18 KST, the AllRanks assistant (Codex) compared the filtered Eurostat extract with the full 2024 and 2025 extracts, covering all 27 EU members and the EU aggregate. Checked labels, annual period, passenger counts, transport and schedule coverage, observation flags, and the passenger definition. Calculated 100 × (2025 count − 2024 count) / 2024 count and sorted before rounding for display. Passengers carried exclude direct transit and are not a count of distinct travelers."
+  },
+  "updatedAt": "2026-12-17T15:01:24.724247+00:00",
+  "items": [
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 20.80053208562936
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 12.497535739792914
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 12.295981407275162
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 11.944450242348777
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 11.097578045526024
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 10.687212988866646
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 9.605831920657328
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 8.287510278760438
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 7.851822021971344
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 6.729816983976433
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 6.443831282380786
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 6.11038812923757
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 5.981362282208057
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 5.412621132809069
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 4.952112227265676
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 4.945284480062224
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 4.766933675846255
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 4.261734401458212
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 3.85064257003097
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 2.9657212500587624
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 2.820030825150623
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 2.7984394748456385
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 2.7406174700044974
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 2.4643944722678777
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 2.2759529656969355
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 0.004522048297780049
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": -0.024042835967293855
+    }
+  ],
+  "suffix": "%",
+  "prefix": ""
+}

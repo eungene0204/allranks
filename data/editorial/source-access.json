@@ -3825,6 +3825,30 @@
       "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_price_statistics",
       "contentType": "text/html",
       "bytesRead": 164866
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&time=2024&time=2025&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL",
+      "checkedAt": "2026-12-17T15:01:24.724247+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&time=2024&time=2025&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL",
+      "contentType": "application/json",
+      "bytesRead": 4939
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_passenger_transport_statistics",
+      "checkedAt": "2026-12-17T15:01:24.724247+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_passenger_transport_statistics",
+      "contentType": "text/html",
+      "bytesRead": 108985
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261207-1",
+      "checkedAt": "2026-12-17T15:01:24.724247+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261207-1",
+      "contentType": "text/html",
+      "bytesRead": 181278
     }
   ]
 }

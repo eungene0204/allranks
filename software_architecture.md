@@ -952,3 +952,7 @@ The Eurostat SHARES electricity and heating/cooling snapshots store the three-de
 ## 2026-12-17 daily publication data
 
 - The existing editorial pipeline publishes the two Eurostat household energy price datasets and the two December 17 columns. The chart prebuild records the Korea-date selection in the daily archive.
+
+## 2026-12-18 daily collection
+
+The EU air passenger volume and growth rankings share Eurostat's annual country series. Volume uses the 2025 passenger count. Growth uses the 2024 and 2025 counts and retains calculation precision until display. Both December 18 columns use the existing column and feed pipeline.

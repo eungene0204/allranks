@@ -969,3 +969,7 @@ The site shows the revised 2025 renewable electricity shares and adds 2025 renew
 
 - Rank first-half 2026 tax-inclusive household electricity and piped gas prices in euros per kWh for Eurostat’s medium consumption bands. Electricity covers 27 EU countries and gas covers 23 with published observations.
 - Publish two December 17 columns covering the Ireland–Hungary electricity price gap and the Portugal–Netherlands gas price comparison after adjusting for purchasing power.
+
+## 2026-12-18 daily collection
+
+The public air passenger rankings cover all 27 EU members and include domestic and international traffic across all schedules. The volume ranking displays 2025 counts, and the growth ranking displays 2024–2025 percentage changes. Two verified columns explain Spain's traffic lead and the different growth results for Slovakia and Poland.

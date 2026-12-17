@@ -1,0 +1,71 @@
+{
+  "id": "spain-eu-air-passenger-lead-2025",
+  "title": "Spain Led EU Air Passenger Traffic by Nearly 65 Million in 2025",
+  "summary": "Spain recorded 272.1 million air passengers in 2025, 64.9 million more than Germany. It also added the most passengers of any EU member compared with 2024.",
+  "publishedOn": "2026-12-18",
+  "edition": "Eurostat annual air passenger transport, 2025",
+  "verified": true,
+  "rankingIds": [
+    "eu-air-passengers-2025",
+    "eu-air-passenger-growth-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat annual air passenger counts",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&time=2024&time=2025&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL"
+    },
+    {
+      "title": "Eurostat air passenger methodology and tables",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_passenger_transport_statistics"
+    },
+    {
+      "title": "Eurostat December 2026 release",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261207-1"
+    }
+  ],
+  "sourceReview": "On 2026-12-18 KST, the AllRanks assistant (Codex) compared the filtered Eurostat extract with the full 2024 and 2025 extracts, covering all 27 EU members and the EU aggregate. Checked labels, annual period, passenger counts, transport and schedule coverage, observation flags, and the passenger definition. Checked 2025 country ranks, absolute gains and the Spain–Germany gap using integer counts, then rounded to millions for display.",
+  "table": {
+    "caption": "Annual passengers carried and change from 2024, in millions rounded to one decimal.",
+    "headers": [
+      "Country",
+      "2025 passengers",
+      "Change from 2024"
+    ],
+    "rows": [
+      [
+        "Spain",
+        "272.1",
+        "+12.4"
+      ],
+      [
+        "Germany",
+        "207.2",
+        "+7.7"
+      ],
+      [
+        "Italy",
+        "193.3",
+        "+10.9"
+      ],
+      [
+        "France",
+        "172.0",
+        "+4.6"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Spain added 12.4 million passengers",
+      "paragraphs": [
+        "Spain’s lead extended to the change from 2024. Italy added 10.9 million passengers, the second-largest increase in the EU, and ranked third by traffic. Spain also led EU members in passengers carried on both intra-EU and extra-EU routes, according to Eurostat’s breakdown."
+      ]
+    },
+    {
+      "title": "What a country total represents",
+      "paragraphs": [
+        "Passenger counts include arrivals and departures on national and international services. Traffic between two member states can appear in both national totals, so adding the country figures would overstate the EU total. Eurostat publishes an EU aggregate separately."
+      ]
+    }
+  ]
+}

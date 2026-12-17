@@ -1116,3 +1116,8 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 
 - Verified 50 published Eurostat electricity and gas observations across two rankings, including coverage, source flags and consumption bands. Prepared both daily columns and retained the home story schedule with the next edition on December 19.
 - Validation and lint passed, and the production build selected World Bank data on the time to obtain an electrical connection. Local HTTP checks confirmed both rankings, both columns and their listings, the active AI home story, and the chart archive and RSS feed.
+
+## 2026-12-18 daily collection
+
+- Matched 54 member-year observations and two EU aggregates across Eurostat's full and filtered extracts. Completed both Korea-date column slots and reviewed the home story schedule through the December 19 edition.
+- Data validation, lint and production build passed. Local HTTP checks matched all 54 rendered ranking rows and confirmed both columns, the active AI home story and the December 18 Daily Chart on military spending in the archive and RSS feed.

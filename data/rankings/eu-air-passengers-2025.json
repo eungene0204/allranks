@@ -1,0 +1,161 @@
+{
+  "id": "eu-air-passengers-2025",
+  "title": "EU Countries by Air Passengers (2025)",
+  "category": "economy",
+  "icon": "✈️",
+  "desc": "Passengers carried by air in 2025, across all 27 EU members. Includes national and international transport and all schedules. The same international traffic can appear in both countries’ totals.",
+  "unit": "passengers",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat (avia_paoc)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&time=2024&time=2025&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_passenger_transport_statistics"
+    ],
+    "verified": true,
+    "note": "On 2026-12-18 KST, the AllRanks assistant (Codex) compared the filtered Eurostat extract with the full 2024 and 2025 extracts, covering all 27 EU members and the EU aggregate. Checked labels, annual period, passenger counts, transport and schedule coverage, observation flags, and the passenger definition. Sorted by reported 2025 count. Passengers carried exclude direct transit and are not a count of distinct travelers."
+  },
+  "updatedAt": "2026-12-17T15:01:24.724247+00:00",
+  "items": [
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 272121512
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 207239776
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 193278859
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 171964002
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 78417027
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 73000224
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 67165901
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 64174802
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 43333164
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 36351595
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 36151294
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 35732570
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 30510455
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 26174751
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 19755328
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 19181233
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 18695293
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 13729951
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 13459551
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 12014406
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 10070972
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 7128295
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 7098121
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 5300525
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 3472035
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 3236570
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 1591308
+    }
+  ],
+  "prefix": "",
+  "suffix": ""
+}

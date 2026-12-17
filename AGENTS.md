@@ -27,6 +27,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Gotchas
 
+- 2026-12-18 | 실패 원인: 로컬 HTML 검사에서 첫 요약 표를 전체 랭킹으로 읽고 후속 검사에서 접힌 행의 hidden 속성을 허용하지 않음 → 재발 방지: 전체 표의 ranking-data-table과 실제 행 속성을 확인하고 접힌 행을 포함해 표시 순위·이름·값을 대조한다. 두 랭킹의 54개 렌더링 행을 확인함.
+
+- 2026-12-18 | 실패 원인: 새 랭킹 JSON에 필수 표시 필드 `prefix`와 `suffix`의 빈 문자열을 생략함 → 재발 방지: 새 랭킹의 표시 필드를 기존 스키마와 대조하고 빌드 전에 `npm run data:validate`에서 오류 0건을 확인한다. 두 파일을 수정하고 3,498개 랭킹과 컬럼 검사에서 오류 0건을 확인함.
+
 - 2026-12-17 | 실패 원인: 랭킹 순위 표시 컴포넌트 경로를 추정해 검색 오류가 발생함 → 재발 방지: 랭킹 표의 import와 `rg --files src/components`로 실제 컴포넌트 경로를 확인한다. `RankBadge.tsx`에서 `.rk`와 표시 순위를 확인함.
 
 - 2026-11-13 | 실패 원인: 출처 접근 기록의 배열 키를 확인하지 않고 observations로 가정해 추가 스크립트가 실패함 → 재발 방지: JSON 최상위 키를 읽고 기존 sources 스키마로 추가하며 저장 후 URL을 다시 읽어 확인한다. sources로 수정하고 신규 URL 저장을 확인함.

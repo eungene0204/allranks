@@ -1,0 +1,70 @@
+{
+  "id": "slovakia-poland-air-passenger-growth-2025",
+  "title": "Slovakia Led the EU in Air Passenger Growth. Poland Added Nearly 13 Times as Many.",
+  "summary": "Air passenger traffic rose 20.8% in Slovakia in 2025, the fastest growth in the EU. Poland grew 12.5% and added 7.1 million passengers, compared with roughly 557,000 in Slovakia.",
+  "publishedOn": "2026-12-18",
+  "edition": "Eurostat annual air passenger transport, 2025",
+  "verified": true,
+  "rankingIds": [
+    "eu-air-passengers-2025",
+    "eu-air-passenger-growth-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat annual air passenger counts",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc?lang=en&time=2024&time=2025&freq=A&unit=PAS&tra_meas=PAS_CRD&tra_cov=TOTAL&schedule=TOTAL"
+    },
+    {
+      "title": "Eurostat air passenger methodology and tables",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_passenger_transport_statistics"
+    },
+    {
+      "title": "Eurostat December 2026 release",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261207-1"
+    }
+  ],
+  "sourceReview": "On 2026-12-18 KST, the AllRanks assistant (Codex) compared the filtered Eurostat extract with the full 2024 and 2025 extracts, covering all 27 EU members and the EU aggregate. Checked labels, annual period, passenger counts, transport and schedule coverage, observation flags, and the passenger definition. Recomputed country growth and absolute gains from the original counts, checked the first three percentage ranks and compared Poland and Slovakia before rounding.",
+  "table": {
+    "caption": "Annual change in passengers carried. Growth rates are rounded to one decimal.",
+    "headers": [
+      "Country",
+      "2024 passengers",
+      "Passengers added",
+      "Growth"
+    ],
+    "rows": [
+      [
+        "Slovakia",
+        "2,679,268",
+        "557,302",
+        "20.8%"
+      ],
+      [
+        "Poland",
+        "57,045,518",
+        "7,129,284",
+        "12.5%"
+      ],
+      [
+        "Malta",
+        "8,968,239",
+        "1,102,733",
+        "12.3%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The starting point changes the comparison",
+      "paragraphs": [
+        "Poland started with 57.0 million passengers in 2024, compared with 2.7 million in Slovakia. Each additional passenger therefore had a smaller effect on Poland’s growth rate. At the EU level, Eurostat recorded a 4.9% increase."
+      ]
+    },
+    {
+      "title": "The rankings answer different questions",
+      "paragraphs": [
+        "The growth ranking measures how quickly traffic changed relative to its 2024 level. For airport operators and airlines, the change in passenger count measures the volume of additional traffic countrywide. It does not show how that traffic was distributed among airports or across the year."
+      ]
+    }
+  ]
+}
