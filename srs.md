@@ -160,7 +160,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-12 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-19 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -981,3 +981,7 @@ The public air passenger rankings cover all 27 EU members and include domestic a
 - 기존 경로와 공개 상태를 보존하고 15개 sitemap XML, CollectionPage 및 Dataset 가공 주체·측정 단위를 제공한다. 색인율·검색 노출은 운영 배포 이후 Google의 재처리로 측정한다.
 
 - 최신 후보 전수 검증에서 사이트맵 3,838개와 크롤링 가능한 HTML 8,523개가 재시도 포함 HTTP 200, canonical 오류 및 고립 페이지 0인 것을 확인했다. 운영 주소 3,808개를 보존했으며 운영 도메인 반영 후 Google의 색인 재처리 결과를 확인한다.
+
+## 2026-12-19 daily collection
+
+The road safety ranking shows 2024 deaths within 30 days per 100,000 average residents on all roads, with one-decimal ties. The R&D ranking shows 2025 provisional gross domestic R&D expenditure as a percent of GDP, with provisional and estimate limits stated in the source note. Two verified columns explain the rate-versus-count gap in road deaths and the six members above 3% of GDP in R&D.

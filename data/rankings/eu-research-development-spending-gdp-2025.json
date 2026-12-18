@@ -1,0 +1,161 @@
+{
+  "id": "eu-research-development-spending-gdp-2025",
+  "title": "EU Countries by Research and Development Spending (2025, % of GDP)",
+  "category": "economy",
+  "icon": "🔬",
+  "desc": "Gross domestic expenditure on research and development in 2025 as a share of GDP, across all 27 EU members. Covers business, government, higher education and private non-profit sectors. Most 2025 national values are provisional.",
+  "unit": "% of GDP",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Gross domestic expenditure on R&D by sector of performance (rd_e_gerdtot)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=en&sectperf=TOTAL&unit=PC_GDP&time=2024&time=2025",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=R%26D_expenditure"
+    ],
+    "verified": true,
+    "note": "On 2026-12-19 (Korea time), the AllRanks assistant (Codex) compared the filtered Eurostat extract (data updated 2026-12-07) with the full 2024 and 2025 extract for all 27 EU members, checking names, 2025 values, flags and descending order. Total sectors, percentage of GDP. The Eurostat Statistics Explained page’s top five (Sweden 3.52, Austria 3.36, Belgium 3.34, Finland 3.32, Denmark 3.12) and lowest two (Malta 0.46, Romania 0.52) match. All national 2025 values are provisional (flag p); Hungary also differs from the standard definition and Denmark is estimated. Aggregates and non-members are excluded."
+  },
+  "updatedAt": "2026-12-18T15:18:03.961315+00:00",
+  "items": [
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 3.52
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 3.36
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 3.34
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 3.32
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 3.12
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 3.07
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 2.4
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 2.37
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 2.19
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 2.08
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 1.85
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 1.81
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 1.63
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 1.5
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 1.5
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1.37
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 1.37
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 1.31
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 1.18
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 1.1
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 1.05
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 1.04
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 1
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 0.74
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 0.58
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 0.52
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 0.46
+    }
+  ]
+}

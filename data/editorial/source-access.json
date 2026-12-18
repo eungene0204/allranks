@@ -3849,6 +3849,38 @@
       "finalUrl": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261207-1",
       "contentType": "text/html",
       "bytesRead": 181278
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/sdg_11_40_esmsip2.htm",
+      "checkedAt": "2026-12-18T15:17:26.469011+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/sdg_11_40_esmsip2.htm",
+      "contentType": "text/html",
+      "bytesRead": 138272
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=R%26D_expenditure",
+      "checkedAt": "2026-12-18T15:17:26.469011+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=R%26D_expenditure",
+      "contentType": "text/html",
+      "bytesRead": 107551
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?lang=en&freq=A&tra_infr=TOTAL&unit=RT&time=2023&time=2024",
+      "checkedAt": "2026-12-18T15:17:26.469011+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?lang=en&freq=A&tra_infr=TOTAL&unit=RT&time=2023&time=2024",
+      "contentType": "application/json",
+      "bytesRead": 7017
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=en&sectperf=TOTAL&unit=PC_GDP&time=2024&time=2025",
+      "checkedAt": "2026-12-18T15:18:03.961315+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=en&sectperf=TOTAL&unit=PC_GDP&time=2024&time=2025",
+      "contentType": "application/json",
+      "bytesRead": 6395
     }
   ]
 }

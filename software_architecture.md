@@ -168,7 +168,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-12 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-19 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -964,3 +964,7 @@ The EU air passenger volume and growth rankings share Eurostat's annual country 
 - 감사 도구 scripts/seo-audit.py는 실제 HTML 앵커 방향 그래프와 canonical·robots·HTTP·본문 유사도, GSC CSV를 분석하며 scripts/seo-health.mts가 공개 응답을 검사한다. 다운로드 첨부 링크 및 응답에 검색 노출 제어, 선택형 히스토리·movers API를 뷰포트 접근 시 호출, 선택형 서버 연도 조회에 abort 상한, 임시 원출처 장애 API 503 Retry-After를 적용한다. 기존 차트와 데이터 파일에는 변경이 없다.
 
 - 최신 후보 전수 검증에서 사이트맵 3,838개와 크롤링 가능한 HTML 8,523개가 재시도 포함 HTTP 200, canonical 오류 및 고립 페이지 0인 것을 확인했다. 운영 주소 3,808개를 보존했으며 운영 도메인 반영 후 Google의 색인 재처리 결과를 확인한다.
+
+## 2026-12-19 daily collection
+
+Both new rankings use the existing manual Eurostat JSON schema and the Eurostat API snapshot recorded in `data/editorial/source-access.json`. The R&D ranking uses the 2025 provisional year because all 27 members have values; the road ranking uses 2024, the latest year published. No code or schema change.

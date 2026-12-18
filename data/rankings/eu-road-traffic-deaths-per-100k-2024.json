@@ -1,0 +1,161 @@
+{
+  "id": "eu-road-traffic-deaths-per-100k-2024",
+  "title": "EU Countries by Road Traffic Deaths per 100,000 People (2024)",
+  "category": "society",
+  "icon": "🚗",
+  "desc": "Road traffic fatalities in 2024 per 100,000 inhabitants across all 27 EU members. Deaths are counted up to 30 days after a crash, including drivers, passengers, cyclists and pedestrians.",
+  "unit": "deaths per 100,000",
+  "prefix": "",
+  "suffix": " per 100k",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2024,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Road traffic deaths, by type of roads (sdg_11_40)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?lang=en&freq=A&tra_infr=TOTAL&unit=RT&time=2023&time=2024",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/sdg_11_40_esmsip2.htm"
+    ],
+    "verified": true,
+    "note": "On 2026-12-19 (Korea time), the AllRanks assistant (Codex) compared the filtered Eurostat extract (data updated 2026-11-26) with the full 2023 and 2024 extract for all 27 EU members, checking names, 2024 values, flags and descending order. Total roads, rate per 100,000 inhabitants (average population), deaths within 30 days. Rate values are published to one decimal, so equal values tie. Romania is an estimate (flag e) and France is provisional (flag p). Aggregates and non-members are excluded."
+  },
+  "updatedAt": "2026-12-18T15:17:26.469011+00:00",
+  "items": [
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 7.8
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 7.4
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 6.4
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 6.2
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 6.0
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 5.5
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 5.2
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 5.2
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 5.1
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 5.0
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 4.8
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 4.6
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 4.5
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 4.3
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 4.2
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 4.0
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 3.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 3.7
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 3.3
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 3.2
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 3.2
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 3.2
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 3.1
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 2.7
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 2.4
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 2.1
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 2.0
+    }
+  ]
+}

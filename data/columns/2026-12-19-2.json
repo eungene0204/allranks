@@ -1,0 +1,97 @@
+{
+  "id": "eu-research-spending-3-percent-six-members-2025",
+  "title": "Six EU Members Spent More Than 3% of GDP on R&D in 2025. The EU as a Whole Stayed at 2.23%.",
+  "summary": "Sweden led the EU at 3.52% of GDP, followed by Austria, Belgium, Finland, Denmark and Germany, all above 3%. Ireland fell from 1.59% to 1.18% and Malta recorded the lowest ratio at 0.46%.",
+  "publishedOn": "2026-12-19",
+  "edition": "Eurostat gross domestic expenditure on R&D, 2025 provisional",
+  "verified": true,
+  "rankingIds": [
+    "eu-research-development-spending-gdp-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat R&D expenditure by sector of performance (rd_e_gerdtot)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=en&sectperf=TOTAL&unit=PC_GDP&time=2024&time=2025"
+    },
+    {
+      "title": "Eurostat Statistics Explained: R&D expenditure",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=R%26D_expenditure"
+    }
+  ],
+  "sourceReview": "On 2026-12-19 KST, the AllRanks assistant (Codex) compared the filtered Eurostat extract with the full 2024 and 2025 extract for all 27 EU members and the EU aggregate, covering total sectors and percentage of GDP. Checked labels, flags and the order of countries. Confirmed the top five and the lowest three values against Eurostat’s Statistics Explained text. Recomputed 2024–2025 changes in percentage points, the Sweden–Malta ratio (3.52 / 0.46 = 7.7) and the gap between the EU value and 3% (0.77 points) from the published values.",
+  "table": {
+    "caption": "R&D spending as a share of GDP, in percent. Change is in percentage points from 2024; all 2025 national values are provisional.",
+    "headers": [
+      "Country",
+      "2025",
+      "2024",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Sweden",
+        "3.52",
+        "3.53",
+        "−0.01"
+      ],
+      [
+        "Austria",
+        "3.36",
+        "3.30",
+        "+0.06"
+      ],
+      [
+        "Germany",
+        "3.07",
+        "3.12",
+        "−0.05"
+      ],
+      [
+        "Slovenia",
+        "2.37",
+        "2.13",
+        "+0.24"
+      ],
+      [
+        "Ireland",
+        "1.18",
+        "1.59",
+        "−0.41"
+      ],
+      [
+        "Malta",
+        "0.46",
+        "0.61",
+        "−0.15"
+      ],
+      [
+        "EU",
+        "2.23",
+        "2.25",
+        "−0.02"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Six members clear 3%, but the EU does not",
+      "paragraphs": [
+        "Sweden spent 3.52% of GDP on research and development in 2025, followed by Austria at 3.36%, Belgium at 3.34%, Finland at 3.32%, Denmark at 3.12% and Germany at 3.07%. Malta’s 0.46% was the lowest, so Sweden’s ratio is 7.7 times Malta’s.",
+        "The Council of the European Union has set a target of 3% R&D spending at EU level. Eurostat’s 2025 EU figure is 2.23% (estimated), 0.77 points below that mark and 0.02 below 2.25% in 2024."
+      ]
+    },
+    {
+      "title": "Slovenia up, Ireland down",
+      "paragraphs": [
+        "Slovenia recorded the largest rise from 2024, 0.24 points, to 2.37%. Ireland recorded the largest fall, 0.41 points, from 1.59% to 1.18%. Malta fell 0.15 points to 0.46%.",
+        "The ratio compares R&D spending with GDP, so it can fall when GDP grows faster than spending as well as when spending declines. The source data in this comparison do not separate those two effects."
+      ]
+    },
+    {
+      "title": "Reading provisional figures",
+      "paragraphs": [
+        "Every 2025 national value carries Eurostat’s provisional flag, and the Danish value is also marked as estimated. Hungary’s value differs from the standard definition. Provisional values can be revised, so small differences such as Sweden’s 0.01-point decline should not be read as a trend, and the ranking is a snapshot rather than a final series."
+      ]
+    }
+  ]
+}

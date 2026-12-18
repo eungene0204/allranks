@@ -1,0 +1,98 @@
+{
+  "id": "romania-sweden-eu-road-death-rate-2024",
+  "title": "Romania’s Road Death Rate Was Nearly Four Times Sweden’s. Spain Still Recorded More Deaths.",
+  "summary": "Romania recorded 7.8 road deaths per 100,000 people in 2024, the highest in the EU, against 2.0 in Sweden. Spain had 1,785 deaths to Romania’s 1,478, but a rate of 3.7.",
+  "publishedOn": "2026-12-19",
+  "edition": "Eurostat road traffic deaths, 2024",
+  "verified": true,
+  "rankingIds": [
+    "eu-road-traffic-deaths-per-100k-2024"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat road traffic deaths by type of road (sdg_11_40), rates",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?lang=en&freq=A&tra_infr=TOTAL&unit=RT&time=2023&time=2024"
+    },
+    {
+      "title": "Eurostat road traffic deaths by type of road (sdg_11_40), counts",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?lang=en&freq=A&tra_infr=TOTAL&unit=NR&time=2023&time=2024"
+    },
+    {
+      "title": "Eurostat metadata for sdg_11_40",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/sdg_11_40_esmsip2.htm"
+    }
+  ],
+  "sourceReview": "On 2026-12-19 KST, the AllRanks assistant (Codex) compared the filtered Eurostat rate and count extracts with the full 2023 and 2024 extract for all 27 EU members and the EU aggregate. Checked labels, total roads, the 30-day death definition, the per-100,000 average-population denominator, observation flags and the one-decimal precision of rates. Recomputed the Romania–Sweden gap (7.8 − 2.0 = 5.8 per 100,000; ratio 3.9) and the 2023–2024 EU change (20,386 to 19,933 deaths) from the published values.",
+  "table": {
+    "caption": "Road traffic deaths in 2024 on all roads. Rates are deaths per 100,000 people, rounded by Eurostat to one decimal.",
+    "headers": [
+      "Country",
+      "Deaths",
+      "Rate per 100,000"
+    ],
+    "rows": [
+      [
+        "Romania",
+        "1,478",
+        "7.8"
+      ],
+      [
+        "Bulgaria",
+        "478",
+        "7.4"
+      ],
+      [
+        "Greece",
+        "664",
+        "6.4"
+      ],
+      [
+        "France",
+        "3,181",
+        "4.6"
+      ],
+      [
+        "Spain",
+        "1,785",
+        "3.7"
+      ],
+      [
+        "Germany",
+        "2,770",
+        "3.3"
+      ],
+      [
+        "Sweden",
+        "213",
+        "2.0"
+      ],
+      [
+        "EU total",
+        "19,933",
+        "4.4"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The rate and the count tell different stories",
+      "paragraphs": [
+        "Romania’s 7.8 deaths per 100,000 people is the highest rate among the 27 EU members, ahead of Bulgaria at 7.4 and Greece at 6.4. Sweden has the lowest at 2.0, so Romania’s rate is 3.9 times Sweden’s, a gap of 5.8 deaths per 100,000.",
+        "Raw counts rank countries differently. France recorded 3,181 deaths and Italy 3,030, the two highest totals, while Spain’s 1,785 exceeded Romania’s 1,478. Spain’s rate was 3.7, less than half of Romania’s, because its population is larger. The rate ranking is the better comparison of risk to an average resident."
+      ]
+    },
+    {
+      "title": "A small improvement for the EU as a whole",
+      "paragraphs": [
+        "Eurostat reports 19,933 deaths for the EU in 2024, down from 20,386 in 2023. The EU rate was 4.4 per 100,000, compared with 4.5 a year earlier, and both EU values are flagged as estimated or provisional. Romania moved from 8.1 to 7.8 and Bulgaria from 8.1 to 7.4.",
+        "Smaller countries can move sharply from year to year. Luxembourg’s rate fell from 3.9 to 2.7 with only 18 deaths in 2024, so a few crashes change its position."
+      ]
+    },
+    {
+      "title": "What the measure includes",
+      "paragraphs": [
+        "Eurostat counts people who die within 30 days of a road crash, including drivers, passengers, cyclists and pedestrians, and applies correction factors where a country uses a different definition. The denominator is average population during the year, not distance driven or the number of vehicles, so the rate does not adjust for how much people travel. Romania’s value is flagged as an estimate, and France’s is provisional."
+      ]
+    }
+  ]
+}
