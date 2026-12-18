@@ -1,3 +1,5 @@
+2026-12-19: 국가·카테고리·주제별 랭킹 목록에서 페이지 번호 또는 이전·다음 버튼을 누르면 현재 스크롤 위치에서 해당 페이지의 랭킹과 선택 상태가 갱신된다.
+
 2026-12-12: 컬럼 본문 포스터(FR-188): 홈 카드의 포스터가 컬럼 본문에도 나온다. 포스터 부제의 빈 괄호를 고쳤다.
 
 2026-12-12: 인사이트 공개 순서(FR-187): 랭킹 페이지가 가장 흥미로운 발견부터 보인다. 정의 설명은 방법론으로, 중앙값 비교는 추가 분석으로 옮겼다.
@@ -985,3 +987,5 @@ The public air passenger rankings cover all 27 EU members and include domestic a
 ## 2026-12-19 daily collection
 
 The road safety ranking shows 2024 deaths within 30 days per 100,000 average residents on all roads, with one-decimal ties. The R&D ranking shows 2025 provisional gross domestic R&D expenditure as a percent of GDP, with provisional and estimate limits stated in the source note. Two verified columns explain the rate-versus-count gap in road deaths and the six members above 3% of GDP in R&D.
+
+- 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.

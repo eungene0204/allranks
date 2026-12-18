@@ -1,3 +1,5 @@
+2026-12-19: 국가·카테고리·주제 디렉터리의 공용 `CollectionPagination`은 Next.js `Link`에 `scroll={false}`를 지정해 페이지 번호 및 이전·다음 링크 이동 시 현재 스크롤 위치를 유지한다. URL 쿼리와 서버 렌더링은 기존 페이지네이션을 사용한다.
+
 2026-12-16: `home-scroll-story.ts`는 `data/home-scroll-stories.json`에 지정된 편집판을 한국 날짜 기준 3일간 게시한다. 기존 공개 랭킹으로 이야기의 순위·값을 계산한다. 홈은 시간 단위 ISR을 사용하고, 이야기의 실제 랭킹을 대비 차트와 퀴즈 후보에서 제외한다.
 
 2026-12-12: 컬럼 본문 포스터(FR-188). 새 모듈 `src/lib/column-poster.ts`(`columnPoster(column)` → `{ranking, src, alt}`)를 홈과 `columns/[id]/page.tsx`가 함께 쓴다. `poster-spec.ts` `derivedSpec`이 괄호 안 날짜를 괄호째 지운다.
@@ -968,3 +970,5 @@ The EU air passenger volume and growth rankings share Eurostat's annual country 
 ## 2026-12-19 daily collection
 
 Both new rankings use the existing manual Eurostat JSON schema and the Eurostat API snapshot recorded in `data/editorial/source-access.json`. The R&D ranking uses the 2025 provisional year because all 27 members have values; the road ranking uses 2024, the latest year published. No code or schema change.
+
+- 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.
