@@ -973,3 +973,11 @@ The site shows the revised 2025 renewable electricity shares and adds 2025 renew
 ## 2026-12-18 daily collection
 
 The public air passenger rankings cover all 27 EU members and include domestic and international traffic across all schedules. The volume ranking displays 2025 counts, and the growth ranking displays 2024–2025 percentage changes. Two verified columns explain Spain's traffic lead and the different growth results for Slovakia and Poland.
+
+## 2026-12-18 Google 검색 색인 확대 및 기술적 SEO 개선
+
+- 전체 랭킹 디렉터리 및 국가 디렉터리, 실제 관련 데이터가 충분한 주제별 목록, 카테고리·국가·주제의 번호형 페이지네이션을 제공한다. 초기 HTML에서 접근 가능한 관련 랭킹과 테마·컬럼·국가 링크를 제공하고 추천 후보가 부족하면 낮은 관련성을 가진 링크로 채우지 않는다.
+- 랭킹의 핵심 답변을 상단으로 이동하고 의미 없는 단일 지역 top-10 서술 및 부적절한 수치 비율을 억제한다. 확인된 고유 지표 쌍(인도 전체/여성 문해율, 세전/세후 은행 ROA)에 동일 기간·단위·관측 키 기반 대응 비교와 출처 한계를 제공한다.
+- 기존 경로와 공개 상태를 보존하고 15개 sitemap XML, CollectionPage 및 Dataset 가공 주체·측정 단위를 제공한다. 색인율·검색 노출은 운영 배포 이후 Google의 재처리로 측정한다.
+
+- 최신 후보 전수 검증에서 사이트맵 3,838개와 크롤링 가능한 HTML 8,523개가 재시도 포함 HTTP 200, canonical 오류 및 고립 페이지 0인 것을 확인했다. 운영 주소 3,808개를 보존했으며 운영 도메인 반영 후 Google의 색인 재처리 결과를 확인한다.

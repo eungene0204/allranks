@@ -20,6 +20,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     ...(studio ? { headline: q.get("headline")?.slice(0, 160), subtitle: q.get("sub")?.slice(0, 160), rows: rows >= 1 && rows <= 20 ? rows : undefined } : {}),
   }, {
     "Cache-Control": studio && q.has("headline") ? "private, no-store" : "public, max-age=3600, s-maxage=86400",
-    ...(q.get("download") === "1" ? { "Content-Disposition": `attachment; filename="allranks-${r.id}-${format}.png"` } : {}),
+    ...(q.get("download") === "1" ? { "X-Robots-Tag": "noindex", "Content-Disposition": `attachment; filename="allranks-${r.id}-${format}.png"` } : {}),
   });
 }

@@ -10,5 +10,5 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     id: other.id, title: other.title, sourceName: other.source.name, sourceUrl: other.source.url,
     rho, count, leftTotal, rightTotal, relation, note: confounderNote(rho, confounder), position: i + 4, score, criteria,
   }));
-  return Response.json(comparisons, { headers: { "Cache-Control": "no-store" } });
+  return Response.json(comparisons, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
 }

@@ -1955,3 +1955,17 @@ a.pd-card:hover { border-color: var(--accent); }
 .story-arrival-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin: 8px 0 0; font-size: var(--fs-sm); font-weight: 700; }
 /* Dark mode inverts the featured panel to light: accent text there uses the AA-contrast accent. */
 :root[data-theme="dark"] .fp-row.hit .fp-rank, :root[data-theme="dark"] .share-bar-key.lead b { color: var(--accent-solid); }
+
+/* Lightweight, crawlable browsing alongside the visual ranking cards. */
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+.directory-group { border-top: 1px solid currentColor; padding-block: 1rem; }
+.directory-group h2 { font-size: 1.2rem; margin: 0 0 .6rem; }
+.directory-group ul, .directory-list { list-style: none; padding: 0; }
+.directory-group li, .directory-list li { padding: .45rem 0; }
+.directory-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+.directory-list li .muted { font-size: .85rem; }
+.directory-topic-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block: 1rem; }
+.numbered-pagination { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .4rem; }
+.numbered-pagination a, .numbered-pagination .pagination-current { padding: .3rem .55rem; min-width: 2rem; text-align: center; }
+.numbered-pagination .pagination-current { font-weight: 700; border: 1px solid currentColor; border-radius: var(--radius-sm); }
+.ranking-direct-answer { margin-block: .8rem 1rem; line-height: 1.55; }

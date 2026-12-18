@@ -115,10 +115,19 @@ for (const bot of ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "ChatGP
 const dataset = structured(ranking, "Dataset");
 assert.equal(dataset.license, "https://creativecommons.org/licenses/by/4.0/");
 assert.equal(dataset.citation, source.source.url);
+assert.equal(dataset.creator["@id"], structured(home, "Organization")["@id"]);
+assert(dataset.description.length >= 50);
+assert.equal(dataset.variableMeasured.unitText, source.unit);
 assert.equal(dataset.mainEntityOfPage["@id"], structured(ranking, "WebPage")["@id"]);
 assert.equal(dataset.dateModified, undefined, "Fetch time is not a publication modification");
 structured(ranking, "BreadcrumbList");
 assert.match(ranking, /<nav class="crumbs" aria-label="Breadcrumb"/);
+assert.match(ranking, /<a[^>]*\/card\?[^>]*rel="nofollow"[^>]*download=/);
+const downloaded = await fetch(`${base}/ranking/${source.id}/card?format=wide&download=1`, {signal:AbortSignal.timeout(60000)});
+assert.equal(downloaded.status,200);
+assert.equal(downloaded.headers.get("x-robots-tag"),"noindex");
+assert.match(downloaded.headers.get("content-disposition") ?? "", /^attachment/);
+await downloaded.body?.cancel();
 assert(ranking.includes(`<time dateTime="${source.updatedAt}"`));
 assert(/<circle[^>]*><title>[^<]+: paired-sample positions [^<]+<\/title><\/circle>/.test(ranking), "Scatter plot points have a text title in initial HTML");
 assert.equal(structured(ranking, "Article").author["@id"], structured(home, "Organization")["@id"]);
@@ -142,7 +151,11 @@ for (const path of ["/country/IN", "/country/IN?page=2", "/category/economy", "/
 }
 for (const path of ["/about", "/methodology", "/privacy", "/latest", "/popular", "/editorial-policy", "/guides", "/columns"]) canonical(await get(path), path);
 structured(await get("/about"), "AboutPage");
-const sitemap = await get("/sitemap.xml");
+const sitemapIndex = await get("/sitemap.xml");
+assert(sitemapIndex.includes("<sitemapindex"));
+const childPaths = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+assert(new Set(childPaths).size === childPaths.length && childPaths.length > 1);
+const sitemap = (await Promise.all(childPaths.map(path => get(path)))).join("\n");
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const sitemapPaths = new Set(locations.map((url) => {
   assert.equal(new URL(url).origin, canonicalBase);
@@ -160,7 +173,7 @@ const llmsPaths = [...llms.matchAll(/^- \[.*\]\(([^)]+)\): /gm)].map(([, href]) 
 assert.equal(llmsPaths.length, new Set(llmsPaths).size, "Unique llms.txt URLs");
 assert(llmsPaths.some((path) => path.startsWith("/ranking/")), "llms.txt features rankings (each checked against the sitemap above)");
 assert(llmsPaths.includes("/ranking/population") && llmsPaths.includes("/ranking/ae-airports-by-elevation"));
-for (const path of ["/", "/latest", "/columns", "/guides"]) assert(sitemapPaths.has(path));
+for (const path of ["/", "/latest", "/columns", "/guides", "/directory", "/directory/countries"]) assert(sitemapPaths.has(path));
 assert(!sitemapPaths.has("/search") && ![...sitemapPaths].some((path) => path.startsWith("/api/")));
 for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
   assert(Number.isFinite(Date.parse(date)) && Date.parse(date) <= Date.now() + 86_400_000, `Sitemap lastmod: ${date}`);
@@ -206,10 +219,10 @@ function discover(html: string) {
     if (url.origin !== canonicalBase) continue;
     if (!/^\/(ranking|country|category|guides|columns)(\/[^/]+)?$/.test(url.pathname) && !sitemapPaths.has(url.pathname)) continue;
     if (url.pathname.startsWith("/ranking/")) assert(sitemapPaths.has(url.pathname), `Broken or unlisted ranking link: ${href}`);
-    const path = url.pathname.startsWith("/category/") ? url.pathname + url.search : url.pathname;
+    const path = /^(?:\/category\/|\/directory\/)/.test(url.pathname) && /^\?page=[1-9]\d*$/.test(url.search) ? url.pathname + url.search : url.pathname;
     if (discovered.has(path)) continue;
     discovered.add(path);
-    if (/^\/(category|country)\//.test(path) || ["/columns", "/guides", "/latest", "/popular"].includes(path)) pending.push(path);
+    if (/^\/(category|country|directory)\//.test(path) || ["/directory", "/columns", "/guides", "/latest", "/popular"].includes(path)) pending.push(path);
   }
 }
 discover(home);

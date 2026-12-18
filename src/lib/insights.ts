@@ -82,7 +82,7 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
   }
 
   // 2. How far ahead.
-  if (tiedTop.length === 1 && !/rank|score|index|rating|performer|celsius|fahrenheit/i.test(`${r.unit} ${r.title}`) && a.value > 0 && b.value > 0) {
+  if (tiedTop.length === 1 && sem.relativeComparison && !/rank|score|index|rating|performer|celsius|fahrenheit/i.test(`${r.unit} ${r.title}`) && a.value > 0 && b.value > 0) {
     const ratio = asc ? b.value / a.value : a.value / b.value;
     const [hi, lo] = asc ? [b, a] : [a, b];
     if (ratio >= 1.5) out.push(countable
@@ -109,7 +109,11 @@ export function rankingInsights(r: Ranking, countryOf: CountryLookup): string[] 
     }
     const parts = [...regions].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0])).map(([name, n]) => `${n} from ${regionName(name)}`);
     if (parts.length >= 2) out.push(`By region, the top 10 is made up of ${list(parts)}.`);
-    else if (parts.length === 1) out.push(`All of the top 10 are in ${regionName([...regions.keys()][0])}.`);
+    else if (parts.length === 1) {
+      const region = [...regions.keys()][0];
+      const fullCoverage = e.filter(x => countryOf(x.country)?.region === region).length / e.length;
+      if (fullCoverage <= .5 && regions.get(region) === 10) out.push(`All of the top 10 are in ${regionName(region)}, which accounts for ${Math.round(fullCoverage * 100)}% of the listed entries.`);
+    }
   }
 
   // 5. For lists of things (companies, cities…), which countries hold most entries.
@@ -176,5 +180,10 @@ export function rankingSnippet(r: Ranking): string {
 
 /** Use the full metric and geographic scope, with redundant unit notation shortened. */
 export function rankingSearchTitle(r: Ranking): string {
-  return r.title.replace(/,?\s*rank \(1=highest performer\)/i, " ranking");
+  const preferred: Record<string,string> = {
+    "ai-compute-capacity": "AI Computing Power by Country",
+    "generative-ai-users": "Generative AI Adoption by Country",
+    "big-mac": "Big Mac Prices by Country",
+  };
+  return (preferred[r.id] ?? r.title).replace(/,?\s*rank \(1=highest performer\)/i, " ranking");
 }

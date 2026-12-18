@@ -17,3 +17,5 @@ try { previous = readFileSync(output, "utf8"); } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
 }
 if (previous !== content) writeFileSync(output, content);
+
+import "./recommendation-index.mts";

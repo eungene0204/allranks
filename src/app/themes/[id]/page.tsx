@@ -1,3 +1,4 @@
+import { publishedColumns, columnPath } from "@/lib/columns";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -102,6 +103,7 @@ export default async function ThemePage({ params }: Props) {
       <h2 id="theme-guides-title">Before you compare</h2>
       <ul>{guides.map((g) => <li key={g.id}><Link href={`/guides/${g.id}`}>{g.title}</Link> — {g.question}</li>)}</ul>
     </section>}
+    {(() => { const columns = publishedColumns().filter(c=>c.rankingIds.some(id=>theme.rankingIds.includes(id))); return columns.length > 0 && <section className="theme-guides"><h2>Related columns</h2><ul>{columns.map(c=><li key={c.id}><Link href={columnPath(c.id)} prefetch={false}>{c.title}</Link></li>)}</ul></section>; })()}
     <ShareFollow path={path} title={theme.title} />
     <p className="source"><Link href="/themes">All themes →</Link></p>
   </>;

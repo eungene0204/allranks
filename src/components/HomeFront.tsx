@@ -110,7 +110,7 @@ export function FrontFeature({ chart }: { chart: PublishedChart }) {
         <p className="front-dek">{chart.ranking.title} · {chart.ranking.source.name}</p>
       </Link>
       <p className="front-downloads">Download the chart: {(["square", "portrait", "story", "wide"] as const).map((f, i) => (
-        <span key={f}>{i > 0 && " · "}<a href={`${chart.card(f)}&download=1`} download>{f}</a></span>
+        <span key={f}>{i > 0 && " · "}<a href={`${chart.card(f)}&download=1`} rel="nofollow" download>{f}</a></span>
       ))}</p>
     </article>
   );

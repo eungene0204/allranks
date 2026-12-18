@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useNearViewport } from "./useNearViewport";
 import { formatValue, type NumberFormat } from "@/lib/format";
 import type { Mover, RankingMovers as MoversResponse } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
@@ -35,11 +36,13 @@ type Span = (typeof SPANS)[number];
  * section renders nothing (an empty section with an apology tells the reader nothing).
  */
 export default function RankingMovers({ id, format, order, direction }: Props) {
+  const {ref, ready} = useNearViewport();
   const labels = moverLabels({ order, direction });
   const [results, setResults] = useState<Partial<Record<Span, MoversResponse | null>>>({});
   const [chosen, setChosen] = useState<Span | null>(null);
 
   useEffect(() => {
+    if (!ready) return;
     const controller = new AbortController();
     setResults({});
     setChosen(null);
@@ -50,7 +53,7 @@ export default function RankingMovers({ id, format, order, direction }: Props) {
         .then((json) => { if (!controller.signal.aborted) setResults((prev) => ({ ...prev, [s]: json })); });
     }
     return () => controller.abort();
-  }, [id]);
+  }, [id, ready]);
 
   const available = SPANS.filter((s) => results[s]);
   const settled = SPANS.every((s) => s in results);
@@ -60,7 +63,7 @@ export default function RankingMovers({ id, format, order, direction }: Props) {
   const data = span ? results[span]! : null;
   const label = (m: MoversResponse) => `vs ${m.to - m.from} year${m.to - m.from > 1 ? "s" : ""} earlier (${m.from})`;
 
-  return <section className="ranking-movers" aria-labelledby="movers-title">
+  return <section ref={ref} className="ranking-movers" aria-labelledby="movers-title">
     <div className="ranking-history-heading">
       <div><h2 id="movers-title">Who moved up and down</h2>
         <p>Biggest changes in position, from the source’s own annual series.</p>
@@ -69,7 +72,7 @@ export default function RankingMovers({ id, format, order, direction }: Props) {
         {available.map((s) => <button key={s} type="button" aria-pressed={span === s} onClick={() => setChosen(s)}>{label(results[s]!)}</button>)}
       </div>}
     </div>
-    {!data && <p className="ranking-history-status" role="status">Loading annual data…</p>}
+    {!data && <p className="ranking-history-status" role="status">{ready ? "Loading annual data…" : "Annual data loads when this chart is in view."}</p>}
     {data && <div className="movers-body">
       <div className="movers-grid">
         {/* The improving column comes first when the direction is known; otherwise up, then down. */}

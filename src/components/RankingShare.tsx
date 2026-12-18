@@ -113,8 +113,8 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
       {citation && <button type="button" title="Dataset citation with today’s access date" onClick={() => copy(`${citation} (accessed ${new Date().toISOString().slice(0, 10)})`, "Citation copied.")}>Cite</button>}
       <button type="button" aria-expanded={open} aria-controls="embed-code" onClick={() => setOpen((v) => !v)}>&lt;/&gt; Embed</button>
       <span className="ranking-share-label">Download image:</span>
-      {FORMATS.map((f) => <a key={f.id} href={`${path}/card?format=${f.id}&download=1`} download={`allranks-${id}-${f.id}.png`} title={f.hint}>{f.label}</a>)}
-      {poster && <a href={`${poster}&download=1`} download={`allranks-${id}-poster.png`} title="Infographic poster · 1080×1350 (4:5) · Instagram, X, Threads">Poster</a>}
+      {FORMATS.map((f) => <a key={f.id} href={`${path}/card?format=${f.id}&download=1`} rel="nofollow" download={`allranks-${id}-${f.id}.png`} title={f.hint}>{f.label}</a>)}
+      {poster && <a href={`${poster}&download=1`} rel="nofollow" download={`allranks-${id}-poster.png`} title="Infographic poster · 1080×1350 (4:5) · Instagram, X, Threads">Poster</a>}
       <span className="muted" role="status">{status}</span>
     </div>
     {/* The designed poster carries the conclusion as its own headline; it loads only when asked for. */}
@@ -127,8 +127,8 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
       </a>
       <figcaption className="ranking-share-row">
         <button type="button" onClick={postOnX}>Post on X</button>
-        <a href={`${widePoster}&download=1`} download={`allranks-${id}-infographic.png`} title="1200×720">Download landscape</a>
-        <a href={`${poster}&download=1`} download={`allranks-${id}-poster.png`} title="1080×1350 (4:5)">Download portrait</a>
+        <a href={`${widePoster}&download=1`} rel="nofollow" download={`allranks-${id}-infographic.png`} title="1200×720">Download landscape</a>
+        <a href={`${poster}&download=1`} rel="nofollow" download={`allranks-${id}-poster.png`} title="1080×1350 (4:5)">Download portrait</a>
       </figcaption>
     </figure>}
     {fallback && <textarea className="ranking-share-fallback" aria-label="Text to copy" readOnly rows={6} value={fallback} onFocus={(e) => e.currentTarget.select()} />}

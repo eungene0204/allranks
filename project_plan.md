@@ -1121,3 +1121,11 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 
 - Matched 54 member-year observations and two EU aggregates across Eurostat's full and filtered extracts. Completed both Korea-date column slots and reviewed the home story schedule through the December 19 edition.
 - Data validation, lint and production build passed. Local HTTP checks matched all 54 rendered ranking rows and confirmed both columns, the active AI home story and the December 18 Daily Chart on military spending in the archive and RSS feed.
+
+## 2026-12-18 Google 검색 색인 확대 및 기술적 SEO 개선
+
+- 기존 로컬 3,782개 사이트맵, 3,839개 공개/분류 페이지 감사 완료. 중간 후보 3,812개 사이트맵과 3,877개 페이지에서 평균 깊이 2.080→1.995, 최대 깊이 11→3, 링크 3개 미만 316→37, 깊이 4 초과 64→0, orphan 및 broken links 0을 확인했다.
+- 운영 사이트맵 3,808개와 최신 origin/main 251238e의 랭킹 3,498개를 대조하여 기존 사용자 작업 트리를 건드리지 않고 격리 작업 트리에 변경을 적용했다. 최신 후보 사이트맵 3,838개(운영 3,808개 보존, 신규 디렉터리 30개, 중복 0), HTTP 회귀 454건, 단위 테스트 4개, 빌드·타입 및 375/1440px JS 유무 브라우저 검증을 완료했다. 네 교차 분석 페이지의 내부 링크 집합과 표 행 수는 그대로이며 신규 분석 두 페이지의 lastmod만 갱신했다. 운영 도메인 반영 후 검색엔진 측 검증 결과를 확인한다.
+- 자세한 보고서와 그래프 CSV/JSON은 로컬 상세 감사 보고서에 기록한다. 공개 기술 요약은 reports/seo-audit-2026-12-18/README.md를 참조한다.
+
+- 최종 전수 검사 8,523개 HTML URL(국가 페이지네이션 4,620 포함). 한 로컬 타임아웃을 두 빌드에서 HTTP 200·표 81행으로 재확인하고 12개 경로를 재조회해 그래프를 재계산했다. 전체 8,523개 HTTP 200, 사이트맵 3,838개 색인 가능·canonical 정상, broken/redirect 콘텐츠 링크 및 orphan 0, 최대 깊이 3, 전체 수신 링크 중앙값 65.5, 링크 3개 미만 5개. 동일 범위의 기존 3,782개 페이지에서 평균 깊이 2.080→1.996, 수신 링크 중앙값 6→13, 수신 링크 3개 미만 316→239.

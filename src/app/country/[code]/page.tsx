@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { collectionPage, collectionPath, collectionRedirect, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { directoryCountries } from "@/lib/directory";
+import { collectionPage, collectionPath, collectionRedirect, pageMetadata, pageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import CountryRegional from "@/components/CountryRegional";
@@ -30,7 +32,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const description = page > 1
     ? `Explore page ${page} of ${pages} of ${name}’s world ranking listings, with sources and reference years.`
     : `See where ${name} places across ${detail.world.length} world rankings, with sources and reference years.${regional}`;
-  return pageMetadata(`${name} rankings${page > 1 ? ` — Page ${page}` : ""}`, description, collectionPath(`/country/${code}`, page), image);
+  return pageMetadata(`${name} world rankings${page > 1 ? ` — Page ${page}` : ""}`, description, collectionPath(`/country/${code}`, page), image);
 }
 
 export default async function CountryPage({ params, searchParams }: Props) {
@@ -49,6 +51,7 @@ export default async function CountryPage({ params, searchParams }: Props) {
   const initialWorld = countryRankingPage(c.code, page - 1)!;
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", ...pageSchema(collectionPath(path,page), c.name + " world rankings", "CollectionPage") }} />
       <div className="page-head">
         <Breadcrumbs items={[{ name: c.name, path }, ...(page > 1 ? [{ name: `Page ${page}`, path: collectionPath(path, page) }] : [])]} />
         <h1>
@@ -99,6 +102,7 @@ export default async function CountryPage({ params, searchParams }: Props) {
       )}
 
       <h2 className="section">{c.name} in world rankings</h2>
+      <nav className="directory-topic-links" aria-label="Related countries"><Link href="/directory/countries" prefetch={false}>All countries</Link>{directoryCountries().filter(o=>o.code!==c.code && o.region && o.region===d.region).slice(0,8).map(o=><Link key={o.code} href={`/country/${o.code}`} prefetch={false}>{o.name ?? o.code}</Link>)}</nav>
       <CountryWorldRankings key={c.code} code={c.code} rows={initialWorld.rows} total={initialWorld.total} page={page} />
 
     </>

@@ -14,6 +14,7 @@ import RankingStoryBeat from "@/components/RankingStoryBeat";
 import { supportsSnapshotComparison } from "@/lib/ranking-content";
 import RankingHistory from "@/components/RankingHistory";
 import RankingContext from "@/components/RankingContext";
+import PairedMeasure from "@/components/PairedMeasure";
 import RecommendedRankings from "@/components/RecommendedRankings";
 import RankingViz, { vizHighlightsFocus } from "@/components/RankingViz";
 import { pickViz } from "@/lib/viz";
@@ -25,6 +26,8 @@ import SourceLine from "@/components/SourceLine";
 import { sourceCredit } from "@/lib/publishers";
 import { EDITORIAL_BYLINE } from "@/lib/site";
 import { getCategory } from "@/lib/categories";
+import { publishedColumns, columnPath } from "@/lib/columns";
+import { categoryTopics, topicPath } from "@/lib/directory";
 import { allRankings, countryInfo, getRanking } from "@/lib/data";
 import ScrollStory from "@/components/ScrollStory";
 import { rankingScrollStory, storyAnswers } from "@/lib/scroll-story";
@@ -77,10 +80,12 @@ function rankingSchema(r: Ranking, path: string) {
   const datasetId = `${page.url}#dataset`;
   return { "@context": "https://schema.org", "@graph": [
     { ...page, mainEntity: { "@id": datasetId } },
-    { "@type": "Dataset", "@id": datasetId, name: r.title, description: r.desc, url: page.url,
+    { "@type": "Dataset", "@id": datasetId, name: rankingSearchTitle(r), description: `${r.desc} ${rankingSummary(r)} AllRanks compiles this ordered table from the cited source.`, url: page.url,
       inLanguage: page.inLanguage, temporalCoverage: String(r.asOf ?? r.year), license, citation: r.source.url,
       isBasedOn: { "@type": "CreativeWork", name: r.source.name, url: r.source.url },
-      publisher: page.publisher, mainEntityOfPage: { "@id": page["@id"] } },
+      variableMeasured: { "@type": "PropertyValue", name: r.title, unitText: r.unit },
+      ...(r.scope && countryInfo(r.scope) ? { spatialCoverage: { "@type": "Place", name: countryInfo(r.scope)!.name } } : {}),
+      creator: page.publisher, publisher: page.publisher, mainEntityOfPage: { "@id": page["@id"] } },
   ] };
 }
 
@@ -123,6 +128,8 @@ export default async function RankingPage({ params }: Props) {
   const best = rankingInsightList(r)[0];
   const opening = rankingOpening(r, rankingInsightList(r), pickViz(r) === "waffle" && (best?.kind === "concentration" || best?.kind === "leader-share"));
   const themes = themesForRanking(r.id);
+  const columns = publishedColumns().filter(c=>c.rankingIds.includes(r.id));
+  const directoryTopic = categoryTopics(r.category).find(t=>t.rankings.some(o=>o.id===r.id));
   const focus = vizHighlightsFocus(r) ? story.focus : [];
   // The story (src/lib/narrative.ts, src/lib/story-plan.ts): main finding → the rest, most striking first → next questions, in an order and
   // length chosen from this ranking's own numbers; weaker analyses are folded under "More from the numbers".
@@ -176,6 +183,15 @@ export default async function RankingPage({ params }: Props) {
           {" "}· Data: {(() => { const c = sourceCredit(r.source); return c.publisherUrl ? <a href={c.publisherUrl} target="_blank" rel="noopener noreferrer">{c.publisher}</a> : c.publisher; })()}
         </p>
       </div>
+      <div className="ranking-explainer ranking-direct-answer">
+        <p>
+          {rankingSummary(r)} The data come from{" "}
+          {(() => { const c = sourceCredit(r.source); return <>
+            {c.publisherUrl ? <a href={c.publisherUrl}>{c.publisher}</a> : c.publisher}
+            {c.via && <>, read from <a href={c.via.url}>{c.via.name}’s compiled table</a></>}
+          </>; })()}.
+        </p>
+      </div>
       {/* The live chart (HTML/SVG, real text, sized for the screen): every entry, right under the key data. */}
       <figure className="ranking-hero ranking-hero-lead">
         <RankingViz ranking={r} />
@@ -209,6 +225,10 @@ export default async function RankingPage({ params }: Props) {
       {themes.length > 0 && <div className="meta">
         {themes.map((t) => <Link key={t.id} className="chip" href={`/themes/${t.id}`}>{t.icon} Part of the theme: {t.title} →</Link>)}
       </div>}
+      {(directoryTopic || columns.length > 0) && <nav className="directory-topic-links" aria-label="Related topics and analysis">
+        {directoryTopic && <Link href={topicPath(directoryTopic)} prefetch={false}>{directoryTopic.name} rankings</Link>}
+        {columns.map(c=><Link key={c.id} href={columnPath(c.id)} prefetch={false}>{c.title}</Link>)}
+      </nav>}
       {r.scope && <div className="meta">
           <Link className="chip" href={`/country/${r.scope}`}>
             {flagEmoji(r.scope)} See all of this country’s rankings →
@@ -223,16 +243,7 @@ export default async function RankingPage({ params }: Props) {
         { href: `/country/${scroll.lead.code}`, label: scroll.lead.name },
       ]} />}
       {/* Key Takeaways (src/lib/takeaways.ts), then the story beats in the order the plan chose for this ranking. */}
-      <KeyTakeaways points={arc.takeaways} summary={<>
-        <p>
-          {rankingSummary(r)} The data come from{" "}
-          {(() => { const c = sourceCredit(r.source); return <>
-            {c.publisherUrl ? <a href={c.publisherUrl}>{c.publisher}</a> : c.publisher}
-            {c.via && <>, read from <a href={c.via.url}>{c.via.name}’s compiled table</a></>}
-          </>; })()}.
-        </p>
-        {r.id === "rolling-stone-best-rock-songs-21st-century-2026" && <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p>}
-      </>} />
+      <KeyTakeaways points={arc.takeaways} summary={r.id === "rolling-stone-best-rock-songs-21st-century-2026" ? <p>Rolling Stone selected and ordered these 200 songs across a broad range of rock styles. The positions express the magazine’s editorial judgment; they are not measurements of sales, streams or the size of the difference between songs. The publisher’s list also includes songs it dates to 2000, and the years below reproduce its labels.</p> : null} />
       {arc.story.map((b) => (b === arc.twist ? <div key={b.key} className="story-twist">
         <StoryStage>The twist</StoryStage>
         <RankingStoryBeat ranking={r} beat={b} arc={arc} />
@@ -251,6 +262,7 @@ export default async function RankingPage({ params }: Props) {
       <RankingTable ranking={r} noun={entityNoun(r)} />
       {hasHistory && <RankingHistory measure={classifySemantics(r).confidence >= LOW_CONFIDENCE ? classifySemantics(r).measure : null} id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
       {supportsMovers(r) && <RankingMovers id={r.id} order={r.order} {...moverMeaning(r)} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}
+      <PairedMeasure ranking={r} />
       <RankingCorrelations ranking={r} />
       <p id="methodology" className="section-eyebrow">Sources &amp; methodology</p>
       {arc.reading && <ExplainerBlock section={arc.reading} />}

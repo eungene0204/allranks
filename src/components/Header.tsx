@@ -12,7 +12,7 @@ const rankingCategories: Record<string, string> = catalog;
 
 function activeCategory(pathname: string, rankingCategories: Record<string, string>): string | undefined {
   const [, kind, id] = pathname.split("/");
-  if (kind === "category") return id;
+  if (kind === "category" || kind === "directory") return id;
   if (kind === "ranking") return rankingCategories[id];
 }
 
@@ -65,7 +65,7 @@ export default function Header() {
       <div className="header-cats">
         <nav className="nav wrap" aria-label="Main navigation">
           {CATEGORIES.map((c) => (
-            <Link key={c.id} href={`/category/${c.id}`} className={active === c.id ? "active" : undefined}>
+            <Link key={c.id} href={`/category/${c.id}`} prefetch={false} className={active === c.id ? "active" : undefined}>
               {c.name}
             </Link>
           ))}

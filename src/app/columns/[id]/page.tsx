@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { columnPoster } from "@/lib/column-poster";
 import { columnDateLabel, columnPath, getColumn, publishedColumns } from "@/lib/columns";
 import { getRanking } from "@/lib/data";
+import { publishedThemes } from "@/lib/theme-content";
 import { pageMetadata, pageSchema } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -35,6 +36,7 @@ export default async function ColumnPage({ params }: Props) {
   const articleId = `${page.url}#article`;
   const rankings = column.rankingIds.map(getRanking).filter((ranking) => ranking !== undefined);
   const poster = columnPoster(column);
+  const themes = publishedThemes().filter(t=>t.rankingIds.some(id=>column.rankingIds.includes(id)));
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [
@@ -82,6 +84,7 @@ export default async function ColumnPage({ params }: Props) {
           ))}
           <h2>Explore the rankings</h2>
           <ul>{rankings.map(({ id, title }) => <li key={id}><Link href={`/ranking/${id}`}>{title}</Link></li>)}</ul>
+          {themes.length > 0 && <section><h2>Related themes</h2><ul>{themes.map(t=><li key={t.id}><Link href={`/themes/${t.id}`} prefetch={false}>{t.title}</Link></li>)}</ul></section>}
           <h2>Sources and verification</h2>
           <p>Data edition · {column.edition}</p>
           <p>{column.sourceReview}</p>

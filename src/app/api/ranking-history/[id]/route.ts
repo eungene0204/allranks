@@ -13,6 +13,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return NextResponse.json(history, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
   } catch (error) {
     console.error(`Ranking history failed for ${ranking.id}:`, error);
-    return NextResponse.json({ error: "The source is temporarily unavailable" }, { status: 503 });
+    return NextResponse.json({ error: "The source is temporarily unavailable" }, { status: 503, headers: { "Retry-After": "60", "Cache-Control": "no-store" } });
   }
 }

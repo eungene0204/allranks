@@ -42,14 +42,14 @@ function rankInYear(values: Map<string, number>, country: string, order: Ranking
 /** Every year's country values from the ranking's own source, scaled to the stored unit; null when they cannot be matched. */
 export type AnnualSeries = { byYear: Map<number, Map<string, number>>; scale: number; source: string };
 
-export async function annualSeries(r: Ranking): Promise<AnnualSeries | null> {
+export async function annualSeries(r: Ranking, timeoutMs = 20000): Promise<AnnualSeries | null> {
   if (!supportsHistory(r)) return null;
-  if (new URL(r.source.url!).hostname === "ourworldindata.org") return owidSeries(r);
+  if (new URL(r.source.url!).hostname === "ourworldindata.org") return owidSeries(r, timeoutMs);
   const indicator = new URL(r.source.url!).pathname.split("/").at(-1)!;
   const currentYear = new Date().getFullYear();
   const firstYear = Math.max(1960, Math.min(r.year - 9, currentYear - 9));
   const url = `https://api.worldbank.org/v2/country/all/indicator/${encodeURIComponent(indicator)}?format=json&per_page=20000&date=${firstYear}:${currentYear}`;
-  const response = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(20000) });
+  const response = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`World Bank returned HTTP ${response.status}`);
   const [meta, raw] = await response.json() as [{ pages: number }, WorldBankRow[] | null];
   if (!raw || meta.pages > 1) return null;
@@ -70,11 +70,11 @@ export async function annualSeries(r: Ranking): Promise<AnnualSeries | null> {
   return { byYear, scale, source: url };
 }
 
-async function owidSeries(r: Ranking): Promise<AnnualSeries | null> {
+async function owidSeries(r: Ranking, timeoutMs: number): Promise<AnnualSeries | null> {
   const url = new URL(r.source.url!);
   url.pathname += ".csv";
   url.searchParams.set("useColumnShortNames", "true");
-  const response = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(20000) });
+  const response = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`Our World in Data returned HTTP ${response.status}`);
   const csv = await response.text();
   if (csv.length > 25_000_000) return null;
@@ -168,7 +168,7 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
 export const rankingHistoryStory = cache(async (r: Ranking): Promise<HistoryStory | null> => {
   if (!supportsHistory(r)) return null;
   try {
-    const series = await Promise.race([annualSeries(r), new Promise<null>((resolve) => setTimeout(() => resolve(null), 10000))]);
+    const series = await annualSeries(r, 10000);
     if (!series) return null;
     return historyStory(r, series.byYear, series.scale, (code) => countryNames.get(code) ?? code);
   } catch {

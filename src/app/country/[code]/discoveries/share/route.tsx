@@ -34,7 +34,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
     </div>,
     { width: 1200, height: 630, headers: {
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
-      ...(new URL(request.url).searchParams.get("download") === "1" ? { "Content-Disposition": `attachment; filename="${code.toLowerCase()}-allranks.png"` } : {}),
+      ...(new URL(request.url).searchParams.get("download") === "1" ? { "X-Robots-Tag": "noindex", "Content-Disposition": `attachment; filename="${code.toLowerCase()}-allranks.png"` } : {}),
     } },
   );
 }

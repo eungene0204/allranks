@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useNearViewport } from "./useNearViewport";
 import { formatValue, parseFormatted, type NumberFormat } from "@/lib/format";
 import type { HistoryPoint, RankingHistory as HistoryResponse } from "@/lib/ranking-history";
 import type { Ranking } from "@/lib/types";
@@ -17,13 +18,14 @@ type Props = {
 };
 
 export default function RankingHistory({ id, title, order, format, measure, defaultCountry, countries }: Props) {
+  const {ref, ready} = useNearViewport();
   const [country, setCountry] = useState(defaultCountry);
   const [history, setHistory] = useState<HistoryResponse | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const cache = useRef(new Map<string, HistoryResponse>());
 
   useEffect(() => {
-    if (!country) return;
+    if (!ready || !country) return;
     const cached = cache.current.get(country);
     if (cached) { setHistory(cached); setStatus("ready"); return; }
     const controller = new AbortController();
@@ -34,7 +36,7 @@ export default function RankingHistory({ id, title, order, format, measure, defa
       .then((data) => { cache.current.set(country, data); setHistory(data); setStatus("ready"); })
       .catch(() => { if (!controller.signal.aborted) { setHistory(null); setStatus("error"); } });
     return () => controller.abort();
-  }, [id, country]);
+  }, [id, country, ready]);
 
   const points = history?.points ?? [];
   const { points: target, ticks } = chartLayout(points);
@@ -42,13 +44,13 @@ export default function RankingHistory({ id, title, order, format, measure, defa
   const selectedName = countries.find((entry) => entry.code === country)?.name ?? country;
 
   return (
-    <section className="ranking-history" aria-labelledby="ranking-history-title">
+    <section ref={ref} className="ranking-history" aria-labelledby="ranking-history-title">
       <div className="ranking-history-heading">
         {/* The title is the selected country's latest change, from the printed values; the generic label stays as the kicker. */}
         <div><p className="ranking-history-kicker">Year-by-year change</p><h2 id="ranking-history-title">{points.length >= 2 ? seriesHeadline(selectedName, measure ?? null, points, format) : `${selectedName}, year by year`}</h2><p>Compare values and rank for the same indicator in the source’s annual series.</p></div>
         <label>Country or territory <select value={country} onChange={(event) => setCountry(event.target.value)}>{countries.map((entry) => <option key={entry.code} value={entry.code}>{entry.name}</option>)}</select></label>
       </div>
-      {status === "loading" && !history && <p className="ranking-history-status" role="status">Loading annual data…</p>}
+      {status === "loading" && !history && <p className="ranking-history-status" role="status">{ready ? "Loading annual data…" : "Annual data loads when this chart is in view."}</p>}
       {status === "error" && <p className="ranking-history-status" role="status">Annual data is unavailable for this selection. Check the source for earlier observations.</p>}
       {status === "ready" && points.length < 2 && <p className="ranking-history-status">The source has fewer than two comparable years for {selectedName}.</p>}
       {status !== "error" && points.length >= 2 && (

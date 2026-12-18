@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CollectionPagination from "./CollectionPagination";
 import Mark from "./Mark";
 import RankBadge from "./RankBadge";
 import CopyRankingLink from "./CopyRankingLink";
@@ -13,11 +14,7 @@ const PAGE_SIZE = 48;
 /** Keep the initial country view small even for countries in thousands of rankings. */
 export default function CountryWorldRankings({ code, rows, total, page = 1 }: { code: string; rows: Row[]; total: number; page?: number }) {
   const pages = Math.ceil(total / PAGE_SIZE);
-  const pagination = pages > 1 && <nav className="search-pagination" aria-label="World rankings pages">
-    {page > 1 && <Link href={`/country/${code}${page > 2 ? `?page=${page - 1}` : ""}`} prefetch={false}>← Previous</Link>}
-    <span>Page {page} of {pages}</span>
-    {page < pages && <Link href={`/country/${code}?page=${page + 1}`} prefetch={false}>Next →</Link>}
-  </nav>;
+  const pagination = <CollectionPagination path={"/country/" + code} page={page} pages={pages} label="World rankings pages" />;
   return <>
     <p className="muted" role="status">Showing {total ? (page - 1) * PAGE_SIZE + 1 : 0}–{Math.min(page * PAGE_SIZE, total)} of {total} world rankings.</p>
     {pagination}

@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import "./scripts/ranking-catalog.mts";
 
 const nextConfig: NextConfig = {
+  // Local SEO comparisons may build beside the existing production snapshot.
+  ...(process.env.ALLRANKS_BUILD_DIR ? { distDir: process.env.ALLRANKS_BUILD_DIR } : {}),
   // Pin the root to this folder. A git worktree under .claude/worktrees/ also sees the parent checkout's
   // package-lock.json; Turbopack then roots there, watches this folder's .next/dev/logs, and every browser
   // log it writes triggers a rebuild and a full page reload, in a loop.

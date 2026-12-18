@@ -21,7 +21,7 @@ export function KeyTakeaways({ points, summary }: { points: string[]; summary: R
       <h2 id="takeaways-title">Key Takeaways</h2>
       <ul className="takeaways-points">{points.map((s) => <li key={s}>{s}</li>)}</ul>
     </div>
-    <div className="takeaways-body ranking-explainer">{summary}</div>
+    {summary && <div className="takeaways-body">{summary}</div>}
   </section>;
 }
 

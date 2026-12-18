@@ -233,7 +233,7 @@ for (const id of Object.keys(GOLD)) {
     checked++;
     const s = classifySemantics(x.ranking);
     if (!x.reason) failures.push(`recommendation ${id} → ${x.ranking.id}: no reason`);
-    if (x.relation !== "popular" && (s.confidence < LOW_CONFIDENCE || ["local-currency-amount", "projection", "binary-indicator"].includes(s.type))) failures.push(`recommendation ${id} → ${x.ranking.id}: ${s.type} (${s.confidence})`);
+    if (x.relation !== "topic" && (s.confidence < LOW_CONFIDENCE || ["local-currency-amount", "projection", "binary-indicator"].includes(s.type))) failures.push(`recommendation ${id} → ${x.ranking.id}: ${s.type} (${s.confidence})`);
     if (/earn|income/i.test(x.reason) && s.type === "economic-output" && x.relation === "contextualizes") failures.push(`recommendation ${id} → ${x.ranking.id}: output described as earnings`);
   }
 }

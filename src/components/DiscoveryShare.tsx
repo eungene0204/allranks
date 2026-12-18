@@ -30,7 +30,7 @@ export default function DiscoveryShare({ code, name }: { code: string; name: str
   }
   return <div className="discovery-share">
     <button type="button" onClick={share} disabled={busy}>{busy ? "Sharing…" : "Share discoveries"}</button>
-    <a href={`/country/${code}/discoveries/share?download=1`} download={`${code.toLowerCase()}-allranks.png`}>Download share card ↓</a>
+    <a href={`/country/${code}/discoveries/share?download=1`} rel="nofollow" download={`${code.toLowerCase()}-allranks.png`}>Download share card ↓</a>
     <a href={`/country/${code}#discoveries`}>Permalink</a>
     <span className="muted" role="status">{status}</span>
     {manualUrl && <input aria-label="Discovery link to copy" readOnly value={manualUrl} onFocus={(event) => event.currentTarget.select()} />}

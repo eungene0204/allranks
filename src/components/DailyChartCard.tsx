@@ -14,7 +14,7 @@ export default function DailyChartCard({ chart, heading: H = "h3", priority = fa
       <p className="daily-chart-kicker"><time dateTime={chart.date}>{columnDateLabel(chart.date)}</time> · {chart.pillarName}</p>
       <H><Link href={href} prefetch={false}>{chart.headline}</Link></H>
       <p className="muted">{chart.ranking.title} · {chart.ranking.source.name}</p>
-      <p className="daily-chart-downloads">Download: {(["square", "portrait", "story", "wide"] as const).map((f, i) => <span key={f}>{i > 0 && " · "}<a href={`${chart.card(f)}&download=1`} download>{f}</a></span>)}</p>
+      <p className="daily-chart-downloads">Download: {(["square", "portrait", "story", "wide"] as const).map((f, i) => <span key={f}>{i > 0 && " · "}<a href={`${chart.card(f)}&download=1`} rel="nofollow" download>{f}</a></span>)}</p>
     </div>
   </article>;
 }

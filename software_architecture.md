@@ -956,3 +956,11 @@ The Eurostat SHARES electricity and heating/cooling snapshots store the three-de
 ## 2026-12-18 daily collection
 
 The EU air passenger volume and growth rankings share Eurostat's annual country series. Volume uses the 2025 passenger count. Growth uses the 2024 and 2025 counts and retains calculation precision until display. Both December 18 columns use the existing column and feed pipeline.
+
+## 2026-12-18 Google 검색 색인 확대 및 기술적 SEO 개선
+
+- Next.js App Router의 기존 JSON 공개 게이트와 랭킹 초기 HTML을 재사용한다. directory.ts 및 directory 라우트에 실제 데이터 제목 기반 주제 분류와 국가 디렉터리를 추가하고 카테고리·국가·주제의 기존 번호 URL과 self-canonical을 공용 CollectionPagination으로 연결한다.
+- 추천 인덱스는 ranking-catalog 실행 시 제목·설명 TF-IDF, 기존 의미 관계·테마, 공통 국가·기간·카테고리 및 결정적인 노출 점수를 사전 계산한다. 추천 결과는 서버 HTML에 노출하며 기존 시각 카드와 다른 내부 링크 기능을 유지한다. sitemap-content는 기존 sitemap.xml을 15개 하위 XML로 분리하고 실제 변경 해시 및 두 개의 신규 교차 분석 일자만 lastmod에 반영한다.
+- 감사 도구 scripts/seo-audit.py는 실제 HTML 앵커 방향 그래프와 canonical·robots·HTTP·본문 유사도, GSC CSV를 분석하며 scripts/seo-health.mts가 공개 응답을 검사한다. 다운로드 첨부 링크 및 응답에 검색 노출 제어, 선택형 히스토리·movers API를 뷰포트 접근 시 호출, 선택형 서버 연도 조회에 abort 상한, 임시 원출처 장애 API 503 Retry-After를 적용한다. 기존 차트와 데이터 파일에는 변경이 없다.
+
+- 최신 후보 전수 검증에서 사이트맵 3,838개와 크롤링 가능한 HTML 8,523개가 재시도 포함 HTTP 200, canonical 오류 및 고립 페이지 0인 것을 확인했다. 운영 주소 3,808개를 보존했으며 운영 도메인 반영 후 Google의 색인 재처리 결과를 확인한다.

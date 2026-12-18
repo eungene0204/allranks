@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { collectionPage, collectionPath, collectionRedirect, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import CollectionPagination from "@/components/CollectionPagination";
+import { collectionPage, collectionPath, collectionRedirect, pageMetadata, pageSchema } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import RandomRankingCards from "@/components/RandomRankingCards";
 import { CATEGORIES, getCategory } from "@/lib/categories";
-import { rankingsIn } from "@/lib/data";
+import { categoryRankings, categoryTopics, topicPath } from "@/lib/directory";
 import { toRankingCards } from "@/lib/ranking-card";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const PAGE_SIZE = 48;
-const categoryRankings = (id: string) => rankingsIn(id).filter((r) => id !== "world" || !r.scope).sort((a, b) => Number(Boolean(a.scope)) - Number(Boolean(b.scope)));
 
 export const dynamicParams = false;
 
@@ -42,6 +43,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   if (query.page === "1") permanentRedirect(collectionRedirect(path, page, query));
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", ...pageSchema(collectionPath(path, page), c.name + " rankings", "CollectionPage") }} />
       <div className="page-head">
         <Breadcrumbs items={[{ name: c.name, path }, ...(page > 1 ? [{ name: `Page ${page}`, path: collectionPath(path, page) }] : [])]} />
         <h1>
@@ -50,14 +52,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <p>{c.blurb}</p>
         <p>Each list uses its own measure, period and coverage. <Link href="/guides">Read our comparison guides</Link> before interpreting a position.</p>
       </div>
+      <nav aria-label="Browse by subject" className="directory-topic-links">
+        <Link href="/directory" prefetch={false}>All rankings directory</Link>
+        {categoryTopics(c.id).map(topic => <Link key={topic.id} href={topicPath(topic)} prefetch={false}>{topic.name} ({topic.rankings.length})</Link>)}
+      </nav>
+      <CollectionPagination path={path} page={page} pages={pages} label="Category pages" />
       <h2 className="section">{list.length} rankings</h2>
       {list.length === 0 && <p>Rankings in this category are coming soon.</p>}
       <RandomRankingCards rankings={toRankingCards(list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE))} shuffle={false} />
-      {pages > 1 && <nav className="search-pagination" aria-label="Category pages">
-        {page > 1 && <Link href={collectionPath(path, page - 1)} prefetch={false}>← Previous</Link>}
-        <span>Page {page} of {pages}</span>
-        {page < pages && <Link href={collectionPath(path, page + 1)} prefetch={false}>Next →</Link>}
-      </nav>}
+      <CollectionPagination path={path} page={page} pages={pages} label="Category pages" />
     </>
   );
 }
