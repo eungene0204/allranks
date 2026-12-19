@@ -37,7 +37,8 @@
     "story:audit": "NODE_NO_WARNINGS=1 node --import ./scripts/lib/ts-register.mjs scripts/story-audit.mts",
     "design:check": "node scripts/design-check.mts",
     "seo:health": "node scripts/seo-health.mts",
-    "seo:audit": "python3 scripts/seo-audit.py"
+    "seo:audit": "python3 scripts/seo-audit.py",
+    "test": "node --import ./scripts/lib/ts-register.mjs --test \"scripts/*.test.mts\""
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

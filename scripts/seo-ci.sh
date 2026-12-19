@@ -10,7 +10,7 @@ if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
   exit 1
 fi
 node scripts/recommendation-index.mts
-node --test scripts/seo-snapshots.test.mts scripts/seo-recommendations.test.mts
+npm test
 [ "${SKIP_BUILD:-}" = "1" ] || npm run build
 npx next start -p "$PORT" > "${TMPDIR:-/tmp}/allranks-seo-server.log" 2>&1 &
 server_pid=$!

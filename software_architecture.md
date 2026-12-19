@@ -1,3 +1,5 @@
+2026-12-19: [TDD 설계](docs/tdd-proposal.md)에 따라 Node 내장 테스트를 npm test로 통일하고 기존 TypeScript 로더를 사용한다. 로컬 SEO 검증 및 GitHub Actions에서 공통 실행하며 전체 데이터 검사는 기존 prebuild에 유지한다.
+
 2026-12-19: 국가·카테고리·주제 디렉터리의 공용 `CollectionPagination`은 Next.js `Link`에 `scroll={false}`를 지정해 페이지 번호 및 이전·다음 링크 이동 시 현재 스크롤 위치를 유지한다. URL 쿼리와 서버 렌더링은 기존 페이지네이션을 사용한다.
 
 2026-12-16: `home-scroll-story.ts`는 `data/home-scroll-stories.json`에 지정된 편집판을 한국 날짜 기준 3일간 게시한다. 기존 공개 랭킹으로 이야기의 순위·값을 계산한다. 홈은 시간 단위 ISR을 사용하고, 이야기의 실제 랭킹을 대비 차트와 퀴즈 후보에서 제외한다.
