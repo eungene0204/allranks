@@ -38,3 +38,4 @@
 - npm test 7건 통과(약 1.7초), 실패 0건. npm run lint 및 npm run seo:ci 종료 코드 0. 전체 빌드와 로컬 프로덕션 SEO 응답 검증 통과. 임시 디렉터리의 실패 테스트에서 npm test 종료 코드 1 확인.
 - 로컬과 GitHub Actions는 동일한 npm test 명령을 사용한다. 원격 CI 결과는 커밋 및 푸시 후 확인한다.
 - Node의 MODULE_TYPELESS_PACKAGE_JSON 경고가 출력되지만 테스트와 빌드는 정상 종료했다.
+- CI 첫 실행에서 추천 인덱스 생성 파일 누락으로 실패했다. npm pretest가 인덱스를 생성하도록 변경하고 로컬 SEO 스크립트의 중복 생성을 제거했다.

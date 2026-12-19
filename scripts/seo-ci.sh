@@ -9,7 +9,6 @@ if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
   echo "Port $PORT is in use; set SEO_PORT to a free port." >&2
   exit 1
 fi
-node scripts/recommendation-index.mts
 npm test
 [ "${SKIP_BUILD:-}" = "1" ] || npm run build
 npx next start -p "$PORT" > "${TMPDIR:-/tmp}/allranks-seo-server.log" 2>&1 &

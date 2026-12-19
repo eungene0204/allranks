@@ -38,7 +38,8 @@
     "design:check": "node scripts/design-check.mts",
     "seo:health": "node scripts/seo-health.mts",
     "seo:audit": "python3 scripts/seo-audit.py",
-    "test": "node --import ./scripts/lib/ts-register.mjs --test \"scripts/*.test.mts\""
+    "test": "node --import ./scripts/lib/ts-register.mjs --test \"scripts/*.test.mts\"",
+    "pretest": "node scripts/recommendation-index.mts"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",
