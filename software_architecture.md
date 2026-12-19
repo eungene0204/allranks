@@ -972,3 +972,7 @@ The EU air passenger volume and growth rankings share Eurostat's annual country 
 Both new rankings use the existing manual Eurostat JSON schema and the Eurostat API snapshot recorded in `data/editorial/source-access.json`. The R&D ranking uses the 2025 provisional year because all 27 members have values; the road ranking uses 2024, the latest year published. No code or schema change.
 
 - 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.
+
+## 2026-12-20 daily collection
+
+Both new energy consumption rankings use the existing manual Eurostat schema and the same annual API extract, with separate primary and final energy indicators. The two columns reuse the existing editorial pipeline. No schema changes.

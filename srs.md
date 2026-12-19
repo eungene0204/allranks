@@ -989,3 +989,7 @@ The public air passenger rankings cover all 27 EU members and include domestic a
 The road safety ranking shows 2024 deaths within 30 days per 100,000 average residents on all roads, with one-decimal ties. The R&D ranking shows 2025 provisional gross domestic R&D expenditure as a percent of GDP, with provisional and estimate limits stated in the source note. Two verified columns explain the rate-versus-count gap in road deaths and the six members above 3% of GDP in R&D.
 
 - 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.
+
+## 2026-12-20 daily collection
+
+The 2025 primary and final energy consumption rankings cover all 27 EU members in Mtoe at two-decimal precision. The columns compare absolute primary energy changes and relative final energy changes, and explain methodology and rounding limits.

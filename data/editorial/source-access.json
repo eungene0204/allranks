@@ -3881,6 +3881,15 @@
       "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?lang=en&sectperf=TOTAL&unit=PC_GDP&time=2024&time=2025",
       "contentType": "application/json",
       "bytesRead": 6395
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?lang=en&freq=A&nrg_bal=PEC_EED&nrg_bal=FEC_EED&unit=MTOE&time=2024&time=2025",
+      "checkedAt": "2026-12-19T15:01:15.769325+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?lang=en&freq=A&nrg_bal=PEC_EED&nrg_bal=FEC_EED&unit=MTOE&time=2024&time=2025",
+      "contentType": "application/json",
+      "title": "Primary and final energy consumption",
+      "bytesRead": 5731
     }
   ]
 }

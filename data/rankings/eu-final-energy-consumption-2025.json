@@ -1,0 +1,162 @@
+{
+  "id": "eu-final-energy-consumption-2025",
+  "title": "EU Countries by Final Energy Consumption (2025)",
+  "category": "energy",
+  "icon": "⚡",
+  "desc": "Annual final energy consumption by end users under the Energy Efficiency Directive, excluding transformation losses. All 27 EU members, in million tonnes of oil equivalent (Mtoe). Absolute totals reflect the size and structure of economies.",
+  "unit": "Mtoe",
+  "prefix": "",
+  "suffix": " Mtoe",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Primary and final energy consumption (nrg_ind_eff)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?lang=en&freq=A&nrg_bal=PEC_EED&nrg_bal=FEC_EED&unit=MTOE&time=2024&time=2025",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_saving_statistics",
+      "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261216-1"
+    ],
+    "verified": true,
+    "note": "On 2026-12-20 KST, the AllRanks assistant (Codex) matched all 27 EU members and the EU aggregate for 2024 and 2025 against the full and filtered Eurostat extracts updated 9 December 2026. Checked labels, FEC_EED, annual Mtoe, values, flags (none for these observations) and descending 2025 order. EU aggregate and non-members excluded. Published values have two decimal places and may be revised."
+  },
+  "updatedAt": "2026-12-19T15:01:15.769325+00:00",
+  "items": [
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 183.25
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 129.11
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 108.6
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 84.41
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 70.51
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 39.97
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 32.31
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 29.68
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 24.6
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 23.31
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 22.89
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 21.73
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 17.71
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 17.49
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 16.66
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 12.86
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 12.28
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 9.98
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 9.2
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 7.32
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 5.37
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 4.5
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 4.06
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 3.51
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 2.96
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 2.01
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 0.79
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "germany-eu-primary-energy-rise-2025",
+  "title": "Germany Accounted for More Than Half of the EU’s Primary Energy Increase in 2025",
+  "summary": "EU primary energy consumption rose by 11.37 Mtoe in 2025. Germany alone increased by 6.66 Mtoe, equivalent to about 59% of the EU’s net rise.",
+  "publishedOn": "2026-12-20",
+  "edition": "Eurostat energy efficiency statistics, 2025",
+  "verified": true,
+  "rankingIds": [
+    "eu-primary-energy-consumption-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat energy efficiency annual data (nrg_ind_eff)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?lang=en&freq=A&nrg_bal=PEC_EED&nrg_bal=FEC_EED&unit=MTOE&time=2024&time=2025"
+    },
+    {
+      "title": "Eurostat energy efficiency statistics and methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_saving_statistics"
+    },
+    {
+      "title": "Eurostat December 16 energy consumption release",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261216-1"
+    }
+  ],
+  "sourceReview": "On 2026-12-20 KST, the AllRanks assistant (Codex) compared all 112 observations for the EU aggregate and 27 members across both years and both indicators in the full and filtered Eurostat extracts. Checked indicator definitions, Mtoe, dates, labels and flags; recomputed all differences and ratios using the published two-decimal values. Read the December 16 release and energy efficiency methodology.",
+  "table": {
+    "caption": "Primary energy consumption, million tonnes of oil equivalent. Changes calculated from the published values.",
+    "headers": [
+      "Country",
+      "2024",
+      "2025",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Germany",
+        "227.54",
+        "234.20",
+        "+6.66"
+      ],
+      [
+        "France",
+        "213.00",
+        "213.27",
+        "+0.27"
+      ],
+      [
+        "Italy",
+        "130.85",
+        "133.70",
+        "+2.85"
+      ],
+      [
+        "Spain",
+        "112.43",
+        "114.36",
+        "+1.93"
+      ],
+      [
+        "Sweden",
+        "41.56",
+        "40.40",
+        "−1.16"
+      ],
+      [
+        "EU",
+        "1,201.27",
+        "1,212.64",
+        "+11.37"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Where the increase came from",
+      "paragraphs": [
+        "Germany was the largest primary energy consumer in the EU in 2025 at 234.20 Mtoe, ahead of France at 213.27. Germany’s consumption rose from 227.54 Mtoe in 2024, an increase of 6.66 Mtoe or 2.9%. Italy added 2.85 Mtoe and Spain 1.93 Mtoe. Sweden moved in the opposite direction, recording a decrease of 1.16 Mtoe.",
+        "These contributions are changes in absolute consumption. Comparing each with the net EU increase of 11.37 Mtoe means that decreases elsewhere can offset increases."
+      ]
+    },
+    {
+      "title": "The gap to the 2030 target",
+      "paragraphs": [
+        "The EU used 1,212.64 Mtoe of primary energy in 2025, compared with 1,201.27 in 2024. The 2030 target is 992.5 Mtoe, leaving 220.14 Mtoe above target in 2025, or about 22.2%.",
+        "Primary energy includes energy lost in conversion and distribution. Eurostat explains that changes in electricity generation technology and cross-border electricity flows can change primary energy consumption even when end-user demand changes little. The national totals also reflect economic scale and industrial structure."
+      ]
+    }
+  ]
+}
