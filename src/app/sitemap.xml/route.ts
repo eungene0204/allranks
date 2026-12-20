@@ -1,3 +1,3 @@
-import { sitemapGroups, sitemapIndexXml, xmlResponse } from "@/lib/sitemap-content";
+import { sitemapGroups, sitemapXml, xmlResponse } from "@/lib/sitemap-content";
 export const dynamic = "force-static";
-export function GET() { return xmlResponse(sitemapIndexXml(Object.keys(sitemapGroups()))); }
+export function GET() { return xmlResponse(sitemapXml(Object.values(sitemapGroups()).flat())); }

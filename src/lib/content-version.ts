@@ -1,4 +1,4 @@
-import snapshots from "../../data/seo-snapshots.json";
+import snapshots from "../../data/seo-snapshots.json" with { type: "json" };
 import type { Ranking } from "./types";
 
 // The manifest hashes actual stored content, excluding repeated fetch times.

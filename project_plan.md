@@ -1144,3 +1144,9 @@ Ranking commit 3c924fb reached origin/main. Vercel rejected the production deplo
 ## 2026-12-20 daily collection
 
 Added two source-verified energy rankings and both December 20 columns. Matched 112 EU member and aggregate observations across full and filtered extracts. The December 19 home story remains active through December 21; next edition review is due December 21.
+
+## 2026-12-20 사이트맵 발견 URL 집계 회귀 대응
+
+- 운영 루트 인덱스와 하위 15개 XML이 HTTP 200, 총 고유 URL 3,846개, 대표 페이지 15개가 HTTP 200임을 확인했다. Search Console은 12월 18일 이후 루트 발견 URL 0을 표시한다. 기존 단일 URL 목록 형식 복원 및 하위 XML 호환 유지로 대응한다.
+- `scripts/sitemap.test.mts`는 기존 루트 XML의 `sitemapindex` 때문에 실패했고 수정 후 통과했다. 기존 하위 사이트맵의 URL과 수정일 전체가 루트에 포함되는지 검증한다. 운영 배포 후 재제출 및 Search Console 집계 확인이 필요하다.
+- 최신 main 97b1b76 기준 `npm run seo:ci` 종료 코드 0, 단위 테스트 5건, 데이터 검증 3,502개 랭킹 및 컬럼 오류·경고 0, 빌드와 SEO HTTP 검사 443건 통과. 운영 기존 3,846개 URL 및 lastmod 전체와 변경 후보가 일치함을 확인했다.

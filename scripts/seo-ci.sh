@@ -11,6 +11,7 @@ if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
 fi
 node scripts/recommendation-index.mts
 node --test scripts/seo-snapshots.test.mts scripts/seo-recommendations.test.mts
+node --import ./scripts/lib/ts-register.mjs --test scripts/sitemap.test.mts
 [ "${SKIP_BUILD:-}" = "1" ] || npm run build
 npx next start -p "$PORT" > "${TMPDIR:-/tmp}/allranks-seo-server.log" 2>&1 &
 server_pid=$!

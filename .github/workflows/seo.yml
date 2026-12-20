@@ -21,6 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test scripts/seo-snapshots.test.mts
+      - run: node --import ./scripts/lib/ts-register.mjs --test scripts/sitemap.test.mts
       - run: npm run lint
       - run: npm run build
       - name: Check production HTML locally

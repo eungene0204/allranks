@@ -993,3 +993,7 @@ The road safety ranking shows 2024 deaths within 30 days per 100,000 average res
 ## 2026-12-20 daily collection
 
 The 2025 primary and final energy consumption rankings cover all 27 EU members in Mtoe at two-decimal precision. The columns compare absolute primary energy changes and relative final energy changes, and explain methodology and rounding limits.
+
+## 2026-12-20 사이트맵 발견 URL 집계 회귀 대응
+
+- `/sitemap.xml`은 공개 페이지 URL을 직접 나열하고, 기존 하위 사이트맵에 있는 URL 및 lastmod 전체를 포함해야 한다. Google Search Console에서 12월 18일 분리 후 발견 URL이 0으로 표시되는 증상이 보고되었다. Google 내부 처리 원인은 확인되지 않았으며, 루트 XML의 직접 URL 제출 형식을 복원한다.

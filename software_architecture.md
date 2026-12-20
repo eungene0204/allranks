@@ -976,3 +976,7 @@ Both new rankings use the existing manual Eurostat JSON schema and the Eurostat 
 ## 2026-12-20 daily collection
 
 Both new energy consumption rankings use the existing manual Eurostat schema and the same annual API extract, with separate primary and final energy indicators. The two columns reuse the existing editorial pipeline. No schema changes.
+
+## 2026-12-20 사이트맵 진입점 복원
+
+- `/sitemap.xml`은 `sitemapGroups()`의 모든 공개 canonical URL과 콘텐츠 변경일을 단일 `urlset` XML로 출력한다. 12월 18일 도입한 하위 XML 15개도 기존 주소에서 동일한 데이터를 제공한다. 루트 문서는 Google의 하위 문서 처리에 의존하지 않으며, SEO 검사에서 단일 사이트맵의 50,000 URL 및 50 MiB 제한을 검증한다.

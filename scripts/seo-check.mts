@@ -151,12 +151,10 @@ for (const path of ["/country/IN", "/country/IN?page=2", "/category/economy", "/
 }
 for (const path of ["/about", "/methodology", "/privacy", "/latest", "/popular", "/editorial-policy", "/guides", "/columns"]) canonical(await get(path), path);
 structured(await get("/about"), "AboutPage");
-const sitemapIndex = await get("/sitemap.xml");
-assert(sitemapIndex.includes("<sitemapindex"));
-const childPaths = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-assert(new Set(childPaths).size === childPaths.length && childPaths.length > 1);
-const sitemap = (await Promise.all(childPaths.map(path => get(path)))).join("\n");
+const sitemap = await get("/sitemap.xml");
+assert(sitemap.includes("<urlset"), "Root sitemap directly lists canonical pages");
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert(locations.length <= 50000 && Buffer.byteLength(sitemap) <= 50 * 1024 * 1024, "Single sitemap protocol limits");
 const sitemapPaths = new Set(locations.map((url) => {
   assert.equal(new URL(url).origin, canonicalBase);
   assert(!new URL(url).search && !new URL(url).hash, url);
