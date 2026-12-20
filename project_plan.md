@@ -124,7 +124,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-19 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-21 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -1150,3 +1150,7 @@ Added two source-verified energy rankings and both December 20 columns. Matched 
 - 운영 루트 인덱스와 하위 15개 XML이 HTTP 200, 총 고유 URL 3,846개, 대표 페이지 15개가 HTTP 200임을 확인했다. Search Console은 12월 18일 이후 루트 발견 URL 0을 표시한다. 기존 단일 URL 목록 형식 복원 및 하위 XML 호환 유지로 대응한다.
 - `scripts/sitemap.test.mts`는 기존 루트 XML의 `sitemapindex` 때문에 실패했고 수정 후 통과했다. 기존 하위 사이트맵의 URL과 수정일 전체가 루트에 포함되는지 검증한다. 운영 배포 후 재제출 및 Search Console 집계 확인이 필요하다.
 - 최신 main 97b1b76 기준 `npm run seo:ci` 종료 코드 0, 단위 테스트 5건, 데이터 검증 3,502개 랭킹 및 컬럼 오류·경고 0, 빌드와 SEO HTTP 검사 443건 통과. 운영 기존 3,846개 URL 및 lastmod 전체와 변경 후보가 일치함을 확인했다.
+
+## 2026-12-21 daily collection
+
+Added 2026 EU rankings for generative AI use by people and AI use by enterprises, both December 21 columns, and the home scroll story for December 22–24 (generative AI use). Matched all 27 members and the EU aggregate for 2025 and 2026 across full and filtered extracts. The next edition can start 2026-12-25; review is due December 24. Refreshed `internet-speed-mobile` and `internet-speed-fixed` to the November 2026 Ookla edition, which the December 22 home story uses.

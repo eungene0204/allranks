@@ -162,7 +162,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-19 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-21 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -997,3 +997,7 @@ The 2025 primary and final energy consumption rankings cover all 27 EU members i
 ## 2026-12-20 사이트맵 발견 URL 집계 회귀 대응
 
 - `/sitemap.xml`은 공개 페이지 URL을 직접 나열하고, 기존 하위 사이트맵에 있는 URL 및 lastmod 전체를 포함해야 한다. Google Search Console에서 12월 18일 분리 후 발견 URL이 0으로 표시되는 증상이 보고되었다. Google 내부 처리 원인은 확인되지 않았으며, 루트 XML의 직접 URL 제출 형식을 복원한다.
+
+## 2026-12-21 daily collection
+
+The people ranking shows the share aged 16–74 who used generative AI in the three months before the 2026 survey, to two decimals. The enterprise ranking shows the share of firms with 10 or more employees using any AI technology, to one decimal with ties. Both cover all 27 EU members. The columns state that the two surveys measure different populations and AI definitions.

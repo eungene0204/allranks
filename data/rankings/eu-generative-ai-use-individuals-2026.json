@@ -1,0 +1,162 @@
+{
+  "id": "eu-generative-ai-use-individuals-2026",
+  "title": "Generative AI Use by People in EU Countries (2026)",
+  "category": "ai",
+  "icon": "💬",
+  "desc": "Share of people aged 16–74 who used a generative AI tool in the three months before the 2026 survey, for any purpose, in all 27 EU countries. Based on a household survey. It does not measure how often people used the tools.",
+  "unit": "% of people aged 16–74",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Individuals – use of generative AI tools (isoc_ai_iaiu)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ai_iaiu?lang=en&freq=A&ind_type=IND_TOTAL&indic_is=I_IUAI&unit=PC_IND&time=2025&time=2026",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_by_individuals",
+      "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3"
+    ],
+    "verified": true,
+    "note": "On 2026-12-21 KST, the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 EU members and the EU aggregate (47.85%) for 2025 and 2026 between the full and filtered Eurostat extracts updated 17 December 2026, and checked the top and bottom shares against the Eurostat release. Indicator I_IUAI, all individuals, percentage of individuals; no flags on these values. EU aggregate and non-members are excluded. Survey estimates carry sampling uncertainty, so small gaps between neighbouring countries may not be meaningful."
+  },
+  "updatedAt": "2026-12-20T15:02:36.032724+00:00",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 67.67
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 65.11
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 64.99
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 64.97
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 62.72
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 62.11
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 61.82
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 57.91
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 57.9
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 57.62
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 56.64
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 56.27
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 55.53
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 55.33
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 54.76
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 54.58
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 54.37
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 54.03
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 53.54
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 53.18
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 51.01
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 50.82
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 45.34
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 41.87
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 40.08
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 39.83
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 31.19
+    }
+  ]
+}

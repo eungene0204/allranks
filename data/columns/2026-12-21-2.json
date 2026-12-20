@@ -1,0 +1,102 @@
+{
+  "id": "czechia-germany-generative-ai-growth-2026",
+  "title": "Czechia Jumped from 18th to 5th in Generative AI Use as Germany Grew Least",
+  "summary": "The share of people using generative AI rose 27.4 percentage points in Czechia between 2025 and 2026, the largest gain in the EU. Germany’s 9.6-point rise was the smallest, and it slipped from 20th to 24th.",
+  "publishedOn": "2026-12-21",
+  "edition": "Eurostat ICT survey of households and individuals, 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-generative-ai-use-individuals-2026"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, individuals using generative AI tools (isoc_ai_iaiu)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ai_iaiu?lang=en&freq=A&ind_type=IND_TOTAL&indic_is=I_IUAI&unit=PC_IND&time=2025&time=2026"
+    },
+    {
+      "title": "Eurostat: use of artificial intelligence by individuals",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_by_individuals"
+    },
+    {
+      "title": "Eurostat December 17 release on generative AI use",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3"
+    }
+  ],
+  "sourceReview": "On 2026-12-21 KST, the AllRanks assistant (Claude Code fallback for the daily job) compared the full and filtered Eurostat extracts for all 27 EU members and the EU aggregate in 2025 and 2026, checked definitions, units, dates and flags, sorted all members to confirm every rank quoted, and recomputed every difference from the published values. Checked the three largest gains against the December 17 Eurostat release.",
+  "table": {
+    "caption": "Share of people aged 16–74 who used generative AI tools in the previous three months. Change in percentage points, calculated from two-decimal values.",
+    "headers": [
+      "Country",
+      "2025",
+      "2026",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Czechia",
+        "35.4%",
+        "62.7%",
+        "+27.4"
+      ],
+      [
+        "Croatia",
+        "27.5%",
+        "53.5%",
+        "+26.0"
+      ],
+      [
+        "Slovakia",
+        "30.8%",
+        "55.5%",
+        "+24.7"
+      ],
+      [
+        "Sweden",
+        "42.0%",
+        "53.2%",
+        "+11.2"
+      ],
+      [
+        "Greece",
+        "44.1%",
+        "54.0%",
+        "+9.9"
+      ],
+      [
+        "Germany",
+        "32.2%",
+        "41.9%",
+        "+9.6"
+      ],
+      [
+        "EU",
+        "32.7%",
+        "47.9%",
+        "+15.2"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "One year rearranged the list",
+      "paragraphs": [
+        "In 2025, 35.4% of people in Czechia had used a generative AI tool in the previous three months, 18th among the 27 EU members. In 2026 the share was 62.7%, behind only Denmark, Finland, Cyprus and Estonia. Croatia gained 26.0 points and Slovakia 24.7.",
+        "Use rose in every EU country, so a country could grow and still lose ground. Germany went from 32.3% to 41.9%. Greece rose 9.9 points and moved from 8th to 18th. Sweden added 11.2 points and moved from a tie for 10th with Belgium to 20th."
+      ]
+    },
+    {
+      "title": "A late start does not explain everything",
+      "paragraphs": [
+        "Several of the largest gains came from countries that began below the EU’s 32.7%, including Croatia, Slovakia, Bulgaria and Romania. Czechia began above it and still gained the most. Italy had the second-lowest share in 2025, gained 11.3 points, and had the lowest share in 2026 at 31.2%.",
+        "Denmark shows that a high starting point did not prevent growth: it led in 2025 at 48.4% and added 19.2 points."
+      ]
+    },
+    {
+      "title": "How to read the change",
+      "paragraphs": [
+        "The survey asks whether someone used a generative AI tool at least once in the previous three months. Daily users and one-time users count the same. Eurostat first asked about AI in 2025, so two years of data exist and neither year is a long-term trend.",
+        "These are survey estimates, and small differences between neighbouring countries may not be meaningful. The data also do not identify what caused a country’s rise."
+      ]
+    }
+  ]
+}

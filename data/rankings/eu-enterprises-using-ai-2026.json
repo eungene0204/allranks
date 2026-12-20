@@ -1,0 +1,162 @@
+{
+  "id": "eu-enterprises-using-ai-2026",
+  "title": "Enterprises Using AI in EU Countries (2026)",
+  "category": "ai",
+  "icon": "🤖",
+  "desc": "Share of enterprises with 10 or more persons employed that used at least one artificial intelligence technology in 2026, in all 27 EU countries. Excludes agriculture, mining and the financial sector.",
+  "unit": "% of enterprises",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Enterprises using AI technologies by size class (isoc_e_aits)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?lang=en&freq=A&sizeclas=GE10&nace_r2_1=C10-T951_X_L&ai_tech=ANY&unit=PC_ENT&time=2025&time=2026",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2"
+    ],
+    "verified": true,
+    "note": "On 2026-12-21 KST, the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 EU members and the EU aggregate (32.5%) for 2025 and 2026 between the full and filtered Eurostat extracts updated 15 December 2026, and checked the top and bottom shares against the Eurostat release. Any AI technology, 10 or more employees, NACE Rev. 2.1 C10–T95.1 excluding the financial sector; the 2026 values carry no flags. Eurostat estimated the 2025 figures on this new classification from NACE Rev. 2 results. Values are published to one decimal; Denmark ties with the Netherlands and Hungary with Poland. EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-20T15:02:36.032724+00:00",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 58.8
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 58.8
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 55.1
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 50.3
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 49.8
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 48.9
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 48.1
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 37.8
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 36.9
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 35.4
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 34.7
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 34.1
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 33.0
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 31.9
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 31.3
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 29.5
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 29.4
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 28.1
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 23.9
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 20.2
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 19.6
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 18.5
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 18.4
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 17.5
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 17.5
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 17.2
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 12.0
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "cyprus-ai-people-ahead-of-firms-2026",
+  "title": "In Cyprus, AI Has Reached Most People but Only One Firm in Five",
+  "summary": "Cyprus ranks 3rd in the EU for generative AI use by people, at 65.0%, and 20th for AI use by enterprises, at 20.2%. No other EU country has a wider gap between the two shares.",
+  "publishedOn": "2026-12-21",
+  "edition": "Eurostat ICT surveys, 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-generative-ai-use-individuals-2026",
+    "eu-enterprises-using-ai-2026"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, individuals using generative AI tools (isoc_ai_iaiu)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ai_iaiu?lang=en&freq=A&ind_type=IND_TOTAL&indic_is=I_IUAI&unit=PC_IND&time=2025&time=2026"
+    },
+    {
+      "title": "Eurostat, enterprises using AI technologies (isoc_e_aits)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?lang=en&freq=A&sizeclas=GE10&nace_r2_1=C10-T951_X_L&ai_tech=ANY&unit=PC_ENT&time=2025&time=2026"
+    },
+    {
+      "title": "Eurostat: use of artificial intelligence by individuals",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_by_individuals"
+    },
+    {
+      "title": "Eurostat: use of artificial intelligence in enterprises",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises"
+    }
+  ],
+  "sourceReview": "On 2026-12-21 KST, the AllRanks assistant (Claude Code fallback for the daily job) compared the full and filtered Eurostat extracts for all 27 EU members and the EU aggregate in 2025 and 2026, checked definitions, units, dates and flags, sorted all members to confirm every rank quoted, and recomputed every difference from the published values. Read both Eurostat methodology articles to confirm that the two surveys count different populations and define AI differently.",
+  "table": {
+    "caption": "Share of people aged 16–74 using generative AI, and share of enterprises with 10 or more employees using any AI technology, 2026.",
+    "headers": [
+      "Country",
+      "People",
+      "Enterprises"
+    ],
+    "rows": [
+      [
+        "Cyprus",
+        "65.0%",
+        "20.2%"
+      ],
+      [
+        "Latvia",
+        "55.3%",
+        "18.5%"
+      ],
+      [
+        "Greece",
+        "54.0%",
+        "18.4%"
+      ],
+      [
+        "Denmark",
+        "67.7%",
+        "58.8%"
+      ],
+      [
+        "Germany",
+        "41.9%",
+        "36.9%"
+      ],
+      [
+        "Italy",
+        "31.2%",
+        "29.5%"
+      ],
+      [
+        "Netherlands",
+        "57.9%",
+        "58.8%"
+      ],
+      [
+        "EU",
+        "47.9%",
+        "32.5%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Wide use at home, limited use in business",
+      "paragraphs": [
+        "In Cyprus, 65.0% of people aged 16 to 74 had used a generative AI tool in the three months before the 2026 survey. Only Denmark (67.7%) and Finland (65.1%) were higher. Among Cypriot enterprises with at least 10 employees, 20.2% used any AI technology, below the EU figure of 32.5%.",
+        "The two shares are about 45 percentage points apart. Latvia follows with a gap of about 37 points and Greece with about 36. In all three, more than half of people used generative AI while fewer than 21% of enterprises used AI."
+      ]
+    },
+    {
+      "title": "Where the two shares sit close together",
+      "paragraphs": [
+        "Denmark leads both lists: 67.7% of people and 58.8% of enterprises. The Netherlands matches Denmark on enterprises at 58.8% and is the only EU country where that share is higher than the share of people, at 57.9%.",
+        "A small gap can also mean low use on both sides. Italy’s shares are 31.2% and 29.5%, less than two points apart, and its share of people is the lowest in the EU."
+      ]
+    },
+    {
+      "title": "What the comparison can show",
+      "paragraphs": [
+        "These are two separate surveys. One counts people who used generative AI for any purpose, including private use. The other counts enterprises using at least one of several AI technologies, such as text mining, speech recognition or image recognition. An enterprise counts once whatever its size above the threshold.",
+        "The gap therefore compares how widely AI has spread in two populations. It does not show how many employees use AI at work, and the figures do not explain why a country’s firms trail its residents."
+      ]
+    }
+  ]
+}
