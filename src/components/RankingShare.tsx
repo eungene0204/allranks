@@ -12,8 +12,8 @@ const FORMATS = [
 
 
 /** Share bar in the ranking page's opening screen (under the chart): open the infographic poster, post on X with the card attached, copy link, download branded cards and the portrait
- *  infographic poster (`poster`; `xImage` is attached to X posts, both from anyPosterUrl), copy an embed snippet with a credit link. */
-export default function RankingShare({ id, title, rows, summary, citation, postText, poster, widePoster, posterAlt, xImage }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string; widePoster?: string; posterAlt?: string; xImage?: string }) {
+ *  infographic poster (`poster`; `widePoster` is shared on X, both from anyPosterUrl), copy an embed snippet with a credit link. */
+export default function RankingShare({ id, title, rows, summary, citation, postText, poster, widePoster, posterAlt }: { id: string; title: string; rows: number; summary?: string; citation?: string; postText?: string; poster?: string; widePoster?: string; posterAlt?: string }) {
   const [status, setStatus] = useState("");
   const [open, setOpen] = useState(false);
   const [infographic, setInfographic] = useState(false);
@@ -23,7 +23,7 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
   const url = `${SITE_URL}${path}`;
   // The link posted to X carries the poster's version: X caches a URL's preview card for days, so a new poster (or
   // new data) gets a new URL and X reads the current og:image, the poster. The page's canonical stays the plain path.
-  const posterVersion = xImage ? new URL(xImage, SITE_URL).searchParams.get("v") : null;
+  const posterVersion = widePoster ? new URL(widePoster, SITE_URL).searchParams.get("v") : null;
   const postUrl = posterVersion ? `${url}?p=${posterVersion}` : url;
   const height = 150 + Math.min(rows, 10) * 36;
   const embed = `<iframe src="${SITE_URL}/embed${path}" title="${title.replace(/"/g, "&quot;")} – AllRanks" width="100%" height="${height}" style="border:0;max-width:720px" loading="lazy"></iframe>\n<p style="font-size:13px">Chart: <a href="${url}">${title.replace(/</g, "&lt;")}</a> · AllRanks</p>`;
@@ -31,8 +31,8 @@ export default function RankingShare({ id, title, rows, summary, citation, postT
   const image = useRef<Promise<Blob> | undefined>(undefined);
   // Fetch the image once and reuse it, so the share sheet / clipboard call stays inside the click's user activation.
   // The X post carries the infographic poster (the chart itself); the portrait share card is the fallback.
-  const loadImage = () => (image.current ??= fetch(xImage ?? `${path}/card?format=portrait`).then((res) => {
-    if (!res.ok) throw new Error(`card ${res.status}`);
+  const loadImage = () => (image.current ??= fetch(widePoster ?? `${path}/card?format=portrait`).then((res) => {
+    if (!res.ok || res.headers.get("content-type") !== "image/png") throw new Error(`Poster image unavailable (${res.status})`);
     return res.blob();
   }).catch((e) => { image.current = undefined; throw e; }));
 

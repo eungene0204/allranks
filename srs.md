@@ -1,3 +1,5 @@
+2026-12-21: FR-117·118. 데이터가 있는 모든 공개 랭킹의 기본 포스터 주소에서 전용 디자인이 없으면 자동 디자인을 생성한다. X 링크 미리보기는 1200×630 PNG를 제공하며 다운로드와 X 공유에 같은 랭킹 포스터를 사용한다.
+
 2026-12-21: 상관관계 비교 카드의 제목 및 설명 길이가 달라도 같은 행에 배치된 산점도의 시작 높이가 일치해야 한다. 좁은 화면에서는 각 카드 행에 맞춰 정렬한다.
 
 2026-12-19: FR-184 검증 예시로 내림차순 90, 90, 70은 1, 1, 3위이고 90, 70, 70은 1, 2, 2위다. 오름차순에서는 최솟값 동점이 1위를 공유한다. 세 사례는 scripts/rank-positions.test.mts에서 검증한다. [TDD 기획서](docs/tdd-proposal.md) 참조.
@@ -993,3 +995,7 @@ The public air passenger rankings cover all 27 EU members and include domestic a
 The road safety ranking shows 2024 deaths within 30 days per 100,000 average residents on all roads, with one-decimal ties. The R&D ranking shows 2025 provisional gross domestic R&D expenditure as a percent of GDP, with provisional and estimate limits stated in the source note. Two verified columns explain the rate-versus-count gap in road deaths and the six members above 3% of GDP in R&D.
 
 - 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.
+
+## 2026-12-20 사이트맵 발견 URL 집계 회귀 대응
+
+- `/sitemap.xml`은 공개 페이지 URL을 직접 나열하고, 기존 하위 사이트맵에 있는 URL 및 lastmod 전체를 포함해야 한다. Google Search Console에서 12월 18일 분리 후 발견 URL이 0으로 표시되는 증상이 보고되었다. Google 내부 처리 원인은 확인되지 않았으며, 루트 XML의 직접 URL 제출 형식을 복원한다.

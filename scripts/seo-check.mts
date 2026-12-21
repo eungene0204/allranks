@@ -88,6 +88,34 @@ assert(search.includes('content="noindex, follow"'), "Internal search excluded f
 assert(search.includes("Search: india"), "Query-specific title");
 const source = loadRanking("wbx-lp-lpi-trac-rk");
 const ranking = await get(`/ranking/${source.id}`); canonical(ranking, `/ranking/${source.id}`);
+// A ranking with no curated poster still serves an infographic for X and direct downloads.
+const socialRanking = "/ranking/toilet-paper";
+const socialPage = await get(socialRanking, 200, "Twitterbot/1.0");
+const socialHead = socialPage.split("</head>", 1)[0];
+const twitterImage = socialHead.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1];
+const ogImage = socialHead.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+assert(twitterImage && ogImage, "X and Open Graph poster URLs appear in the head");
+assert.equal(twitterImage, ogImage);
+const imageUrl = new URL(twitterImage.replace(/&amp;/g, "&"));
+assert.equal(imageUrl.pathname, `${socialRanking}/poster`);
+assert.equal(imageUrl.searchParams.get("f"), "og");
+assert(imageUrl.searchParams.get("v"), "Versioned social poster");
+const sharedPage = await get(`${socialRanking}?p=${imageUrl.searchParams.get("v")}`, 200, "Twitterbot/1.0");
+canonical(sharedPage, socialRanking);
+assert(sharedPage.split("</head>", 1)[0].includes(`name="twitter:image" content="${twitterImage}"`), "Shared URL advertises the same poster");
+for (const [path, width, height] of [
+  [imageUrl.pathname + imageUrl.search, 1200, 630],
+  [`${socialRanking}/poster`, 1200, 720],
+  [`${socialRanking}/poster?f=tall`, 1080, 1350],
+] as const) {
+  const response = await fetch(`${base}${path}`, { headers: { "User-Agent": "Twitterbot/1.0" }, signal: AbortSignal.timeout(60000) });
+  assert.equal(response.status, 200, path);
+  assert.equal(response.headers.get("content-type"), "image/png", path);
+  const png = Buffer.from(await response.arrayBuffer());
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", path);
+  assert.equal(png.readUInt32BE(16), width, path);
+  assert.equal(png.readUInt32BE(20), height, path);
+}
 const answer = rankingAnswer(ranking);
 // Each answer names its period and its leader (or, for yes/no codes, the observation count), whatever the data says today.
 function checkAnswer(r: Ranking, text: string) {
@@ -151,12 +179,10 @@ for (const path of ["/country/IN", "/country/IN?page=2", "/category/economy", "/
 }
 for (const path of ["/about", "/methodology", "/privacy", "/latest", "/popular", "/editorial-policy", "/guides", "/columns"]) canonical(await get(path), path);
 structured(await get("/about"), "AboutPage");
-const sitemapIndex = await get("/sitemap.xml");
-assert(sitemapIndex.includes("<sitemapindex"));
-const childPaths = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-assert(new Set(childPaths).size === childPaths.length && childPaths.length > 1);
-const sitemap = (await Promise.all(childPaths.map(path => get(path)))).join("\n");
+const sitemap = await get("/sitemap.xml");
+assert(sitemap.includes("<urlset"), "Root sitemap directly lists canonical pages");
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert(locations.length <= 50000 && Buffer.byteLength(sitemap) <= 50 * 1024 * 1024, "Single sitemap protocol limits");
 const sitemapPaths = new Set(locations.map((url) => {
   assert.equal(new URL(url).origin, canonicalBase);
   assert(!new URL(url).search && !new URL(url).hash, url);

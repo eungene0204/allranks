@@ -10,7 +10,7 @@ import type { Ranking } from "./types";
 // can ask for a poster's URL without loading next/og.
 
 /** Bump when the poster layout changes; part of the image URL so browsers and the CDN never show an old design. */
-const POSTER_STYLE = 12;
+const POSTER_STYLE = 13;
 
 export type Tone = { bg: string; ink: string; muted: string; track: string; dots: string; light?: boolean };
 export const DARK: Tone = { bg: "#161616", ink: "#ffffff", muted: "#a3a3a3", track: "#ffffff14", dots: "#ffffff0b" };
@@ -161,11 +161,15 @@ export const posterSpec = (r: Ranking): Spec | undefined => SPECS[r.id] ?? (isPo
  *  `tall` gives the 1080×1350 portrait version (poster-tall.tsx). */
 export type PosterFormat = "tall" | "og";
 
+function posterVersion(r: Ranking, design: Spec | Look): string {
+  return createHash("sha1").update(JSON.stringify([POSTER_STYLE, design, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
+}
+
 /** `snapshot`: for images shown next to the snapshot headline as text (see lead-story.ts). */
 export function posterUrl(r: Ranking, format?: PosterFormat, snapshot = false): string | undefined {
   const spec = posterSpec(r);
   if (!spec) return undefined;
-  const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, spec, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
+  const v = posterVersion(r, spec);
   return `/ranking/${r.id}/poster?${format ? `f=${format}&` : ""}${snapshot ? "story=snapshot&" : ""}v=${v}`;
 }
 
@@ -243,7 +247,7 @@ export function lookSpec(r: Ranking, look: Look): Spec {
 }
 
 export function lookPosterUrl(r: Ranking, look: Look, snapshot = false): string {
-  const v = createHash("sha1").update(JSON.stringify([POSTER_STYLE, look, r.updatedAt, r.items.length])).digest("hex").slice(0, 10);
+  const v = posterVersion(r, look);
   return `/ranking/${r.id}/poster?k=${look.chart}&p=${look.palette}&a=${look.art.join(",")}${snapshot ? "&story=snapshot" : ""}&v=${v}`;
 }
 
@@ -254,7 +258,7 @@ export function anyPosterUrl(r: Ranking, format?: PosterFormat, snapshot = false
   const own = posterUrl(r, format, snapshot);
   if (own) return own;
   const look = groupLooks([r]).get(r.id);
-  return look && `${lookPosterUrl(r, look, snapshot)}${format ? `&f=${format}` : ""}`;
+  return look && `/ranking/${r.id}/poster?${format ? `f=${format}&` : ""}${snapshot ? "story=snapshot&" : ""}v=${posterVersion(r, look)}`;
 }
 
 /** Poster URLs for a list shown together (card lists, "You may also like"), in display order: each ranking's own

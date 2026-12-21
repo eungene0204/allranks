@@ -1,3 +1,5 @@
+2026-12-21: FR-117·118. `anyPosterUrl`은 전용 스펙이 없는 랭킹에도 단일 랭킹용 룩의 버전이 포함된 기본 `/ranking/<id>/poster` URL을 반환한다. 포스터 라우트는 기본 룩을 자동 생성하고 그리드의 기존 룩 쿼리도 처리한다. `RankingShare`는 `widePoster`를 X 공유 PNG와 공유 링크 버전에 공통 사용한다. `POSTER_STYLE` 13.
+
 2026-12-21: 상관관계 산점도 카드(`RankingCorrelations`)는 제목·설명, SVG, 출처를 CSS Grid의 세 행으로 나누고 `subgrid`로 같은 카드 행의 높이를 공유한다. 화면 너비에 따른 열 개수는 기존 자동 배치를 사용한다.
 
 2026-12-19: [TDD 설계](docs/tdd-proposal.md)에 따라 Node 내장 테스트를 npm test로 통일하고 기존 TypeScript 로더를 사용한다. npm pretest에서 추천 인덱스를 생성해 새 체크아웃에서도 실행할 수 있다. 로컬 SEO 검증 및 GitHub Actions에서 공통 실행하며 전체 데이터 검사는 기존 prebuild에 유지한다.
@@ -976,3 +978,7 @@ The EU air passenger volume and growth rankings share Eurostat's annual country 
 Both new rankings use the existing manual Eurostat JSON schema and the Eurostat API snapshot recorded in `data/editorial/source-access.json`. The R&D ranking uses the 2025 provisional year because all 27 members have values; the road ranking uses 2024, the latest year published. No code or schema change.
 
 - 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.
+
+## 2026-12-20 사이트맵 진입점 복원
+
+- `/sitemap.xml`은 `sitemapGroups()`의 모든 공개 canonical URL과 콘텐츠 변경일을 단일 `urlset` XML로 출력한다. 12월 18일 도입한 하위 XML 15개도 기존 주소에서 동일한 데이터를 제공한다. 루트 문서는 Google의 하위 문서 처리에 의존하지 않으며, SEO 검사에서 단일 사이트맵의 50,000 URL 및 50 MiB 제한을 검증한다.

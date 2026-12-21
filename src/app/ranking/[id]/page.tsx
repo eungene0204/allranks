@@ -206,7 +206,7 @@ export default async function RankingPage({ params }: Props) {
             after the story it sat thousands of pixels down on long stories (military-spending) and readers never found it.
             The infographic poster opens from its first button. */}
         <RankingShare id={r.id} title={r.title} rows={Math.min(r.items.length, 10)} summary={rankingPlainSummary(r, canonicalUrl(path))} citation={rankingCitation(r, canonicalUrl(path))}
-          postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} widePoster={widePoster} posterAlt={`Infographic: ${r.title}${headline !== r.title ? `. ${headline}` : ""}`} xImage={anyPosterUrl(r, undefined, true)} />
+          postText={`Ranked: ${r.title}${headline !== r.title ? ` — ${headline}` : ""}`} poster={poster} widePoster={widePoster} posterAlt={`Infographic: ${r.title}${headline !== r.title ? `. ${headline}` : ""}`} />
         {/* At a glance: #1, the median and the gap, then the reader's pinned country on the same terms (src/lib/glance.ts). */}
         {glance && <dl className="glance" aria-label="At a glance">
           <div><dt>#1</dt><dd>{glance.leader.value}</dd><span>{glance.leader.name}</span></div>
