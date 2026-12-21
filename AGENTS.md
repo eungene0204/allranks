@@ -12,6 +12,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 완료 전 `software_architecture.md`(설계), `srs.md`(요구사항·동작), `project_plan.md`(진행·계획)를 확인하고 관련 변경을 반영한다.
 
+## 작업 완료 후 자동 커밋
+
+- 모든 작업은 요청된 변경과 관련 문서 업데이트 및 검증을 마친 후, 별도의 사용자 요청이나 확인 없이 자동으로 Git 커밋한다.
+- `git status`, `git diff`, `git diff --cached`로 변경 범위를 확인하고 이번 작업에 해당하는 변경분만 스테이징한다. 기존 사용자 변경 및 다른 작업의 변경분은 보존한다.
+- `git diff --cached --check`와 관련 검증의 성공을 확인한 뒤 커밋하고, 완료 보고에 커밋 해시와 검증 결과를 명시한다. 커밋할 변경이 없으면 생략한다.
+- 푸시와 배포는 사용자 요청 또는 해당 작업의 기존 게시 절차에 따라 수행한다.
+
 ## 랭킹 검증 및 게시 책임
 
 - 랭킹 작성·갱신 시 `/Users/eugene/.codex/skills/allranks-verify-publish/SKILL.md` 적용. 담당 어시스턴트가 직접 원출처를 열어 항목명·근거·순서·판/연도를 대조하고 검증한다. 출처에 없는 항목·수치 추가 금지. 부문별 추천의 비교 한계는 설명과 화면에 표시한다.
