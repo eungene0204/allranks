@@ -1,0 +1,84 @@
+{
+  "id": "eu-final-energy-malta-spain-growth-2025",
+  "title": "Malta’s Final Energy Use Rose Faster Than Spain’s, but Spain Added Far More",
+  "summary": "Malta’s final energy consumption rose 6.8% in 2025, compared with 1.7% in Spain. Spain added 1.39 Mtoe, while Malta added 0.05 Mtoe.",
+  "publishedOn": "2026-12-20",
+  "edition": "Eurostat energy efficiency statistics, 2025",
+  "verified": true,
+  "rankingIds": [
+    "eu-final-energy-consumption-2025",
+    "eu-primary-energy-consumption-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat energy efficiency annual data (nrg_ind_eff)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_eff?lang=en&freq=A&nrg_bal=PEC_EED&nrg_bal=FEC_EED&unit=MTOE&time=2024&time=2025"
+    },
+    {
+      "title": "Eurostat energy efficiency statistics and methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_saving_statistics"
+    },
+    {
+      "title": "Eurostat December 16 energy consumption release",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261216-1"
+    }
+  ],
+  "sourceReview": "On 2026-12-20 KST, the AllRanks assistant (Codex) compared all 112 observations for the EU aggregate and 27 members across both years and both indicators in the full and filtered Eurostat extracts. Checked indicator definitions, Mtoe, dates, labels and flags; recomputed all differences and ratios using the published two-decimal values. Read the December 16 release and energy efficiency methodology.",
+  "table": {
+    "caption": "Final energy consumption in Mtoe and percentage change, calculated from published values.",
+    "headers": [
+      "Country",
+      "2024",
+      "2025",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Malta",
+        "0.74",
+        "0.79",
+        "+6.8%"
+      ],
+      [
+        "Latvia",
+        "3.86",
+        "4.06",
+        "+5.2%"
+      ],
+      [
+        "Spain",
+        "83.02",
+        "84.41",
+        "+1.7%"
+      ],
+      [
+        "Lithuania",
+        "5.59",
+        "5.37",
+        "−3.9%"
+      ],
+      [
+        "EU",
+        "894.92",
+        "897.06",
+        "+0.2%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A small denominator changes the comparison",
+      "paragraphs": [
+        "Malta went from 0.74 to 0.79 Mtoe, while Latvia increased from 3.86 to 4.06 Mtoe, or approximately 5.2%. Spain went from 83.02 to 84.41 Mtoe. Its absolute increase was almost 28 times Malta’s, even though its percentage increase was smaller.",
+        "Lithuania moved in the opposite direction, from 5.59 to 5.37 Mtoe, a decline of approximately 3.9%. Rates calculated from these published values are approximate because the input totals are rounded to two decimal places."
+      ]
+    },
+    {
+      "title": "What end users consumed",
+      "paragraphs": [
+        "Final energy measures consumption by end users and excludes energy transformation losses. EU final consumption increased from 894.92 to 897.06 Mtoe, a rise of 0.24%. The 2030 EU target is 763 Mtoe, leaving consumption about 17.6% above that target.",
+        "The annual change can reflect weather, activity levels, population, industrial structure and efficiency. The aggregate data alone cannot isolate the contribution of each of these factors."
+      ]
+    }
+  ]
+}

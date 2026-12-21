@@ -176,7 +176,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-19 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-21 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -979,6 +979,14 @@ Both new rankings use the existing manual Eurostat JSON schema and the Eurostat 
 
 - 2026-12-18 19시 27분 KST 운영 반영 및 검증 완료. 최신 main 커밋 513f246, Vercel 프로덕션 dpl_FiKKj96eXjmvha3zKttWRAYN5aCf READY 및 allranks.world·www 별칭 연결 확인. GitHub SEO CI 50275421019 성공. 운영 Sitemap 15개 하위 문서·3,838개 고유 주소·기존 3,808개 전부 보존, 대표 HTTP 검사 24건, robots.txt 및 다운로드 첨부 응답 확인. Google 색인 재처리는 진행 중이다.
 
+## 2026-12-20 daily collection
+
+Both new energy consumption rankings use the existing manual Eurostat schema and the same annual API extract, with separate primary and final energy indicators. The two columns reuse the existing editorial pipeline. No schema changes.
+
 ## 2026-12-20 사이트맵 진입점 복원
 
 - `/sitemap.xml`은 `sitemapGroups()`의 모든 공개 canonical URL과 콘텐츠 변경일을 단일 `urlset` XML로 출력한다. 12월 18일 도입한 하위 XML 15개도 기존 주소에서 동일한 데이터를 제공한다. 루트 문서는 Google의 하위 문서 처리에 의존하지 않으며, SEO 검사에서 단일 사이트맵의 50,000 URL 및 50 MiB 제한을 검증한다.
+
+## 2026-12-21 daily collection
+
+Both rankings use the existing manual Eurostat schema: `isoc_ai_iaiu` for people and `isoc_e_aits` (NACE Rev. 2.1, replacing `isoc_eb_ai` for 2026) for enterprises. Columns and the home story reuse existing pipelines. No code or schema change.
