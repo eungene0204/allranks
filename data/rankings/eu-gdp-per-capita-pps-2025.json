@@ -1,0 +1,162 @@
+{
+  "id": "eu-gdp-per-capita-pps-2025",
+  "title": "GDP per Capita in Purchasing Power Standards in EU Countries (2025)",
+  "category": "economy",
+  "icon": "💶",
+  "desc": "Gross domestic product per person in 2025, adjusted for price-level differences and expressed as an index of the EU average (EU = 100), for all 27 EU countries. A measure of economic activity, not household living standards.",
+  "unit": "Index (EU27 = 100)",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, GDP per capita in PPS (tec00114)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00114?lang=en",
+    "urls": [
+      "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-2",
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=GDP_per_capita,_consumption_per_capita_and_price_level_indices"
+    ],
+    "verified": true,
+    "note": "On 2026-12-22 KST, the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 EU members and the EU aggregate (100) for 2025 between the full tec00114 extract and the prc_ppp_ind_1 GDP series, both updated 17 December 2026, and checked the top (Luxembourg 242, Ireland 219, Netherlands 131) and bottom values (Latvia and Bulgaria 70, Greece 71) against the Eurostat news release of the same day. Values are volume indices of real expenditure per capita in PPS, published as whole numbers; equal values share a rank. Luxembourg, Germany, Belgium, Cyprus, France, Spain, Portugal, Croatia, Romania, Hungary and Greece carry Eurostat's provisional flag (p). GDP per capita is inflated where many cross-border workers or foreign-owned profits count in GDP (notably Luxembourg and Ireland). EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-21T15:10:00+00:00",
+  "items": [
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 242
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 219
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 131
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 128
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 118
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 117
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 114
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 111
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 108
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 102
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 102
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 96
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 96
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 93
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 92
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 91
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 87
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 82
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 81
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 80
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 79
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 79
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 75
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 75
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 71
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 70
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 70
+    }
+  ]
+}

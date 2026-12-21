@@ -168,7 +168,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-21 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-22 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -1007,3 +1007,7 @@ The 2025 primary and final energy consumption rankings cover all 27 EU members i
 ## 2026-12-21 daily collection
 
 The people ranking shows the share aged 16–74 who used generative AI in the three months before the 2026 survey, to two decimals. The enterprise ranking shows the share of firms with 10 or more employees using any AI technology, to one decimal with ties. Both cover all 27 EU members. The columns state that the two surveys measure different populations and AI definitions.
+
+## 2026-12-22 daily collection
+
+GDP·AIC 1인당 랭킹은 EU27 = 100 PPS 물량지수를 Eurostat 공표대로 정수로 보여 주며 같은 값은 같은 순위다. 물가 수준 랭킹은 가계 최종소비지출 PLI(EU27 = 100)를 소수 첫째 자리로 보여 준다. 칼럼은 GDP와 AIC가 각각 경제 활동과 가계 물질적 후생을 재는 다른 지표이고, PLI는 상대 물가이지 인플레이션이 아니며 환율 영향을 받는다는 한계를 밝힌다.

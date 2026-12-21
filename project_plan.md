@@ -130,7 +130,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-21 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-22 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -1160,3 +1160,7 @@ Added two source-verified energy rankings and both December 20 columns. Matched 
 ## 2026-12-21 daily collection
 
 Added 2026 EU rankings for generative AI use by people and AI use by enterprises, both December 21 columns, and the home scroll story for December 22–24 (generative AI use). Matched all 27 members and the EU aggregate for 2025 and 2026 across full and filtered extracts. The next edition can start 2026-12-25; review is due December 24. Refreshed `internet-speed-mobile` and `internet-speed-fixed` to the November 2026 Ookla edition, which the December 22 home story uses.
+
+## 2026-12-22 daily collection
+
+Eurostat 12월 17일 PPP 발표(2025년)로 `eu-gdp-per-capita-pps-2025`, `eu-actual-individual-consumption-per-capita-pps-2025`, `eu-household-consumption-price-levels-2025`를 추가하고(27개 회원국 전체 원자료 대조, `verified: true`), 12월 22일 칼럼 2편(아일랜드 GDP·AIC 격차, 저물가 5개국의 물가 수준 상승)을 게시했다. 일일 차트는 `top500-systems`. 홈 스크롤 이야기는 12월 22일판이 진행 중이라 다음 편집판(12월 25일부터 가능)은 12월 24일에 검토한다.

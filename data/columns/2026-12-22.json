@@ -1,0 +1,113 @@
+{
+  "id": "ireland-gdp-vs-household-consumption-2025",
+  "title": "Ireland Ranks 2nd in the EU for GDP per Person but 12th for What Households Consume",
+  "summary": "In 2025, Ireland’s GDP per person was 219% of the EU average in purchasing power terms, second only to Luxembourg. Its actual individual consumption per person was 94%, 12th in the EU and below average. No other EU country shows a wider gap between the two measures.",
+  "publishedOn": "2026-12-22",
+  "edition": "Eurostat purchasing power parities, December 2026 release (2025 data)",
+  "verified": true,
+  "rankingIds": [
+    "eu-gdp-per-capita-pps-2025",
+    "eu-actual-individual-consumption-per-capita-pps-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, GDP per capita in PPS (tec00114)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00114?lang=en"
+    },
+    {
+      "title": "Eurostat, volume indices per capita by expenditure category (prc_ppp_ind_1)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?lang=en&freq=A&indic_ppp=VI_PPS_EU27_2020_HAB&time=2024&time=2025"
+    },
+    {
+      "title": "Eurostat news, 17 December 2026: Differences in household material welfare in the EU",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-2"
+    },
+    {
+      "title": "Eurostat Statistics Explained: GDP per capita, consumption per capita and price level indices",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=GDP_per_capita,_consumption_per_capita_and_price_level_indices"
+    }
+  ],
+  "sourceReview": "On 2026-12-22 KST, the AllRanks assistant (Claude Code fallback for the daily job) extracted the 2024 and 2025 GDP and actual individual consumption (AIC) volume indices per capita in PPS (EU27 = 100) for all 27 EU members from Eurostat datasets updated 17 December 2026, confirmed that tec00114 and the prc_ppp_ind_1 GDP series match, sorted every member to check each rank quoted (equal values share a rank), and recomputed every gap from the published whole-number indices. Checked the top, bottom and above-average counts against the Eurostat news release, and took the explanations for Luxembourg and Ireland from the Eurostat Statistics Explained article of the same date. Several 2025 values are provisional.",
+  "table": {
+    "caption": "GDP and actual individual consumption per person in PPS, EU = 100, 2025. Rank among 27 EU countries in brackets.",
+    "headers": [
+      "Country",
+      "GDP per person",
+      "AIC per person",
+      "Gap (points)"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "219 (2nd)",
+        "94 (12th)",
+        "+125"
+      ],
+      [
+        "Luxembourg",
+        "242 (1st)",
+        "138 (1st)",
+        "+104"
+      ],
+      [
+        "Denmark",
+        "128 (4th)",
+        "104 (6th)",
+        "+24"
+      ],
+      [
+        "Malta",
+        "108 (9th)",
+        "87 (15th)",
+        "+21"
+      ],
+      [
+        "France",
+        "96 (12th)",
+        "101 (8th)",
+        "−5"
+      ],
+      [
+        "Germany",
+        "117 (6th)",
+        "123 (2nd)",
+        "−6"
+      ],
+      [
+        "Greece",
+        "71 (25th)",
+        "83 (20th)",
+        "−12"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Two measures, two different leaderboards",
+      "paragraphs": [
+        "Eurostat publishes two price-adjusted measures per person. GDP per capita in purchasing power standards measures economic activity. Actual individual consumption (AIC) per capita counts the goods and services households use, whether they pay for them or the government or non-profit bodies provide them. Eurostat describes AIC as the better measure of household material welfare.",
+        "In 2025, Ireland’s GDP per person was 219% of the EU average, second to Luxembourg at 242%. Its AIC per person was 94%, 12th among the 27 members. The 125-point gap is the widest in the EU. Luxembourg comes next at 104 points, although it still leads the AIC ranking at 138."
+      ]
+    },
+    {
+      "title": "Why the gap opens",
+      "paragraphs": [
+        "Eurostat gives a separate reason for each case. In Luxembourg, many cross-border workers add to GDP, but their spending counts in the national accounts of the countries where they live. In Ireland, large multinationals holding intellectual property generate output that counts in GDP, while much of the income from it goes to the companies’ owners abroad.",
+        "Ireland, Malta and Cyprus are above the EU average on GDP per person (219, 108 and 102) but below it on AIC (94, 87 and 99). France is the reverse: 96 on GDP and 101 on AIC. Eleven countries are above average on GDP; nine are at or above it on AIC."
+      ]
+    },
+    {
+      "title": "Where consumption runs ahead of output",
+      "paragraphs": [
+        "In 12 countries, AIC per person equals or exceeds GDP per person; Spain is level at 93. Germany ranks 6th on GDP at 117 but 2nd on AIC at 123. Greece has the largest gap in that direction. It ranks 25th on GDP at 71 but 20th on AIC at 83.",
+        "The spread is also narrower on consumption. The highest GDP index is 3.5 times the lowest (Luxembourg 242, Latvia and Bulgaria 70). The highest AIC index is 1.9 times the lowest (Luxembourg 138, Hungary 72)."
+      ]
+    },
+    {
+      "title": "Reading the indices carefully",
+      "paragraphs": [
+        "Both series are volume indices rounded to whole numbers, so differences of one or two points are within rounding and several countries share a rank. Eurostat marks 11 countries’ 2025 figures as provisional, including Luxembourg, Germany, France and Greece. AIC measures consumption, not income or wealth, and neither index shows how evenly living standards are shared within a country."
+      ]
+    }
+  ]
+}

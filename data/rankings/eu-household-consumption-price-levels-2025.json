@@ -1,0 +1,161 @@
+{
+  "id": "eu-household-consumption-price-levels-2025",
+  "title": "Household Consumption Price Levels in EU Countries (2025)",
+  "category": "economy",
+  "icon": "🏷️",
+  "desc": "Price level index for household final consumption expenditure in 2025 — what the same basket of consumer goods and services costs relative to the EU average (EU = 100) — for all 27 EU countries.",
+  "unit": "Price level index (EU27 = 100)",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Price level indices (tec00120)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00120?lang=en",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=GDP_per_capita,_consumption_per_capita_and_price_level_indices"
+    ],
+    "verified": true,
+    "note": "On 2026-12-22 KST, the AllRanks assistant (Claude Code fallback for the daily job) matched all 27 EU members and the EU aggregate (100.0) for 2025 in the full tec00120 extract (household final consumption expenditure, PLI EU27_2020 = 100), updated 17 December 2026, and read the Eurostat Statistics Explained article of the same date for definitions. Values are published to one decimal with no flags for 2025; Latvia and Lithuania tie at 83.5. A price level index compares the cost of a common basket across countries in one year; it is not an inflation rate. EU aggregate and non-members are excluded."
+  },
+  "updatedAt": "2026-12-21T15:10:00+00:00",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 141.8
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 137.9
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 133.7
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 122.4
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 120.1
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 116.2
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 116.0
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 112.8
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 111.8
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 106.9
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 98.6
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 98.0
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 92.9
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 90.2
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 90.0
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 89.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 89.0
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 85.9
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 85.2
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 84.8
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 83.5
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 83.5
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 78.5
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 77.4
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 74.5
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 65.8
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 63.2
+    }
+  ]
+}
