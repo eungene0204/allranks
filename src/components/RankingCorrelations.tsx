@@ -17,16 +17,18 @@ export default function RankingCorrelations({ ranking: r }: { ranking: Ranking }
     {comparisons.length ? <>
       <p>Spearman’s ρ compares positions within the common sample. A positive association means countries near the top here tend to be near the top of the paired ranking; a negative one, near the bottom. Values near zero indicate little monotonic association. First place follows each table’s sorting direction and does not necessarily mean a better outcome.</p>
       <p>{comparisons.length} eligible comparisons. The first are the ones most worth reading, not simply the highest ρ: a strong association that economy size, population or income already explains says little new. Weak associations are included; scatter plots are shown for the first three comparisons.</p>
-      <div className="correlation-grid">{comparisons.slice(0, 3).map(({ ranking: other, rho, count, leftTotal, rightTotal, points, relation, confounder, score, criteria }, index) => {
+      <div className="correlation-grid correlation-grid-plots">{comparisons.slice(0, 3).map(({ ranking: other, rho, count, leftTotal, rightTotal, points, relation, confounder, score, criteria }, index) => {
         const note = confounderNote(rho, confounder);
         const strength = Math.abs(rho) >= 0.7 ? "strong" : Math.abs(rho) >= 0.4 ? "moderate" : "weak";
         const coordinate = (rank: number) => 28 + (rank - 1) / (count - 1) * 224;
         return <article className="correlation-card" key={other.id}>
-          <h3><Link href={`/ranking/${other.id}`} prefetch={false} data-track="comparison" data-position={index + 1} data-score={score.toFixed(3)} data-c-semantic={criteria.semantic.toFixed(2)} data-c-novelty={criteria.novelty.toFixed(2)} data-c-statistical={criteria.statistical.toFixed(2)} data-c-comparability={criteria.comparability.toFixed(2)} data-c-visual={criteria.visual.toFixed(2)}>{other.title}</Link></h3>
-          <p><strong>ρ = {rho.toFixed(2)} · {count} paired countries/territories</strong></p>
-          <p>{Math.abs(rho) < 0.1 ? "Little association in this sample." : `${strength.charAt(0).toUpperCase()}${strength.slice(1)} ${rho > 0 ? "positive" : "negative"} association.`}</p>
-          {relation && <p className="comparison-note">Why compare: {relation}.</p>}
-          {note && <p className="comparison-note">{note}</p>}
+          <div>
+            <h3><Link href={`/ranking/${other.id}`} prefetch={false} data-track="comparison" data-position={index + 1} data-score={score.toFixed(3)} data-c-semantic={criteria.semantic.toFixed(2)} data-c-novelty={criteria.novelty.toFixed(2)} data-c-statistical={criteria.statistical.toFixed(2)} data-c-comparability={criteria.comparability.toFixed(2)} data-c-visual={criteria.visual.toFixed(2)}>{other.title}</Link></h3>
+            <p><strong>ρ = {rho.toFixed(2)} · {count} paired countries/territories</strong></p>
+            <p>{Math.abs(rho) < 0.1 ? "Little association in this sample." : `${strength.charAt(0).toUpperCase()}${strength.slice(1)} ${rho > 0 ? "positive" : "negative"} association.`}</p>
+            {relation && <p className="comparison-note">Why compare: {relation}.</p>}
+            {note && <p className="comparison-note">{note}</p>}
+          </div>
           {index < 3 && <svg viewBox="0 0 280 288" role="img" aria-label={`Rank scatter plot comparing ${r.title} with ${other.title}, Spearman rho ${rho.toFixed(2)}, ${count} observations`}>
             <path d="M28 28V252H252" fill="none" stroke="currentColor" opacity=".4" />
             <text x="28" y="18" fontSize="10">Paired ranking: #1 at top</text>

@@ -948,6 +948,7 @@ a.pd-card:hover { border-color: var(--accent); }
 .ranking-correlations { max-width: none; }
 .correlation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .correlation-card { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); min-width: 0; }
+.correlation-grid-plots > .correlation-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 .correlation-card svg { display: block; width: 100%; max-width: 320px; margin: 12px auto; color: var(--accent); }
 
 /* Ranking story layout: Hook (headline + key figure) → Hero chart → Context → Discovery → Exploration (table, history) → Sources.
