@@ -1,4 +1,4 @@
-name: Keep latest production deployment
+name: Retain production and two rollbacks
 
 on:
   deployment_status:
@@ -31,7 +31,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "VERCEL_TOKEN is not configured; deployment cleanup is skipped."
+            echo "VERCEL_TOKEN is not configured; scheduled local publisher handles cleanup."
             exit 0
           fi
           node scripts/prune-deployments.mts --apply

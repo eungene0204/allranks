@@ -1015,3 +1015,8 @@ GDP·AIC 1인당 랭킹은 EU27 = 100 PPS 물량지수를 Eurostat 공표대로 
 ## 2026-12-23 daily collection
 
 Renewable final energy shares cover all 27 EU members at three-decimal precision. October temporary protection counts cover the 26 reporting members, with Czechia's missing observation explicitly disclosed. The columns explain the renewable target's required pace and the distribution of temporary protection beneficiaries, including the accounting and reporting limitations.
+
+## 2026-12-23 배포 비용 운영 요구사항
+
+- 일반 main 변경은 자동 배포하며 로컬 사전 빌드 게시 커밋은 중복 Git 빌드를 생략한다. 동일 운영 커밋의 재배포도 생략한다. 신규 운영 배포는 기존 검증 및 스테이징 응답 검사를 통과한 뒤 승격한다. 현 운영본과 서로 다른 커밋의 직전 정상 운영본 2개를 롤백용으로 보존한다.
+- 검색 결과·테마 표의 링크는 클릭 시 정상 탐색한다. 컬럼 목록은 한국 날짜 기준 공개일에 도달한 검증된 글만 출력한다. 비용이 집중되는 특정 수집기의 이미지 또는 국가 페이지 요청만 제한하고 검색/AI 검색 HTML·사이트맵·소셜 공유 이미지는 허용한다.

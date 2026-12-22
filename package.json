@@ -16,6 +16,7 @@
     "data:freshness": "node scripts/freshness.mts",
     "data:validate": "node scripts/validate.mts",
     "deployments:prune": "node scripts/prune-deployments.mts",
+    "deploy:prebuilt": "node scripts/publish-prebuilt.mts",
     "agent": "node scripts/agent/index.mts",
     "agent:plan": "node scripts/agent/index.mts plan",
     "prebuild": "node scripts/validate.mts && node scripts/design-check.mts && NODE_NO_WARNINGS=1 node scripts/insights-check.mts && npm run -s home:contrasts && npm run -s questions:check && npm run -s stories:check && npm run -s ranks:check && node scripts/daily-chart.mts --prebuild && node scripts/editorial-report.mts && node scripts/seo-snapshots.mts",

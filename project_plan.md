@@ -1168,3 +1168,10 @@ Eurostat 12월 17일 PPP 발표(2025년)로 `eu-gdp-per-capita-pps-2025`, `eu-ac
 ## 2026-12-23 daily collection
 
 Verified two Eurostat rankings against the full and filtered API extracts and official explanatory releases, plus both December 23 columns. The December 22 home story remains active through December 24; the next edition review is due December 24. The daily build generated the December 23 Daily Chart (`pet-dog-ownership`).
+
+## 2026-12-23 비용 최적화
+
+- [x] Vercel Usage 및 배포 138건 조사, 동일 커밋의 중복 Git/CLI 배포 확인. 2026-11-26~12-26 청구 주기 AllRanks 프로젝트 자체 사용량 $21.98(Active CPU $8.14, ISR Writes $3.80, Build CPU $3.30, Deployment Storage $0.22). 팀 전체 비용과 구분한다.
+- [x] 배포 중복 방지, 로컬 사전 빌드 게시·롤백 보존 스크립트, 컬럼 캐시·선행 요청 개선과 크롤러 접근 정책 구현.
+- [x] 이전 배포 135개 정리, READY 운영본 3개와 운영 홈 HTTP 200 확인. 방화벽 정책 2개 게시 및 대상 403/일반·검색·소셜 200 확인.
+- [ ] 다음 청구 주기 Build CPU Minutes·Deployment Storage·Fluid Active CPU·ISR Writes의 변화를 측정한다. 정적 이미지 대량 사전 생성과 외부 데이터 저장소 전환은 저장 비용·SEO·데이터 갱신 방식에 대한 별도 측정이 필요하다.

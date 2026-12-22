@@ -40,9 +40,15 @@ export function readColumn(file: string): Column {
   return JSON.parse(readFileSync(path.join(COLUMN_DIR, file), "utf8")) as Column;
 }
 
+// Production bundles contain immutable JSON; filter by today on every call so midnight remains correct.
+let productionColumns: Column[] | undefined;
+
 export function publishedColumns() {
   const today = columnDay();
-  return columnFiles().map(readColumn).filter((column) =>
+  const columns = process.env.NODE_ENV === "production"
+    ? (productionColumns ??= columnFiles().map(readColumn))
+    : columnFiles().map(readColumn);
+  return columns.filter((column) =>
     column.verified === true && column.publishedOn <= today,
   );
 }

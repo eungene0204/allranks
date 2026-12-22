@@ -51,7 +51,7 @@ export default async function SearchPage({ searchParams }: Props) {
           <h2 className="section">Countries</h2>
           <div className="cards">
             {countries.map((c) => (
-              <Link className="card" key={c.code} href={`/country/${c.code}`}>
+              <Link className="card" key={c.code} href={`/country/${c.code}`} prefetch={false}>
                 <h3>{c.flag} {c.name}</h3>
                 <span className="more">{c.worldCount} world rankings · {c.regionalCount} regional rankings →</span>
               </Link>
@@ -84,7 +84,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {entries.length > 100 && <p className="muted">Showing the first 100 of {entries.length} entries. Refine your search to narrow the results.</p>}
           <div className="cards">
             {entries.slice(0, 100).map(({ ranking: r, entry: e }) => (
-              <div className="ranking-card-shell" key={`${r.id}-${e.name}`}><Link className="card" href={`/ranking/${r.id}`}>
+              <div className="ranking-card-shell" key={`${r.id}-${e.name}`}><Link className="card" href={`/ranking/${r.id}`} prefetch={false}>
                 <span className="tag">{r.title}</span>
                 <h3>{e.flag} {e.name}</h3>
                 <FreshnessBadge year={r.year} editionYear={r.editionYear} />

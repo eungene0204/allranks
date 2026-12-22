@@ -5,10 +5,10 @@ Every ranking in the world, in one place. Next.js (App Router) + React + TypeScr
 ```bash
 npm run dev            # http://localhost:3100
 npm run build          # validates data first (prebuild), then builds
-npx --yes vercel@latest deploy --prod --yes  # deploy to allranks.world
+npm run deploy:prebuilt  # from a clean main publish commit marked [allranks-prebuilt]
 ```
 
-Use the current Vercel CLI for production deploys. The machine's older global CLI (`59.15.1`) returned `Not authorized`; `64.5.0` deployed successfully with the same account and project.
+Use the authenticated current Vercel CLI. Ordinary `main` pushes still deploy automatically. For scheduled or deliberate prebuilt releases, stage reviewed files, run `npm run deploy:prebuilt -- --prepare` to build and verify SEO, commit with `[allranks-prebuilt]` in the message, and run `npm run deploy:prebuilt`. It reuses the verified tree’s output, stages and smoke-tests the deployment, pushes `main`, promotes it, and retains two distinct previous production rollbacks. Preview pushes are validated by GitHub CI as applicable without automatic Vercel builds.
 
 ## Data pipeline
 

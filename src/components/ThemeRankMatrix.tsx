@@ -71,12 +71,12 @@ export default function ThemeRankMatrix({ id, matrix: m, steps = [], notes = [],
         <thead><tr>
           <th scope="col" className="matrix-corner">Country</th>
           {m.columns.map((c) => <th key={c.ranking.id} scope="col" data-col={c.ranking.id}>
-            <Link href={`/ranking/${c.ranking.id}`}>{c.label}</Link>
+            <Link href={`/ranking/${c.ranking.id}`} prefetch={false}>{c.label}</Link>
             <span>#1 = {c.ranking.order === "asc" ? "lowest" : "highest"}{c.worse ? " · higher is worse" : ""} · {c.n} · {c.ranking.asOf ?? c.ranking.year}</span>
           </th>)}
         </tr></thead>
         <tbody>{m.rows.map((row) => <tr key={row.code} data-code={row.code}>
-          <th scope="row"><Link href={`/country/${row.code}`}>{row.flag} {row.name}</Link></th>
+          <th scope="row"><Link href={`/country/${row.code}`} prefetch={false}>{row.flag} {row.name}</Link></th>
           {row.ranks.map((k, i) => <td key={m.columns[i].ranking.id} data-col={m.columns[i].ranking.id} style={{ background: shade(k, m.columns[i].n) }}
             className={k !== undefined && k <= 10 ? "matrix-top" : undefined}
             title={k === undefined ? `${row.name} is not listed in ${m.columns[i].label}` : `${row.name}: #${k} of ${m.columns[i].n} in ${m.columns[i].label}`}>

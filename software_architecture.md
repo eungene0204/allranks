@@ -998,3 +998,10 @@ Both rankings use the existing manual Eurostat schema: `isoc_ai_iaiu` for people
 ## 2026-12-23 daily collection
 
 The two new manual rankings use the existing Eurostat data schema (nrg_ind_ren and migr_asytpsm). Columns and Daily Chart use the existing publication pipeline. No schema changes.
+
+## 2026-12-23 Vercel 비용 절감 구조
+
+- 일반 `main` Git 푸시는 기존 자동 배포를 사용한다. `[allranks-prebuilt]` 커밋과 프리뷰는 `vercel.json`의 ignoreCommand로 자동 빌드를 건너뛴다. `npm run deploy:prebuilt`는 로그인된 로컬 CLI로 운영 환경 설정을 받고 한 번 빌드한 후 SEO 검사, `--prebuilt --skip-domain` 배포, 스테이징 HTTP 검사, main 푸시, 승격, 운영 검사, 이전 배포 정리를 순서대로 수행한다. 이미 운영 중인 동일 커밋은 재배포하지 않는다.
+- 배포 정리는 현재 READY 운영본과 서로 다른 커밋의 이전 READY 운영본 2개, 진행 중 또는 더 최신 배포를 보존한다. 프로젝트 제한 CI 토큰 발급이 거부되어 기존 로컬 CLI 인증으로 정리하며 GitHub 정리 워크플로는 토큰이 있을 때만 가동한다.
+- 운영 컬럼 JSON을 프로세스에서 재사용하며 날짜·검증 상태 필터는 매 호출에 유지한다. 검색 결과와 테마 교차표는 화면 진입·호버에 의한 랭킹/국가 선행 요청을 생략한다.
+- Vercel Firewall에서 확인된 이미지 수집기 5종의 `/ranking/*/poster` 및 SERankingBacklinksBot의 `/country/` 함수 호출을 차단한다. robots.txt도 동일 정책을 안내한다. Googlebot, 소셜 미리보기 봇, AI 검색 HTML은 공개 상태를 유지한다. 실제 트래픽과 비용은 다음 청구 주기 Usage로 비교한다.

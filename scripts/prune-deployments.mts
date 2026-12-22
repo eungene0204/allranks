@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { supersededDeployments, type Deployment, type Production } from "./lib/deployment-retention.mts";
 
 // Fixed scope: this utility must never delete deployments from another project.
 const PROJECT = "prj_2RfHpDzlnGca2WYligjkLBKahArz";
@@ -6,8 +7,7 @@ const TEAM = "team_dRyhQQJOFiIWaVTkcPYzZGK3";
 const apply = process.argv.includes("--apply");
 const token = process.env.VERCEL_TOKEN;
 
-type Deployment = { uid: string; projectId: string; created: number; state: string };
-type Project = { targets?: { production?: { id: string; createdAt: number; readyState: string } } };
+type Project = { targets?: { production?: Production } };
 
 async function api<T>(path: string, method = "GET"): Promise<T> {
   const endpoint = `${path}${path.includes("?") ? "&" : "?"}teamId=${TEAM}`;
@@ -46,10 +46,9 @@ do {
 } while (until !== undefined);
 
 console.log(`Keep current production: ${current.id}. Mode: ${apply ? "apply" : "dry run"}.`);
-for (const deployment of candidates) {
-  if (deployment.projectId !== PROJECT) throw new Error("Unexpected project; stopped.");
-  // Preserve builds in flight, and anything created after the production version.
-  if (deployment.uid === current.id || deployment.created >= current.createdAt || !["READY", "ERROR", "CANCELED"].includes(deployment.state)) continue;
+const superseded = supersededDeployments(candidates, current, PROJECT);
+console.log(`${superseded.length} superseded deployments; retaining current production and up to two rollback candidates.`);
+for (const deployment of superseded) {
   if (apply) {
     // Stop if a promotion or rollback occurred while this cleanup was running.
     const latest = await currentProduction();
