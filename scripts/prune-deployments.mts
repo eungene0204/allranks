@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { supersededDeployments, type Deployment, type Production } from "./lib/deployment-retention.mts";
+import { supersededDeployments, type Deployment } from "./lib/deployment-retention.mts";
+import { verifyLiveDeployment, type ProductionAlias, type LiveDeployment } from "./lib/live-deployment.mts";
 
 // Fixed scope: this utility must never delete deployments from another project.
 const PROJECT = "prj_2RfHpDzlnGca2WYligjkLBKahArz";
@@ -7,7 +8,6 @@ const TEAM = "team_dRyhQQJOFiIWaVTkcPYzZGK3";
 const apply = process.argv.includes("--apply");
 const token = process.env.VERCEL_TOKEN;
 
-type Project = { targets?: { production?: Production } };
 
 async function api<T>(path: string, method = "GET"): Promise<T> {
   const endpoint = `${path}${path.includes("?") ? "&" : "?"}teamId=${TEAM}`;
@@ -24,12 +24,9 @@ async function api<T>(path: string, method = "GET"): Promise<T> {
 }
 
 async function currentProduction() {
-  const project = await api<Project>(`/v9/projects/${PROJECT}`);
-  const current = project.targets?.production;
-  if (!current || current.readyState !== "READY" || !Number.isFinite(current.createdAt)) {
-    throw new Error("No healthy production deployment found; nothing will be deleted.");
-  }
-  return current;
+  const alias = await api<ProductionAlias>("/v4/aliases/allranks.world");
+  const deployment = await api<LiveDeployment>(`/v13/deployments/${alias.deploymentId}`);
+  return verifyLiveDeployment(alias, deployment, PROJECT);
 }
 
 const current = await currentProduction();

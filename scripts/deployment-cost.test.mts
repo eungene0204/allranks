@@ -74,3 +74,13 @@ test('duplicate production commits do not consume rollback slots', () => {
   ];
   assert.deepEqual(supersededDeployments(deployments, current, 'project').map(d => d.uid), ['duplicate']);
 });
+
+import { verifyLiveDeployment } from './lib/live-deployment.mts';
+
+test('cleanup trusts the ready deployment serving the production domain and rejects a different project', () => {
+  const alias = { alias: 'allranks.world', projectId: 'project', deploymentId: 'ready' };
+  const deployment = { id: 'ready', projectId: 'project', target: 'production', readyState: 'READY', createdAt: 123, url: 'allranks.vercel.app' };
+  assert.equal(verifyLiveDeployment(alias, deployment, 'project').id, 'ready');
+  assert.throws(() => verifyLiveDeployment(alias, { ...deployment, id: 'canceled', readyState: 'CANCELED' }, 'project'));
+  assert.throws(() => verifyLiveDeployment(alias, { ...deployment, projectId: 'other' }, 'project'));
+});

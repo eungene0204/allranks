@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { verifyLiveDeployment, type LiveDeployment, type ProductionAlias } from './lib/live-deployment.mts';
 
 const project = 'prj_2RfHpDzlnGca2WYligjkLBKahArz';
 const team = 'team_dRyhQQJOFiIWaVTkcPYzZGK3';
@@ -12,14 +13,27 @@ function run(command: string, args: string[], env = process.env) {
   execFileSync(command, args, { stdio: 'inherit', env });
 }
 function production() {
-  const result = JSON.parse(capture('vercel', ['api', `/v9/projects/${project}?teamId=${team}`]));
-  const current = result.targets?.production;
-  if (!current || current.readyState !== 'READY') throw new Error('No healthy production target');
-  return current as { id: string; url: string; meta?: { allranksCommitSha?: string; githubCommitSha?: string } };
+  const alias = JSON.parse(capture('vercel', ['api', `/v4/aliases/allranks.world?teamId=${team}`])) as ProductionAlias;
+  const deployment = JSON.parse(capture('vercel', ['api', `/v13/deployments/${alias.deploymentId}?teamId=${team}`])) as LiveDeployment;
+  return verifyLiveDeployment(alias, deployment, project);
 }
 function currentSha() {
   const meta = production().meta;
   return meta?.allranksCommitSha ?? meta?.githubCommitSha;
+}
+// Operational tooling and progress records are absent from the application's runtime.
+// A follow-up fix to the publisher alone can be pushed without repackaging an identical site.
+function equivalentLiveCommit(live: string | undefined, sha: string) {
+  if (!live) return false;
+  if (live === sha) return true;
+  const operationalFiles = new Set(['scripts/publish-prebuilt.mts', 'scripts/prune-deployments.mts', 'scripts/lib/deployment-retention.mts', 'scripts/lib/live-deployment.mts', 'scripts/deployment-cost.test.mts', 'docs/gotchas-history.md', 'project_plan.md']);
+  try {
+    capture('git', ['merge-base', '--is-ancestor', live, sha]);
+    const changed = capture('git', ['diff', '--name-only', live, sha]).split('\n').filter(Boolean);
+    return changed.length > 0 && changed.every(file => operationalFiles.has(file));
+  } catch {
+    return false;
+  }
 }
 function readyPrebuilt(sha: string): string | undefined {
   // The CLI emits either a bare URL or a JSON document in non-interactive mode.
@@ -81,9 +95,10 @@ if (process.argv.includes('--prepare')) {
 }
 if (capture('git', ['status', '--porcelain'])) throw new Error('Publish requires a clean, committed checkout');
 checkRemote(sha);
-if (currentSha() === sha) {
+if (equivalentLiveCommit(currentSha(), sha)) {
   checkSite(productionUrl, false);
-  console.log('This commit is already live. No new deployment.');
+  run('git', ['push', 'origin', `${sha}:refs/heads/main`]);
+  console.log('The application for this commit is already live. No new deployment.');
 } else {
   const message = capture('git', ['log', '-1', '--format=%B']);
   if (!message.includes(marker)) throw new Error(`Use ${marker} in the publish commit message to skip the duplicate Git build.`);

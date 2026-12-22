@@ -1175,3 +1175,4 @@ Verified two Eurostat rankings against the full and filtered API extracts and of
 - [x] 배포 중복 방지, 로컬 사전 빌드 게시·롤백 보존 스크립트, 컬럼 캐시·선행 요청 개선과 크롤러 접근 정책 구현.
 - [x] 이전 배포 135개 정리, READY 운영본 3개와 운영 홈 HTTP 200 확인. 방화벽 정책 2개 게시 및 대상 403/일반·검색·소셜 200 확인.
 - [ ] 다음 청구 주기 Build CPU Minutes·Deployment Storage·Fluid Active CPU·ISR Writes의 변화를 측정한다. 정적 이미지 대량 사전 생성과 외부 데이터 저장소 전환은 저장 비용·SEO·데이터 갱신 방식에 대한 별도 측정이 필요하다.
+- [x] 로컬 사전 빌드 `prebuilt:true`, 원격 패키징 10초, 스테이징 6개 응답 200, Git 중복 배포 CANCELED 및 실제 allranks.world 별칭 승격 확인. 취소된 Git 대상 포인터와 운영 별칭이 다를 수 있어 운영 확인과 정리에서 실제 별칭을 사용한다.
