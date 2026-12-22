@@ -1011,3 +1011,7 @@ The people ranking shows the share aged 16–74 who used generative AI in the th
 ## 2026-12-22 daily collection
 
 GDP·AIC 1인당 랭킹은 EU27 = 100 PPS 물량지수를 Eurostat 공표대로 정수로 보여 주며 같은 값은 같은 순위다. 물가 수준 랭킹은 가계 최종소비지출 PLI(EU27 = 100)를 소수 첫째 자리로 보여 준다. 칼럼은 GDP와 AIC가 각각 경제 활동과 가계 물질적 후생을 재는 다른 지표이고, PLI는 상대 물가이지 인플레이션이 아니며 환율 영향을 받는다는 한계를 밝힌다.
+
+## 2026-12-23 daily collection
+
+Renewable final energy shares cover all 27 EU members at three-decimal precision. October temporary protection counts cover the 26 reporting members, with Czechia's missing observation explicitly disclosed. The columns explain the renewable target's required pace and the distribution of temporary protection beneficiaries, including the accounting and reporting limitations.

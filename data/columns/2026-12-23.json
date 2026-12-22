@@ -1,0 +1,93 @@
+{
+  "id": "eu-renewable-energy-2030-pace-2025",
+  "title": "The EU’s Renewable Energy Share Must Rise More Than Twice as Fast to Reach 2030",
+  "summary": "Renewables accounted for 26.596% of EU gross final energy consumption in 2025. Reaching the 42.5% collective target by 2030 would require an average gain of 3.181 percentage points a year, compared with the 1.355-point increase recorded in 2025.",
+  "publishedOn": "2026-12-23",
+  "edition": "Eurostat SHARES, December 2026 release",
+  "verified": true,
+  "rankingIds": [
+    "eu-renewable-energy-share-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat SHARES API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2024&time=2025&freq=A&nrg_bal=REN&unit=PC"
+    },
+    {
+      "title": "Eurostat December 21 release",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261221-1"
+    },
+    {
+      "title": "Renewable energy methodology",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics"
+    }
+  ],
+  "sourceReview": "2026-12-23 KST, AllRanks assistant (Codex) checked all 56 annual member and EU observations across full and filtered API extracts, sorted countries, calculated the gap and annual pace from three-decimal source data, and checked the target and accounting change in the official methodology.",
+  "table": {
+    "caption": "Renewable share of gross final energy consumption (%), and change in percentage points.",
+    "headers": [
+      "Country",
+      "2024",
+      "2025",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Luxembourg",
+        "14.742",
+        "20.588",
+        "+5.846"
+      ],
+      [
+        "Lithuania",
+        "35.408",
+        "40.279",
+        "+4.871"
+      ],
+      [
+        "Sweden",
+        "62.846",
+        "67.369",
+        "+4.523"
+      ],
+      [
+        "Latvia",
+        "45.535",
+        "48.243",
+        "+2.708"
+      ],
+      [
+        "Denmark",
+        "46.461",
+        "47.461",
+        "+1.000"
+      ],
+      [
+        "Greece",
+        "25.364",
+        "23.671",
+        "-1.693"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The pace required",
+      "paragraphs": [
+        "The EU rose from 25.241% in 2024 to 26.596% in 2025, an increase of 1.355 percentage points. The remaining distance to 42.5% is 15.904 points. Spread over five annual steps, that is 3.181 points per year, approximately 2.35 times the latest annual gain. This is an arithmetic illustration of the pace required."
+      ]
+    },
+    {
+      "title": "The countries with the biggest gains",
+      "paragraphs": [
+        "Luxembourg recorded the largest increase in the published indices, moving from 14.742% to 20.588%, a gain of 5.846 points. Lithuania rose 4.871 points, while Sweden rose 4.523 points. Overall, 23 EU countries recorded higher shares and four recorded lower shares. Five members already exceeded the collective EU target level: Sweden, Finland, Latvia, Denmark and Austria."
+      ]
+    },
+    {
+      "title": "How the measures are calculated",
+      "paragraphs": [
+        "The 42.5% target applies to the EU collectively. Individual countries have different energy mixes, demand and renewable contributions. National shares can also reflect statistical transfers agreed between countries. The accounting framework changes in 2025 under RED III, especially the expanded coverage of transport. The year-on-year changes therefore reflect the published share under the applicable rules for each year and cannot be attributed solely to new generating capacity."
+      ]
+    }
+  ]
+}

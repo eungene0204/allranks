@@ -1,0 +1,99 @@
+{
+  "id": "eu-temporary-protection-october-2026-reported-changes",
+  "title": "Germany and Poland Hosted Nearly Half of the EU’s Temporary Protection Beneficiaries",
+  "summary": "At the end of October 2026, Germany reported 1,306,865 beneficiaries and Poland 848,285. Their combined count was 49.2% of Eurostat’s estimated EU total of 4,383,405. Czechia’s October count is missing.",
+  "publishedOn": "2026-12-23",
+  "edition": "Eurostat temporary protection, October 2026 reference month",
+  "verified": true,
+  "rankingIds": [
+    "eu-temporary-protection-beneficiaries-2026-10"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat monthly beneficiary API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asytpsm?lang=en&time=2026-10&time=2026-09&sex=T&age=TOTAL&citizen=EXT_EU27_2020"
+    },
+    {
+      "title": "Temporary protection monthly statistics",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Temporary_protection_for_persons_fleeing_Ukraine_-_monthly_statistics"
+    },
+    {
+      "title": "Eurostat data collection methodology",
+      "url": "https://ec.europa.eu/eurostat/en/web/migration-asylum/asylum/information-data"
+    }
+  ],
+  "sourceReview": "2026-12-23 KST, AllRanks assistant (Codex) checked all 26 matched September–October member pairs, Czechia’s missing October observation and both EU totals using the API updated December 22 and October-only extract. Calculated changes and combined share from published counts; checked the administrative stock definition, reporting limitations and aggregate estimate against official methodology.",
+  "table": {
+    "caption": "Beneficiaries at month end, published counts.",
+    "headers": [
+      "Country",
+      "September",
+      "October",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Germany",
+        "1,300,070",
+        "1,306,865",
+        "+6,795"
+      ],
+      [
+        "Poland",
+        "858,545",
+        "848,285",
+        "-10,260"
+      ],
+      [
+        "Spain",
+        "275,225",
+        "276,710",
+        "+1,485"
+      ],
+      [
+        "Romania",
+        "226,695",
+        "230,970",
+        "+4,275"
+      ],
+      [
+        "Bulgaria",
+        "80,805",
+        "82,765",
+        "+1,960"
+      ],
+      [
+        "Lithuania",
+        "52,405",
+        "51,875",
+        "-530"
+      ],
+      [
+        "Czechia",
+        "391,720",
+        "Unavailable",
+        "Unavailable"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A concentrated distribution",
+      "paragraphs": [
+        "Germany and Poland together reported 2,155,150 beneficiaries. Germany’s count exceeded Poland’s by 458,580. Among countries with October data, Spain followed with 276,710 and Romania with 230,970. Czechia had reported 391,720 in September; its October position cannot be established."
+      ]
+    },
+    {
+      "title": "The monthly direction differs",
+      "paragraphs": [
+        "Germany added 6,795 to its recorded stock between September and October, while Poland recorded a decline of 10,260. Romania increased by 4,275. Across the 26 countries with both observations, 22 increased and four declined. The estimated EU stock rose by 13,345, from 4,370,060 to 4,383,405."
+      ]
+    },
+    {
+      "title": "Interpreting a stock",
+      "paragraphs": [
+        "The figures measure people recorded as holding temporary protection at the end of a month. Changes can arise from grants, expiry, withdrawal, changes in country of registration or revisions of administrative records. Eurostat flags the EU total as estimated, and the sum of the 26 published national counts differs from it. Spain’s values are provisional and several national definitions differ, according to Eurostat flags."
+      ]
+    }
+  ]
+}

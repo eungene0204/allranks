@@ -1164,3 +1164,7 @@ Added 2026 EU rankings for generative AI use by people and AI use by enterprises
 ## 2026-12-22 daily collection
 
 Eurostat 12월 17일 PPP 발표(2025년)로 `eu-gdp-per-capita-pps-2025`, `eu-actual-individual-consumption-per-capita-pps-2025`, `eu-household-consumption-price-levels-2025`를 추가하고(27개 회원국 전체 원자료 대조, `verified: true`), 12월 22일 칼럼 2편(아일랜드 GDP·AIC 격차, 저물가 5개국의 물가 수준 상승)을 게시했다. 일일 차트는 `top500-systems`. 홈 스크롤 이야기는 12월 22일판이 진행 중이라 다음 편집판(12월 25일부터 가능)은 12월 24일에 검토한다.
+
+## 2026-12-23 daily collection
+
+Verified two Eurostat rankings against the full and filtered API extracts and official explanatory releases, plus both December 23 columns. The December 22 home story remains active through December 24; the next edition review is due December 24. The daily build generated the December 23 Daily Chart (`pet-dog-ownership`).

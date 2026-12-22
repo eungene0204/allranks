@@ -1,0 +1,157 @@
+{
+  "id": "eu-temporary-protection-beneficiaries-2026-10",
+  "title": "Temporary Protection Beneficiaries in Reporting EU Countries (October 2026)",
+  "category": "society",
+  "icon": "👥",
+  "desc": "Non-EU citizens under temporary protection after fleeing Ukraine, at the end of October 2026, in 26 reporting EU members. Czechia has no October value and is excluded. Figures are administrative stocks of beneficiaries.",
+  "unit": "people",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 0,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Temporary protection beneficiaries (migr_asytpsm)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asytpsm?lang=en&time=2026-10&time=2026-09&sex=T&age=TOTAL&citizen=EXT_EU27_2020",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Temporary_protection_for_persons_fleeing_Ukraine_-_monthly_statistics",
+      "https://ec.europa.eu/eurostat/en/web/migration-asylum/asylum/information-data"
+    ],
+    "verified": true,
+    "note": "2026-12-23 KST, AllRanks assistant (Codex): compared October observations for 26 reporting EU members plus the estimated EU aggregate and Czechia’s missing cell across two-month and October-only migr_asytpsm extracts updated 22 December 2026. Checked M, PER, EXT_EU27_2020, total age and sex, labels, counts, flags and decreasing order. Confirmed the October leaders and missing Czechia against the official explainer. Greece, France and Cyprus have definition differences (d), Spain additionally provisional (dp). Excludes EU aggregate, non-members and missing Czechia; September is available for Czechia. Counts reflect administrative status, subject to revisions."
+  },
+  "updatedAt": "2026-12-22T15:02:12.929508+00:00",
+  "items": [
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 1306865
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 848285
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 276710
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 230970
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 152765
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 145475
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 121980
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 97715
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 94135
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 82765
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 70100
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 66905
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 61015
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 55145
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 52095
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 51875
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 47300
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 46965
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 42245
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 32175
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 31260
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 30870
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 27430
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 11905
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 3930
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 2795
+    }
+  ]
+}

@@ -994,3 +994,7 @@ Both rankings use the existing manual Eurostat schema: `isoc_ai_iaiu` for people
 ## 2026-12-22 daily collection
 
 새 랭킹 3개는 기존 수동 Eurostat 스키마를 그대로 쓴다(`tec00114`, `prc_ppp_ind_1`의 `A01`, `tec00120`). 칼럼·일일 차트는 기존 파이프라인을 재사용한다. 코드·스키마 변경 없음.
+
+## 2026-12-23 daily collection
+
+The two new manual rankings use the existing Eurostat data schema (nrg_ind_ren and migr_asytpsm). Columns and Daily Chart use the existing publication pipeline. No schema changes.
