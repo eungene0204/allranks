@@ -1,0 +1,87 @@
+{
+  "id": "eu-inflation-november-2026-divergence",
+  "title": "EU Inflation Slowed, but Sweden’s Rate Rose by a Full Percentage Point",
+  "summary": "EU annual inflation fell from 4.0% in October to 3.7% in November 2026. Sweden recorded the largest rise among EU members, from 0.6% to 1.6%, and still had the lowest annual rate.",
+  "publishedOn": "2026-12-24",
+  "edition": "Eurostat HICP, November 2026 reference month",
+  "verified": true,
+  "rankingIds": [
+    "eu-hicp-inflation-2026-11"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat HICP monthly API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&time=2026-11&time=2026-10&coicop18=TOTAL&coicop18=CP0722&unit=RCH_A"
+    },
+    {
+      "title": "Eurostat December release",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap"
+    },
+    {
+      "title": "HICP methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm"
+    }
+  ],
+  "sourceReview": "2026-12-24 KST, AllRanks assistant (Codex) matched 56 observations for the 27 members and EU aggregate in the full and filtered API extracts, checked the release and HICP metadata, and calculated percentage-point changes from the published one-decimal rates.",
+  "table": {
+    "caption": "Annual HICP changes (%) and October-to-November change (percentage points).",
+    "headers": [
+      "Country",
+      "October",
+      "November",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Sweden",
+        "0.6",
+        "1.6",
+        "+1.0"
+      ],
+      [
+        "Estonia",
+        "3.6",
+        "4.3",
+        "+0.7"
+      ],
+      [
+        "Greece",
+        "5.7",
+        "4.4",
+        "-1.3"
+      ],
+      [
+        "Luxembourg",
+        "4.9",
+        "3.7",
+        "-1.2"
+      ],
+      [
+        "Romania",
+        "7.0",
+        "6.7",
+        "-0.3"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A broad slowdown",
+      "paragraphs": [
+        "Annual inflation declined in 18 members, held steady in two and rose in seven. Greece recorded the biggest decline, from 5.7% to 4.4%, followed by Luxembourg, from 4.9% to 3.7%."
+      ]
+    },
+    {
+      "title": "Different starting points",
+      "paragraphs": [
+        "Romania reported the highest November rate at 6.7%, 5.1 percentage points above Sweden. Sweden’s rise of 1.0 point was the largest, followed by Estonia’s rise of 0.7 points. The EU aggregate uses expenditure weights."
+      ]
+    },
+    {
+      "title": "Reading annual inflation",
+      "paragraphs": [
+        "The HICP tracks changes in prices paid by households using harmonised definitions. Annual inflation compares a month with the same month a year earlier. A slower positive rate indicates prices remain above the year-earlier level, with a smaller annual increase. The table compares published rates rounded to one decimal."
+      ]
+    }
+  ]
+}

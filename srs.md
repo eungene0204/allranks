@@ -1022,3 +1022,7 @@ Renewable final energy shares cover all 27 EU members at three-decimal precision
 - 검색 결과·테마 표의 링크는 클릭 시 정상 탐색한다. 컬럼 목록은 한국 날짜 기준 공개일에 도달한 검증된 글만 출력한다. 비용이 집중되는 특정 수집기의 이미지 또는 국가 페이지 요청만 제한하고 검색/AI 검색 HTML·사이트맵·소셜 공유 이미지는 허용한다.
 
 - 2026-12-23 추가 비용 최적화: 비교 추천의 후보 선정·순위·상관·공통 요인·표와 비교 UI의 표시 및 선택 동작을 유지한다. Meta 검색 색인을 위한 HTML은 허용하며 Meta 수집기의 동적 포스터·카드 렌더링만 제한한다.
+
+## 2026-12-24 daily collection
+
+The November HICP rankings display annual changes for all 27 EU members at one-decimal precision. The columns explain the difference between annual motor fuel inflation and overall consumer price inflation, including expenditure weights and annual comparison periods. The December 25 home story uses the same verified data.

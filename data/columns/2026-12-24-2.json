@@ -1,0 +1,99 @@
+{
+  "id": "eu-motor-fuel-inflation-november-2026",
+  "title": "Motor Fuel Inflation Slowed Across the EU in November",
+  "summary": "The EU annual price increase for motor fuels and lubricants fell from 29.5% in October to 19.7% in November 2026. Estonia’s annual rate fell by 21.0 percentage points, the largest decrease among members.",
+  "publishedOn": "2026-12-24",
+  "edition": "Eurostat HICP, November 2026 reference month",
+  "verified": true,
+  "rankingIds": [
+    "eu-motor-fuel-inflation-2026-11"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat HICP monthly API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&time=2026-11&time=2026-10&coicop18=TOTAL&coicop18=CP0722&unit=RCH_A"
+    },
+    {
+      "title": "Eurostat December release",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261222-2"
+    },
+    {
+      "title": "HICP methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm"
+    }
+  ],
+  "sourceReview": "2026-12-24 KST, AllRanks assistant (Codex) matched 56 observations for the 27 members and EU aggregate in the full and filtered API extracts, checked the release and HICP metadata, and calculated percentage-point changes from the published one-decimal rates.",
+  "table": {
+    "caption": "Annual HICP changes (%) and October-to-November change (percentage points).",
+    "headers": [
+      "Country",
+      "October",
+      "November",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Estonia",
+        "44.1",
+        "23.1",
+        "-21.0"
+      ],
+      [
+        "Belgium",
+        "34.3",
+        "19.0",
+        "-15.3"
+      ],
+      [
+        "Sweden",
+        "25.1",
+        "10.1",
+        "-15.0"
+      ],
+      [
+        "Bulgaria",
+        "42.8",
+        "34.7",
+        "-8.1"
+      ],
+      [
+        "Lithuania",
+        "42.3",
+        "32.4",
+        "-9.9"
+      ],
+      [
+        "Hungary",
+        "11.3",
+        "7.5",
+        "-3.8"
+      ],
+      [
+        "Malta",
+        "0.0",
+        "0.0",
+        "+0.0"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A widespread shift",
+      "paragraphs": [
+        "Annual rates fell in 26 members and were unchanged in Malta, where petrol and diesel prices are fixed. Estonia moved from 44.1% to 23.1%, while Belgium fell from 34.3% to 19.0%. Sweden fell from 25.1% to 10.1%."
+      ]
+    },
+    {
+      "title": "The remaining gap",
+      "paragraphs": [
+        "Bulgaria still had the highest November annual increase at 34.7%, followed by Lithuania at 32.4%. Malta recorded 0.0%, Hungary 7.5% and Sweden 10.1%. The difference between Bulgaria and Hungary was 27.2 percentage points."
+      ]
+    },
+    {
+      "title": "What the category measures",
+      "paragraphs": [
+        "The HICP category covers fuels and lubricants for personal transport equipment. It combines price changes using household expenditure weights. Annual rates compare November 2026 with November 2025, so changes in those rates also depend on prices in the comparison month. They do not measure the dollar cost of a litre of petrol."
+      ]
+    }
+  ]
+}

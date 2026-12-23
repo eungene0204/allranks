@@ -1010,3 +1010,7 @@ The two new manual rankings use the existing Eurostat data schema (nrg_ind_ren a
 
 - 랭킹 상세 및 상관관계 API는 의미상 표시 가능한 비교만 선정한 뒤 동일한 스피어만 상관·공통 요인·추천 점수·중복 배치 계산을 수행한다. 기존 전체 비교 방식과 추천 결과의 순서·값·산점도 데이터가 동일한지 검증한다. 비교 선택 UI의 클라이언트 경계는 순위 표에 이미 전달되는 랭킹 스냅샷을 공유하여 별도 전체 항목 배열의 직렬화를 줄인다.
 - Meta AI 검색용 `meta-webindexer`의 포스터·카드와 학습용 `meta-externalagent`의 카드 렌더링 요청을 Vercel Firewall 및 robots.txt에서 추가 제한한다. HTML 검색 결과, Facebook/Twitter 공유 미리보기와 Google 이미지 수집은 허용한다.
+
+## 2026-12-24 daily collection
+
+The two HICP rankings use the Eurostat monthly rate dataset with the ECOICOP 2018 classification. The next home story uses the existing editorial story connections to compare the two published rankings at the same reference month.

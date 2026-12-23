@@ -1182,3 +1182,7 @@ Verified two Eurostat rankings against the full and filtered API extracts and of
 - 직전 10시간(12월 22일 11:00–21:00 UTC) 및 적용 후 10시간(12월 22일 22:00–12월 23일 08:00 UTC) AllRanks 비교: 함수 호출 5,590 → 2,682, CPU 2,052,571 → 1,293,022ms, 함수 메모리 2.562 → 1.290GBh, FOT 송수신 합계 526.58 → 283.97MB, ISR 쓰기 21,344 → 17,587, 읽기 19,398 → 14,622 단위. 시간대가 달라 인과적 절감액으로 확정하지 않는다.
 - 전일 동일 시간(12월 21일 22:00–12월 22일 08:00 UTC) 대비 CPU 1,811,944 → 1,293,022ms, 메모리 1.697 → 1.290GBh, FOT 373.20 → 283.97MB, 함수 호출 2,794 → 2,682, ISR 쓰기 10,340 → 17,587 및 읽기 18,548 → 14,622. 크롤링·배포 캐시 상태 차이에 따라 ISR 쓰기는 추가 추적한다.
 - 신규 Meta 이미지 수집 규칙 운영 검증: 지정 포스터·카드 URL 403, Meta 검색 HTML 및 Facebook/Twitter/Google 이미지 제어 요청 200. 상관관계 계산 비교의 기존 추천 5개 표본 결과 일치 검증과 랭킹 스냅샷 공유 개선을 진행한다. 로컬 대표 랭킹 상관 추천 계산 예시 population 356→195ms, GDP 300→87ms, happiness 181→72ms. 환경별 시간 변동이 있어 운영 비용 절감률로 간주하지 않는다.
+
+## 2026-12-24 daily collection
+
+Verified two November HICP rankings across all 27 EU members and prepared both daily columns. Scheduled the motor fuel and consumer price inflation home story for December 25–27. The December 24 automatic chart is vehicle production.

@@ -6,6 +6,7 @@
 
 /** A list read in a sentence: "#3 of 186 for GDP per person". */
 export const NOUNS: Record<string, string> = {
+  "eu-motor-fuel-inflation-2026-11": "annual motor fuel inflation", "eu-hicp-inflation-2026-11": "annual consumer price inflation",
   "agriculture-employment": "the share of workers in farming", "ai-compute-capacity": "AI computing power", "ai-private-investment": "private AI investment",
   "arms-exports": "arms exports", "arms-imports": "arms imports", "billionaires": "the number of billionaires", "corruption-perceptions": "low perceived corruption",
   "domestic-savings-gdp": "savings as a share of GDP", "electricity-fossil-share": "fossil-fuel electricity", "electricity-nuclear-share": "nuclear electricity",
@@ -42,6 +43,9 @@ export type StorySpec = {
 const GDP_IN = "How rich is it per person?";
 
 export const RANKING_STORIES: Record<string, StorySpec> = {
+  "eu-motor-fuel-inflation-2026-11": {
+    also: { to: "eu-hicp-inflation-2026-11", ask: "How fast are consumer prices rising overall?" },
+    other: { country: "DK", to: "eu-hicp-inflation-2026-11", ask: "Does Denmark follow the same pattern?", why: "Motor fuels and lubricants are one part of the household consumption basket; the overall rate includes other goods and services." } },
   // Work
   "agriculture-employment": {
     also: { to: "self-employment-share", ask: "Do those farmers work for themselves?" },
