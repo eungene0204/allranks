@@ -87,13 +87,20 @@ const UNCOMPARABLE = new Set(["local-currency-amount", "projection", "binary-ind
 
 /** Score one eligible comparison of `r` with another table on the five criteria. */
 export function scoreComparison(r: Ranking, c: NonNullable<ReturnType<typeof compareRankings>>, lookup: (id: string) => Ranking | undefined): ScoredComparison {
+  return scoreRelatedComparison(r, c, lookup, relationBetween(r, c.ranking));
+}
+
+function semanticScore(r: Ranking, o: Ranking, rel: ReturnType<typeof relationBetween>) {
+  return rel ? clamp(rel.score / 9) : r.category === o.category ? 0.3 : 0.1;
+}
+
+function scoreRelatedComparison(r: Ranking, c: NonNullable<ReturnType<typeof compareRankings>>, lookup: (id: string) => Ranking | undefined, rel: ReturnType<typeof relationBetween>): ScoredComparison {
   const o = c.ranking;
   const a = classifySemantics(r), b = classifySemantics(o);
-  const rel = relationBetween(r, o);
   const strength = Math.abs(c.rho);
 
   // 1. Subject and meaning: a named conceptual relation (scores 3–9 in relationBetween), else the same category.
-  const semantic = rel ? clamp(rel.score / 9) : r.category === o.category ? 0.3 : 0.1;
+  const semantic = semanticScore(r, o, rel);
 
   // 2. Room for a new finding: what is left after size/income is held fixed, minus pairs related by construction.
   // Below |ρ| 0.1 there is no association to explain away.
@@ -135,9 +142,26 @@ export function scoreComparison(r: Ranking, c: NonNullable<ReturnType<typeof com
 export const MIN_SEMANTIC = 0.3;
 
 export function recommendedComparisons(r: Ranking, comparisons: NonNullable<ReturnType<typeof compareRankings>>[], lookup: (id: string) => Ranking | undefined, lead = 3): ScoredComparison[] {
-  const sorted = comparisons.map((c) => scoreComparison(r, c, lookup))
-    .filter((c) => c.criteria.semantic >= MIN_SEMANTIC)
-    .sort((x, y) => y.score - x.score || Math.abs(y.rho) - Math.abs(x.rho) || x.ranking.id.localeCompare(y.ranking.id));
+  return orderComparisons(comparisons.map((c) => scoreComparison(r, c, lookup))
+    .filter((c) => c.criteria.semantic >= MIN_SEMANTIC), lead);
+}
+
+/** Only calculate correlations and common factors for pairs the recommendation section can show. */
+export function recommendedRankingComparisons(r: Ranking, rankings: Ranking[], lookup: (id: string) => Ranking | undefined, lead = 3): ScoredComparison[] {
+  if (!countryValues(r)) return [];
+  const scored: ScoredComparison[] = [];
+  for (const other of rankings) {
+    if (r.id === other.id || r.year !== other.year || r.asOf !== other.asOf || !countryValues(other)) continue;
+    const rel = relationBetween(r, other);
+    if (semanticScore(r, other, rel) < MIN_SEMANTIC) continue;
+    const comparison = compareRankings(r, other);
+    if (comparison) scored.push(scoreRelatedComparison(r, comparison, lookup, rel));
+  }
+  return orderComparisons(scored, lead);
+}
+
+function orderComparisons(scored: ScoredComparison[], lead: number): ScoredComparison[] {
+  const sorted = scored.sort((x, y) => y.score - x.score || Math.abs(y.rho) - Math.abs(x.rho) || x.ranking.id.localeCompare(y.ranking.id));
   const picked: ScoredComparison[] = [];
   const rest: ScoredComparison[] = [];
   for (const c of sorted) {

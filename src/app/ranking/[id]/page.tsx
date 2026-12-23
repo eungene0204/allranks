@@ -258,7 +258,7 @@ export default async function RankingPage({ params }: Props) {
       <span data-story-end aria-hidden="true" />
       <p id="explore" className="section-eyebrow">Explore the data</p>
       <Bridge text={arc.bridges.explore} />
-      {supportsSnapshotComparison(r) && <RankingComparison key={r.id} entries={ranked(r).map((entry) => ({ name: entry.name, value: entry.value, position: entry.rank }))} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} period={r.asOf ?? String(r.year)} />}
+      {supportsSnapshotComparison(r) && <RankingComparison key={r.id} ranking={r} />}
       <RankingTable ranking={r} noun={entityNoun(r)} />
       {hasHistory && <RankingHistory measure={classifySemantics(r).confidence >= LOW_CONFIDENCE ? classifySemantics(r).measure : null} id={r.id} title={r.title} order={r.order} defaultCountry={r.items[0].country!} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} countries={r.items.flatMap((item) => item.country ? [{ code: item.country, name: item.name }] : []).sort((a, b) => a.name.localeCompare(b.name))} />}
       {supportsMovers(r) && <RankingMovers id={r.id} order={r.order} {...moverMeaning(r)} format={{ prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) }} />}

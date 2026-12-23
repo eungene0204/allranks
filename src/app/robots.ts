@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
-      { userAgent: ["meta-externalagent", "ExaSearchBot-Images", "GPTBot", "PerplexityBot", "OAI-SearchBot"], allow: "/", disallow: "/ranking/*/poster" },
+      { userAgent: ["ExaSearchBot-Images", "GPTBot", "PerplexityBot", "OAI-SearchBot"], allow: "/", disallow: "/ranking/*/poster" },
+      { userAgent: ["meta-externalagent", "meta-webindexer"], allow: "/", disallow: ["/ranking/*/poster", "/ranking/*/card"] },
       { userAgent: "SERankingBacklinksBot", allow: "/", disallow: "/country/" },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

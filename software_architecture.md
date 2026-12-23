@@ -1005,3 +1005,8 @@ The two new manual rankings use the existing Eurostat data schema (nrg_ind_ren a
 - 배포 정리는 현재 READY 운영본과 서로 다른 커밋의 이전 READY 운영본 2개, 진행 중 또는 더 최신 배포를 보존한다. 프로젝트 제한 CI 토큰 발급이 거부되어 기존 로컬 CLI 인증으로 정리하며 GitHub 정리 워크플로는 토큰이 있을 때만 가동한다.
 - 운영 컬럼 JSON을 프로세스에서 재사용하며 날짜·검증 상태 필터는 매 호출에 유지한다. 검색 결과와 테마 교차표는 화면 진입·호버에 의한 랭킹/국가 선행 요청을 생략한다.
 - Vercel Firewall에서 확인된 이미지 수집기 5종의 `/ranking/*/poster` 및 SERankingBacklinksBot의 `/country/` 함수 호출을 차단한다. robots.txt도 동일 정책을 안내한다. Googlebot, 소셜 미리보기 봇, AI 검색 HTML은 공개 상태를 유지한다. 실제 트래픽과 비용은 다음 청구 주기 Usage로 비교한다.
+
+### 2026-12-23 추가 비용 최적화
+
+- 랭킹 상세 및 상관관계 API는 의미상 표시 가능한 비교만 선정한 뒤 동일한 스피어만 상관·공통 요인·추천 점수·중복 배치 계산을 수행한다. 기존 전체 비교 방식과 추천 결과의 순서·값·산점도 데이터가 동일한지 검증한다. 비교 선택 UI의 클라이언트 경계는 순위 표에 이미 전달되는 랭킹 스냅샷을 공유하여 별도 전체 항목 배열의 직렬화를 줄인다.
+- Meta AI 검색용 `meta-webindexer`의 포스터·카드와 학습용 `meta-externalagent`의 카드 렌더링 요청을 Vercel Firewall 및 robots.txt에서 추가 제한한다. HTML 검색 결과, Facebook/Twitter 공유 미리보기와 Google 이미지 수집은 허용한다.

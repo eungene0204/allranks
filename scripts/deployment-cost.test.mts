@@ -62,6 +62,9 @@ test('crawler rules preserve search HTML and disallow only costly measured traff
   assert.equal(rule('PerplexityBot')?.disallow, '/ranking/*/poster');
   assert.equal(rule('OAI-SearchBot')?.disallow, '/ranking/*/poster');
   assert.equal(rule('SERankingBacklinksBot')?.disallow, '/country/');
+  assert.deepEqual(rule('meta-webindexer')?.disallow, ['/ranking/*/poster', '/ranking/*/card']);
+  assert.deepEqual(rule('meta-externalagent')?.disallow, ['/ranking/*/poster', '/ranking/*/card']);
+  assert.equal(rule('facebookexternalhit'), undefined);
   assert.equal(rule('Googlebot'), undefined);
 });
 

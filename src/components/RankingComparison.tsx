@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { formatValue, type NumberFormat } from "@/lib/format";
+import { formatValue, ranked, valueDigits, type NumberFormat } from "@/lib/format";
 import type { Ranking } from "@/lib/types";
 
-type Entry = { name: string; value: number; position: number };
-type Props = {
-  entries: Entry[];
-  format: NumberFormat;
-  period: string;
-};
+type Props = { ranking: Ranking };
 
 /** Two observations from one snapshot: no mixed years, guessed values or synthetic scores. */
-export default function RankingComparison({ entries, format, period }: Props) {
+export default function RankingComparison({ ranking: r }: Props) {
+  const entries = ranked(r);
+  const format: NumberFormat = { prefix: r.prefix, suffix: r.suffix, decimals: r.decimals, unit: r.unit, digits: valueDigits(r) };
+  const period = r.asOf ?? String(r.year);
   const [first, setFirst] = useState(entries[0].name);
   const [second, setSecond] = useState(entries[1].name);
   const a = entries.find((entry) => entry.name === first)!;
@@ -29,8 +27,8 @@ export default function RankingComparison({ entries, format, period }: Props) {
       <label>Second entry<select value={second} onChange={(event) => setSecond(event.target.value)}>{options.map((entry) => <option key={entry.name}>{entry.name}</option>)}</select></label>
     </div>
     <div className="comparison-results" aria-live="polite" aria-atomic="true">
-      <p><strong>{a.name}</strong><span>{formatValue(format, a.value)}</span><small>Position {a.position} of {entries.length}</small></p>
-      <p><strong>{b.name}</strong><span>{formatValue(format, b.value)}</span><small>Position {b.position} of {entries.length}</small></p>
+      <p><strong>{a.name}</strong><span>{formatValue(format, a.value)}</span><small>Position {a.rank} of {entries.length}</small></p>
+      <p><strong>{b.name}</strong><span>{formatValue(format, b.value)}</span><small>Position {b.rank} of {entries.length}</small></p>
       <p><strong>Absolute difference</strong><span>{formatValue(differenceFormat, difference)}</span><small>{a.value === b.value ? "Equal stored values" : `${a.value > b.value ? a.name : b.name} has the higher value`}</small></p>
     </div>
     <p className="comparison-note">Calculated by AllRanks from the displayed values before rounding. Positions follow the table order; equal values are ordered by name. A gap does not establish a cause or an overall quality difference.</p>

@@ -1,14 +1,13 @@
 import Link from "next/link";
 import MoreCorrelations from "@/components/MoreCorrelations";
 import { allRankings, countryInfo } from "@/lib/data";
-import { rankingCorrelations } from "@/lib/ranking-correlations";
-import { confounderNote, recommendedComparisons } from "@/lib/comparison-score";
+import { confounderNote, recommendedRankingComparisons } from "@/lib/comparison-score";
 import type { Ranking } from "@/lib/types";
 
 export default function RankingCorrelations({ ranking: r }: { ranking: Ranking }) {
   const all = allRankings();
   const byId = new Map(all.map((x) => [x.id, x]));
-  const comparisons = recommendedComparisons(r, rankingCorrelations(r, all), (id) => byId.get(id));
+  const comparisons = recommendedRankingComparisons(r, all, (id) => byId.get(id));
   // No eligible pair: say nothing rather than a paragraph explaining why there is nothing (requirement: no filler sections).
   if (!comparisons.length) return null;
   return <section className="ranking-reading ranking-correlations" aria-labelledby="correlations-title">
