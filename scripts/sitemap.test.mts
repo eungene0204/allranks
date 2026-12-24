@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { GET } from "../src/app/sitemap.xml/route.ts";
 import { GET as getChild, generateStaticParams } from "../src/app/sitemaps/[file]/route.ts";
+import { allRankings } from "../src/lib/data.ts";
+import { isIndexable } from "../src/lib/index-policy.ts";
+import { sitemapGroups } from "../src/lib/sitemap-content.ts";
 
 test("root sitemap directly lists every canonical URL from the child sitemaps", async () => {
   const response = GET();
@@ -17,4 +20,9 @@ test("root sitemap directly lists every canonical URL from the child sitemaps", 
   assert(childEntries.length > 0);
   assert.deepEqual(entries(xml).sort(), childEntries.sort());
   assert.equal(new Set(entries(xml)).size, childEntries.length);
+});
+
+test("noindex rankings are left out of the sitemap and indexed ones stay", () => {
+  const paths = new Set(Object.values(sitemapGroups()).flat().map((entry) => new URL(entry.url).pathname));
+  for (const ranking of allRankings()) assert.equal(paths.has(`/ranking/${ranking.id}`), isIndexable(ranking), ranking.id);
 });

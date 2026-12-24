@@ -54,6 +54,7 @@ import RankingMovers from "@/components/RankingMovers";
 import { themesForRanking } from "@/lib/themes";
 import { latestHomeRankings, popularHomeRankings } from "@/lib/home-rankings";
 import { supportsHistory, supportsMovers } from "@/lib/ranking-history";
+import { isIndexable } from "@/lib/index-policy";
 import type { Ranking } from "@/lib/types";
 
 // Typography follows the kind of data (requirement 8): markets and economic figures read "precise" (tabular, compact, sans),
@@ -111,7 +112,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) notFound();
   // Link previews (X, Open Graph) show the infographic poster at 1200×630; rankings without one keep the share card.
   const title = `${rankingSearchTitle(r)} (${r.asOf ?? r.year})`;
-  return pageMetadata(title, rankingSnippet(r), `/ranking/${r.id}`, anyPosterUrl(r, "og") ?? `/ranking/${r.id}/card`, `Infographic poster: ${title}`);
+  const metadata = pageMetadata(title, rankingSnippet(r), `/ranking/${r.id}`, anyPosterUrl(r, "og") ?? `/ranking/${r.id}/card`, `Infographic poster: ${title}`);
+  // Low-value generated tables stay readable and linked, but do not ask to be indexed (src/lib/index-policy.ts).
+  return isIndexable(r) ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function RankingPage({ params }: Props) {

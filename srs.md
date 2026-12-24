@@ -168,7 +168,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-22 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-24 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -1026,3 +1026,11 @@ Renewable final energy shares cover all 27 EU members at three-decimal precision
 ## 2026-12-24 daily collection
 
 The November HICP rankings display annual changes for all 27 EU members at one-decimal precision. The columns explain the difference between annual motor fuel inflation and overall consumer price inflation, including expenditure weights and annual comparison periods. The December 25 home story uses the same verified data.
+
+## 2026-12-24 색인 정책과 연도별 이력
+
+- ✅ 랭킹 페이지와 이력·순위 변동 API는 외부 게시처를 호출하지 않고 `data/history/<id>.json.gz`만 읽는다. 저장된 이력이 없거나 현재 스냅샷과 단위·연도가 맞지 않으면 이력 영역을 표시하지 않는다.
+- ✅ 직접 검증한 랭킹(`manual`·`agent`)은 항상 색인한다. 자동 생성 랭킹 중 다음은 `noindex, follow`이며 사이트맵에서 제외한다. 페이지와 내부 링크는 유지한다.
+  - `wbx-` 데이터베이스 코드 지표(대표 지표 11개 제외), World Bank 지표의 성별 분할, 현지 통화 금액, 예/아니오 지표, 상위 동점·값 종류가 거의 없는 표, 2020년 이전 자료
+  - OpenAlex·OurAirports·GeoNames 목록 중 항목 10개 미만, OpenAlex의 인용·i10·최근 피인용 지표
+  - 공항·도시의 고도순 목록

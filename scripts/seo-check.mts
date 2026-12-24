@@ -1,3 +1,4 @@
+import { isIndexable } from "../src/lib/index-policy.ts";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import type { Ranking } from "../src/lib/types.ts";
@@ -17,6 +18,10 @@ const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "
 const base = (process.argv[2] || "http://localhost:3200").replace(/\/$/, "");
 const canonicalBase = (process.env.NEXT_PUBLIC_SITE_URL || "https://allranks.world").replace(/\/+$/, "");
 const results: { path: string; status: number; bytes: number; milliseconds: number; userAgent?: string }[] = [];
+const noindexPaths = new Set(readdirSync("data/rankings").filter((f) => f.endsWith(".json"))
+  .map((f) => JSON.parse(readFileSync(`data/rankings/${f}`, "utf8")) as Ranking)
+  .filter((r) => r.source.verified !== false && (!["manual", "agent"].includes(r.source.kind) || r.source.verified === true) && !isIndexable(r))
+  .map((r) => `/ranking/${r.id}`));
 async function get(path: string, status = 200, userAgent?: string) {
   const start = performance.now();
   const response = await fetch(`${base}${path}`, {
@@ -44,7 +49,7 @@ function canonical(html: string, path: string) {
   assert(/<html\b[^>]*\slang="en"/.test(html), `${path}: English document language`);
   const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   assert.equal([...body.matchAll(/<h1[\s>]/g)].length, 1, `${path}: one H1`);
-  if (!path.startsWith("/search")) assert.match(head, /<meta name="robots" content="index, follow"/, path);
+  if (!path.startsWith("/search")) assert(head.includes(`<meta name="robots" content="${noindexPaths.has(path) ? "noindex, follow" : "index, follow"}"`), `${path}: robots meta`);
 }
 function structured(html: string, type: string) {
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
@@ -198,7 +203,7 @@ const llmsPaths = [...llms.matchAll(/^- \[.*\]\(([^)]+)\): /gm)].map(([, href]) 
 });
 assert.equal(llmsPaths.length, new Set(llmsPaths).size, "Unique llms.txt URLs");
 assert(llmsPaths.some((path) => path.startsWith("/ranking/")), "llms.txt features rankings (each checked against the sitemap above)");
-assert(llmsPaths.includes("/ranking/population") && llmsPaths.includes("/ranking/ae-airports-by-elevation"));
+assert(llmsPaths.includes("/ranking/population"));
 for (const path of ["/", "/latest", "/columns", "/guides", "/directory", "/directory/countries"]) assert(sitemapPaths.has(path));
 assert(!sitemapPaths.has("/search") && ![...sitemapPaths].some((path) => path.startsWith("/api/")));
 for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
@@ -244,7 +249,7 @@ function discover(html: string) {
     const url = new URL(href.replace(/&amp;/g, "&"), canonicalBase);
     if (url.origin !== canonicalBase) continue;
     if (!/^\/(ranking|country|category|guides|columns)(\/[^/]+)?$/.test(url.pathname) && !sitemapPaths.has(url.pathname)) continue;
-    if (url.pathname.startsWith("/ranking/")) assert(sitemapPaths.has(url.pathname), `Broken or unlisted ranking link: ${href}`);
+    if (url.pathname.startsWith("/ranking/")) assert(sitemapPaths.has(url.pathname) || noindexPaths.has(url.pathname), `Broken or unlisted ranking link: ${href}`);
     const path = /^(?:\/category\/|\/directory\/)/.test(url.pathname) && /^\?page=[1-9]\d*$/.test(url.search) ? url.pathname + url.search : url.pathname;
     if (discovered.has(path)) continue;
     discovered.add(path);
@@ -259,6 +264,9 @@ while (pending.length) {
     discover(html);
   }));
 }
+// Excluded pages (src/lib/index-policy.ts) say noindex and stay out of the sitemap.
+assert([...noindexPaths].every((path) => !sitemapPaths.has(path)), "No noindex page in the sitemap");
+for (const path of [...noindexPaths].filter((_, i) => i % 200 === 0)) canonical(await get(path), path);
 const orphaned = [...sitemapPaths].filter((path) => !discovered.has(path));
 assert.equal(orphaned.length, 0, `Sitemap URLs without a link from browsable listings: ${orphaned.slice(0, 20).join(", ")}`);
 if (process.env.SEO_CHECK_ALL === "1") {

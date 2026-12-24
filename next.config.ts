@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   turbopack: { root: import.meta.dirname },
   // Card posters read their fonts and Fluent Emoji images by computed path, which file tracing cannot follow.
   outputFileTracingIncludes: {
+    // Stored yearly series (src/lib/ranking-history.ts), read by computed file name.
+    "/ranking/\\[id\\]": ["./data/history/*"],
+    "/api/ranking-history/\\[id\\]": ["./data/history/*"],
+    "/api/ranking-movers/\\[id\\]": ["./data/history/*"],
     "/ranking/\\[id\\]/poster": ["./assets/poster-art/**/*", "./assets/fonts/**/*"],
   },
   async redirects() {

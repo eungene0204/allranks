@@ -1,103 +1,40 @@
 import "server-only";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import path from "node:path";
 import { cache } from "react";
 import { historyStory, positions, type HistoryStory } from "./history-insights.ts";
 import type { Ranking } from "./types";
-import { parseCsv } from "../../scripts/lib/csv.mts";
-import { isCountryList } from "./entity.ts";
-import { misrecorded } from "./source-errors.ts";
+import { hasAnnualSource, snapshotScale, type YearValues } from "./annual-source.ts";
 import { rankChangeFit, rankMovesMeaningful } from "./change-fit.ts";
 
-type WorldBankRow = { countryiso3code: string; date: string; value: number | null };
-const countryRows = JSON.parse(readFileSync(path.join(process.cwd(), "data/countries.json"), "utf8")) as { code: string; code3: string; name: string }[];
-const countryCodes = new Map(countryRows.map((country) => [country.code3, country.code]));
+const countryRows = JSON.parse(readFileSync(path.join(process.cwd(), "data/countries.json"), "utf8")) as { code: string; name: string }[];
 const countryNames = new Map(countryRows.map((country) => [country.code, country.name]));
 export type HistoryPoint = { year: number; value: number; rank: number; count: number };
 export type RankingHistory = { points: HistoryPoint[]; source: string; revised: boolean };
-
-export function supportsHistory(r: Ranking) {
-  if (!isCountryList(r) || !r.source.url) return false;
-  const url = new URL(r.source.url);
-  return (url.hostname === "data.worldbank.org" && /^\/indicator\/[A-Za-z0-9.]+$/.test(url.pathname)) ||
-    (url.hostname === "ourworldindata.org" && /^\/grapher\/[A-Za-z0-9-]+$/.test(url.pathname));
-}
-
-/** Infer the registry's unit multiplier against the saved snapshot; refuse ambiguous conversions. */
-function snapshotScale(r: Ranking, values: Map<string, number>) {
-  const matches = r.items.filter((item) => item.country && item.value !== 0 && values.has(item.country));
-  if (matches.length < 3) return undefined;
-  const candidates = [1e-12, 1e-9, 1e-6, 1e-3, 1, 100];
-  const scored = candidates.map((scale) => {
-    const errors = matches.map((item) => Math.abs(item.value - values.get(item.country!)! * scale) / Math.max(Math.abs(item.value), 1e-9)).sort((a, b) => a - b);
-    return { scale, error: errors[Math.floor(errors.length / 2)] };
-  }).sort((a, b) => a.error - b.error);
-  return scored[0].error <= 0.15 ? scored[0].scale : undefined;
-}
 
 function rankInYear(values: Map<string, number>, country: string, order: Ranking["order"]) {
   return positions(values, [...values.keys()], order, (c) => countryNames.get(c) ?? c).get(country)!;
 }
 
-/** Every year's country values from the ranking's own source, scaled to the stored unit; null when they cannot be matched. */
-export type AnnualSeries = { byYear: Map<number, Map<string, number>>; scale: number; source: string };
+export type AnnualSeries = { byYear: YearValues; scale: number; source: string };
 
-export async function annualSeries(r: Ranking, timeoutMs = 20000): Promise<AnnualSeries | null> {
+const historyFile = (id: string) => path.join(process.env.ALLRANKS_HISTORY_DIR ?? path.join(process.cwd(), "data/history"), `${id}.json.gz`);
+
+export const supportsHistory = (r: Ranking) => hasAnnualSource(r) && existsSync(historyFile(r.id));
+
+/**
+ * The stored yearly series (data/history, written by scripts/history.mts), scaled to the ranking's unit. Rendering never
+ * calls a publisher: a slow source used to hold the page for the whole timeout.
+ */
+export async function annualSeries(r: Ranking): Promise<AnnualSeries | null> {
   if (!supportsHistory(r)) return null;
-  if (new URL(r.source.url!).hostname === "ourworldindata.org") return owidSeries(r, timeoutMs);
-  const indicator = new URL(r.source.url!).pathname.split("/").at(-1)!;
-  const currentYear = new Date().getFullYear();
-  const firstYear = Math.max(1960, Math.min(r.year - 9, currentYear - 9));
-  const url = `https://api.worldbank.org/v2/country/all/indicator/${encodeURIComponent(indicator)}?format=json&per_page=20000&date=${firstYear}:${currentYear}`;
-  const response = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(timeoutMs) });
-  if (!response.ok) throw new Error(`World Bank returned HTTP ${response.status}`);
-  const [meta, raw] = await response.json() as [{ pages: number }, WorldBankRow[] | null];
-  if (!raw || meta.pages > 1) return null;
-
-  const byYear = new Map<number, Map<string, number>>();
-  for (const row of raw) {
-    const code = countryCodes.get(row.countryiso3code);
-    const year = Number(row.date);
-    if (!code || row.value === null || !Number.isFinite(row.value) || !Number.isInteger(year) || misrecorded(indicator, code, row.value)) continue;
-    const values = byYear.get(year) ?? new Map<string, number>();
-    values.set(code, row.value);
-    byYear.set(year, values);
-  }
+  const stored = JSON.parse(gunzipSync(readFileSync(historyFile(r.id))).toString("utf8")) as { source: string; byYear: Record<string, Record<string, number>> };
+  const byYear: YearValues = new Map(Object.entries(stored.byYear).map(([year, values]) => [Number(year), new Map(Object.entries(values))]));
   const snapshotValues = byYear.get(r.year);
-  if (!snapshotValues) return null;
-  const scale = snapshotScale(r, snapshotValues);
-  if (scale === undefined) return null;
-  return { byYear, scale, source: url };
-}
-
-async function owidSeries(r: Ranking, timeoutMs: number): Promise<AnnualSeries | null> {
-  const url = new URL(r.source.url!);
-  url.pathname += ".csv";
-  url.searchParams.set("useColumnShortNames", "true");
-  const response = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(timeoutMs) });
-  if (!response.ok) throw new Error(`Our World in Data returned HTTP ${response.status}`);
-  const csv = await response.text();
-  if (csv.length > 25_000_000) return null;
-  const rows = parseCsv(csv);
-  if (!rows.length || !rows[0].year) return null;
-  const fields = Object.keys(rows[0]).filter((key) => !["entity", "code", "year", "day"].includes(key));
-  for (const field of fields) {
-    const byYear = new Map<number, Map<string, number>>();
-    for (const row of rows) {
-      const code = countryCodes.get(row.code);
-      const year = Number(row.year);
-      const value = Number(row[field]);
-      if (!code || (r.id === "ai-publications-per-capita" && code === "VA") || !/^\d{4}$/.test(row.year) || row[field] === "" || !Number.isFinite(value)) continue;
-      const values = byYear.get(year) ?? new Map<string, number>();
-      values.set(code, value);
-      byYear.set(year, values);
-    }
-    const snapshotValues = byYear.get(r.year);
-    const scale = snapshotValues && snapshotScale(r, snapshotValues);
-    if (scale === undefined) continue;
-    return { byYear, scale, source: url.toString() };
-  }
-  return null;
+  // A snapshot updated past its stored series (or to another unit) shows no history rather than a mismatched one.
+  const scale = snapshotValues && snapshotScale(r, snapshotValues);
+  return scale === undefined ? null : { byYear, scale, source: stored.source };
 }
 
 export async function getRankingHistory(r: Ranking, country: string): Promise<RankingHistory | null> {
@@ -161,14 +98,13 @@ export async function getRankingMovers(r: Ranking, span: number): Promise<Rankin
 }
 
 /**
- * The change-over-time story for a ranking page, or null when the source has no comparable annual series. Never throws and
- * never waits more than 10 s: the page streams this part (Suspense), and a slow or failing source only drops the section.
- * Deduplicated per request with React `cache`, so the lead slot and the Discovery slot share one fetch.
+ * The change-over-time story for a ranking page, or null when there is no comparable stored series. Never throws: an
+ * unreadable file only drops the section. Deduplicated per request with React `cache` (lead and Discovery slots).
  */
 export const rankingHistoryStory = cache(async (r: Ranking): Promise<HistoryStory | null> => {
   if (!supportsHistory(r)) return null;
   try {
-    const series = await annualSeries(r, 10000);
+    const series = await annualSeries(r);
     if (!series) return null;
     return historyStory(r, series.byYear, series.scale, (code) => countryNames.get(code) ?? code);
   } catch {

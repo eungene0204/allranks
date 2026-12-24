@@ -1,5 +1,5 @@
 // Figures a publisher has evidently misrecorded, left out wherever the series is read: the collector
-// (scripts/sources/worldbank.mts) and the live history (src/lib/ranking-history.ts), so that both count the same countries.
+// (scripts/sources/worldbank.mts) and the stored history (scripts/lib/annual-series.mts), so that both count the same countries.
 // Each rule is a range the figure cannot plausibly be in, not a year: once the publisher corrects it, the country returns
 // on the next update. Add a rule only after checking the series it is computed from, and say so in the ranking's `desc`.
 

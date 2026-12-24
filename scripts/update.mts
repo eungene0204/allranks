@@ -1,5 +1,6 @@
 // Usage:  node scripts/update.mts [ranking-id ...] [--dry] [--jobs N]
 //   no ids → every pipeline in registry.mts;  --dry → fetch and report, write nothing;  --jobs → pipelines fetched in parallel (default 3).
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { loadCountries } from "./lib/countries.mts";
 import { PIPELINES } from "./registry.mts";
@@ -23,6 +24,7 @@ const sortItems = (items: Item[], order: "asc" | "desc") =>
   [...items].sort((a, b) => (order === "asc" ? a.value - b.value : b.value - a.value) || a.name.localeCompare(b.name));
 
 let failed = 0;
+const rewritten: string[] = [];
 async function run(p: (typeof PIPELINES)[number]) {
   const { id } = p.meta;
   const prev: RankingFile | undefined = existsSync(fileFor(id)) ? JSON.parse(readFileSync(fileFor(id), "utf8")) : undefined;
@@ -77,7 +79,10 @@ async function run(p: (typeof PIPELINES)[number]) {
     // Only touch the file when the data changed, so re-runs leave no noise in diffs.
     const strip = (r?: RankingFile) => JSON.stringify(r && { ...r, updatedAt: "" });
     const changed = strip(prev) !== strip(next);
-    if (changed && !dry) writeFileSync(fileFor(id), JSON.stringify(next, null, 2) + "\n");
+    if (changed && !dry) {
+      writeFileSync(fileFor(id), JSON.stringify(next, null, 2) + "\n");
+      rewritten.push(id);
+    }
 
     const top = next.items[0];
     console.log(
@@ -91,6 +96,8 @@ async function run(p: (typeof PIPELINES)[number]) {
 // Small worker pool: each pipeline only reads its own source and writes its own file, so they can overlap.
 const queue = PIPELINES.filter((p) => !ids.length || ids.includes(p.meta.id));
 await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => { for (let p; (p = queue.shift()); ) await run(p); }));
+// Pages read yearly history from data/history only, so a rewritten snapshot needs its series collected again.
+if (rewritten.length) execFileSync(process.execPath, ["--import", "./scripts/lib/ts-register.mjs", "scripts/history.mts", ...rewritten], { stdio: "inherit" });
 if (failed) {
   console.error(`\n${failed} ranking(s) failed validation; their existing files were left untouched.`);
   process.exit(1);

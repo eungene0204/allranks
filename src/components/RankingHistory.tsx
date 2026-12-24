@@ -80,7 +80,7 @@ export default function RankingHistory({ id, title, order, format, measure, defa
               </tr>;
             })}</tbody>
           </table></div>
-          <p className="ranking-history-note">Line = value; rank compares countries with data in each year ({order === "asc" ? "lower" : "higher"} values rank first). Rank changes are shown only for consecutive years. Source values can be revised after this ranking’s snapshot{history?.revised ? "; the saved snapshot differs from the live series" : ""}. <a href={history!.source} target="_blank" rel="noopener noreferrer">Annual source data ↗</a></p>
+          <p className="ranking-history-note">Line = value; rank compares countries with data in each year ({order === "asc" ? "lower" : "higher"} values rank first). Rank changes are shown only for consecutive years. Source values can be revised after this ranking’s snapshot{history?.revised ? "; the saved snapshot differs from the annual series" : ""}. <a href={history!.source} target="_blank" rel="noopener noreferrer">Annual source data ↗</a></p>
         </div>
       )}
     </section>

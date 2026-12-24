@@ -9,8 +9,8 @@ const featuredRankingIds = [
   "renewable-electricity",
   "happiness",
   "internet-users",
-  "wbx-lp-lpi-trac-rk",
-  "ae-airports-by-elevation",
+  "gdp-nominal",
+  "internet-speed-mobile",
 ];
 
 function link(label: string, path: string, description: string) {

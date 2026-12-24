@@ -7,6 +7,7 @@ import { publishedThemes } from "./theme-content";
 import { directoryTopics, topicPath } from "./directory";
 import { canonicalUrl } from "./seo";
 import { rankingLastModified } from "./content-version";
+import { isIndexable } from "./index-policy";
 
 type Entry = { url: string; lastModified?: string };
 export function sitemapGroups(): Record<string, Entry[]> {
@@ -18,7 +19,7 @@ export function sitemapGroups(): Record<string, Entry[]> {
     categories: [...CATEGORIES.map(c => `/category/${c.id}`), ...directoryTopics().map(topicPath)].map(path=>({url:canonicalUrl(path)})),
     countries: countryCodes().map(code => ({url:canonicalUrl(`/country/${code}`)})),
   };
-  const rankings = allRankings();
+  const rankings = allRankings().filter(isIndexable);
   for (const category of CATEGORIES) groups[`rankings-${category.id}`] = rankings.filter(r=>r.category===category.id).map(r=>({
     url:canonicalUrl(`/ranking/${r.id}`),lastModified:rankingLastModified(r.id),
   }));

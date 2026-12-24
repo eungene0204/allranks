@@ -130,7 +130,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-22 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-24 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -1186,3 +1186,9 @@ Verified two Eurostat rankings against the full and filtered API extracts and of
 ## 2026-12-24 daily collection
 
 Verified two November HICP rankings across all 27 EU members and prepared both daily columns. Scheduled the motor fuel and consumer price inflation home story for December 25–27. The December 24 automatic chart is vehicle production.
+
+## 2026-12-24 색인 감소 대응: 이력 사전 저장과 색인 대상 축소
+
+- 조사: Search Console 색인 수가 11월 초 약 1,000에서 약 135로 줄었다. 새 도메인에 자동 생성 랭킹을 대량 게시한 것이 주원인으로 추정되며, 사유별 표는 아직 확인하지 못했다. 별도로 랭킹 페이지가 렌더링 중 World Bank API를 10초까지 기다리는 문제를 운영 로그에서 확인했다(2026-12-08 도입이라 11월 감소의 원인은 아니다).
+- 조치: 연도별 이력은 `data/history/`에 미리 저장하고 렌더링·이력 API는 그 파일만 읽는다. 가치가 낮은 자동 생성 랭킹은 `noindex, follow`로 바꾸고 사이트맵에서 뺐다(`src/lib/index-policy.ts`).
+- 후속: 운영 배포 후 사이트맵 재제출, 2~4주 뒤 색인 수와 사유별 건수 비교. Search Console의 "Validation failed" 재검증은 누르지 않는다.

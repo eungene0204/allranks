@@ -176,7 +176,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-22 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-24 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -1014,3 +1014,9 @@ The two new manual rankings use the existing Eurostat data schema (nrg_ind_ren a
 ## 2026-12-24 daily collection
 
 The two HICP rankings use the Eurostat monthly rate dataset with the ECOICOP 2018 classification. The next home story uses the existing editorial story connections to compare the two published rankings at the same reference month.
+
+## 2026-12-24 이력 저장소와 색인 정책
+
+- `data/history/<id>.json.gz`: `{source, byYear: {연도: {국가코드: 게시처 원값}}}`. `scripts/history.mts`(`npm run data:history [-- <id>…] [--missing]`)가 `scripts/lib/annual-series.mts`로 수집하며, `npm run data:update`는 다시 쓴 랭킹의 이력을 이어서 갱신한다. 수집에 실패하면 이전 파일을 유지한다.
+- `src/lib/ranking-history.ts`는 저장 파일을 읽어 읽는 시점에 단위 배율을 맞춘다. `src/lib/annual-source.ts`는 수집·렌더링 공용 규칙이다. 서버 함수 번들에는 `next.config.ts`의 `outputFileTracingIncludes`로 포함한다.
+- `src/lib/index-policy.ts`의 `noindexReason`이 상세 페이지 robots 메타, 사이트맵, `seo:check` 기대값의 단일 기준이다.

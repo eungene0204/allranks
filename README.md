@@ -23,6 +23,7 @@ scripts/                   fetchers + validation (plain Node, no extra dependenc
 | `npm run data:update` | Fetch every automated ranking and rewrite its JSON (only if the data changed) |
 | `npm run data:update -- big-mac` | Update just one ranking |
 | `npm run data:update -- --dry` | Fetch and report, write nothing |
+| `npm run data:history` | Store each ranking's yearly series in `data/history/` (pages never call publishers; `data:update` runs it for rewritten rankings) |
 | `npm run data:validate` | Check every `data/rankings/*.json` (also runs automatically before `npm run build`) |
 | `npm run data:countries` | Refresh `data/countries.json` |
 
