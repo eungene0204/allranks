@@ -1,0 +1,161 @@
+{
+  "id": "eu-labour-productivity-per-hour-2025",
+  "title": "Labour Productivity per Hour Worked in EU Countries (2025)",
+  "category": "economy",
+  "icon": "⏱️",
+  "desc": "Nominal labour productivity per hour worked in 2025 in purchasing power standards, as an index with the EU average set to 100. All 27 EU member states. Includes provisional and estimated figures.",
+  "unit": "index, EU = 100",
+  "prefix": "",
+  "suffix": "",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2025,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Labour productivity and unit labour costs (nama_10_lp_ulc)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=NLPR_HW&unit=PC_EU27_2020_MPPS_CP",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm"
+    ],
+    "verified": true,
+    "note": "2026-12-25 KST, AllRanks assistant (Claude): checked all 27 members for 2025 against the Eurostat API extract updated 23 December 2026 (dataset, measure, unit, one-decimal values, descending order, flags) and the national accounts metadata. EU aggregate and non-members excluded. Status flags (p provisional, e estimated): Belgium p, Germany p, Greece p, Spain p, France p, Croatia p, Cyprus p, Luxembourg p, Hungary p, Netherlands p, Portugal p, Romania p. Current-price PPS comparison of levels within one year; index changes between years are not real productivity growth."
+  },
+  "updatedAt": "2026-12-24T15:03:08.736Z",
+  "items": [
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 207.4
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 172
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 137.6
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 130.4
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 125.9
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 124.1
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 117.3
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 114.6
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 108.8
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 106.6
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 97.2
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 96.2
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 86.1
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 82.9
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 82.6
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 80.2
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 79.5
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 76.1
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 73.6
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 70.6
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 70.4
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 70.2
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 68.2
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 66.7
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 61
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 59.2
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 54.1
+    }
+  ]
+}

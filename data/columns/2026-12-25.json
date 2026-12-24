@@ -1,0 +1,100 @@
+{
+  "id": "eu-labour-productivity-2025-growth-and-level",
+  "title": "Ireland Led EU Productivity Growth in 2025, While Output per Hour Fell in Italy and Malta",
+  "summary": "Real labour productivity per hour worked in the EU rose 1.3% in 2025. Ireland recorded 6.2% and Poland 4.0%. Italy fell 0.5% and Malta 0.3%, the only two declines among the 27 members.",
+  "publishedOn": "2026-12-25",
+  "edition": "Eurostat annual national accounts, 2025 reference year",
+  "verified": true,
+  "rankingIds": [
+    "eu-labour-productivity-growth-2025",
+    "eu-labour-productivity-per-hour-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API: real productivity change",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=RLPR_HW&unit=PCH_PRE"
+    },
+    {
+      "title": "Eurostat API: productivity level in PPS",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=NLPR_HW&unit=PC_EU27_2020_MPPS_CP"
+    },
+    {
+      "title": "Eurostat national accounts methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm"
+    }
+  ],
+  "sourceReview": "2026-12-25 KST, AllRanks assistant (Claude) matched the 2025 values for all 27 members and the EU aggregate in the Eurostat API extracts updated 23 December 2026, checked provisional flags and the national accounts metadata, and counted members above and below the EU figures from the published one-decimal values.",
+  "table": {
+    "caption": "Real change in output per hour worked in 2025 (%) and nominal output per hour in PPS (EU = 100). Several 2025 values are provisional.",
+    "headers": [
+      "Country",
+      "Real change 2025",
+      "Level 2025"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "+6.2",
+        "207.4"
+      ],
+      [
+        "Poland",
+        "+4.0",
+        "68.2"
+      ],
+      [
+        "Croatia",
+        "+3.3",
+        "70.4"
+      ],
+      [
+        "Germany",
+        "+1.1",
+        "124.1"
+      ],
+      [
+        "Spain",
+        "+0.6",
+        "97.2"
+      ],
+      [
+        "Malta",
+        "-0.3",
+        "80.2"
+      ],
+      [
+        "Italy",
+        "-0.5",
+        "96.2"
+      ],
+      [
+        "EU",
+        "+1.3",
+        "100.0"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Growth was uneven",
+      "paragraphs": [
+        "Eighteen members grew faster than the EU figure of 1.3% and nine grew more slowly. After Ireland and Poland came Croatia at 3.3%, then Denmark and Lithuania at 2.9% each. Austria was flat at 0.0%.",
+        "Germany, at 1.1%, was below the EU figure. France was slightly above it at 1.5%."
+      ]
+    },
+    {
+      "title": "Fast growth is a different measure from a high level",
+      "paragraphs": [
+        "Ireland led on both counts, with an hourly productivity level of 207.4 against an EU average of 100. Poland grew second fastest and still stood at 68.2. Luxembourg, second on level at 172.0, grew 0.9%.",
+        "Ten members were above the EU average level. Six of them also beat the EU growth figure: Ireland, Denmark, the Netherlands, Sweden, France and Finland."
+      ]
+    },
+    {
+      "title": "How to read the two columns",
+      "paragraphs": [
+        "The growth figure is a volume measure: it removes price changes and compares 2025 with 2024. The level is measured at current prices and adjusted for price differences between countries, so it suits comparing countries within one year. A change in the index between years is not a measure of real growth.",
+        "National accounts are revised, and several 2025 figures carry a provisional flag. The data alone do not show why productivity moved in any country."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "eu-investment-share-2025-ireland-intellectual-property",
+  "title": "Ireland’s Investment Share Jumped to 24.1% of GDP, Mostly on Intellectual Property",
+  "summary": "Gross fixed capital formation in Ireland rose from 18.2% of GDP in 2024 to 24.1% in 2025. Intellectual property products accounted for 5.7 of the 5.9 percentage points. The EU share moved from 21.3% to 21.5%.",
+  "publishedOn": "2026-12-25",
+  "edition": "Eurostat annual national accounts, 2025 reference year",
+  "verified": true,
+  "rankingIds": [
+    "eu-investment-share-gdp-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API: investment share of GDP",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2025&time=2024&na_item=P51G&unit=PC_GDP"
+    },
+    {
+      "title": "Eurostat API: Ireland investment by asset",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_an6?lang=en&time=2024&time=2025&geo=IE&unit=PC_GDP"
+    },
+    {
+      "title": "Eurostat national accounts methodology",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm"
+    }
+  ],
+  "sourceReview": "2026-12-25 KST, AllRanks assistant (Claude) matched 2024 and 2025 values for all 27 members and the EU aggregate in the Eurostat API extract updated 23 December 2026, checked Ireland’s asset breakdown in the extract updated 18 December 2026, and calculated percentage-point changes from the published one-decimal values.",
+  "table": {
+    "caption": "Gross fixed capital formation, % of GDP, and change in percentage points. Several values are provisional.",
+    "headers": [
+      "Country",
+      "2024",
+      "2025",
+      "Change"
+    ],
+    "rows": [
+      [
+        "Czechia",
+        "26.6",
+        "26.7",
+        "+0.1"
+      ],
+      [
+        "Ireland",
+        "18.2",
+        "24.1",
+        "+5.9"
+      ],
+      [
+        "Bulgaria",
+        "18.2",
+        "20.9",
+        "+2.7"
+      ],
+      [
+        "Cyprus",
+        "17.1",
+        "19.6",
+        "+2.5"
+      ],
+      [
+        "Denmark",
+        "24.5",
+        "23.0",
+        "-1.5"
+      ],
+      [
+        "Luxembourg",
+        "16.6",
+        "16.2",
+        "-0.4"
+      ],
+      [
+        "EU",
+        "21.3",
+        "21.5",
+        "+0.2"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "The largest move in the EU",
+      "paragraphs": [
+        "Ireland’s rise of 5.9 points was more than twice Bulgaria’s 2.7 points, the next largest. It took Ireland to fourth place, behind Czechia at 26.7% and Romania and Sweden at 25.2% each.",
+        "Across the 27 members, the share rose in 15, was unchanged at one decimal in two and fell in ten. Denmark had the largest decline, from 24.5% to 23.0%."
+      ]
+    },
+    {
+      "title": "What changed in Ireland",
+      "paragraphs": [
+        "Investment in intellectual property products, a category that includes research and development and software, went from 6.5% of GDP to 12.2%. That 5.7-point rise is close to the whole increase in total investment.",
+        "ICT equipment went from 0.5% to 0.9%. Dwellings and other construction are recorded separately and moved far less. The figures show which assets grew, without showing which companies or decisions lay behind the change."
+      ]
+    },
+    {
+      "title": "What the ratio does and does not say",
+      "paragraphs": [
+        "The ratio compares gross investment, before depreciation, with GDP in the same year. It moves when either investment or GDP changes. A higher share does not by itself mean the investment is more productive.",
+        "Luxembourg had the lowest share at 16.2%, followed by Poland at 17.3% and Greece at 18.0%."
+      ]
+    }
+  ]
+}

@@ -130,7 +130,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-24 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-25 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -281,6 +281,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-25 | Eurostat 2025 랭킹 3종(시간당 노동생산성 증가율·수준, GDP 대비 총고정자본형성)과 컬럼 2편 추가 |
 | 2026-12-12 | 컬럼 본문에 포스터 추가(FR-188, `column-poster.ts`), 제목의 연도를 지우면서 빈 괄호나 깨진 날짜가 남던 포스터 부제 수정(`POSTER_STYLE` 12) |
 | 2026-12-12 | 인사이트 공개 순서(FR-187): `planStory`가 반전을 포함해 강한 순서로 장면을 배열, 중앙값 비교는 보조로, 정의 노트 36개를 `methodology`로 분류(21개 페이지에서 방법론으로 이동, 나머지는 말할 발견이 없어 본문 유지), 첫 화면의 큰 숫자를 1위 몫으로. 공개 랭킹 3,484개 중 장면 구성·순서 707개, Key Takeaways 824개가 바뀌고 요약이 줄어든 페이지는 없음 |
 | 2026-12-12 | 홈 질문과 테마 답 연결(FR-186): 테마 6개 첫머리를 `hook` + 결론 한 줄로 변경, 에너지 이야기를 10대 산유국 비교로 재구성(`StepCompare.tsx`), `insights:check`에 비교 막대 검사 추가. 데스크톱·360px 확인 |
@@ -1192,3 +1193,7 @@ Verified two November HICP rankings across all 27 EU members and prepared both d
 - 조사: Search Console 색인 수가 11월 초 약 1,000에서 약 135로 줄었다. 새 도메인에 자동 생성 랭킹을 대량 게시한 것이 주원인으로 추정되며, 사유별 표는 아직 확인하지 못했다. 별도로 랭킹 페이지가 렌더링 중 World Bank API를 10초까지 기다리는 문제를 운영 로그에서 확인했다(2026-12-08 도입이라 11월 감소의 원인은 아니다).
 - 조치: 연도별 이력은 `data/history/`에 미리 저장하고 렌더링·이력 API는 그 파일만 읽는다. 가치가 낮은 자동 생성 랭킹은 `noindex, follow`로 바꾸고 사이트맵에서 뺐다(`src/lib/index-policy.ts`).
 - 후속: 운영 배포 후 사이트맵 재제출, 2~4주 뒤 색인 수와 사유별 건수 비교. Search Console의 "Validation failed" 재검증은 누르지 않는다.
+
+## 2026-12-25 daily collection
+
+Added three Eurostat 2025 rankings for all 27 EU members (real labour productivity growth per hour, productivity level per hour in PPS, investment share of GDP) and two columns for the date. The December 25 automatic chart is tallest buildings. November temporary protection data was skipped because Germany and Czechia had no values. The next home story is not yet due.

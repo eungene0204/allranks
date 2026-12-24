@@ -4007,6 +4007,42 @@
       "contentType": "application/json",
       "title": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
       "bytesRead": 7768
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=RLPR_HW&unit=PCH_PRE",
+      "checkedAt": "2026-12-24T15:03:33.042295+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=RLPR_HW&unit=PCH_PRE",
+      "contentType": "application/json",
+      "title": "Labour productivity and unit labour costs - annual data",
+      "bytesRead": 4978
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm",
+      "checkedAt": "2026-12-24T15:03:35.596924+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/nama10_esms.htm",
+      "contentType": "text/html",
+      "title": "National accounts (ESA 2010) metadata",
+      "bytesRead": 261663
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=NLPR_HW&unit=PC_EU27_2020_MPPS_CP",
+      "checkedAt": "2026-12-24T15:03:36.400346+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_lp_ulc?lang=en&time=2025&time=2024&na_item=NLPR_HW&unit=PC_EU27_2020_MPPS_CP",
+      "contentType": "application/json",
+      "title": "Labour productivity and unit labour costs - annual data",
+      "bytesRead": 5152
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2025&time=2024&na_item=P51G&unit=PC_GDP",
+      "checkedAt": "2026-12-24T15:03:37.205806+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=en&time=2025&time=2024&na_item=P51G&unit=PC_GDP",
+      "contentType": "application/json",
+      "title": "Gross domestic product (GDP) and main components (output, expenditure and income) - annual data",
+      "bytesRead": 5442
     }
   ]
 }
