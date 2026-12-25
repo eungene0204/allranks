@@ -130,7 +130,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-25 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-26 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -281,6 +281,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-26 | Eurostat 랭킹 2종(2026년 3분기 실질 GDP 증가율, 2026년 10월 산업생산 증가율)과 컬럼 2편 추가 |
 | 2026-12-25 | Eurostat 2025 랭킹 3종(시간당 노동생산성 증가율·수준, GDP 대비 총고정자본형성)과 컬럼 2편 추가 |
 | 2026-12-12 | 컬럼 본문에 포스터 추가(FR-188, `column-poster.ts`), 제목의 연도를 지우면서 빈 괄호나 깨진 날짜가 남던 포스터 부제 수정(`POSTER_STYLE` 12) |
 | 2026-12-12 | 인사이트 공개 순서(FR-187): `planStory`가 반전을 포함해 강한 순서로 장면을 배열, 중앙값 비교는 보조로, 정의 노트 36개를 `methodology`로 분류(21개 페이지에서 방법론으로 이동, 나머지는 말할 발견이 없어 본문 유지), 첫 화면의 큰 숫자를 1위 몫으로. 공개 랭킹 3,484개 중 장면 구성·순서 707개, Key Takeaways 824개가 바뀌고 요약이 줄어든 페이지는 없음 |
@@ -1203,3 +1204,7 @@ Added three Eurostat 2025 rankings for all 27 EU members (real labour productivi
 - Search Console 크롤링 통계로 확인: 2026-11-10~11-25(Google 날짜) Vercel 팀 차단으로 Googlebot이 HTTP 402를 받았다(4xx 약 1,330건, 응답당 약 1.9KB). 색인된 URL의 4xx는 색인에서 제거된다. 11월 7일의 첫 색인 감소는 장애 전이라 이것으로 설명되지 않는다.
 - 평균 응답 시간이 12월에 1.1~2.7초로 늘었다(10월 0.1~0.4초). 12-24 이력 사전 저장 후의 값을 1~2주 뒤 비교한다. 랭킹 페이지 용량 축소는 남은 과제다.
 - `.github/workflows/uptime.yml`로 30분마다 운영 주소를 점검하고, 실패하면 저장소 소유자를 담당자로 이슈를 연다.
+
+## 2026-12-26 daily collection
+
+Added two Eurostat rankings for all 27 EU members (real GDP growth in Q3 2026, industrial production growth in October 2026, both year on year) and two columns for the date. The December 26 automatic chart is EU temporary protection beneficiaries. October unemployment was skipped because Malta had no value, and October retail volume because Greece was confidential. The next home story is not yet due.

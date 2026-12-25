@@ -1,0 +1,162 @@
+{
+  "id": "eu-real-gdp-growth-2026-q3",
+  "title": "Real GDP Growth in EU Countries (Q3 2026)",
+  "category": "economy",
+  "icon": "📈",
+  "desc": "Change in real gross domestic product in the third quarter of 2026 compared with the third quarter of 2025, seasonally and calendar adjusted chain-linked volumes, for all 27 EU member states.",
+  "unit": "% year on year",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, quarterly national accounts (namq_10_gdp)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&time=2026-Q3&time=2026-Q2&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA",
+    "urls": [
+      "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap",
+      "https://ec.europa.eu/eurostat/cache/metadata/en/namq_10_esms.htm"
+    ],
+    "verified": true,
+    "note": "2026-12-26 KST, AllRanks assistant (Claude): checked all 27 members and the EU aggregate in the API extract updated 23 December 2026 (B1GQ, CLV_PCH_SM, SCA, 2026-Q3), recomputed each year-on-year change from the CLV_I20 volume index, one-decimal values and descending order (ties alphabetical); compared the EU figure with the 7 December news release and checked metadata. flag 'p' for Belgium, Bulgaria, Germany, Greece, Spain, Croatia, Luxembourg, Hungary, Netherlands, Portugal, Romania (p = provisional). EU aggregate and non-members excluded. Quarterly national accounts are revised."
+  },
+  "updatedAt": "2026-12-25T15:02:38.322248+00:00",
+  "items": [
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 5.5
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 4.9
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 3.6
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 3.4
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 3.2
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 3.1
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 2.9
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 2.9
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 2.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 2.7
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 2.6
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 2.5
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 2.4
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 2.4
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 2.1
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 2.0
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 1.7
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 1.5
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 1.4
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 1.1
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 0.9
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 0.9
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 0.8
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 0.5
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 0.4
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 0.4
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": -0.2
+    }
+  ]
+}

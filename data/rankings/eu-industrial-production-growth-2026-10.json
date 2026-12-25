@@ -1,0 +1,163 @@
+{
+  "id": "eu-industrial-production-growth-2026-10",
+  "title": "Industrial Production Growth in EU Countries (October 2026)",
+  "category": "economy",
+  "icon": "🏭",
+  "desc": "Change in the volume of industrial production (mining, manufacturing, electricity and gas supply) in October 2026 compared with October 2025, calendar adjusted, for all 27 EU member states.",
+  "unit": "% year on year",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "asOf": "2026-10",
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, short-term business statistics (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=en&time=2026-10&time=2026-09&indic_bt=PRD&nace_r2=B-D&s_adj=CA&unit=PCH_SM",
+    "urls": [
+      "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-15122026-ap",
+      "https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm"
+    ],
+    "verified": true,
+    "note": "2026-12-26 KST, AllRanks assistant (Claude): checked all 27 members and the EU aggregate in the API extract updated 17 December 2026 (PRD, B-D, CA, PCH_SM, 2026-10), recomputed each change from the I21 index, one-decimal values and descending order; compared the 15 December news release. The extract shows -9.7% for Luxembourg and the release -9.8%; the extract value is used. flag 'p' for Bulgaria, Ireland, Greece, Spain, Cyprus, Luxembourg, Malta, Netherlands, Austria, Romania, Slovenia, Sweden (p = provisional). Monthly figures are first estimates and are revised. EU aggregate and non-members excluded."
+  },
+  "updatedAt": "2026-12-25T15:02:38.322248+00:00",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 15.3
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 12.3
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 10.7
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 10.1
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 8.4
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 8.2
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 7.0
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 5.8
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 5.6
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 3.6
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 2.0
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 1.7
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 1.2
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 1.0
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 0.7
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 0.5
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 0.1
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": -0.2
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": -0.9
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": -1.5
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": -1.5
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": -2.4
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": -2.8
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": -3.4
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": -6.4
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": -6.7
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": -9.7
+    }
+  ]
+}

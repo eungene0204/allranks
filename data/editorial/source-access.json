@@ -4043,6 +4043,60 @@
       "contentType": "application/json",
       "title": "Gross domestic product (GDP) and main components (output, expenditure and income) - annual data",
       "bytesRead": 5442
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&time=2026-Q3&time=2026-Q2&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA",
+      "checkedAt": "2026-12-25T15:02:50.401317+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&time=2026-Q3&time=2026-Q2&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA",
+      "contentType": "application/json",
+      "title": "Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data",
+      "bytesRead": 5449
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap",
+      "checkedAt": "2026-12-25T15:02:56.245635+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap",
+      "contentType": "text/html;charset=UTF-8",
+      "title": "GDP up by 0.4% and employment stable in the euro area - Euro indicators - Eurostat",
+      "bytesRead": 576063
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/namq_10_esms.htm",
+      "checkedAt": "2026-12-25T15:02:58.143608+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/namq_10_esms.htm",
+      "contentType": "text/html",
+      "title": "Quarterly national accounts (namq_10)",
+      "bytesRead": 265791
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=en&time=2026-10&time=2026-09&indic_bt=PRD&nace_r2=B-D&s_adj=CA&unit=PCH_SM",
+      "checkedAt": "2026-12-25T15:02:58.969662+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?lang=en&time=2026-10&time=2026-09&indic_bt=PRD&nace_r2=B-D&s_adj=CA&unit=PCH_SM",
+      "contentType": "application/json",
+      "title": "Production in industry - monthly data",
+      "bytesRead": 6135
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-15122026-ap",
+      "checkedAt": "2026-12-25T15:03:03.251064+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-15122026-ap",
+      "contentType": "text/html;charset=UTF-8",
+      "title": "Industrial production up by 0.2% in the euro area and stable in the EU - Euro indicators - Eurostat",
+      "bytesRead": 562273
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm",
+      "checkedAt": "2026-12-25T15:03:05.295716+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm",
+      "contentType": "text/html",
+      "title": "Short-term business statistics (sts)",
+      "bytesRead": 270660
     }
   ]
 }

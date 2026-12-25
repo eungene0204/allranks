@@ -1,0 +1,99 @@
+{
+  "id": "eu-gdp-q3-2026-france-only-annual-decline",
+  "title": "France Was the Only EU Economy Smaller Than a Year Earlier in Q3 2026",
+  "summary": "Real GDP in the EU was 1.5% higher in the third quarter of 2026 than a year earlier. France was 0.2% lower, the only decline among the 27 members. Malta grew 5.5% and Ireland 4.9%.",
+  "publishedOn": "2026-12-26",
+  "edition": "Eurostat quarterly national accounts, Q3 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-real-gdp-growth-2026-q3"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API: GDP volume change on the same quarter of the previous year",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&time=2026-Q3&time=2026-Q2&na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA"
+    },
+    {
+      "title": "Eurostat news release, 7 December 2026",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap"
+    },
+    {
+      "title": "Eurostat quarterly national accounts metadata",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/namq_10_esms.htm"
+    }
+  ],
+  "sourceReview": "2026-12-26 KST, AllRanks assistant (Claude) matched Q2 and Q3 2026 values for all 27 members and the EU aggregate in the Eurostat API extract updated 23 December 2026, recomputed Q3 year-on-year changes from the volume index, checked quarter-on-quarter figures against the 7 December release and checked provisional flags.",
+  "table": {
+    "caption": "Real GDP, % change on the same quarter a year earlier, seasonally and calendar adjusted. Several values are provisional.",
+    "headers": [
+      "Country",
+      "Q2 2026",
+      "Q3 2026"
+    ],
+    "rows": [
+      [
+        "Malta",
+        "+5.4",
+        "+5.5"
+      ],
+      [
+        "Ireland",
+        "-0.1",
+        "+4.9"
+      ],
+      [
+        "Poland",
+        "+4.0",
+        "+3.6"
+      ],
+      [
+        "Germany",
+        "+1.0",
+        "+1.1"
+      ],
+      [
+        "Italy",
+        "+1.1",
+        "+0.9"
+      ],
+      [
+        "Romania",
+        "-1.8",
+        "+0.4"
+      ],
+      [
+        "France",
+        "+0.5",
+        "-0.2"
+      ],
+      [
+        "EU",
+        "+1.4",
+        "+1.5"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "One decline among 27",
+      "paragraphs": [
+        "Twenty-six members produced more in the third quarter than a year earlier. France moved from growth of 0.5% in the second quarter to a fall of 0.2% in the third. Its GDP was also 0.2% lower than in the previous quarter.",
+        "Malta led at 5.5%, followed by Ireland at 4.9%, Poland at 3.6% and Slovenia at 3.4%. Austria and Romania recorded the smallest increases, 0.4% each."
+      ]
+    },
+    {
+      "title": "Annual and quarterly readings can differ widely",
+      "paragraphs": [
+        "Ireland went from an annual change of -0.1% in the second quarter to 4.9% in the third, with output 5.9% higher than in the previous quarter. Romania moved from -1.8% to 0.4% after a quarterly rise of 2.0%.",
+        "Lithuania shows the opposite pattern: its GDP fell 0.8% on the quarter but was still 2.4% higher than a year earlier."
+      ]
+    },
+    {
+      "title": "How to read the ranking",
+      "paragraphs": [
+        "The figures are volume changes, so price changes are removed. Seventeen members grew faster than the EU figure of 1.5%, nine grew more slowly and Finland matched it. Germany, at 1.1%, was in the slower group.",
+        "Quarterly accounts are revised, and several figures carry a provisional flag. GDP alone does not explain why output moved."
+      ]
+    }
+  ]
+}
