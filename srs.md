@@ -1038,3 +1038,7 @@ The November HICP rankings display annual changes for all 27 EU members at one-d
 ## 2026-12-25 daily collection
 
 The three new rankings show 2025 values for all 27 EU members at one-decimal precision and state provisional or estimated flags in the source note. The productivity level is an index (EU = 100) for comparison within one year; it is not a growth measure.
+
+## 2026-12-25 가동 감시
+
+- ✅ 홈·`robots.txt`·`sitemap.xml`·대표 랭킹이 세 번 연속 200이 아니면 30분 주기 점검이 실패하고 담당자 지정 이슈를 연다. 회복하면 이슈를 닫는다.

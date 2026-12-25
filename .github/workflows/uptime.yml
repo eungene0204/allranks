@@ -1,0 +1,47 @@
+name: Uptime
+
+# A Vercel block once returned HTTP 402 for two weeks without anyone noticing, and Google dropped pages meanwhile.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check production pages
+        id: check
+        run: |
+          set -o pipefail
+          node scripts/uptime-check.mts | tee result.txt
+      # One open issue per outage: opened (and assigned, which notifies) on failure, closed on recovery.
+      - name: Report the outage or close it
+        if: success() || (failure() && steps.check.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.check.outcome }}
+          OWNER: ${{ github.repository_owner }}
+          TITLE: "allranks.world is not answering"
+        run: |
+          open=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$STATE" = "failure" ] && [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --assignee "$OWNER" --body "$(printf '%s\n\n```\n%s\n```\n' "Checked $(date -u +'%Y-%m-%d %H:%M UTC')" "$(cat result.txt)")"
+          elif [ "$STATE" = "success" ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Recovered: all checked pages answer 200."
+          fi

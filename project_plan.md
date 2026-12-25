@@ -1197,3 +1197,9 @@ Verified two November HICP rankings across all 27 EU members and prepared both d
 ## 2026-12-25 daily collection
 
 Added three Eurostat 2025 rankings for all 27 EU members (real labour productivity growth per hour, productivity level per hour in PPS, investment share of GDP) and two columns for the date. The December 25 automatic chart is tallest buildings. November temporary protection data was skipped because Germany and Czechia had no values. The next home story is not yet due.
+
+## 2026-12-25 검색 유입 감소 원인 확정과 가동 감시
+
+- Search Console 크롤링 통계로 확인: 2026-11-10~11-25(Google 날짜) Vercel 팀 차단으로 Googlebot이 HTTP 402를 받았다(4xx 약 1,330건, 응답당 약 1.9KB). 색인된 URL의 4xx는 색인에서 제거된다. 11월 7일의 첫 색인 감소는 장애 전이라 이것으로 설명되지 않는다.
+- 평균 응답 시간이 12월에 1.1~2.7초로 늘었다(10월 0.1~0.4초). 12-24 이력 사전 저장 후의 값을 1~2주 뒤 비교한다. 랭킹 페이지 용량 축소는 남은 과제다.
+- `.github/workflows/uptime.yml`로 30분마다 운영 주소를 점검하고, 실패하면 저장소 소유자를 담당자로 이슈를 연다.

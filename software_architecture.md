@@ -1024,3 +1024,7 @@ The two HICP rankings use the Eurostat monthly rate dataset with the ECOICOP 201
 ## 2026-12-25 daily collection
 
 The new rankings use the existing manual ranking schema with Eurostat annual national accounts datasets (`nama_10_lp_ulc`, `nama_10_gdp`). No types, routes or pipeline code changed.
+
+## 2026-12-25 가동 감시
+
+- `.github/workflows/uptime.yml` → `scripts/uptime-check.mts` → `scripts/lib/uptime.mts`. Vercel 밖에서 실행해 팀 차단도 감지한다. 예약 실행은 기본 브랜치에서만 돌고 GitHub 사정으로 늦어질 수 있다.
