@@ -1,0 +1,95 @@
+{
+  "id": "eu-unemployment-october-2026-youth-gap",
+  "title": "EU Youth Unemployment Was 15.9% in October, Triple the Rate for Ages 25–74",
+  "summary": "Youth unemployment exceeded the rate for ages 25–74 in all 20 EU countries with both October 2026 rates available. The gap ranged from 3.9 percentage points in Germany to 17.8 in Finland.",
+  "publishedOn": "2026-12-27",
+  "edition": "Eurostat monthly unemployment, October 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-unemployment-rate-2026-10"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat monthly unemployment data",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&time=2026-10&sex=T&s_adj=SA&unit=PC_ACT"
+    },
+    {
+      "title": "Eurostat release and unemployment definitions, 2 December",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap"
+    }
+  ],
+  "sourceReview": "2026-12-27 KST, AllRanks assistant (Codex): Matched October seasonally adjusted API data for all age groups and country availability, and checked the release definitions. Gaps subtract published one-decimal rates. The matched sample excludes Belgium, Cyprus, Croatia, Italy, Malta, Romania and Slovenia.",
+  "table": {
+    "caption": "October 2026 unemployment rates as a share of each age group’s labour force. Gaps use the published one-decimal rates.",
+    "headers": [
+      "Country",
+      "Ages 15–24",
+      "Ages 25–74",
+      "Gap (pp)"
+    ],
+    "rows": [
+      [
+        "Germany",
+        "7.6%",
+        "3.7%",
+        "3.9"
+      ],
+      [
+        "Netherlands",
+        "9.2%",
+        "3.0%",
+        "6.2"
+      ],
+      [
+        "Czechia",
+        "10.9%",
+        "2.5%",
+        "8.4"
+      ],
+      [
+        "Spain",
+        "23.3%",
+        "9.2%",
+        "14.1"
+      ],
+      [
+        "Sweden",
+        "23.6%",
+        "6.1%",
+        "17.5"
+      ],
+      [
+        "Finland",
+        "26.3%",
+        "8.5%",
+        "17.8"
+      ],
+      [
+        "European Union - 27 countries (from 2020)",
+        "15.9%",
+        "5.3%",
+        "10.6"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "A wide gap even where unemployment is low",
+      "paragraphs": [
+        "Czechia had the lowest overall unemployment rate among the 26 members with October data, at 3.0%. Its youth rate was 10.9%, compared with 2.5% for ages 25–74. Germany had the smallest age gap among the 20 countries with both rates, at 3.9 points."
+      ]
+    },
+    {
+      "title": "Finland had the largest gap in the matched sample",
+      "paragraphs": [
+        "Finland’s age gap was 17.8 points, versus 16.6 in Sweden and 14.1 in Spain. The EU rates were 15.9% for ages 15–24 and 5.3% for ages 25–74, a difference of 10.6 points. The EU aggregate uses Eurostat’s own coverage and is separate from the 20-country matched comparison."
+      ]
+    },
+    {
+      "title": "The labour force is the denominator",
+      "paragraphs": [
+        "The rates compare people who are unemployed with people who are working or unemployed in each age group. Students outside the labour force are outside that denominator. Eurostat uses smoothed series for some countries and updates the estimates as new data arrive."
+      ]
+    }
+  ]
+}

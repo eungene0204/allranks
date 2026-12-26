@@ -1,0 +1,157 @@
+{
+  "id": "eu-unemployment-rate-2026-10",
+  "title": "Lowest Unemployment Rates in EU Countries (October 2026)",
+  "category": "society",
+  "icon": "💼",
+  "desc": "Harmonised, seasonally adjusted unemployment as a percentage of the labour force aged 15–74 in the 26 EU countries with an October 2026 observation.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "asc",
+  "year": 2026,
+  "asOf": "2026-10",
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, monthly unemployment (une_rt_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&time=2026-10&sex=T&s_adj=SA&unit=PC_ACT",
+    "urls": [
+      "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap"
+    ],
+    "verified": true,
+    "note": "2026-12-27 KST, AllRanks assistant (Codex): Matched all 26 available EU members in the 22 December API edition (October 2026, TOTAL age, T sex, SA, PC_ACT), verified names and ascending one-decimal order, and checked definitions in the 2 December release. Malta had no October observation. Ties share rank. EU aggregate and nonmembers excluded. Monthly estimates are revisable and some countries use trend or smoothed series."
+  },
+  "updatedAt": "2026-12-26T15:01:44.690814+00:00",
+  "items": [
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 3.0
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 3.4
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 3.6
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 3.9
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 4.0
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 4.0
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 4.1
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 4.4
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 4.4
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 4.7
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 5.7
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 5.7
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 6.3
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 6.5
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 6.6
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 6.6
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 6.6
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 6.6
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 6.8
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 7.4
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 7.7
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 8.2
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 8.2
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 8.3
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 10.3
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 10.6
+    }
+  ]
+}

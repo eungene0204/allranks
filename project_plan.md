@@ -1208,3 +1208,7 @@ Added three Eurostat 2025 rankings for all 27 EU members (real labour productivi
 ## 2026-12-26 daily collection
 
 Added two Eurostat rankings for all 27 EU members (real GDP growth in Q3 2026, industrial production growth in October 2026, both year on year) and two columns for the date. The December 26 automatic chart is EU temporary protection beneficiaries. October unemployment was skipped because Malta had no value, and October retail volume because Greece was confidential. The next home story is not yet due.
+
+## 2026-12-27 daily collection
+
+Prepared two source-verified Eurostat rankings and two December 27 columns, the automatic Daily Chart, and the December 28 renewable energy home story.

@@ -6,6 +6,8 @@
 
 /** A list read in a sentence: "#3 of 186 for GDP per person". */
 export const NOUNS: Record<string, string> = {
+  "eu-renewable-electricity-generation-share-2026-q3": "renewables’ share of electricity generation in Q3 2026",
+  "eu-renewable-energy-share-2025": "renewables’ share of final energy in 2025",
   "eu-motor-fuel-inflation-2026-11": "annual motor fuel inflation", "eu-hicp-inflation-2026-11": "annual consumer price inflation",
   "agriculture-employment": "the share of workers in farming", "ai-compute-capacity": "AI computing power", "ai-private-investment": "private AI investment",
   "arms-exports": "arms exports", "arms-imports": "arms imports", "billionaires": "the number of billionaires", "corruption-perceptions": "low perceived corruption",
@@ -43,6 +45,16 @@ export type StorySpec = {
 const GDP_IN = "How rich is it per person?";
 
 export const RANKING_STORIES: Record<string, StorySpec> = {
+  "eu-renewable-electricity-generation-share-2026-q3": {
+    also: { to: "eu-renewable-energy-share-2025", ask: "Where does Latvia place when heating and transport also count?" },
+    other: {
+      country: "SE",
+      to: "eu-renewable-energy-share-2025",
+      up: true,
+      ask: "Which country leads on the broader measure?",
+      why: "The annual measure includes heating and transport. Its accounting and time period differ from the quarterly share of net electricity generation.",
+    },
+  },
   "eu-motor-fuel-inflation-2026-11": {
     also: { to: "eu-hicp-inflation-2026-11", ask: "How fast are consumer prices rising overall?" },
     other: { country: "DK", to: "eu-hicp-inflation-2026-11", ask: "Does Denmark follow the same pattern?", why: "Motor fuels and lubricants are one part of the household consumption basket; the overall rate includes other goods and services." } },

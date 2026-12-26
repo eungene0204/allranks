@@ -1046,3 +1046,7 @@ The three new rankings show 2025 values for all 27 EU members at one-decimal pre
 ## 2026-12-26 daily collection
 
 The two new rankings show year-on-year changes for all 27 EU members at one-decimal precision, including negative values, and state provisional flags in the source note. Monthly and quarterly estimates are subject to revision.
+
+## 2026-12-27 daily collection
+
+The renewable electricity ranking covers all 27 EU members and weights each month by generation. The unemployment ranking covers the 26 members with an October observation. The two columns state their distinct denominators and coverage. The home edition starts December 28 KST.

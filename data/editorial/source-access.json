@@ -4097,6 +4097,42 @@
       "contentType": "text/html",
       "title": "Short-term business statistics (sts)",
       "bytesRead": 270660
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=en&time=2026-07&time=2026-08&time=2026-09&time=2025-07&time=2025-08&time=2025-09",
+      "checkedAt": "2026-12-26T15:02:42.959715+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=en&time=2026-07&time=2026-08&time=2026-09&time=2025-07&time=2025-08&time=2025-09",
+      "contentType": "application/json",
+      "title": "Net electricity generation by type of fuel - monthly data",
+      "bytesRead": 148419
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261223-3",
+      "checkedAt": "2026-12-26T15:02:44.086170+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261223-3",
+      "contentType": "text/html;charset=UTF-8",
+      "title": "Renewables supplied 51% of EU’s electricity in Q3 2026 - News articles - Eurostat",
+      "bytesRead": 184487
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&time=2026-10&sex=T&s_adj=SA&unit=PC_ACT",
+      "checkedAt": "2026-12-26T15:02:41.926320+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&time=2026-10&sex=T&s_adj=SA&unit=PC_ACT",
+      "contentType": "application/json",
+      "title": "Unemployment by sex and age - monthly data",
+      "bytesRead": 5500
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap",
+      "checkedAt": "2026-12-26T15:02:44.093642+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-02122026-ap",
+      "contentType": "text/html;charset=UTF-8",
+      "title": "Euro area unemployment at 6.6% - Euro indicators - Eurostat",
+      "bytesRead": 615306
     }
   ]
 }

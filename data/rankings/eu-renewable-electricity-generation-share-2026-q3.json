@@ -1,0 +1,161 @@
+{
+  "id": "eu-renewable-electricity-generation-share-2026-q3",
+  "title": "Renewable Share of Net Electricity Generation in EU Countries (Q3 2026)",
+  "category": "energy",
+  "icon": "⚡",
+  "desc": "Percentage of net electricity generation from renewables and biofuels in July–September 2026 across all 27 EU members. Quarterly shares divide the sum of renewable generation by the sum of total generation.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, monthly electricity production (nrg_cb_pem)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=en&time=2026-07&time=2026-08&time=2026-09&time=2025-07&time=2025-08&time=2025-09",
+    "urls": [
+      "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261223-3"
+    ],
+    "verified": true,
+    "note": "2026-12-27 KST, AllRanks assistant (Codex): Matched all 27 countries and the EU aggregate in the 22 December API edition. Summed July–September RA000 and TOTAL GWh separately, divided and rounded to one decimal before ordering. Equal displayed values share rank. EU aggregate and nonmembers excluded. Compared the 23 December release, which gives Czechia as 19.5%; the API calculation gives 19.3%. The denominator is net generation within each country. This is a seasonal snapshot."
+  },
+  "updatedAt": "2026-12-26T15:01:44.690217+00:00",
+  "items": [
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 96.9
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 96.2
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 90.9
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 82.4
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 82.4
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 80.8
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 72.6
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 71.4
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 64.3
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 61.1
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 58.6
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 56.6
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 56.4
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 52.8
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 52.0
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 51.8
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 50.1
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 47.8
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 45.4
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 43.0
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 41.1
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 40.4
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 31.1
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 28.1
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 19.3
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 16.8
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 13.5
+    }
+  ]
+}

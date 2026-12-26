@@ -1,0 +1,91 @@
+{
+  "id": "eu-renewable-electricity-q3-2026-latvia-sweden",
+  "title": "Latvia Led the EU in Renewable Electricity Generation in Q3 2026",
+  "summary": "Renewables provided 96.9% of Latvia’s net electricity generation in the third quarter of 2026, compared with 50.7% across the EU. Sweden led the separate annual measure of renewable energy consumption in 2025.",
+  "publishedOn": "2026-12-27",
+  "edition": "Eurostat monthly electricity production, Q3 2026, and SHARES, 2025",
+  "verified": true,
+  "rankingIds": [
+    "eu-renewable-electricity-generation-share-2026-q3",
+    "eu-renewable-energy-share-2025"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat monthly generation data",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=en&time=2026-07&time=2026-08&time=2026-09&time=2025-07&time=2025-08&time=2025-09"
+    },
+    {
+      "title": "Eurostat release and methodology, 23 December",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261223-3"
+    },
+    {
+      "title": "Eurostat annual SHARES data",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&time=2024&time=2025&freq=A&nrg_bal=REN&unit=PC"
+    },
+    {
+      "title": "Eurostat annual renewables release",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261221-1"
+    }
+  ],
+  "sourceReview": "2026-12-27 KST, AllRanks assistant (Codex): Recomputed quarterly shares for every member and the EU from monthly gigawatt-hours, checked the release and reconciled all 27 annual SHARES values against the existing ranking. Differences use API precision and round to one decimal. The API calculation for Czechia gives 19.3% while the release reports 19.5%.",
+  "table": {
+    "caption": "Two renewable shares with different denominators and reference periods. Shares rounded to one decimal.",
+    "headers": [
+      "Country",
+      "Q3 2026 generation",
+      "2025 final energy"
+    ],
+    "rows": [
+      [
+        "Latvia",
+        "96.9%",
+        "48.2%"
+      ],
+      [
+        "Denmark",
+        "96.2%",
+        "47.5%"
+      ],
+      [
+        "Austria",
+        "90.9%",
+        "44.0%"
+      ],
+      [
+        "Sweden",
+        "72.6%",
+        "67.4%"
+      ],
+      [
+        "Finland",
+        "56.4%",
+        "54.2%"
+      ],
+      [
+        "European Union - 27 countries (from 2020)",
+        "50.7%",
+        "26.6%"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Renewables edged above half of EU generation",
+      "paragraphs": [
+        "The EU share rose by 1.1 percentage points from the same quarter in 2025. Latvia led Denmark by 0.7 points and Austria by 5.9 points. These shares divide the quarter’s renewable gigawatt-hours by total generation, giving more weight to months with more generation."
+      ]
+    },
+    {
+      "title": "Sweden leads on the broader annual measure",
+      "paragraphs": [
+        "Sweden was seventh for quarterly renewable electricity generation and first for the renewable share of gross final energy consumption in 2025. Latvia ranked third on the annual measure. The broader indicator also covers energy used for heating, cooling and transport."
+      ]
+    },
+    {
+      "title": "What changes with the denominator",
+      "paragraphs": [
+        "The quarterly indicator describes electricity produced within a country. The annual directive-based indicator uses final energy consumption and has its own accounting rules, including normalisation of wind and hydro in the electricity component. The ranks answer different questions about different periods."
+      ]
+    }
+  ]
+}

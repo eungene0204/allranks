@@ -1032,3 +1032,7 @@ The new rankings use the existing manual ranking schema with Eurostat annual nat
 ## 2026-12-26 daily collection
 
 The new rankings use the existing manual ranking schema with Eurostat `namq_10_gdp` and `sts_inpr_m`. No types, routes or pipeline code changed.
+
+## 2026-12-27 daily collection
+
+The December 27 manual rankings use Eurostat monthly electricity production and unemployment extracts. The December 28 home scroll edition uses the curated connection between quarterly electricity generation and annual final energy consumption.
