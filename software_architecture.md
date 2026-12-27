@@ -1036,3 +1036,7 @@ The new rankings use the existing manual ranking schema with Eurostat `namq_10_g
 ## 2026-12-27 daily collection
 
 The December 27 manual rankings use Eurostat monthly electricity production and unemployment extracts. The December 28 home scroll edition uses the curated connection between quarterly electricity generation and annual final energy consumption.
+
+## 2026-12-28 daily collection
+
+The two Q3 labour rankings use the whole-economy tables in Eurostat’s dated releases. The vacancy series uses NACE Rev. 2.1 B–T and the hourly cost index uses Rev. 2 B–S. Each column links to the corresponding release and ranking.

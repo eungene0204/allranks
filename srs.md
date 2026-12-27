@@ -1050,3 +1050,7 @@ The two new rankings show year-on-year changes for all 27 EU members at one-deci
 ## 2026-12-27 daily collection
 
 The renewable electricity ranking covers all 27 EU members and weights each month by generation. The unemployment ranking covers the 26 members with an October observation. The two columns state their distinct denominators and coverage. The home edition starts December 28 KST.
+
+## 2026-12-28 daily collection
+
+Rank 23 comparable EU job vacancy rates and 26 annual nominal hourly cost changes. Exclude missing and restricted observations. The columns compare vacancy rates a year apart and wage versus non-wage growth at published precision.

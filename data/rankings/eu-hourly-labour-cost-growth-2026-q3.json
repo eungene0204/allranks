@@ -1,0 +1,153 @@
+{
+  "id": "eu-hourly-labour-cost-growth-2026-q3",
+  "title": "Hourly Labour Cost Growth in EU Countries (Q3 2026)",
+  "category": "economy",
+  "icon": "💶",
+  "desc": "Annual change in nominal employer costs per hour worked in Q3 2026, calendar adjusted. Covers 26 EU members with data for NACE Rev. 2 sections B–S.",
+  "unit": "% year on year",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Labour Cost Index (lc_lci_r2_q)",
+    "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-17122026-bp",
+    "verified": true,
+    "note": "2026-12-28 KST, AllRanks assistant (Codex) checked all 26 country names, percentages and descending order against the Q3 2026 whole-economy table released on 17 December 2026. Ties share rank. Aggregates and nonmembers excluded. TOTAL column, calendar-adjusted year-on-year change in national currency. Belgium has no figure. Estimates may be revised and reflect hours worked as well as costs."
+  },
+  "updatedAt": "2026-12-27T15:01:32.107243+00:00",
+  "items": [
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 10.3
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 8.9
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 8.4
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 8.0
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 6.6
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 6.2
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 6.0
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 5.8
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 5.8
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 5.3
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 5.2
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 5.0
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 4.7
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 4.1
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 3.8
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 3.8
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 3.7
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 3.6
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 3.6
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 3.4
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 3.2
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 3.0
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 2.8
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 2.4
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 2.1
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 2.1
+    }
+  ]
+}

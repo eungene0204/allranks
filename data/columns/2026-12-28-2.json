@@ -1,0 +1,71 @@
+{
+  "id": "ireland-italy-hourly-labour-costs-q3-2026",
+  "title": "Hourly Labour Costs Rose 3.8% in Both Ireland and Italy",
+  "summary": "Non-wage costs grew 5.4 percentage points faster than wages in Ireland in the third quarter of 2026. In Italy the gap was just 0.7 points, even as total hourly costs grew at the same rate in both countries.",
+  "publishedOn": "2026-12-28",
+  "edition": "Eurostat, Labour Cost Index (lc_lci_r2_q), Q3 2026",
+  "verified": true,
+  "rankingIds": [
+    "eu-hourly-labour-cost-growth-2026-q3"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Labour Cost Index (lc_lci_r2_q), 17 December 2026",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-17122026-bp"
+    }
+  ],
+  "sourceReview": "2026-12-28 KST, AllRanks assistant (Codex). Compared TOTAL, WAGES and OTHER in the calendar-adjusted whole-economy table for Ireland, Italy and the EU. Checked the index definitions and recomputed component spreads. Belgium lacks a figure and estimates may be revised.",
+  "table": {
+    "caption": "Annual growth in nominal hourly costs, Q3 2026. The gap subtracts wage growth from non-wage growth using published one-decimal rates.",
+    "headers": [
+      "Economy",
+      "Total",
+      "Wages",
+      "Non-wage",
+      "Gap (points)"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "3.8%",
+        "3.1%",
+        "8.5%",
+        "+5.4"
+      ],
+      [
+        "Italy",
+        "3.8%",
+        "3.6%",
+        "4.3%",
+        "+0.7"
+      ],
+      [
+        "EU",
+        "3.6%",
+        "3.6%",
+        "3.5%",
+        "-0.1"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Ireland had the faster rise in non-wage costs",
+      "paragraphs": [
+        "Irish employers saw hourly non-wage costs rise 8.5% from a year earlier, nearly twice Italy’s 4.3% increase. Wage and salary costs moved faster in Italy, up 3.6% against Ireland’s 3.1%. Across the EU the two components grew within a tenth of a point of each other."
+      ]
+    },
+    {
+      "title": "Why the percentages do not add up",
+      "paragraphs": [
+        "Each growth rate has its own starting value. A large percentage increase in a small component can have a modest effect on the total. To measure each component’s contribution, a reader would also need its weight in labour costs."
+      ]
+    },
+    {
+      "title": "The employer’s side of the payslip",
+      "paragraphs": [
+        "Non-wage costs include employer social contributions and employment taxes, less relevant subsidies. Eurostat divides costs in national currency by hours worked. Its calendar-adjusted index covers NACE sections B through S and leaves price changes in the figures. The 3.8% increase therefore tells us little about the purchasing power of take-home pay."
+      ]
+    }
+  ]
+}

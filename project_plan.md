@@ -1212,3 +1212,7 @@ Added two Eurostat rankings for all 27 EU members (real GDP growth in Q3 2026, i
 ## 2026-12-27 daily collection
 
 Prepared two source-verified Eurostat rankings and two December 27 columns, the automatic Daily Chart, and the December 28 renewable energy home story.
+
+## 2026-12-28 daily collection
+
+Prepared both December 28 columns, two verified Q3 rankings and the automatic chart on intellectual property receipts. The scheduled renewable electricity story covers December 28–30 KST.
