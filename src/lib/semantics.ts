@@ -129,7 +129,9 @@ const BEST_IS_ONE = /1\s*=\s*highest|1=highest/;
 const BETTER = /happiness|freedom|literacy|life expectancy|human development|innovation|competitiveness|ease of|performance index|press freedom|\bpeace\b|democracy|rule of law|safety|access to|internet speed|\bsharp rating/;
 
 /** Explicit decisions for rankings whose title alone misleads a rule, plus nicer measure nouns for headline subjects. */
-const OVERRIDES: Record<string, Partial<Pick<Semantics, "type" | "measure" | "priced" | "direction">>> = {
+const OVERRIDES: Record<string, Partial<Pick<Semantics, "type" | "measure" | "priced" | "direction" | "stockOrFlow">>> = {
+  "wbx-ag-lnd-frls-ha": { stockOrFlow: "flow" },
+  "wbx-ag-lnd-pfls-ha": { stockOrFlow: "flow" },
   "big-mac": { type: "product-price", measure: "Big Mac price", priced: "A Big Mac" },
   "gasoline": { type: "product-price", measure: "gasoline price", priced: "Gasoline" },
   "ai-private-investment": { type: "investment-flow", measure: "private AI investment" },
@@ -303,7 +305,7 @@ function classify(r: Ranking): Semantics {
   // Additive: a total of a quantity (not a ratio, not per person, not a price), so a share of the listed sum means something.
   const additiveTypes: SemanticType[] = ["investment-flow", "market-valuation", "economic-output", "wealth", "population", "count", "consumption", "production", "capacity", "money-flow", "geographic-area", "frequency"];
   const additive = additiveTypes.includes(type) && !ratio && !perCapita;
-  const stockOrFlow: Semantics["stockOrFlow"] = ["market-valuation", "wealth", "population", "count", "geographic-area"].includes(type) ? "stock"
+  const defaultStockOrFlow: Semantics["stockOrFlow"] = ["market-valuation", "wealth", "population", "count", "geographic-area"].includes(type) ? "stock"
     : ["investment-flow", "economic-output", "income", "consumption", "production", "money-flow", "frequency", "net-balance"].includes(type) ? "flow"
       : type === "unclassified" || gated ? "none" : "state";
   const titled: Direction = RESPONSE.test(title) ? "neutral" : WORSE.test(title) ? "higher-is-worse" : BETTER.test(title) ? "higher-is-better" : "neutral";
@@ -312,7 +314,7 @@ function classify(r: Ranking): Semantics {
   return {
     type, unit: r.unit,
     entityType: r.scope ? "region" : r.entityType ?? (r.multi ? "entity" : "country"),
-    stockOrFlow, additive, ratio, bounded, meaningfulZero,
+    stockOrFlow: o?.stockOrFlow ?? defaultStockOrFlow, additive, ratio, bounded, meaningfulZero,
     relativeComparison: meaningfulZero && !changeLike && confidence >= LOW_CONFIDENCE && basis !== "local-currency",
     temporalComparison: type !== "rank-order",
     geographicComparison: type !== "local-currency-amount",
@@ -384,7 +386,7 @@ export function semanticReading(s: Semantics, many = "countries"): string {
     "growth-rate": "This is growth relative to the previous level. A high rate can come from a small base and says nothing about the level itself.",
     "rate-of-change": "This is a rate of change over the period, not a level: a high value means fast change, not a high amount.",
     "physical-measurement": "This is a physical measurement.",
-    "geographic-area": "This is an area. It says nothing about how many people live there or how the land is used.",
+    "geographic-area": s.stockOrFlow === "flow" ? "This is the area affected during the reporting period." : "This is an area. It says nothing about how many people live there or how the land is used.",
     density: "This is an amount per unit of area, so places of very different size can be compared.",
     consumption: "This is an amount consumed during a period.",
     production: "This is an amount produced during a period (a flow), not reserves or capacity.",

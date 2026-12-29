@@ -1,5 +1,7 @@
 2026-12-21: FR-117·118. `anyPosterUrl`은 전용 스펙이 없는 랭킹에도 단일 랭킹용 룩의 버전이 포함된 기본 `/ranking/<id>/poster` URL을 반환한다. 포스터 라우트는 기본 룩을 자동 생성하고 그리드의 기존 룩 쿼리도 처리한다. `RankingShare`는 `widePoster`를 X 공유 PNG와 공유 링크 버전에 공통 사용한다. `POSTER_STYLE` 13.
 
+2026-12-29. 산림 손실 면적 지표 두 개는 `semantics.ts`의 ID별 `stockOrFlow` 재정의로 연간 흐름을 표현한다. World Bank 수집 명세와 저장된 랭킹에서 설명과 헥타르 단위를 일치시킨다.
+
 2026-12-21: 상관관계 산점도 카드(`RankingCorrelations`)는 제목·설명, SVG, 출처를 CSS Grid의 세 행으로 나누고 `subgrid`로 같은 카드 행의 높이를 공유한다. 화면 너비에 따른 열 개수는 기존 자동 배치를 사용한다.
 
 2026-12-19: [TDD 설계](docs/tdd-proposal.md)에 따라 Node 내장 테스트를 npm test로 통일하고 기존 TypeScript 로더를 사용한다. npm pretest에서 추천 인덱스를 생성해 새 체크아웃에서도 실행할 수 있다. 로컬 SEO 검증 및 GitHub Actions에서 공통 실행하며 전체 데이터 검사는 기존 prebuild에 유지한다.
