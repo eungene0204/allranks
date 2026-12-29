@@ -2,6 +2,7 @@ import "server-only";
 import { allRankings, countryCodes, countryInfo, rankingsIn } from "./data";
 import { CATEGORIES, getCategory } from "./categories";
 import type { Ranking } from "./types";
+import { isIndexable } from "./index-policy";
 
 type TopicRule = { id: string; name: string; description: string; match: RegExp };
 const rules: Record<string, TopicRule[]> = {
@@ -49,6 +50,17 @@ export type DirectoryTopic = { id: string; name: string; description: string; ca
 const MINIMUM = 4;
 const topicCache = new WeakMap<Ranking[], DirectoryTopic[]>();
 
+// Partition once before pagination, preserving the existing order within each group.
+function prioritizeIndexable(rankings: Ranking[]): Ranking[] {
+  const primary: Ranking[] = [];
+  const remaining: Ranking[] = [];
+  for (const ranking of rankings) {
+    if (isIndexable(ranking)) primary.push(ranking);
+    else remaining.push(ranking);
+  }
+  return primary.concat(remaining);
+}
+
 /** One primary subject per unscoped ranking, using observed catalog titles; small groups stay in the category. */
 export function directoryTopics(): DirectoryTopic[] {
   const rankings = allRankings();
@@ -72,12 +84,18 @@ export function directoryTopics(): DirectoryTopic[] {
       description: `Explore additional ${category.name.toLowerCase()} datasets with their individual reference periods and sources.`, rankings: rest,
     });
   }
+  for (const topic of result) topic.rankings = prioritizeIndexable(topic.rankings);
   topicCache.set(rankings, result);
   return result;
 }
 export const categoryTopics = (id: string) => directoryTopics().filter(t => t.category === id);
 export const topicPath = (topic: Pick<DirectoryTopic, "category" | "id">) => `/directory/${topic.category}/${topic.id}`;
 export const DIRECTORY_PAGE_SIZE = 120;
-export const categoryRankings = (id: string) => rankingsIn(id).filter(r => id !== "world" || !r.scope).sort((a,b) => Number(Boolean(a.scope))-Number(Boolean(b.scope)));
+export function categoryRankings(id: string): Ranking[] {
+  const rankings = rankingsIn(id)
+    .filter(r => id !== "world" || !r.scope)
+    .sort((a, b) => Number(Boolean(a.scope)) - Number(Boolean(b.scope)));
+  return prioritizeIndexable(rankings);
+}
 export const directoryCountries = () => countryCodes().map(code => ({ code, ...countryInfo(code) })).sort((a,b) => (a.name ?? a.code).localeCompare(b.name ?? b.code));
 export const topicCategory = (topic: DirectoryTopic) => getCategory(topic.category)!;

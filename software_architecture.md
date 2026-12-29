@@ -1046,3 +1046,7 @@ The two Q3 labour rankings use the whole-economy tables in Eurostat’s dated re
 ## 2026-12-29 랭킹 색인 정책
 
 `noindexReason`의 DISTINCT_INDICATORS는 데이터베이스 코드·성별 분할 검사만 면제한다. 통화·이진값·동점·연도 검사는 유지한다. 도시 고도는 항목 수와 최고 고도로 판정한다. 상세 robots와 사이트맵 모두 같은 정책을 사용한다.
+
+## 2026-12-29 목록의 색인 허용 랭킹 우선 표시
+
+src/lib/directory.ts는 카테고리와 주제별 목록을 페이지로 나누기 전에 사이트맵과 같은 isIndexable 함수로 두 그룹으로 나눈다. 각 그룹의 기존 순서를 보존하고 색인 허용 그룹을 먼저 연결한다.
