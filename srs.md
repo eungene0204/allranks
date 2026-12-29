@@ -170,7 +170,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-26 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-30 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -1064,3 +1064,11 @@ Rank 23 comparable EU job vacancy rates and 26 annual nominal hourly cost change
 ## 2026-12-29 목록의 색인 허용 랭킹 우선 표시
 
 카테고리 및 주제 목록은 색인 허용 랭킹을 먼저 표시한다. 색인 제외 랭킹도 같은 목록에서 계속 탐색할 수 있다.
+
+## 2026-12-29 daily collection
+
+Rank the 18 EU members with published calendar-adjusted annual construction output changes for October and the 26 with published unadjusted annual employment changes for Q3. State the comparison period and omissions in each ranking. Both columns show changes in published annual growth rates in percentage points.
+
+## 2026-12-30 daily collection
+
+Also rank all 27 EU members by annual domestic industrial producer price change and the 25 with published figures by calendar-adjusted annual retail volume change for October 2026. State omissions in each ranking.

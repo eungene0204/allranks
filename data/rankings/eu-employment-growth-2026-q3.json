@@ -1,0 +1,153 @@
+{
+  "id": "eu-employment-growth-2026-q3",
+  "title": "Employment Growth in EU Countries (Q3 2026)",
+  "category": "society",
+  "icon": "💼",
+  "desc": "Annual percentage change in people employed in resident production units in Q3 2026. Covers 26 EU members with published figures, without seasonal adjustment.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, quarterly national accounts employment (namq_10_a10_e)",
+    "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-07122026-ap",
+    "verified": true,
+    "note": "2026-12-29 KST, AllRanks assistant (Codex). Checked all 27 EU member rows in the employment in persons table released 7 December 2026. Ordered all 26 published unadjusted Q3 2026 changes against Q3 2025, at one-decimal precision, with ties sharing rank. Latvia has no Q3 figure in this release. Excludes aggregates and nonmembers. National accounts count people employed in resident production units. Estimates may be revised. Rechecked against the original release on 2026-12-30 KST by AllRanks assistant (Claude)."
+  },
+  "updatedAt": "2026-12-28T15:01:16.572779+00:00",
+  "items": [
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 5.7
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 2.1
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 2.0
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 1.9
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 1.6
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 1.5
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1.4
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 1.4
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 1.2
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 1.1
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 0.8
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 0.7
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 0.6
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 0.6
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 0.3
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 0.1
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 0.1
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 0.0
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 0.0
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": -0.1
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": -0.4
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": -0.4
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": -0.5
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": -0.5
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": -0.8
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": -2.7
+    }
+  ]
+}

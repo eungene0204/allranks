@@ -178,7 +178,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2026-12-26 · 버전 0.2.0
+> 마지막 업데이트: 2026-12-30 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -1050,3 +1050,11 @@ The two Q3 labour rankings use the whole-economy tables in Eurostat’s dated re
 ## 2026-12-29 목록의 색인 허용 랭킹 우선 표시
 
 src/lib/directory.ts는 카테고리와 주제별 목록을 페이지로 나누기 전에 사이트맵과 같은 isIndexable 함수로 두 그룹으로 나눈다. 각 그룹의 기존 순서를 보존하고 색인 허용 그룹을 먼저 연결한다.
+
+## 2026-12-29 daily collection
+
+Construction output and employment growth use the existing manual ranking and column schemas. They link to Eurostat's dated `sts_copr_m` and `namq_10_a10_e` tables. The automatic chart uses the existing bars template for AI computing power.
+
+## 2026-12-30 daily collection
+
+The October producer price (`sts_inppd_m`) and retail volume (`sts_trtu_m`) rankings use the same manual ranking schema. The next home edition reuses the existing `press-freedom-index` story.

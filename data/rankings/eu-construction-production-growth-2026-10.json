@@ -1,0 +1,113 @@
+{
+  "id": "eu-construction-production-growth-2026-10",
+  "title": "Construction Output Growth in EU Countries (October 2026)",
+  "category": "economy",
+  "icon": "🏗️",
+  "desc": "Calendar-adjusted annual percentage change in construction output in October 2026, covering the 18 EU members with published figures in the December release.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, construction production (sts_copr_m)",
+    "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-18122026-ap",
+    "verified": true,
+    "note": "2026-12-29 KST, AllRanks assistant (Codex). Checked all 27 EU member rows in the annual change table released 18 December 2026. Ordered all 18 published calendar-adjusted October 2026 changes against October 2025, at one-decimal precision. Ireland is confidential. Estonia, Greece, Croatia, Cyprus, Latvia, Lithuania, Luxembourg and Malta have no October figure in the release. Excludes aggregates and nonmembers. The volume index covers buildings, civil engineering and specialised construction. Figures may be revised. Rechecked against the original release on 2026-12-30 KST by AllRanks assistant (Claude)."
+  },
+  "updatedAt": "2026-12-28T15:01:16.571418+00:00",
+  "items": [
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 14.5
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 5.5
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 5.1
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 4.9
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 4.7
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 1.6
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 1.4
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 0.3
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": -0.7
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": -1.0
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": -1.1
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": -1.8
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": -2.6
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": -3.2
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": -4.1
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": -6.4
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": -7.4
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": -17.2
+    }
+  ]
+}
