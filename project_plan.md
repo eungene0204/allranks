@@ -1216,3 +1216,7 @@ Prepared two source-verified Eurostat rankings and two December 27 columns, the 
 ## 2026-12-28 daily collection
 
 Prepared both December 28 columns, two verified Q3 rankings and the automatic chart on intellectual property receipts. The scheduled renewable electricity story covers December 28–30 KST.
+
+## 2026-12-29 색인 후보 재평가
+
+공개 랭킹 3,514개 전수 비교 결과 색인 허용 1,594 → 1,603개. 동일 지표 URL 중복이 없는 세계은행 3개와 고산 도시 비교 6개(볼리비아·중국·콜롬비아·에티오피아·인도·페루)를 추가했다. 도시 수와 고도 기준은 편집 판단이다. 배포 후 Search Console에서 9개 URL의 색인과 노출을 확인한다.

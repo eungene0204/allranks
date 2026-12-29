@@ -1040,3 +1040,7 @@ The December 27 manual rankings use Eurostat monthly electricity production and 
 ## 2026-12-28 daily collection
 
 The two Q3 labour rankings use the whole-economy tables in Eurostat’s dated releases. The vacancy series uses NACE Rev. 2.1 B–T and the hourly cost index uses Rev. 2 B–S. Each column links to the corresponding release and ranking.
+
+## 2026-12-29 랭킹 색인 정책
+
+`noindexReason`의 DISTINCT_INDICATORS는 데이터베이스 코드·성별 분할 검사만 면제한다. 통화·이진값·동점·연도 검사는 유지한다. 도시 고도는 항목 수와 최고 고도로 판정한다. 상세 robots와 사이트맵 모두 같은 정책을 사용한다.

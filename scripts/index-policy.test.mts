@@ -47,3 +47,20 @@ test("generated per-country lists with few entries or a near-duplicate metric ar
   assert.equal(noindexReason(ranking({ id: "ae-research-h-index", title: "UAE research h-index", source: openAlex })), null);
   assert.equal(noindexReason(ranking({ id: "am-cities-by-elevation", title: "Highest cities in Armenia", source: openAlex })), "trivia");
 });
+
+test("distinct cross-country indicators are eligible despite their import code or sex suffix", () => {
+  for (const id of ["wbx-gfdd-ai-25", "wbx-ag-lnd-frls-ha", "wb-labor-force-participation-rate-female"]) {
+    assert.equal(noindexReason(ranking({ id })), null, id);
+  }
+});
+
+test("high-altitude city comparisons require at least 30 cities and a peak of 3,000 metres", () => {
+  const cities = (count: number, peak: number) => ranking({
+    id: "pe-cities-by-elevation",
+    source: { ...openAlex, name: "GeoNames" },
+    values: Array.from({ length: count }, (_, i) => peak - i),
+  });
+  assert.equal(noindexReason(cities(30, 3000)), null);
+  assert.equal(noindexReason(cities(29, 3000)), "trivia");
+  assert.equal(noindexReason(cities(30, 2999)), "trivia");
+});

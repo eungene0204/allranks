@@ -1054,3 +1054,7 @@ The renewable electricity ranking covers all 27 EU members and weights each mont
 ## 2026-12-28 daily collection
 
 Rank 23 comparable EU job vacancy rates and 26 annual nominal hourly cost changes. Exclude missing and restricted observations. The columns compare vacancy rates a year apart and wage versus non-wage growth at published precision.
+
+## 2026-12-29 색인 허용 범위 확장
+
+성인 10만 명당 ATM 수, 전체 수목 피복 손실 면적, 여성 경제활동참가율(15~64세)을 색인 대상으로 허용한다. 자동 생성 도시 고도 랭킹은 30개 이상 도시 중 해발 3,000m 이상인 곳이 있어야 허용한다. 공항 고도 목록은 계속 제외한다.
