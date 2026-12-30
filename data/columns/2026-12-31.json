@@ -1,0 +1,90 @@
+{
+  "id": "hungary-bulgaria-services-growth-september-2026",
+  "title": "Hungary Led EU Services Growth in September While Hospitality Shrank",
+  "summary": "Services production rose 8.4% year on year in Hungary and 6.7% in Bulgaria in September 2026. Across the EU it grew 2.1%, with information and communication up 4.4% and accommodation and food services down 1.1%.",
+  "sections": [
+    {
+      "title": "A sharp move at the top",
+      "paragraphs": [
+        "Hungary’s annual rate rose from 0.1% in August to 8.4% in September, a change of 8.3 percentage points. Bulgaria moved from 3.0% to 6.7% and Poland from 5.6% to 6.2%. Eurostat flags Hungary’s figures as estimates. Greece slowed from 9.7% to 1.8%, and Denmark was the only listed economy below zero at −2.9%."
+      ]
+    },
+    {
+      "title": "A small EU change hides different industries",
+      "paragraphs": [
+        "The EU rate moved from 2.0% to 2.1%. Within it, information and communication grew 4.4% and transportation and storage 2.3%. Administrative and support services rose 1.5%, real estate activities 1.3% and professional, scientific and technical activities 1.0%. Accommodation and food services fell 1.1%."
+      ]
+    },
+    {
+      "title": "What is being compared",
+      "paragraphs": [
+        "The index measures the volume of output in services, excluding financial and public services, with calendar adjustment. Each country is compared with its own level a year earlier, so the rates say nothing about the size of its services sector. Ireland, Cyprus and Portugal are confidential.",
+        "The figures here come from the database update of 23 December. They include revisions to the 7 December news release, which had no figure for Germany; Germany now shows 3.8%."
+      ]
+    }
+  ],
+  "publishedOn": "2026-12-31",
+  "edition": "Eurostat, services production, September 2026 (database update of 23 December)",
+  "verified": true,
+  "rankingIds": [
+    "eu-services-production-growth-2026-09"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat database, services production (sts_sepr_m)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_sepr_m/default/table"
+    },
+    {
+      "title": "Eurostat, services production, September 2026 (7 December release)",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-07122026-bp"
+    }
+  ],
+  "sourceReview": "2026-12-31 KST, AllRanks assistant (Claude). Checked country and EU sector values for August and September 2026 in the Eurostat database and the definitions in the 7 December release. Differences are calculated from published one-decimal rates.",
+  "table": {
+    "caption": "Annual change in services production volume, calendar adjusted. The difference is in percentage points.",
+    "headers": [
+      "Economy",
+      "August",
+      "September",
+      "Change (points)"
+    ],
+    "rows": [
+      [
+        "Hungary",
+        "+0.1%",
+        "+8.4%",
+        "+8.3"
+      ],
+      [
+        "Bulgaria",
+        "+3.0%",
+        "+6.7%",
+        "+3.7"
+      ],
+      [
+        "Poland",
+        "+5.6%",
+        "+6.2%",
+        "+0.6"
+      ],
+      [
+        "Greece",
+        "+9.7%",
+        "+1.8%",
+        "-7.9"
+      ],
+      [
+        "Denmark",
+        "-4.0%",
+        "-2.9%",
+        "+1.1"
+      ],
+      [
+        "EU",
+        "+2.0%",
+        "+2.1%",
+        "+0.1"
+      ]
+    ]
+  }
+}

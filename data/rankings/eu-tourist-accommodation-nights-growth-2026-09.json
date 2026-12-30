@@ -1,0 +1,159 @@
+{
+  "id": "eu-tourist-accommodation-nights-growth-2026-09",
+  "title": "Tourist Accommodation Night Growth in EU Countries (September 2026)",
+  "category": "economy",
+  "icon": "🧳",
+  "desc": "Annual change in nights spent at tourist accommodation, September 2026 compared with September 2025, for all 27 EU members. Covers residents and non-residents in hotels, holiday and short-stay lodging and campsites.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2026,
+  "asOf": "2026-09",
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat (tour_occ_nim)",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table",
+    "verified": true,
+    "note": "2026-12-31 KST, AllRanks assistant (Claude). Checked all 27 EU members in the Eurostat database (update of 30 November 2026; unit PCH_SM, NACE I551-I553, all residencies). Eurostat flags Belgium and Ireland as low reliability for September 2026. Monthly figures are provisional in nature and may be revised. Excludes aggregates and nonmembers."
+  },
+  "updatedAt": "2026-12-30T15:05:51.835188+00:00",
+  "items": [
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 19.74
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 19.17
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 12.39
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 9.3
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 8.07
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 6.56
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 5.12
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 4.39
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 4.35
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 3.93
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 3.65
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 3.57
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 3.48
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 2.75
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 2.31
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 2.01
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 1.93
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 1.01
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 0.99
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 0.8
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": -0.02
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": -0.69
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": -0.72
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": -1.48
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": -1.7
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": -2.21
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": -4.31
+    }
+  ]
+}

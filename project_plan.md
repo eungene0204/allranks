@@ -132,7 +132,7 @@
 
 2026-10-23 완료·배포: Visual Capitalist의 2026년 빠르게 성장하는 세계 경제 랭킹 18개를 IMF October 2026 전망으로 검증해 추가했다. 원문 URL의 Cloudflare 접근 제한은 Voronoi 게시 페이지와 포함된 차트 그래픽으로 보완하고 IMF 원자료와 대조했다. 상세 페이지에는 기존 AdSense 콘텐츠 개선용 심층 해설·비교·출처 형식을 적용했다. 데이터 검증 0 오류·경고, Editorial coverage 3,406/3,406 오류 0, 타입 검사와 Production 빌드를 확인했다. 배포는 Vercel Production `dpl_t1ADipjhdGTbc6v8RSPSCKvxNpRQ`이다.
 
-> 마지막 업데이트: 2026-12-30 · 현재 버전 0.2.0 (프로토타입)
+> 마지막 업데이트: 2026-12-31 · 현재 버전 0.2.0 (프로토타입)
 
 - 2026-10-21 완료: Visual Capitalist의 THE World University Rankings 2027 기반 미국 외 대학 101개를 점수순으로 추가했다. 동점과 표의 101개 행을 보존하고 `/latest`에 포함했다. 원문 접근 제한은 전체 표 재게시본과 THE 공식 랭킹을 교차 확인해 검증했다.
 - 2026-10-21 완료: 아이비리그 입학률 2022 랭킹을 `/latest`에 최근 추가 역사 자료로 노출했다. 원자료 기준연도와 “Historical data” 배지는 그대로 유지하고 페이지 안내에 최신 판본과 역사 자료가 함께 표시됨을 명시했다.
@@ -283,6 +283,7 @@
 
 | 날짜 | 변경 |
 | --- | --- |
+| 2026-12-31 | Eurostat 2026년 9월 랭킹 2종(서비스 생산·숙박일수 증가율)과 12월 31일 컬럼 2편 추가 |
 | 2026-12-30 | Eurostat 랭킹 4종(건설생산·고용·생산자물가·소매판매 증가율), 12월 29·30일 컬럼 4편, 12월 31일 홈 이야기(언론 자유) 추가 |
 | 2026-12-26 | Eurostat 랭킹 2종(2026년 3분기 실질 GDP 증가율, 2026년 10월 산업생산 증가율)과 컬럼 2편 추가 |
 | 2026-12-25 | Eurostat 2025 랭킹 3종(시간당 노동생산성 증가율·수준, GDP 대비 총고정자본형성)과 컬럼 2편 추가 |
@@ -1235,3 +1236,7 @@ Prepared two Eurostat rankings, two December 29 columns and the automatic AI com
 ## 2026-12-30 daily collection
 
 Claude fallback: published two more Eurostat October rankings (industrial producer prices, retail volume), December 29 and 30 columns, and queued the press freedom home story from December 31 (RSF 2026 round-up, 9 December).
+
+## 2026-12-31 daily collection
+
+Claude fallback: published two Eurostat September 2026 rankings (services production growth, tourist accommodation night growth), two December 31 columns and the automatic energy chart. The press freedom home edition is active from December 31; review the next edition from January 2 for a January 3 start.
