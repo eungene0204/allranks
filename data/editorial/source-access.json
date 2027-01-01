@@ -4214,6 +4214,51 @@
       "contentType": "text/html; charset=UTF-8",
       "title": "",
       "bytesRead": 8674
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=REG&nace_r2=B-S_X_O_S94&s_adj=NSA",
+      "checkedAt": "2027-01-01T00:09:08.011848+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=REG&nace_r2=B-S_X_O_S94&s_adj=NSA",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 5660
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Quarterly_registrations_of_new_businesses_and_declarations_of_bankruptcies_-_statistics",
+      "checkedAt": "2027-01-01T00:09:08.789321+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Quarterly_registrations_of_new_businesses_and_declarations_of_bankruptcies_-_statistics",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Statistics Explained — Temporary unavailability",
+      "bytesRead": 5882
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=NSA",
+      "checkedAt": "2027-01-01T00:09:09.627823+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=NSA",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 5672
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_sepp_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=PRC_PRR&nace_r2=H-N_X_K&s_adj=NSA",
+      "checkedAt": "2027-01-01T00:09:10.778504+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_sepp_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=PRC_PRR&nace_r2=H-N_X_K&s_adj=NSA",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 5421
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Services_producer_price_index_overview",
+      "checkedAt": "2027-01-01T00:09:11.541758+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Services_producer_price_index_overview",
+      "contentType": "text/html; charset=UTF-8",
+      "title": "Statistics Explained — Temporary unavailability",
+      "bytesRead": 5882
     }
   ]
 }

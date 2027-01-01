@@ -1,0 +1,87 @@
+{
+  "id": "eu-bankruptcies-registrations-q3-2026",
+  "title": "Bankruptcies Rose While Registrations Fell in Five EU Countries",
+  "summary": "In Q3 2026, Romania, Poland, Austria, Greece and Luxembourg recorded more bankruptcy declarations and fewer new business registrations than a year earlier. Across the EU both rose, registrations by 2.5% and bankruptcies by 0.9%.",
+  "sections": [
+    {
+      "title": "Five countries moving the wrong way on both",
+      "paragraphs": [
+        "Romania shows the widest split: bankruptcy declarations up 62.3% and registrations down 32.2% year on year. Poland’s bankruptcies rose 7.0% as registrations fell 9.1%. Austria (4.1% and −5.7%), Luxembourg (3.5% and −20.5%) and Greece (0.7% and −7.4%) complete the group. Austria’s figures are provisional and Luxembourg’s registration figure is estimated."
+      ]
+    },
+    {
+      "title": "A large rate can start from a low base",
+      "paragraphs": [
+        "Estonia had the fastest bankruptcy increase, 90.0%, with its index moving from 80.8 to 153.5 (2021 = 100). Romania’s index rose from 22.0 to 35.7, so even after a 62.3% increase it remained far below its 2021 level. Greece sits at 1,053.8, more than ten times its 2021 level, although its annual change was only 0.7%. The index shows change against each country’s own 2021 level and cannot compare the number of bankruptcies between countries."
+      ]
+    },
+    {
+      "title": "The EU picture and its limits",
+      "paragraphs": [
+        "Of 25 members with a bankruptcy rate, 14 recorded an increase, one was unchanged and ten recorded a fall. Registrations rose in 18 of 27 members and fell in nine. Ireland has no Q3 bankruptcy index and Malta has no annual bankruptcy rate. The data are unadjusted, quarterly values are volatile in small economies, and national insolvency procedures differ. A registration and a bankruptcy in the same quarter are separate counts, so they do not show the net change in the number of firms."
+      ]
+    }
+  ],
+  "publishedOn": "2027-01-01",
+  "edition": "Eurostat, business registrations and bankruptcies, Q3 2026 (database update of 11 December)",
+  "verified": true,
+  "rankingIds": [
+    "eu-business-bankruptcy-growth-2026-q3",
+    "eu-business-registration-growth-2026-q3"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API, bankruptcy declarations (sts_rb_q)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&nace_r2=B-S_X_O_S94&s_adj=NSA&indic_bt=BKRT"
+    },
+    {
+      "title": "Eurostat API, business registrations (sts_rb_q)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&nace_r2=B-S_X_O_S94&s_adj=NSA&indic_bt=REG"
+    },
+    {
+      "title": "Eurostat, Quarterly registrations of new businesses and declarations of bankruptcies",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Quarterly_registrations_of_new_businesses_and_declarations_of_bankruptcies_-_statistics"
+    }
+  ],
+  "sourceReview": "2027-01-01 KST, AllRanks assistant (Claude). Checked annual rates and 2021=100 indices for all 27 members in the Eurostat database, industry, construction and market services, unadjusted. Country counts are computed from the published one-decimal rates.",
+  "table": {
+    "caption": "Annual change in Q3 2026, unadjusted.",
+    "headers": [
+      "Economy",
+      "Bankruptcies",
+      "Registrations"
+    ],
+    "rows": [
+      [
+        "Romania",
+        "+62.3%",
+        "-32.2%"
+      ],
+      [
+        "Poland",
+        "+7.0%",
+        "-9.1%"
+      ],
+      [
+        "Austria",
+        "+4.1%",
+        "-5.7%"
+      ],
+      [
+        "Luxembourg",
+        "+3.5%",
+        "-20.5%"
+      ],
+      [
+        "Greece",
+        "+0.7%",
+        "-7.4%"
+      ],
+      [
+        "EU",
+        "+0.9%",
+        "+2.5%"
+      ]
+    ]
+  }
+}

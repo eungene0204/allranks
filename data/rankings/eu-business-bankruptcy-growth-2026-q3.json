@@ -1,0 +1,151 @@
+{
+  "id": "eu-business-bankruptcy-growth-2026-q3",
+  "title": "Business Bankruptcy Growth in EU Countries (Q3 2026)",
+  "category": "economy",
+  "icon": "📉",
+  "desc": "Annual change in the index of bankruptcy declarations, Q3 2026 against Q3 2025, unadjusted, for 25 EU members. Higher values mean more bankruptcies. Rates from small bases can swing widely and national insolvency rules differ.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat (sts_rb_q)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=NSA",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Quarterly_registrations_of_new_businesses_and_declarations_of_bankruptcies_-_statistics"
+    ],
+    "verified": true,
+    "note": "2027-01-01 KST, AllRanks assistant (Claude). Compared all 27 EU members in the Eurostat database (update of 2026-12-11; indic_bt=BKRT, nace_r2=B-S_X_O_S94, s_adj=NSA, unit PCH_SM, 2026-Q3), and cross-checked each rate against the 2021=100 index for 2025-Q3 and 2026-Q3. Ireland has no Q3 index and Malta has no annual rate (its Q3 2025 index was 0); both are excluded. The EU aggregate was +0.9%. Flags: Austria (p), Cyprus (p), Luxembourg (p), Netherlands (p), Spain (p) (p provisional, e estimated). Values are subject to revision."
+  },
+  "updatedAt": "2027-01-01T00:09:04.751336+00:00",
+  "items": [
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 90.0
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 62.3
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 12.7
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 11.8
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 8.4
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 7.0
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 6.9
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 4.1
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 3.5
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 3.4
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 2.3
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 1.9
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 1.6
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 0.7
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 0.0
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": -1.6
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": -6.3
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": -8.0
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": -8.2
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": -10.0
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": -20.5
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": -22.1
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": -25.0
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": -34.3
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": -38.9
+    }
+  ]
+}

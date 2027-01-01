@@ -170,7 +170,7 @@
 
 2026-10-23: 경제 카테고리에 Visual Capitalist의 2026 세계 고성장 경제 전망 18개를 추가했다. 상세 페이지는 기존 심층 편집 해설 포맷으로 범위·분포·해석 한계·출처를 제공한다. 자료는 2026년 IMF 전망이며 실제 관측값이 아니다. 세계 전체 목록이 아닌 Visual Capitalist가 선택한 18개 경제임을 분명히 한다. AllRanks 어시스턴트가 차트 이미지의 18개 항목·수치·순서, 공개 데이터 페이지 및 IMF October 2026 WEO를 대조해 검증했다.
 
-> 마지막 업데이트: 2026-12-31 · 버전 0.2.0
+> 마지막 업데이트: 2027-01-01 · 버전 0.2.0
 > 상태 표기: ✅ 구현됨 · 🚧 부분 구현 · ⬜ 미구현
 
 ## 1. 목적과 범위
@@ -1076,3 +1076,7 @@ Also rank all 27 EU members by annual domestic industrial producer price change 
 ## 2026-12-31 daily collection
 
 Rank the 24 EU members with published calendar-adjusted annual services production change for September 2026 (Ireland, Cyprus and Portugal confidential) and all 27 by annual change in tourist accommodation nights. State omissions and low-reliability flags.
+
+## 2027-01-01 daily collection
+
+Rank annual Q3 2026 change, unadjusted, in business registrations (27 EU members), bankruptcy declarations (25; Ireland unavailable, Malta rate undefined) and service producer prices (19 with published values). State omissions, small-base volatility and provisional/estimated flags.

@@ -1,0 +1,84 @@
+{
+  "id": "eu-service-producer-prices-q3-2026",
+  "title": "Denmark’s Service Producer Price Inflation Jumped to 10.4% in Q3",
+  "summary": "Prices charged by Danish service producers were 10.4% higher in Q3 2026 than a year earlier, up from 3.8% in Q2. Croatia followed at 7.2%, and 15 of 19 countries with published figures recorded a faster annual rate than in Q2.",
+  "sections": [
+    {
+      "title": "A 6.6-point acceleration",
+      "paragraphs": [
+        "Denmark’s annual rate rose by 6.6 percentage points between Q2 and Q3, far more than in any other listed economy. Croatia moved from 5.5% to 7.2%, Slovenia from 4.4% to 5.6% and Sweden from 2.9% to 3.9%. Lithuania, Czechia, Estonia and Belgium slowed."
+      ]
+    },
+    {
+      "title": "What the published detail can and cannot show",
+      "paragraphs": [
+        "The headline covers business-economy services other than trade and finance. For Denmark, the published sub-sectors checked do not approach the total: architectural and engineering services rose 5.0%, land transport 4.0% and accommodation and food services 3.1%. The figures for transportation as a whole and for water transport are confidential, so the database does not show what produced the jump.",
+        "Germany shows how much one activity can differ from a total: its water transport prices rose 40.8% and transportation and storage 8.2%, while the overall services rate was 3.9%."
+      ]
+    },
+    {
+      "title": "How to read the ranking",
+      "paragraphs": [
+        "These are prices received by service producers, not consumer prices, and the series is unadjusted. Eight members, including Austria, Portugal and Romania, had no Q3 value at verification, and no EU aggregate was available. The figures for Germany, France, Spain, the Netherlands, Ireland and Lithuania are provisional."
+      ]
+    }
+  ],
+  "publishedOn": "2027-01-01",
+  "edition": "Eurostat, service producer prices, Q3 2026 (database update of 21 December)",
+  "verified": true,
+  "rankingIds": [
+    "eu-service-producer-price-growth-2026-q3"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API, service producer prices (sts_sepp_q)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_sepp_q?lang=en&unit=PCH_SM&time=2026-Q2&time=2026-Q3&indic_bt=PRC_PRR&nace_r2=H-N_X_K&s_adj=NSA"
+    },
+    {
+      "title": "Eurostat, Services producer price index overview",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Services_producer_price_index_overview"
+    }
+  ],
+  "sourceReview": "2027-01-01 KST, AllRanks assistant (Claude). Checked Q2 and Q3 annual rates for 19 members and Danish and German sub-sector rates in the Eurostat database. Differences are calculated from published one-decimal rates.",
+  "table": {
+    "caption": "Annual change in service producer prices, unadjusted. The difference is in percentage points.",
+    "headers": [
+      "Economy",
+      "Q2",
+      "Q3",
+      "Change (points)"
+    ],
+    "rows": [
+      [
+        "Denmark",
+        "+3.8%",
+        "+10.4%",
+        "+6.6"
+      ],
+      [
+        "Croatia",
+        "+5.5%",
+        "+7.2%",
+        "+1.7"
+      ],
+      [
+        "Slovenia",
+        "+4.4%",
+        "+5.6%",
+        "+1.2"
+      ],
+      [
+        "Lithuania",
+        "+5.4%",
+        "+5.1%",
+        "-0.3"
+      ],
+      [
+        "Italy",
+        "+4.0%",
+        "+4.5%",
+        "+0.5"
+      ]
+    ]
+  }
+}

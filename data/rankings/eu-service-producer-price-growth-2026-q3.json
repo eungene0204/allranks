@@ -1,0 +1,121 @@
+{
+  "id": "eu-service-producer-price-growth-2026-q3",
+  "title": "Service Producer Price Growth in EU Countries (Q3 2026)",
+  "category": "economy",
+  "icon": "🧾",
+  "desc": "Annual change in producer prices for business-economy services (excluding trade and finance), Q3 2026 against Q3 2025, unadjusted, for the 19 EU members with published figures.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 1,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat (sts_sepp_q)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_sepp_q?lang=en&unit=PCH_SM&time=2026-Q3&indic_bt=PRC_PRR&nace_r2=H-N_X_K&s_adj=NSA",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Services_producer_price_index_overview"
+    ],
+    "verified": true,
+    "note": "2027-01-01 KST, AllRanks assistant (Claude). Compared all 27 EU members in the Eurostat database (update of 2026-12-21; indic_bt=PRC_PRR, nace_r2=H-N_X_K, s_adj=NSA, unit PCH_SM, 2026-Q3), and cross-checked each rate against the 2021=100 index for 2025-Q3 and 2026-Q3. Austria, Bulgaria, Cyprus, Greece, Luxembourg, Malta, Portugal and Romania had no Q3 value at verification and are excluded. No EU aggregate was available. Flags: France (p), Germany (p), Ireland (p), Lithuania (p), Netherlands (p), Spain (p) (p provisional, e estimated). Values are subject to revision."
+  },
+  "updatedAt": "2027-01-01T00:09:04.751336+00:00",
+  "items": [
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 10.4
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 7.2
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 5.6
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 5.1
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 4.5
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 4.2
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 3.9
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 3.9
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 3.9
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 3.7
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 3.4
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 3.4
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 3.3
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 2.8
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 2.8
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 2.6
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 2.2
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 1.1
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 0.7
+    }
+  ]
+}
