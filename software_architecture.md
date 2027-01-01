@@ -178,7 +178,7 @@
 
 2026-10-23: Visual Capitalist의 2026년 세계 고성장 경제 목록을 `fastest-growing-economies-2026`로 추가했다. IMF October 2026 WEO 실질 GDP 성장률 전망 18개를 출처 차트의 순서로 저장하며, 같은 전망값의 표기 순서도 유지한다. 기존 상세 페이지의 `RankingCoverage`·`RankingReading` 심층 해설, 비교 그래프, 순위표, 출처·정의 문맥이 그대로 적용된다. 전망치이며 전 세계 모든 경제를 포괄하지 않는 선정 목록임을 데이터 설명과 본문에 표시한다. Visual Capitalist 원 URL은 Cloudflare가 직접 열람을 막아 동일 차트의 Voronoi 게시 페이지 및 그래픽과 IMF 원자료를 교차 확인했다.
 
-> 마지막 업데이트: 2027-01-01 · 버전 0.2.0
+> 마지막 업데이트: 2027-01-02 · 버전 0.2.0
 
 ## 1. 개요
 
@@ -1066,3 +1066,9 @@ Both September rankings (`sts_sepr_m`, `tour_occ_nim`) use the existing manual r
 ## 2027-01-01 daily collection
 
 The Q3 rankings (`sts_rb_q`, `sts_sepp_q`) use the existing manual ranking and column schemas without `asOf` (quarterly); no code changes.
+
+## 2027-01-02 daily collection
+
+- Eurostat 2026년 가구·개인 ICT 조사(2026-12-17 DB 갱신) 랭킹 3종 추가: `eu-egovernment-use-2026`, `eu-internet-banking-2026`, `eu-online-shopping-internet-users-2026`. 각 EU 27개국 값·순서·플래그를 API 응답과 대조(프랑스 온라인 뱅킹은 계열 단절 `b`).
+- 컬럼 2편(온라인 뱅킹 격차, 가구 인터넷 접속과 전자정부 이용의 차이), Daily Chart 2027-01-02, 1월 3일 홈 스크롤 이야기(`eu-egovernment-use-2026`) 편성.
+- Forbes 원문이 403으로 막혀 억만장자 홈 이야기는 편성하지 않았다.

@@ -1,0 +1,94 @@
+{
+  "id": "eu-online-banking-catch-up-2026",
+  "title": "Croatia’s Online Banking Use Jumped 11 Points in a Year",
+  "summary": "Internet banking use rose in 23 of 27 EU members in 2026, led by Croatia. The gap between Denmark and Romania narrowed from 66.6 to 61.4 points but remains very wide.",
+  "sections": [
+    {
+      "title": "The biggest gains came well below the top",
+      "paragraphs": [
+        "Among people aged 16 to 74, the share using internet banking in Croatia rose from 65.81% in 2025 to 76.73% in 2026, a gain of 10.92 points. Bulgaria followed with 8.44 points and Slovakia with 8.25. Poland (7.31), Spain (6.70) and Romania (6.02) also grew faster than the EU, which rose 4.05 points to 73.71%.",
+        "Four countries recorded a lower figure: Luxembourg (down 1.99 points), Estonia (0.56), Ireland (0.43) and Sweden (0.33)."
+      ]
+    },
+    {
+      "title": "A narrower gap, not a closed one",
+      "paragraphs": [
+        "Denmark led at 98.34% and Romania was last at 36.99%. Bulgaria, at 39.52%, was the only other country below half. The distance between first and last fell by 5.29 points, yet a person in Denmark was still more than twice as likely to report using internet banking as a person in Romania."
+      ]
+    },
+    {
+      "title": "How to read the figures",
+      "paragraphs": [
+        "These are shares of all people aged 16 to 74, including those who do not use the internet, and refer to the three months before the survey. France has a break in series in 2026, so its 5.40-point rise is not a like-for-like change. The values are survey estimates with sampling error, and small movements may not be meaningful. The data do not show why use changed."
+      ]
+    }
+  ],
+  "publishedOn": "2027-01-02",
+  "edition": "Eurostat household ICT survey, 2026 (database update of 17 December)",
+  "verified": true,
+  "rankingIds": [
+    "eu-internet-banking-2026"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API, internet banking (isoc_ci_ac_i), 2025 and 2026",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&indic_is=I_IUBK&unit=PC_IND&ind_type=IND_TOTAL"
+    },
+    {
+      "title": "Eurostat API, internet banking indicator and definition (tin00099)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00099?lang=en&time=2026"
+    },
+    {
+      "title": "Eurostat, reference metadata for the ICT household survey",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm"
+    }
+  ],
+  "sourceReview": "2027-01-02 KST, AllRanks assistant (Claude). Checked 2025 and 2026 values and flags for all 27 members and the EU aggregate. Changes and gaps are computed from the two-decimal values.",
+  "table": {
+    "caption": "People aged 16–74 using internet banking.",
+    "headers": [
+      "Economy",
+      "2025",
+      "2026",
+      "Change (points)"
+    ],
+    "rows": [
+      [
+        "Croatia",
+        "65.81%",
+        "76.73%",
+        "+10.92"
+      ],
+      [
+        "Bulgaria",
+        "31.08%",
+        "39.52%",
+        "+8.44"
+      ],
+      [
+        "Slovakia",
+        "60.52%",
+        "68.77%",
+        "+8.25"
+      ],
+      [
+        "Romania",
+        "30.97%",
+        "36.99%",
+        "+6.02"
+      ],
+      [
+        "Denmark",
+        "97.61%",
+        "98.34%",
+        "+0.73"
+      ],
+      [
+        "EU",
+        "69.66%",
+        "73.71%",
+        "+4.05"
+      ]
+    ]
+  }
+}

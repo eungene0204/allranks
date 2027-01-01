@@ -1,0 +1,87 @@
+{
+  "id": "eu-egovernment-home-internet-gap-2026",
+  "title": "Home Internet Is Nearly Universal, but E-Government Use Is Not",
+  "summary": "In 2026, at least 89% of households in every EU country had internet access, while use of public authority websites and apps ranged from 25.6% in Romania to 98.2% in Denmark.",
+  "sections": [
+    {
+      "title": "Two very different spreads",
+      "paragraphs": [
+        "Household internet access ranged from 89.48% in Croatia to 99.42% in the Netherlands, a gap of 9.94 points. The share of people aged 16 to 74 who used a public authority website or app ranged from 25.62% to 98.21%, a gap of 72.59 points.",
+        "Romania had home internet access in 94.22% of households and Bulgaria in 93.26%, close to the EU’s 94.55%. Their e-government use was 25.62% and 37.08%, against 71.96% for the EU. Italy combined 92.10% access with 55.09% use."
+      ]
+    },
+    {
+      "title": "The EU average barely moved",
+      "paragraphs": [
+        "EU e-government use went from 71.88% to 71.96%. It rose in 17 countries and fell in 10. Slovakia rose most, from 62.87% to 74.01%, followed by Czechia (up 5.20 points) and Hungary (up 4.68). Sweden fell 3.46 points, Luxembourg 2.69 and Italy 2.64."
+      ]
+    },
+    {
+      "title": "What the comparison cannot show",
+      "paragraphs": [
+        "The two measures have different bases: access counts households, while e-government use counts people, over the previous 12 months. Subtracting one from the other would not give the number of connected people who avoid online services. The comparison shows that similar access levels sit beside very different use, not why. Survey estimates have sampling error."
+      ]
+    }
+  ],
+  "publishedOn": "2027-01-02",
+  "edition": "Eurostat household ICT survey, 2026 (database update of 17 December)",
+  "verified": true,
+  "rankingIds": [
+    "eu-egovernment-use-2026"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API, e-government activities (isoc_ciegi_ac), 2025 and 2026",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2025&time=2026&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL"
+    },
+    {
+      "title": "Eurostat API, household internet access (isoc_ci_in_h), 2026",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_in_h?lang=en&time=2026&hhtyp=TOTAL&unit=PC_HH"
+    },
+    {
+      "title": "Eurostat, reference metadata for the ICT household survey",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm"
+    }
+  ],
+  "sourceReview": "2027-01-02 KST, AllRanks assistant (Claude). Checked e-government values for 2025 and 2026 and 2026 household access for all 27 members and the EU aggregate; no flags on the cited values. Gaps and changes are computed from the two-decimal values.",
+  "table": {
+    "caption": "2026 survey. Access counts households; use counts people aged 16–74.",
+    "headers": [
+      "Economy",
+      "Household internet access",
+      "E-government use"
+    ],
+    "rows": [
+      [
+        "Denmark",
+        "97.45%",
+        "98.21%"
+      ],
+      [
+        "Netherlands",
+        "99.42%",
+        "95.68%"
+      ],
+      [
+        "Italy",
+        "92.10%",
+        "55.09%"
+      ],
+      [
+        "Bulgaria",
+        "93.26%",
+        "37.08%"
+      ],
+      [
+        "Romania",
+        "94.22%",
+        "25.62%"
+      ],
+      [
+        "EU",
+        "94.55%",
+        "71.96%"
+      ]
+    ]
+  }
+}

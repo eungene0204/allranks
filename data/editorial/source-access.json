@@ -4259,6 +4259,51 @@
       "contentType": "text/html; charset=UTF-8",
       "title": "Statistics Explained — Temporary unavailability",
       "bytesRead": 5882
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2026&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+      "checkedAt": "2027-01-01T15:12:57.367892+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2026&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 4531
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm",
+      "checkedAt": "2027-01-01T15:12:59.949446+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm",
+      "contentType": "text/html",
+      "title": "",
+      "bytesRead": 227644
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00096?lang=en&time=2026",
+      "checkedAt": "2027-01-01T15:13:00.874463+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00096?lang=en&time=2026",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 6598
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2026&indic_is=I_IUBK&unit=PC_IND&ind_type=IND_TOTAL",
+      "checkedAt": "2027-01-01T15:13:01.781245+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2026&indic_is=I_IUBK&unit=PC_IND&ind_type=IND_TOTAL",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 4533
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00099?lang=en&time=2026",
+      "checkedAt": "2027-01-01T15:13:02.753896+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tin00099?lang=en&time=2026",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 6204
     }
   ]
 }

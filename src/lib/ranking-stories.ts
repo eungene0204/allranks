@@ -6,6 +6,9 @@
 
 /** A list read in a sentence: "#3 of 186 for GDP per person". */
 export const NOUNS: Record<string, string> = {
+  "eu-egovernment-use-2026": "use of public authority websites and apps in 2026",
+  "eu-internet-banking-2026": "online banking use in 2026",
+  "eu-housing-cost-overburden-2025": "holding down housing cost overburden in 2025",
   "eu-renewable-electricity-generation-share-2026-q3": "renewables’ share of electricity generation in Q3 2026",
   "eu-renewable-energy-share-2025": "renewables’ share of final energy in 2025",
   "eu-motor-fuel-inflation-2026-11": "annual motor fuel inflation", "eu-hicp-inflation-2026-11": "annual consumer price inflation",
@@ -45,6 +48,10 @@ export type StorySpec = {
 const GDP_IN = "How rich is it per person?";
 
 export const RANKING_STORIES: Record<string, StorySpec> = {
+  "eu-egovernment-use-2026": {
+    also: { to: "eu-internet-banking-2026", ask: "Does Denmark lead in online banking too?" },
+    twist: { to: "eu-housing-cost-overburden-2025", ask: "Does leading online also mean lighter housing costs?", why: "One measure counts use of public authority websites and apps; the other counts people in households spending over 40% of disposable income on housing." },
+  },
   "eu-renewable-electricity-generation-share-2026-q3": {
     also: { to: "eu-renewable-energy-share-2025", ask: "Where does Latvia place when heating and transport also count?" },
     other: {
