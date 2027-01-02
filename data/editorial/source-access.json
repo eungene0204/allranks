@@ -4304,6 +4304,33 @@
       "contentType": "application/json",
       "title": "",
       "bytesRead": 6204
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&unit=PC_IND&ind_type=IND_TOTAL",
+      "checkedAt": "2027-01-02T15:00:36.937381+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&unit=PC_IND&ind_type=IND_TOTAL",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 35273
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm",
+      "checkedAt": "2027-01-02T15:00:37.805156+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm",
+      "contentType": "text/html",
+      "title": "ICT usage in households and by individuals (isoc_i)",
+      "bytesRead": 227644
+    },
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2026&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+      "checkedAt": "2027-01-02T15:00:53.807549+00:00",
+      "status": 200,
+      "finalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?lang=en&time=2026&indic_is=I_IGOVANYS&unit=PC_IND&ind_type=IND_TOTAL",
+      "contentType": "application/json",
+      "title": "",
+      "bytesRead": 4531
     }
   ]
 }

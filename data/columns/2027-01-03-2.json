@@ -1,0 +1,74 @@
+{
+  "id": "eu-physical-mental-health-search-gap-2026",
+  "title": "Where the Gap Between Physical and Mental Health Searches Was Narrowest",
+  "summary": "In 2026, 57.57% of people aged 16 to 74 in the EU searched online for physical health information and 25.42% searched for mental health information. The gap was 15.24 percentage points in Greece and 52.57 in the Netherlands.",
+  "sections": [
+    {
+      "title": "The two rankings tell different stories",
+      "paragraphs": [
+        "The Netherlands had the highest reported share searching for physical health information, at 77.97%. Its mental health search share was 25.40%, close to the EU’s 25.42%. Cyprus had the highest mental health search share, at 47.98%, alongside 63.67% for physical health.",
+        "Greece had the narrowest gap of the 27 member states, at 15.24 points. Cyprus followed at 15.69 points. The Netherlands had the widest gap at 52.57 points."
+      ]
+    },
+    {
+      "title": "What the gap measures",
+      "paragraphs": [
+        "The survey asks about online searches in the previous three months. Both indicators use the same denominator, all people aged 16 to 74, and a person can appear in both groups. The difference compares how common the two reported activities were.",
+        "Search responses capture information-seeking. The survey figures alone cannot establish how common any health condition is or how readily people can access care. Small differences between country estimates may reflect sampling error."
+      ]
+    }
+  ],
+  "publishedOn": "2027-01-03",
+  "edition": "Eurostat household ICT survey, 2026 (17 December database update)",
+  "verified": true,
+  "rankingIds": [
+    "eu-online-physical-health-information-2026",
+    "eu-online-mental-health-information-2026"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API, Individuals – internet activities (2025 and 2026)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&unit=PC_IND&ind_type=IND_TOTAL"
+    },
+    {
+      "title": "Eurostat, household ICT survey reference metadata",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm"
+    }
+  ],
+  "sourceReview": "2027-01-03 KST, AllRanks assistant (Codex). Checked both 2026 indicators for all 27 EU members and the EU aggregate. Calculated the national gap range from the published two-decimal estimates. No status flags on these observations.",
+  "table": {
+    "caption": "Share of people aged 16 to 74 who searched online in the previous three months.",
+    "headers": [
+      "Economy",
+      "Physical health",
+      "Mental health",
+      "Gap"
+    ],
+    "rows": [
+      [
+        "Greece",
+        "50.40%",
+        "35.16%",
+        "15.24 pp"
+      ],
+      [
+        "Cyprus",
+        "63.67%",
+        "47.98%",
+        "15.69 pp"
+      ],
+      [
+        "Netherlands",
+        "77.97%",
+        "25.40%",
+        "52.57 pp"
+      ],
+      [
+        "EU",
+        "57.57%",
+        "25.42%",
+        "32.15 pp"
+      ]
+    ]
+  }
+}

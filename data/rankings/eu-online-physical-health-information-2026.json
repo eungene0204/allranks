@@ -1,0 +1,161 @@
+{
+  "id": "eu-online-physical-health-information-2026",
+  "title": "Online Searches for Physical Health Information in EU Countries (2026)",
+  "category": "society",
+  "icon": "📊",
+  "desc": "Share of people aged 16 to 74 who sought information online on physical health in the previous three months. Covers all 27 EU members in the 2026 household ICT survey.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Individuals – internet activities (isoc_ci_ac_i)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&unit=PC_IND&ind_type=IND_TOTAL",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm"
+    ],
+    "verified": true,
+    "note": "2027-01-03 KST, AllRanks assistant (Codex). Checked all 27 member names, two-decimal percentages and descending order against Eurostat’s 17 December 2026 update (I_IHIFPH, PC_IND, IND_TOTAL, 2026). Eurostat supplies no status flags for these observations. Excludes the EU aggregate (57.57%) and non-members. Survey estimates have sampling error."
+  },
+  "updatedAt": "2027-01-02T15:00:00Z",
+  "items": [
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 77.97
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 76.94
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 69.37
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 67.93
+    },
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 67.48
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 67.0
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 65.52
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 63.82
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 63.67
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 63.3
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 62.53
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 60.35
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 59.7
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 57.49
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 53.97
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 53.63
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 53.45
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 53.33
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 51.39
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 50.96
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 50.54
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 50.4
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 48.1
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 43.06
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 42.84
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 31.96
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 30.83
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "eu-online-learning-2026",
+  "title": "Online Learning in EU Countries (2026)",
+  "category": "tech",
+  "icon": "💻",
+  "desc": "Share of people aged 16 to 74 who took an online course or used online learning material in the previous three months. Covers all 27 EU members in the 2026 household ICT survey.",
+  "unit": "%",
+  "prefix": "",
+  "suffix": "%",
+  "decimals": 2,
+  "order": "desc",
+  "year": 2026,
+  "source": {
+    "kind": "manual",
+    "name": "Eurostat, Individuals – internet activities (isoc_ci_ac_i)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&unit=PC_IND&ind_type=IND_TOTAL",
+    "urls": [
+      "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm"
+    ],
+    "verified": true,
+    "note": "2027-01-03 KST, AllRanks assistant (Codex). Checked all 27 member names, two-decimal percentages and descending order against Eurostat’s 17 December 2026 update (I_IUOLANY, PC_IND, IND_TOTAL, 2026). Eurostat supplies no status flags for these observations. Excludes the EU aggregate (32.43%) and non-members. Survey estimates have sampling error."
+  },
+  "updatedAt": "2027-01-02T15:00:00Z",
+  "items": [
+    {
+      "name": "Ireland",
+      "country": "IE",
+      "value": 57.99
+    },
+    {
+      "name": "Netherlands",
+      "country": "NL",
+      "value": 54.74
+    },
+    {
+      "name": "Finland",
+      "country": "FI",
+      "value": 51.63
+    },
+    {
+      "name": "Sweden",
+      "country": "SE",
+      "value": 49.71
+    },
+    {
+      "name": "Denmark",
+      "country": "DK",
+      "value": 45.9
+    },
+    {
+      "name": "Spain",
+      "country": "ES",
+      "value": 45.6
+    },
+    {
+      "name": "Hungary",
+      "country": "HU",
+      "value": 43.73
+    },
+    {
+      "name": "Luxembourg",
+      "country": "LU",
+      "value": 42.87
+    },
+    {
+      "name": "Belgium",
+      "country": "BE",
+      "value": 41.58
+    },
+    {
+      "name": "Slovenia",
+      "country": "SI",
+      "value": 39.52
+    },
+    {
+      "name": "Estonia",
+      "country": "EE",
+      "value": 37.29
+    },
+    {
+      "name": "Malta",
+      "country": "MT",
+      "value": 37.25
+    },
+    {
+      "name": "Czechia",
+      "country": "CZ",
+      "value": 36.69
+    },
+    {
+      "name": "France",
+      "country": "FR",
+      "value": 36.64
+    },
+    {
+      "name": "Latvia",
+      "country": "LV",
+      "value": 36.21
+    },
+    {
+      "name": "Portugal",
+      "country": "PT",
+      "value": 34.81
+    },
+    {
+      "name": "Slovakia",
+      "country": "SK",
+      "value": 32.6
+    },
+    {
+      "name": "Lithuania",
+      "country": "LT",
+      "value": 30.66
+    },
+    {
+      "name": "Austria",
+      "country": "AT",
+      "value": 28.43
+    },
+    {
+      "name": "Italy",
+      "country": "IT",
+      "value": 26.43
+    },
+    {
+      "name": "Germany",
+      "country": "DE",
+      "value": 25.32
+    },
+    {
+      "name": "Cyprus",
+      "country": "CY",
+      "value": 22.74
+    },
+    {
+      "name": "Greece",
+      "country": "GR",
+      "value": 22.71
+    },
+    {
+      "name": "Poland",
+      "country": "PL",
+      "value": 18.62
+    },
+    {
+      "name": "Croatia",
+      "country": "HR",
+      "value": 16.26
+    },
+    {
+      "name": "Bulgaria",
+      "country": "BG",
+      "value": 15.82
+    },
+    {
+      "name": "Romania",
+      "country": "RO",
+      "value": 10.94
+    }
+  ]
+}

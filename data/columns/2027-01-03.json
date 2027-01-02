@@ -1,0 +1,79 @@
+{
+  "id": "eu-online-learning-courses-materials-2026",
+  "title": "Online Course Participation Rose While Overall Online Learning Slipped",
+  "summary": "The EU share taking an online course rose from 16.21% to 17.10% in 2026. The share taking a course or using online learning material edged down from 32.63% to 32.43%.",
+  "sections": [
+    {
+      "title": "Course participation moved in the opposite direction",
+      "paragraphs": [
+        "Online course participation rose 0.89 percentage points across the EU. Use of online learning material dipped 0.23 points, from 28.64% to 28.41%. The combined measure fell 0.20 points.",
+        "Ireland had the largest combined share in 2026 at 57.99%, followed by the Netherlands at 54.74%. Slovakia rose 9.23 points to 32.60%, just above the EU aggregate."
+      ]
+    },
+    {
+      "title": "How the survey counts overlap",
+      "paragraphs": [
+        "Someone who both takes a course and uses online learning material contributes to both component measures and counts once in the combined measure. The implied overlap was 12.22% in 2025 and 13.08% in 2026, calculated by adding the component estimates and subtracting the combined estimate.",
+        "The denominators cover everyone aged 16 to 74. Respondents reported activity in the previous three months. Estimates are subject to sampling error, and the small EU-wide change in the combined measure warrants caution."
+      ]
+    }
+  ],
+  "publishedOn": "2027-01-03",
+  "edition": "Eurostat household ICT survey, 2026 (17 December database update)",
+  "verified": true,
+  "rankingIds": [
+    "eu-online-learning-2026"
+  ],
+  "sources": [
+    {
+      "title": "Eurostat API, Individuals – internet activities (2025 and 2026)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?lang=en&time=2025&time=2026&unit=PC_IND&ind_type=IND_TOTAL"
+    },
+    {
+      "title": "Eurostat, household ICT survey reference metadata",
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/isoc_i_esms.htm"
+    }
+  ],
+  "sourceReview": "2027-01-03 KST, AllRanks assistant (Codex). Checked the combined, course and materials indicators for both years across all 27 EU members and the EU aggregate. Calculations use the published two-decimal estimates. No status flags on these observations.",
+  "table": {
+    "caption": "Share of people aged 16 to 74. The combined measure counts either activity.",
+    "headers": [
+      "Economy",
+      "Either activity, 2025",
+      "Either activity, 2026",
+      "Online course, 2026"
+    ],
+    "rows": [
+      [
+        "Ireland",
+        "59.61%",
+        "57.99%",
+        "30.84%"
+      ],
+      [
+        "Netherlands",
+        "60.01%",
+        "54.74%",
+        "27.14%"
+      ],
+      [
+        "Slovakia",
+        "23.37%",
+        "32.60%",
+        "14.32%"
+      ],
+      [
+        "Romania",
+        "10.97%",
+        "10.94%",
+        "3.68%"
+      ],
+      [
+        "EU",
+        "32.63%",
+        "32.43%",
+        "17.10%"
+      ]
+    ]
+  }
+}
